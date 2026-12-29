@@ -38,7 +38,7 @@ class KanjiVgPathTest {
     }
 
     @Test fun `uc05 data every lesson stroke parses inside the box`() {
-        assertEquals(EIGHT.toSet(), KANJI.keys)
+        assertTrue(KANJI.keys.containsAll(EIGHT))
         KANJI.values.flatten().forEach { stroke ->
             assertTrue(stroke.points.all { it.x in 0.0..109.0 && it.y in 0.0..109.0 })
         }

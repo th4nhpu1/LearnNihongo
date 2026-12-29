@@ -1,0 +1,119 @@
+Bài 1: Giới thiệu bản thân
+Genki: 1
+Minna: 1
+
+TỪ
+私 | わたし | tôi | ghi chú: Cách xưng lịch sự, nam nữ đều dùng được. Khi đã rõ đang nói về mình thì thường lược đi.
+先生 | せんせい | giáo viên | hv: tiên sinh | ghi chú: Dùng để gọi hoặc nói về giáo viên, bác sĩ. Khi nói nghề của chính mình, người Nhật thường dùng きょうし. | bẫy: ông, ngài (nghĩa của “tiên sinh”) -> giáo viên; cũng dùng để gọi bác sĩ
+学生 | がくせい | sinh viên, học sinh | hv: học sinh | ghi chú: Thường chỉ sinh viên, không giống từ “học sinh” trong tiếng Việt vốn chỉ người học phổ thông.
+大学 | だいがく | đại học, trường đại học | hv: đại học
+大学生 | だいがくせい | sinh viên đại học | hv: đại học sinh
+日本 | にほん | Nhật Bản | hv: Nhật Bản | đọc: に ほん | ghi chú: Cũng đọc là にっぽん. Trong từ này 日 đọc là に, không theo cách đọc thường gặp にち.
+日本人 | にほんじん | người Nhật | đọc: に ほん じん | ghi chú: 人 ở đây đọc là じん, âm Hán Việt là “nhân”, nghĩa là người.
+ベトナム | Việt Nam
+ベトナム人 | ベトナムじん | người Việt Nam | ghi chú: Tên nước + 人 (じん) là người nước đó.
+にほんご | tiếng Nhật | viết: 日本語
+かいしゃいん | nhân viên công ty | viết: 会社員
+ともだち | bạn, bạn bè | viết: 友達 友だち
+はじめまして | rất vui được gặp bạn | viết: 初めまして 始めまして | ghi chú: Chỉ nói khi gặp lần đầu, trước khi tự giới thiệu.
+どうぞよろしく | rất mong được giúp đỡ | viết: どうぞ宜しく | ghi chú: Nói ở cuối phần tự giới thiệu. Cách nói lịch sự hơn: どうぞよろしくおねがいします.
+はい | vâng, đúng vậy
+いいえ | không, không phải
+さん | anh, chị (đặt sau tên người khác) | ghi chú: Không dùng sau tên của chính mình.
+
+CHỮ HÁN
+私 | tư | tôi, riêng | on: し | kun: わたし
+先 | tiên | trước | on: せん | kun: さき
+生 | sinh | sống, sinh ra | on: せい しょう | kun: いきる うまれる
+学 | học | học | on: がく | kun: まなぶ
+大 | đại | to, lớn | on: だい たい | kun: おおきい
+人 | nhân | người | on: じん にん | kun: ひと
+日 | nhật | mặt trời, ngày | on: にち じつ | kun: ひ か
+本 | bản | sách, gốc | on: ほん | kun: もと
+
+TÊN
+田中 | たなか | Tanaka (họ người Nhật)
+リン | viết: 凛 鈴
+マイ
+
+NGỮ PHÁP
+
+* A は B です | A là B
+mẫu: A(chủ đề) は(đọc “wa”) B(là gì) です(lịch sự)
+giải thích: は đánh dấu chủ đề của câu; làm trợ từ thì đọc là “wa”, không phải “ha”. です đứng cuối câu, giúp câu lịch sự. Khi đã rõ đang nói về ai, phần “A は” thường được lược đi.
+私は学生です。 | Tôi là sinh viên.
+田中さんは先生です。 | Anh Tanaka là giáo viên.
+私はベトナム人です。 | Tôi là người Việt Nam.
+điền: 私(は)学生です。 | は の も を | Tôi là sinh viên. | vì: は (đọc “wa”) đánh dấu 私 là chủ đề. Dùng も thì nghĩa thành “Tôi cũng là sinh viên”.
+xếp: 私はベトナム人です。 | Tôi là người Việt Nam. | vì: Chủ đề 私 đứng trước, theo sau là は. です đứng cuối câu.
+
+* A は B ですか | A có phải là B không
+mẫu: A(chủ đề) は(đọc “wa”) B(là gì) です(lịch sự) か(câu hỏi)
+giải thích: Thêm か vào cuối câu để thành câu hỏi; trật tự từ giữ nguyên. Trong tiếng Nhật, câu hỏi này thường kết thúc bằng 。 thay cho dấu hỏi. Trả lời bằng はい (đúng) hoặc いいえ (không đúng).
+田中さんは学生ですか。 | Anh Tanaka là sinh viên à?
+リンさんはベトナム人ですか。 | Linh là người Việt Nam phải không?
+大学生ですか。はい、大学生です。 | Bạn là sinh viên đại học phải không? Vâng, tôi là sinh viên đại học.
+điền: 田中さんは先生です(か)。 | も か を は | Anh Tanaka là giáo viên à? | vì: か đặt cuối câu để hỏi.
+xếp: リンさんは大学生ですか。 | Linh là sinh viên đại học phải không? | vì: Giữ nguyên trật tự của câu kể rồi thêm か vào cuối. さん đi liền sau tên.
+
+* A は B じゃありません | A không phải là B
+mẫu: A(chủ đề) は(đọc “wa”) B(là gì) じゃありません(phủ định)
+giải thích: Phủ định của です là じゃありません, dùng khi nói chuyện. ではありません trang trọng hơn, hay gặp khi viết; chữ は ở đây cũng đọc là “wa”.
+私は先生じゃありません。 | Tôi không phải là giáo viên.
+田中さんは学生じゃありません。 | Anh Tanaka không phải là sinh viên.
+私は日本人ではありません。 | Tôi không phải là người Nhật.
+chọn: Tôi không phải là người Nhật. | 私は日本人です。 | 私は日本じゃありません。 | *私は日本人じゃありません。 | 私も日本人です。 | vì: Phủ định dùng じゃありません. Người Nhật là 日本人; 日本 là nước Nhật.
+xếp: 私は先生じゃありません。 | Tôi không phải là giáo viên. | vì: じゃありません đứng cuối câu, thay cho です.
+chọn: Trả lời câu hỏi 先生ですか: Không, tôi không phải là giáo viên. Tôi là sinh viên. | はい、学生じゃありません。先生です。 | *いいえ、先生じゃありません。学生です。 | いいえ、学生じゃありません。先生です。 | はい、先生です。 | vì: Trả lời “không” bằng いいえ, phủ định 先生 bằng じゃありません, rồi nói mình là 学生.
+
+* A も B です | A cũng là B
+mẫu: A(chủ đề) も(cũng) B(là gì) です(lịch sự)
+giải thích: も nghĩa là “cũng”. Dùng も thay cho は khi điều nói về A giống với điều đã nói trước đó. Không dùng はも hay もは.
+私も学生です。 | Tôi cũng là sinh viên.
+田中さんも先生です。 | Anh Tanaka cũng là giáo viên.
+リンさんも日本人じゃありません。 | Linh cũng không phải là người Nhật.
+điền: リンさんは学生です。私(も)学生です。 | は の も か | Linh là sinh viên. Tôi cũng là sinh viên. | vì: “Cũng” là も, đứng thay vào chỗ của は.
+xếp: 田中さんも日本人です。 | Anh Tanaka cũng là người Nhật. | vì: も đứng ngay sau người được nói là “cũng”, ở đây là Tanaka, kèm さん.
+
+* N の N | N của N
+mẫu: N1(bổ nghĩa) の(nối) N2(danh từ chính)
+giải thích: の nối hai danh từ: danh từ đứng trước bổ nghĩa cho danh từ đứng sau. Thứ tự thường ngược với tiếng Việt: 大学の先生 là “giáo viên đại học”, 私の先生 là “giáo viên của tôi”.
+私の先生は日本人です。 | Giáo viên của tôi là người Nhật.
+田中さんはにほんごの先生です。 | Anh Tanaka là giáo viên tiếng Nhật.
+私はベトナムの大学の学生です。 | Tôi là sinh viên của một trường đại học ở Việt Nam.
+điền: 田中さんは大学(の)先生です。 | は も か の | Anh Tanaka là giáo viên đại học. | vì: の nối 大学 với 先生: giáo viên của trường đại học.
+xếp: 私の先生は日本人です。 | Giáo viên của tôi là người Nhật. | vì: “Giáo viên của tôi” là 私の先生: người sở hữu đứng trước の.
+chọn: Linh là sinh viên của một trường đại học Nhật Bản. | *リンさんは日本の大学の学生です。 | リンさんは大学の学生の日本です。 | リンさんの大学は日本の学生です。 | 日本の学生は大学のリンさんです。 | vì: Danh từ bổ nghĩa đứng trước: 日本の大学 (đại học Nhật), rồi đến 学生.
+
+ĐỌC: Linh tự giới thiệu
+はじめまして。 | Rất vui được gặp bạn.
+私はリンです。 | Tôi là Linh.
+ベトナム人の大学生です。 | Tôi là sinh viên đại học người Việt Nam.
+ともだちのマイさんもベトナム人です。 | Mai, bạn của tôi, cũng là người Việt Nam.
+マイさんは大学生じゃありません。 | Mai không phải là sinh viên đại học.
+かいしゃいんです。 | Mai là nhân viên công ty.
+どうぞよろしく。 | Rất mong được giúp đỡ.
+hỏi: Linh là ai? | *Sinh viên đại học người Việt Nam | Giáo viên người Nhật | Giáo viên người Việt Nam | câu 3 | vì: ベトナム人の大学生です: là sinh viên đại học người Việt Nam.
+hỏi: Mai làm gì? | Sinh viên đại học | *Nhân viên công ty | Giáo viên | câu 6 | vì: かいしゃいんです: Mai là nhân viên công ty. Câu trước đó cho biết Mai không phải sinh viên đại học.
+hỏi: Linh và Mai giống nhau ở điểm nào? | Đều là sinh viên đại học | Đều là nhân viên công ty | *Đều là người Việt Nam | câu 4 | vì: マイさんもベトナム人です: も cho biết Mai cũng là người Việt Nam như Linh.
+
+NGHE: Chào hỏi
+cảnh: Tanaka và Linh gặp nhau lần đầu.
+Tanaka: はじめまして。 | Rất vui được gặp bạn.
+Linh: はじめまして。リンです。 | Rất vui được gặp anh. Tôi là Linh.
+Tanaka: リンさんは先生ですか。 | Linh là giáo viên à?
+Linh: いいえ、学生です。 | Không, tôi là sinh viên.
+Linh: 田中さんも学生ですか。 | Anh Tanaka cũng là sinh viên ạ?
+Tanaka: いいえ、ベトナムの大学の[きょうし:きょうし:giáo viên (khi nói về nghề của mình)]です。 | Không, tôi là giáo viên của một trường đại học ở Việt Nam.
+Tanaka: リンさんの大学は日本の大学ですか。 | Trường đại học của Linh là trường của Nhật à?
+Linh: はい、日本の大学です。 | Vâng, là trường đại học của Nhật.
+hỏi: Tanaka hỏi Linh có phải là … không? | *Giáo viên | Người Nhật | Nhân viên công ty | câu 3 | vì: Tanaka hỏi リンさんは先生ですか (Linh là giáo viên à?). Linh trả lời mình là sinh viên.
+hỏi: Tanaka là ai? | Sinh viên một trường đại học ở Việt Nam | *Giáo viên một trường đại học ở Việt Nam | Giáo viên một trường đại học ở Nhật | câu 6 | vì: ベトナムの大学のきょうしです: Tanaka là giáo viên của một trường đại học ở Việt Nam. きょうし là từ dùng khi nói về nghề dạy học của mình.
+hỏi: Linh học ở trường đại học nào? | Một trường của Việt Nam | *Một trường của Nhật | Linh không học đại học | câu 8 | vì: はい、日本の大学です: trường đại học của Nhật.
+
+NÓI
+はじめまして。 | Rất vui được gặp bạn.
+はじめまして。私は学生です。 | Rất vui được gặp bạn. Tôi là sinh viên.
+私はベトナム人の大学生です。 | Tôi là sinh viên đại học người Việt Nam.
+いいえ、先生じゃありません。学生です。 | Không, tôi không phải là giáo viên. Tôi là sinh viên.
+はじめまして。リンです。ベトナム人の大学生です。どうぞよろしく。 | Rất vui được gặp bạn. Tôi là Linh, sinh viên đại học người Việt Nam. Rất mong được giúp đỡ.

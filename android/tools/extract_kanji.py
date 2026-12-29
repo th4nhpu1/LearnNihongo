@@ -1,4 +1,4 @@
-"""Write kanji.json for the lesson's kanji from KANJIDIC2.
+"""Update lesson 1's kanji in kanji.json from KANJIDIC2; other lessons' entries are kept.
 
 Usage: python extract_kanji.py KANJIDIC2_XML_OR_GZ
 Stroke counts and Vietnamese readings come from KANJIDIC2. The Vietnamese meaning and the
@@ -38,7 +38,8 @@ def main():
         out.append({"id": f"k-{c}", "char": c, "hv": [first] + [h for h in info["hv"] if h != first],
                     "vi": meaning, "on": on, "kun": kun, "strokes": info["strokes"],
                     "words": [v["id"] for v in vocab if c in v["ja"]]})
-    save("kanji", out)
+    mine = {k["id"] for k in out}
+    save("kanji", out + [k for k in load("kanji") if k["id"] not in mine])
 
 
 if __name__ == "__main__":

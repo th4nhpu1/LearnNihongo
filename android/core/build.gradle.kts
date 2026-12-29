@@ -17,8 +17,20 @@ dependencies {
     testImplementation(libs.junit)
 }
 
+// The lesson compiler on the PC: ./gradlew :core:lesson --args="check lessons/bai-02.txt"
+tasks.register<JavaExec>("lesson") {
+    group = "content"
+    description = "Checks or bundles a lesson file, or prints the prompt for writing one."
+    classpath = sourceSets.main.get().runtimeClasspath
+    mainClass.set("app.learnnihongo.core.lessonpack.CliKt")
+    jvmArgs("-Dfile.encoding=UTF-8")
+    maxHeapSize = "256m"
+}
+
 tasks.test {
     // The real content lives in the app module; rerun the tests when it changes.
     inputs.files(fileTree("../app/src/main/assets/content")).withPropertyName("content")
+    inputs.files(fileTree("../app/src/main/assets/kanjidata")).withPropertyName("kanjidata")
+    inputs.files(fileTree("../../lessons")).withPropertyName("lessons")
     testLogging { showStandardStreams = true; events("skipped", "failed") }
 }
