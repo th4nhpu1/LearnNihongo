@@ -7,7 +7,7 @@ Cập nhật: 30/12/2026. App Android học tiếng Nhật cho một người d�
 - **Đã chốt:** yêu cầu, use case và phong cách hình ảnh mới (bài karuta và chú mèo).
 - **Xong:** 18/18 màn hình theo phong cách mới, đã soát. 108 trạng thái, `build.py` báo 0 lỗi. Người soát độc lập kết luận "ship" cho canvas thiết kế, không phải cho một bản Android.
 - **Canvas đã là thiết kế mới.** Thiết kế cũ nằm trong [design/ban-cu/](design/ban-cu/).
-- **Nhánh:** `design/karuta-hanviet-spacing`. `main` và GitHub chưa có; chỉ merge khi người dùng đồng ý.
+- **Nhánh:** thiết kế mới đã gộp vào `main` và push lên GitHub (repo công khai) ngày 30/12/2026.
 - **Chưa có:** code Android, nội dung bài học, đề thi đầy đủ.
 
 ## Đọc trước
@@ -88,9 +88,8 @@ python build.py --canvas   # cập nhật canvas.json sau khi đổi chiều cao
 ## Việc tiếp theo
 
 1. Người dùng dùng thử canvas.
-2. Người dùng đồng ý thì merge và push.
-3. Dựng bài 1 trên điện thoại (Kotlin, Jetpack Compose), thử chữ viết, giọng đọc, nhận dạng tiếng Nhật.
-4. Phòng thi làm sau đó.
+2. Dựng bài 1 trên điện thoại (Kotlin, Jetpack Compose), thử chữ viết, giọng đọc, nhận dạng tiếng Nhật.
+3. Phòng thi làm sau đó.
 
 ## Chưa kiểm chứng
 
