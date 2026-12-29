@@ -5,9 +5,11 @@ STATES = {
     "": {},
     "end": {"state": {"__scrollEnd": True}},
     "restore": {"state": {"dialog": True, "__scrollEnd": True}},
+    "mid": {"state": {"__scroll": 140}},
     "restored": {"state": {"restored": True}},
-    "exported": {"state": {"exported": True, "slow": True, "rem": False, "furi": True, "per": 60}},
-    "no-voice": {"props": {"coGiong": False, "coNhanDang": False}},
+    "restored-end": {"state": {"restored": True, "__scrollEnd": True}},
+    "exported": {"state": {"exported": True, "slow": True, "rem": False, "furi": True, "per": 60, "__scrollEnd": True}},
+    "no-voice": {"props": {"coGiong": False, "coNhanDang": False}, "state": {"__scrollEnd": True}},
     "empty": {"props": {"coDuLieu": False}},
     "empty-end": {"props": {"coDuLieu": False}, "state": {"__scrollEnd": True}},
 }
@@ -83,6 +85,18 @@ SCRIPT = r"""
 state = { rem: true, furi: false, slow: false, time: '20:00', per: 50, dialog: false, restored: false, exported: false };
 focusOn(sel) { setTimeout(() => { const e = document.querySelector(sel); e && e.focus({ preventScroll: true }); }, 0); }
 close() { this.setState({ dialog: false }); this.focusOn('.backup .ask'); }
+// after exporting or restoring: scroll just enough to show the message, and Hoàn tác with it
+showMsg() {
+  setTimeout(() => {
+    const m = document.querySelector('.profile .main'), msg = m && m.querySelector('.backup .msg');
+    if (!msg) return;
+    const last = m.querySelector('.backup .undo') || msg, M = m.getBoundingClientRect();
+    const top = msg.getBoundingClientRect().top - M.top - 12, bottom = last.getBoundingClientRect().bottom - M.bottom + 12;
+    const by = top < 0 ? top : bottom > 0 ? bottom : 0;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (by) m.scrollBy({ top: by, behavior: still ? 'auto' : 'smooth' });
+  }, 60);
+}
 componentDidMount() {
   this.esc = e => { if (e.key === 'Escape' && this.state.dialog) this.close(); };
   document.addEventListener('keydown', this.esc);
@@ -95,9 +109,9 @@ renderVals() {
   const data = own || s.restored;
   // restored: the figures of the backup shown in the dialog; undo brings the learner's own back
   const v = s.restored
-    ? { due: 12, days: 3, deck: 30, attempts: 2, latest: '12/20 câu đúng, 22/12/2026', fresh: 8, learning: 22, parts: 1, gram: 0, exer: 0, speak: 0, write: 0 }
+    ? { due: 12, days: 3, deck: 30, attempts: 2, latest: '12/20 câu đúng, 22/12/2026', fresh: 8, learning: 22, parts: 1, gram: 0 }
     : own
-      ? { due: 18, days: 5, deck: 42, attempts: 3, latest: '120/180 ước tính, 29/12/2026', fresh: 10, learning: 32, parts: 2, gram: 1, exer: 3, speak: 2, write: 1 }
+      ? { due: 18, days: 5, deck: 42, attempts: 3, latest: '120/180 ước tính, 29/12/2026', fresh: 10, learning: 32, parts: 2, gram: 1 }
       : { days: 0, deck: 0, attempts: 0 };
   return {
     ...v, data, noData: !data, one: v.parts === 1, two: v.parts === 2,
@@ -109,9 +123,9 @@ renderVals() {
     per: s.per, noLess: s.per <= 10, noMore: s.per >= 200,
     less: () => this.setState({ per: s.per - 10 }), more: () => this.setState({ per: s.per + 10 }),
     dialog: s.dialog, ask: () => { this.setState({ dialog: true }); this.focusOn('.dialog .safe'); }, cancel: () => this.close(),
-    restore: () => { this.setState({ dialog: false, restored: true, exported: false }); this.focusOn('.backup .undo'); },
+    restore: () => { this.setState({ dialog: false, restored: true, exported: false }); this.focusOn('.backup .undo'); this.showMsg(); },
     restored: s.restored, undo: () => this.setState({ restored: false }),
-    exported: s.exported, doExport: () => this.setState({ exported: true }),
+    exported: s.exported, doExport: () => { this.setState({ exported: true }); this.showMsg(); },
     backupLine: s.exported ? 'Sao lưu gần nhất: 29/12/2026' : data ? 'Sao lưu gần nhất: 22/12/2026' : 'Chưa có bản sao lưu'
   };
 }
@@ -144,9 +158,9 @@ def build():
              '<div class="skey"><span><b>{{ fresh }}</b> mới</span><span><b>{{ learning }}</b> đang học</span><span><b>0</b> đã thuộc</span></div></div>')
     skills = ('<div class="lhead"><h2>Bài 1</h2><span class="prog">' + kit.sc_if("two", kit.pips(2, 8, label="Đã xong 2 trên 8 phần") + "2/8 phần") +
               kit.sc_if("one", kit.pips(1, 8, label="Đã xong 1 trên 8 phần") + "1/8 phần", False) + '</span></div><p class="small">Bài đã hoàn thành: 0</p>' + cards + '<div class="skills">' +
-              _sk("grammar", "{{ gram }}/1", "Ngữ pháp", "mẫu câu") + _sk("exercise", "{{ exer }}/8", "Bài tập", "câu") +
+              _sk("grammar", "{{ gram }}/1", "Ngữ pháp", "mẫu câu") + _sk("exercise", "0/8", "Bài tập", "câu") +
               _sk("reading", "0/1", "Đọc", "bài đọc") + _sk("listening", "0/1", "Nghe", "bài nghe") +
-              _sk("speaking", "{{ speak }}/5", "Nói", "câu đã luyện") + _sk("writing", "{{ write }}/4", "Viết", "chữ đã tập") + "</div>")
+              _sk("speaking", "0/5", "Nói", "câu đã luyện") + _sk("writing", "0/4", "Viết", "chữ đã tập") + "</div>")
     empty = ('<div class="blankp">' + kit.cat("sleep", 180) + "<h2>Chưa có tiến độ</h2><p>Số liệu hiện sau khi bạn học phần đầu tiên.</p>" +
              kit.btn("Vào bài 1", href="Lesson1.dc.html") + "</div>")
     warn = lambda hole, text: kit.sc_if(hole, f'<p class="warn" role="status">{kit.icon("warn", 24, 2.4)}<span>{text}</span></p>', False)

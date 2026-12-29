@@ -7,6 +7,7 @@ STATES = {
     "n4": {"state": {"lv": "n4"}},
     "untimed": {"state": {"timed": False}},
     "no-voice": {"props": {"coGiong": False}},
+    "no-voice-end": {"props": {"coGiong": False}, "state": {"__scrollEnd": True}},
 }
 
 CSS = """
@@ -66,7 +67,8 @@ renderVals() {
     isN5: n5, isN4: !n5, level: n5 ? 'N5' : 'N4',
     onN5: n5, onN4: !n5,
     toN5: () => this.level('n5'), toN4: () => this.level('n4'),
-    t1: m[0], t2: m[1], t3: m[2], tAll: m[0] + m[1] + m[2],
+    t1: m[0], t2: m[1], t3: m[2], tAll: m[0] + m[1] + (voice ? m[2] : 0),
+    sections: voice ? 'ba phần' : 'hai phần',
     voice, noVoice: !voice,
     taken: n5 ? 'Đã làm, lần này tính là làm lại' : 'Chưa làm',
     timed: this.state.timed,
@@ -97,10 +99,11 @@ def build():
                         '<span>Chưa có giọng đọc tiếng Nhật. Bài thi toàn bộ sẽ bỏ phần Nghe, không ước tính đạt hay không.<br>'
                         '<a href="Profile.dc.html">Mở cài đặt</a></span></div>', False)
     bar = ('<div class="time" aria-hidden="true"><i style="flex: {{ t1 }};background:#1FA36B"></i>'
-           '<i style="flex: {{ t2 }};background:#2B6FE0"></i><i style="flex: {{ t3 }};background:#E57A00"></i></div>')
+           '<i style="flex: {{ t2 }};background:#2B6FE0"></i>' +
+           kit.sc_if("voice", '<i style="flex: {{ t3 }};background:#E57A00"></i>') + "</div>")
     full = ('<div class="setwrap"><section class="card set"><div class="sethead"><h2>Đề 1</h2>'
             f'<span class="pick">{kit.icon("check", 18, 3.2)}Đang chọn</span></div>'
-            '<p class="small">{{ level }}, ba phần liên tiếp. {{ taken }}.</p>' + bar +
+            '<p class="small">{{ level }}, {{ sections }} liên tiếp. {{ taken }}.</p>' + bar +
             '<div class="legend"><span>Tổng cộng {{ tAll }} phút, luôn tính giờ</span></div>' +
             kit.btn("Thi toàn bài {{ level }}", href="ExamQuestion.dc.html") + "</section></div>")
     timer = ('<label class="timer"><span>Tính giờ</span><input type="checkbox" class="sw" role="switch" '

@@ -236,14 +236,16 @@ toggleRec() {
 renderVals() {
   const s = this.state;
   const pack = this.props.coGoi !== false;
+  // moving on is the main action only once there is a result or a finished recording, and nothing is recording
+  const ready = ((pack && s.mic === 'result') || s.rec === 'done') && s.rec !== 'on';
   const out = {
     pack, noPack: !pack,
     normal: s.playing === 'normal', slow: s.playing === 'slow',
     playNote: s.playing ? 'Đang phát ' + (s.playing === 'slow' ? 'chậm' : 'câu mẫu') : '',
     hear: () => this.play('normal'), hearSlow: () => this.play('slow'),
     idle: pack && s.mic === 'idle', listening: pack && s.mic === 'listening', result: pack && s.mic === 'result',
-    next: (pack && s.mic === 'result') || s.rec === 'done',
-    skip: !((pack && s.mic === 'result') || s.rec === 'done'),
+    next: ready,
+    skip: !ready,
     cue: s.rec === 'on' ? 'Đang ghi. Bấm để dừng.' : s.rec === 'done' ? 'Bấm để ghi lại' : 'Bấm để ghi âm',
     micLabel: s.rec === 'on' ? 'Dừng ghi' : s.rec === 'done' ? 'Ghi lại' : 'Ghi âm',
     liveCls: s.rec === 'on' ? 'live' : '',

@@ -21,10 +21,10 @@ CSS = """
 .passage h1{font-size:21px;line-height:1.3;padding-right:52px;min-height:40px;display:flex;align-items:center}
 .passage .jp.hv{font-size:22px;line-height:48px;margin-top:4px;padding:0}
 .passage .jp.hv .k{height:48px;line-height:48px}
-.passage .jp.hv .h{top:41px;font-size:11px;line-height:14px}
-.sent{display:block;border:3px solid transparent;border-radius:12px;padding:4px 2px 8px}
+.passage .jp.hv .h{top:44px;font-size:11px;line-height:14px}
+.sent{display:block;border:3px solid transparent;border-radius:12px;padding:4px 2px 11px}
 .sent.key{border:3px dashed #12663F;background:#DDF4E8}
-.keytag{display:none;align-items:center;gap:4px;font:700 12px/1.6 'Be Vietnam Pro',sans-serif;color:#12663F;padding:4px 4px 0}
+.keytag{display:none;align-items:center;gap:4px;font:700 12px/1.6 'Be Vietnam Pro',sans-serif;color:#12663F;padding:17px 4px 0}
 .sent.key .keytag{display:flex}
 .jp .k.sel{background:#E4D3FA}
 .gloss{min-height:92px;margin-top:6px;padding:8px 12px;border-radius:14px;background:#F1E8FC;display:flex;flex-direction:column;justify-content:center}

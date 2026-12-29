@@ -1,7 +1,7 @@
 """S06 学生 (UC04). Hero card, actions, one card per kanji, sound patterns, example, false friend."""
 import kit
 
-STATES = {"": {}, "added": {"state": {"added": True, "open": {"1": True, "2": True, "3": True}}},
+STATES = {"": {}, "not-added": {"state": {"added": False, "open": {"1": True, "2": True, "3": True}}},
           "end": {"state": {"__scrollEnd": True}}}
 
 CSS = """
@@ -76,6 +76,6 @@ def build():
              '<p class="warn" role="note">' + kit.icon("warn", 22) +
              '<span>Dễ nhầm: <span class="ja" lang="ja">勉強</span> nghĩa là học tập, không phải miễn cưỡng.</span></p></section>')
     body = (kit.topbar(close="Lesson1.dc.html") + '<main class="main scroll">' + hero + add + kj + sound + example + false + "</main>" + kit.footer(acts))
-    script = ("state = { open: {}, added: false };\nrenderVals() { const out = { added: this.state.added, notAdded: !this.state.added,\n"
+    script = ("state = { open: {}, added: true };\nrenderVals() { const out = { added: this.state.added, notAdded: !this.state.added,\n"
               "toggle: () => this.setState({ added: !this.state.added }) };\n" + ja.js() + "\nreturn out; }")
     return kit.page("S06 学生", body, ground=kit.SKILLS["vocab"][3], height=844, css=CSS, script=script, cls="det")

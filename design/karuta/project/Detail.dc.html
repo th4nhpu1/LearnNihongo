@@ -198,7 +198,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2330
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
 class Component extends DCLogic {
-state = { open: {}, added: false };
+state = { open: {}, added: true };
 renderVals() { const out = { added: this.state.added, notAdded: !this.state.added,
 toggle: () => this.setState({ added: !this.state.added }) };
 for (let k = 1; k <= 2; k++) { const on = !!(this.state.open || {})[k]; out['f' + k] = on ? '' : 'off'; out['p' + k] = on; out['t' + k] = () => this.setState({ open: { ...(this.state.open || {}), [k]: !on } }); }

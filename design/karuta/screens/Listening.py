@@ -9,7 +9,7 @@ STATES = {
     "picked": {"state": {"ans": 0}},
     "right": {"state": {"ans": 0, "done": True}},
     "wrong": {"state": {"ans": 1, "done": True, "open": {"1": True}}},
-    "replay-line": {"state": {"ans": 0, "done": True, "one": 4}},
+    "replay-line": {"state": {"ans": 0, "done": True, "one": 4, "__scrollEnd": True}},
     "no-voice": {"props": {"coGiong": False}},
     "right-end": {"state": {"ans": 0, "done": True, "__scrollEnd": True}},
     "wrong-end": {"state": {"ans": 1, "done": True, "__scrollEnd": True}},
@@ -65,7 +65,7 @@ CSS = """
 .script{display:flex;flex-direction:column;gap:10px}
 .say{position:relative;align-self:flex-start;width:318px;background:#fff;border:5px solid #23304D;border-radius:18px 18px 18px 4px;padding:6px 10px 8px}
 .say.r{align-self:flex-end;border-color:#E57A00;border-radius:18px 18px 4px 18px}
-.say.now-on{background:#FFEFD6}
+.say.now-on{background:#FFDDAA}
 .say.key{border-style:dashed;border-color:#12663F}
 .who{display:flex;align-items:center;gap:8px}
 .who b{font:800 15px 'Baloo 2',sans-serif;flex:1}
@@ -79,9 +79,10 @@ CSS = """
 .say .jp.hv .h{top:41px;font-size:11px;line-height:14px}
 .say .vi{font-size:13px;line-height:1.45}
 .keytag{display:flex;align-items:center;gap:4px;font:700 12px/1.6 'Be Vietnam Pro',sans-serif;color:#12663F;margin-top:2px}
-.novoice{flex:1;position:relative;background:#fff;border:8px solid #E57A00;border-radius:22px;padding:20px 16px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;box-shadow:0 8px 18px -8px rgba(35,48,77,.45)}
+.novoice{margin:auto 0;position:relative;background:#fff;border:8px solid #E57A00;border-radius:22px;padding:40px 20px 28px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;box-shadow:0 8px 18px -8px rgba(35,48,77,.45)}
 .novoice>.kana{--k:40px;background:#C76A00}
 .novoice h2{font-size:21px}
+.novoice .badge{width:72px;height:72px;border-radius:36px;display:grid;place-items:center;background:#FFC93C;color:#23304D;border:3px solid #23304D}
 .quiz .btn.quiet{align-self:center}
 """
 
@@ -170,7 +171,7 @@ def build():
               '</span><span class="sub">{{ nowSub }}</span></div></div>' +
               kit.segmented([("Bình thường", "{{ isNorm }}", "norm"), ("Nghe chậm", "{{ isSlow }}", "slow")], "Tốc độ") +
               '<button type="button" class="replay" onClick="{{ replay }}" disabled="{{ silent }}" aria-label="Nghe lại từ đầu">' + kit.icon("replay", 22, 2.2) + "<span>Nghe lại từ đầu</span></button></section>")
-    novoice = kit.sc_if("noVoice", '<section class="novoice">' + kit.kana("listening") + kit.cat("headphones", 210) +
+    novoice = kit.sc_if("noVoice", '<section class="novoice">' + kit.kana("listening") + f'<span class="badge" aria-hidden="true">{kit.icon("warn", 40, 2.6)}</span>' +
                         '<h2>Chưa nghe được</h2><p>Chưa có giọng đọc tiếng Nhật. Phần Nghe tạm khóa cho đến khi cài.</p>'
                         '<button type="button" class="replay" style="padding: 0 24px" onClick="{{ ask }}">Mở cài đặt</button>' +
                         kit.sc_if("asked", '<p class="later" role="status">Cài xong thì quay lại đây.</p>', False) + "</section>", False)
