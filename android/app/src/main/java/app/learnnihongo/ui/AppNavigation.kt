@@ -20,7 +20,6 @@ import app.learnnihongo.ui.lesson.LessonScreen
 import app.learnnihongo.ui.lesson.LessonViewModel
 import app.learnnihongo.ui.path.PathScreen
 import app.learnnihongo.ui.path.PathViewModel
-import app.learnnihongo.ui.placeholder.PlaceholderScreen
 import app.learnnihongo.ui.setup.setupDeps
 import app.learnnihongo.ui.theme.LocalReducedMotion
 import app.learnnihongo.ui.theme.Motion
@@ -59,7 +58,7 @@ fun AppNavigation(container: AppContainer, nav: NavHostController = rememberNavC
             StateScreen(state, Palette.GroundToday) { data ->
                 TodayScreen(
                     data,
-                    onReview = { nav.navigate(Routes.placeholder(Placeholder.REVIEW, data.lessonId)) },
+                    onReview = { nav.navigate(Routes.review(data.lessonId)) },
                     onContinue = {
                         nav.navigate(Routes.lesson(data.lessonId))
                         // UC03 5b: straight back into the part that was left, with S04 behind it.
@@ -96,13 +95,7 @@ fun AppNavigation(container: AppContainer, nav: NavHostController = rememberNavC
                 }
             }
         }
-        studyScreens(container.studyDeps(), container.setupDeps(), nav)
-        // Until S07 is merged; S06 opens it for one character.
-        composable(Routes.WRITE) { PlaceholderScreen(Placeholder.WRITING, onClose = { nav.popBackStack() }) }
-        Placeholder.entries.filterNot { it in StudyScreens }.forEach { screen ->
-            composable("${screen.route}/{lessonId}") {
-                PlaceholderScreen(screen, onClose = { nav.popBackStack() })
-            }
-        }
+        learnScreens(container.studyDeps(), container.setupDeps(), nav)
+        practiceScreens(container, nav)
     }
 }

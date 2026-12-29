@@ -1,5 +1,6 @@
 package app.learnnihongo.ui.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -75,7 +76,9 @@ internal fun wrapUnits(words: List<RubyWord>): List<IntRange> {
  * tapped. The furigana room is reserved so nothing moves, lines wrap between words, and labels are measured
  * in their real font so they never clip or touch.
  *
- * @param onWordClick when set, words with a vocabulary entry are tappable too and the caller handles the tap.
+ * @param onWordClick when set, words that [isTappable] are tappable too and the caller handles the tap;
+ * a screen reader gets one action per such word.
+ * @param selected index of the word drawn highlighted.
  * @param blank drawn in place of the token marked blank.
  */
 @OptIn(ExperimentalLayoutApi::class)
@@ -89,6 +92,8 @@ fun JapaneseSentence(
     horizontalArrangement: Arrangement.Horizontal = Arrangement.Start,
     onWordClick: ((index: Int) -> Unit)? = null,
     blank: (@Composable () -> Unit)? = null,
+    isTappable: (RubyWord) -> Boolean = { it.token.vocab != null },
+    selected: Int? = null,
 ) {
     // Indices of words whose furigana is showing, as text so it survives rotation and process death.
     var shown by rememberSaveable(words.joinToString("") { it.text }) { mutableStateOf("") }
@@ -104,14 +109,24 @@ fun JapaneseSentence(
     FlowRow(
         modifier.clearAndSetSemantics {
             text = japaneseText(spoken)
+            val actions = mutableListOf<CustomAccessibilityAction>()
             if (withReading.isNotEmpty() && !alwaysFurigana) {
-                customActions = listOf(
-                    CustomAccessibilityAction(if (open.isEmpty()) "Hiện cách đọc" else "Ẩn cách đọc") {
-                        toggle(if (open.isEmpty()) withReading else emptySet())
-                        true
-                    },
-                )
+                actions += CustomAccessibilityAction(if (open.isEmpty()) "Hiện cách đọc" else "Ẩn cách đọc") {
+                    toggle(if (open.isEmpty()) withReading else emptySet())
+                    true
+                }
             }
+            if (onWordClick != null) {
+                words.forEachIndexed { index, word ->
+                    if (isTappable(word)) {
+                        actions += CustomAccessibilityAction("Xem ${word.text}") {
+                            onWordClick(index)
+                            true
+                        }
+                    }
+                }
+            }
+            if (actions.isNotEmpty()) customActions = actions
         },
         horizontalArrangement = horizontalArrangement,
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -121,7 +136,7 @@ fun JapaneseSentence(
                 unit.forEach { i ->
                     val word = words[i]
                     val clickWord: (() -> Unit)? = when {
-                        onWordClick != null && word.token.vocab != null -> {
+                        onWordClick != null && isTappable(word) -> {
                             {
                                 if (word.reading != null) toggle(if (i in open) open - i else open + i)
                                 onWordClick(i)
@@ -145,6 +160,7 @@ fun JapaneseSentence(
                             hanVietRoom = hanVietRoom,
                             tappable = clickWord != null,
                             onClick = clickWord,
+                            highlighted = i == selected,
                         )
                     }
                 }
@@ -164,6 +180,7 @@ private fun WordColumn(
     tappable: Boolean,
     onClick: (() -> Unit)?,
     replacement: (@Composable () -> Unit)? = null,
+    highlighted: Boolean = false,
 ) {
     val base = Type.japaneseSentence.copy(fontSize = fontSize)
     val label = if (fontSize.value >= 22f) Type.hanViet else Type.hanVietSmall
@@ -173,6 +190,7 @@ private fun WordColumn(
                 // Compose widens the touch area of a small clickable to 48dp by itself.
                 if (onClick != null) Modifier.pressable(pressedScale = 1f, radius = 6.dp, onClick = onClick) else Modifier,
             )
+            .then(if (highlighted) Modifier.background(Palette.SelectedGround, RoundedCornerShape(6.dp)) else Modifier)
             .padding(horizontal = 1.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

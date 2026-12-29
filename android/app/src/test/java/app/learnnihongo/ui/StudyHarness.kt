@@ -16,7 +16,7 @@ fun StudyHarness(fixture: StudyFixture, start: String, nav: NavHostController = 
         NavHost(nav, startDestination = "home") {
             composable("home") { Text("home") }
             composable(Routes.WRITE) { Text("write " + it.arguments?.getString("char")) }
-            studyScreens(fixture.deps, fixture.setup, nav)
+            learnScreens(fixture.deps, fixture.setup, nav)
         }
         LaunchedEffect(Unit) { nav.navigate(start) }
     }

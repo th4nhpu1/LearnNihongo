@@ -33,16 +33,6 @@ import app.learnnihongo.ui.words.WordsActions
 import app.learnnihongo.ui.words.WordsScreen
 import app.learnnihongo.ui.words.WordsViewModel
 
-/** The placeholders that [studyScreens] replaces with real screens. */
-val StudyScreens = setOf(
-    Placeholder.SETUP,
-    Placeholder.VOCAB_LIST,
-    Placeholder.KANJI_LIST,
-    Placeholder.GRAMMAR,
-    Placeholder.WORD_DETAIL,
-    Placeholder.EXERCISE,
-)
-
 private fun NavBackStackEntry.argument(name: String): String? = arguments?.getString(name)
 
 private fun optional(name: String) = navArgument(name) {
@@ -52,22 +42,22 @@ private fun optional(name: String) = navArgument(name) {
 }
 
 /** S01, S05, S06, S09, S15 and the data sources page. */
-fun NavGraphBuilder.studyScreens(deps: StudyDeps, setup: SetupDeps, nav: NavHostController) {
+fun NavGraphBuilder.learnScreens(deps: StudyDeps, setup: SetupDeps, nav: NavHostController) {
     val back: () -> Unit = { nav.popBackStack() }
 
-    fun openSetup(lessonId: String): () -> Unit = { nav.navigate(Routes.placeholder(Placeholder.SETUP, lessonId)) }
+    fun openSetup(lessonId: String): () -> Unit = { nav.navigate(Routes.setup(lessonId)) }
 
-    composable("${Placeholder.SETUP.route}/{lessonId}") { SetupRoute(setup, first = false, onDone = back) }
+    composable(Routes.SETUP) { SetupRoute(setup, first = false, onDone = back) }
 
     composable(Routes.SOURCES) { SourcesScreen(back) }
 
-    listOf(Placeholder.VOCAB_LIST, Placeholder.KANJI_LIST).forEach { placeholder ->
-        composable("${placeholder.route}/{lessonId}") { entry ->
+    listOf(Routes.VOCAB_LIST, Routes.KANJI_LIST).forEach { route ->
+        composable(route) { entry ->
             val lessonId = entry.argument("lessonId").orEmpty()
             val model: WordsViewModel = viewModel(
                 factory = viewModelFactory {
                     initializer {
-                        WordsViewModel(deps, lessonId, placeholder == Placeholder.KANJI_LIST, createSavedStateHandle())
+                        WordsViewModel(deps, lessonId, route == Routes.KANJI_LIST, createSavedStateHandle())
                     }
                 },
             )
@@ -131,6 +121,8 @@ fun NavGraphBuilder.studyScreens(deps: StudyDeps, setup: SetupDeps, nav: NavHost
         val state by model.state.collectAsStateWithLifecycle()
         Silence(model::stopAudio)
         StateScreen(state, Skill.VOCAB.tint) { data ->
+            // A link from the review cards may name another lesson than the item's own.
+            val home = data.detail?.lessonId ?: lessonId
             DetailScreen(
                 data,
                 DetailActions(
@@ -138,15 +130,15 @@ fun NavGraphBuilder.studyScreens(deps: StudyDeps, setup: SetupDeps, nav: NavHost
                     onAdd = model::add,
                     onPlay = model::play,
                     onPlayExample = model::playExample,
-                    onWrite = { nav.navigate(Routes.write(lessonId, it)) },
-                    onOpen = { nav.navigate(Routes.word(lessonId, it)) },
-                    onSetup = openSetup(lessonId),
+                    onWrite = { nav.navigate(Routes.write(home, it)) },
+                    onOpen = { nav.navigate(Routes.word(home, it)) },
+                    onSetup = openSetup(home),
                 ),
             )
         }
     }
 
-    composable("${Placeholder.EXERCISE.route}/{lessonId}") { entry ->
+    composable(Routes.EXERCISE) { entry ->
         val lessonId = entry.argument("lessonId").orEmpty()
         val model: ExerciseViewModel = viewModel(
             factory = viewModelFactory { initializer { ExerciseViewModel(deps, lessonId, createSavedStateHandle()) } },

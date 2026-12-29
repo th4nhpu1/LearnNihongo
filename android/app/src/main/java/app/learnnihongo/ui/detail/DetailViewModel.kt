@@ -57,6 +57,8 @@ data class Detail(
     val kanji: List<KanjiInfo>,
     val words: List<WordRow>,
     val lessons: List<String>,
+    /** The first lesson that teaches the item; null when none lists it. */
+    val lessonId: String?,
     val speech: String,
 )
 
@@ -78,6 +80,9 @@ private fun lessonLines(content: Content, id: String) = content.lessons
     .filter { id in it.vocab || id in it.kanji }
     .map { "Bài ${it.number}: ${it.title}" }
 
+private fun lessonOf(content: Content, id: String) =
+    content.lessons.firstOrNull { id in it.vocab || id in it.kanji }?.id
+
 fun wordDetail(content: Content, word: Vocab): Detail = Detail(
     id = word.id,
     kind = ItemKind.WORD,
@@ -95,6 +100,7 @@ fun wordDetail(content: Content, word: Vocab): Detail = Detail(
     kanji = word.kanji.map { info(content, content.kanjiByChar[it.char], it.char, it.hv) },
     words = emptyList(),
     lessons = lessonLines(content, word.id),
+    lessonId = lessonOf(content, word.id),
     speech = word.kana,
 )
 
@@ -113,6 +119,7 @@ fun kanjiDetail(content: Content, kanji: Kanji): Detail = Detail(
     kanji = listOf(info(content, kanji, kanji.char, kanji.hv.firstOrNull())),
     words = kanji.words.mapNotNull { content.vocabById[it] }.map { WordRow(it.id, it.ja, it.kana, it.vi) },
     lessons = lessonLines(content, kanji.id),
+    lessonId = lessonOf(content, kanji.id),
     speech = kanji.kun.firstOrNull() ?: kanji.on.firstOrNull() ?: kanji.char,
 )
 

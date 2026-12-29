@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import app.learnnihongo.ui.MainTabs
-import app.learnnihongo.ui.Placeholder
 import app.learnnihongo.ui.components.AppButton
 import app.learnnihongo.ui.components.AudioButton
 import app.learnnihongo.ui.components.AudioState
@@ -35,7 +34,6 @@ import app.learnnihongo.ui.components.WarningNotice
 import app.learnnihongo.ui.components.pips
 import app.learnnihongo.ui.lesson.LessonScreen
 import app.learnnihongo.ui.path.PathScreen
-import app.learnnihongo.ui.placeholder.PlaceholderScreen
 import app.learnnihongo.ui.theme.LearnNihongoTheme
 import app.learnnihongo.ui.theme.Palette
 import app.learnnihongo.ui.theme.Skill
@@ -69,10 +67,6 @@ private fun Path() = Sample { PathScreen(samplePath, {}, {}) }
 @PhonePreviews
 @Composable
 private fun Lesson() = Sample { LessonScreen(sampleLessonState(), {}, {}) }
-
-@PhonePreviews
-@Composable
-private fun NotBuilt() = Sample { PlaceholderScreen(Placeholder.GRAMMAR, {}) }
 
 @Preview(widthDp = 384)
 @Composable
