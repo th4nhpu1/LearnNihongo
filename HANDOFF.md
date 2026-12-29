@@ -91,6 +91,15 @@ python build.py --canvas
 
 Rồi xem ảnh: không còn `HV TOUCH`, dòng "ベトナム人の大学生です。" ở Reading vẫn nằm trên một dòng (tính ra rộng 295px trên 300px còn trống).
 
+Phần làm thêm cùng phiên (bạn muốn làm tiếp hết rồi duyệt một lượt):
+
+- Soát câu chữ 18 màn theo COPY.md bằng script: chỉ Cá nhân lệch, "Tốc độ đọc" giờ là "Bình thường" / "Nghe chậm" như ở màn Nghe (nút rộng 220px cho vừa chữ).
+- Polish phần kiểm được qua mã: màu chữ trên nền đều đạt 4.5:1, riêng chữ phụ #3F4C6B trên nền Hán Việt #FFA08A chỉ 4.33:1 (màn Hán Việt hiện không dùng chữ phụ trên nền này). Vòng kana của Nghe đã dùng #C76A00. S17 không mèo, không chuyển động. Giảm chuyển động tắt mọi animation.
+- `--canvas` giờ xếp lại các bảng 4 cột, hàng sau nằm dưới bảng cao nhất của hàng trước; trước đó Path đè Write, Detail đè Review, Listening đè ExamResult.
+- Viết `DESIGN.md` (bản nháp, ghi rõ phần chưa kiểm chứng).
+- Canvas: chưa đăng. Bản trên canvas vẫn là phiên bản `1798526764-1185` (chưa ai sửa). Sau `--fit` và `--canvas` trên máy có Edge, đăng `design/karuta/project/` (18 file .dc.html và canvas.json) bằng `publish_files`, mode patch.
+- Android bài 1: chưa làm được. Máy này không tải được Android SDK và Google Maven, và bước này cần bạn duyệt thiết kế cùng điện thoại thật để thử chữ viết, giọng đọc, nhận dạng.
+
 ## Việc tiếp theo
 
 1. Sửa các lỗi còn thấy ở trên. `build.py` chụp từng trạng thái một nên chậm; nên cho chạy song song có giới hạn.

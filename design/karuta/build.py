@@ -1,7 +1,7 @@
 """python build.py [Name ...]     build, render and check screens (all of screens/*.py if none given)
    python build.py --static [Name ...]   build and run the static checks only, no browser
    python build.py --fit [Name ...]      render, then set height= in screens/<Name>.py to fit the tallest state
-   python build.py --canvas        copy each screen's height into project/canvas.json (run once, alone)
+   python build.py --canvas        copy each screen's height into project/canvas.json (run once, alone; also lays the boards out again so rows never overlap)
    Renders run in parallel: KARUTA_JOBS (default 4) browser runs at a time."""
 import sys, os, io, re, json, glob, html, subprocess, importlib
 from concurrent.futures import ThreadPoolExecutor
@@ -139,8 +139,16 @@ def canvas():
         h = re.search(r'class="app [^"]*" style="height: (\d+)px', io.open(f, encoding="utf-8").read())
         b = cv["boards"].get(os.path.basename(f))
         if h and b: b["h"] = int(h.group(1))
+    # Lay the boards out again in canvas order, 4 to a row; each row starts below the tallest board above it
+    order = [n for n in cv.get("order", []) if n in cv["boards"]] + [n for n in cv["boards"] if n not in cv.get("order", [])]
+    y = 0
+    for r in range(0, len(order), 4):
+        row = [cv["boards"][n] for n in order[r:r + 4]]
+        for i, b in enumerate(row):
+            b["x"], b["y"] = i * (390 + 80), y
+        y += max(b["h"] for b in row) + 130
     json.dump(cv, io.open(path, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
-    print("canvas.json heights updated; check that rows do not overlap")
+    print("canvas.json heights updated and rows laid out again without overlap")
 
 
 if __name__ == "__main__":
