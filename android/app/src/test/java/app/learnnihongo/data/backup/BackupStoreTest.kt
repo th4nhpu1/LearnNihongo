@@ -9,7 +9,21 @@ import app.learnnihongo.data.db.LogRow
 import app.learnnihongo.data.db.PartRow
 import app.learnnihongo.data.db.QueueRow
 import app.learnnihongo.data.db.RoomProgressRepository
+import app.learnnihongo.core.exam.ExamNow
+import app.learnnihongo.core.exam.SectionKind
+import app.learnnihongo.core.lesson.ExerciseQuestion
 import app.learnnihongo.core.lesson.LessonPart
+import app.learnnihongo.core.lesson.LessonShape
+import app.learnnihongo.core.srs.Grade
+import app.learnnihongo.core.srs.ItemKind
+import app.learnnihongo.core.srs.StudyCalendar
+import app.learnnihongo.core.strokes.WritingMode
+import app.learnnihongo.core.strokes.WritingResult
+import app.learnnihongo.data.ExamStore
+import app.learnnihongo.data.LastOpened
+import java.time.Clock
+import java.time.Instant
+import java.time.ZoneOffset
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -93,6 +107,46 @@ class BackupStoreTest {
         val study = RoomProgressRepository(target.db, target.calendar)
         assertEquals(3, study.reviewState.first().cards.size)
         assertEquals(1, study.undoGrade().session!!.log.size + 1)
+    }
+
+    /** The checks must accept whatever the app itself saves. */
+    @Test
+    fun whatTheAppSavesPassesTheChecks() = runBlocking {
+        val shape = LessonShape.of(hasKanji = true)
+        val study = RoomProgressRepository(source.db, source.calendar)
+        study.markLearned("l01", LessonPart.VOCABULARY, shape, listOf("v-gakusei", "v-sensei", "v-watashi"))
+        study.addToReview("k-学", ItemKind.KANJI)
+        // A week on, so that a grade starts a recall card, is forgotten, and one is taken back.
+        val later = RoomProgressRepository(
+            source.db,
+            StudyCalendar(Clock.fixed(Instant.parse("2026-03-20T12:00:00Z"), ZoneOffset.UTC), ZoneOffset.UTC),
+        )
+        later.startReview()
+        later.grade(Grade.DE)
+        later.grade(Grade.DE)
+        later.grade(Grade.QUEN)
+        later.grade(Grade.DUOC)
+        later.undoGrade()
+        study.saveWriting("学", WritingResult(WritingMode.TRACE, 2, 1, 0), "l01", setOf("学"), shape)
+        study.updatePhrase("l01", "p1", setOf("p1"), shape) { it.selfAssessed() }
+        val questions = listOf(ExerciseQuestion("e01", "g-wa-desu"))
+        study.resumeOrStartExercise("l01", questions)
+        study.answerExercise("l01", "e01", false, false, shape)
+        study.saveReadingPosition("l01", 0)
+        study.setLastOpened(LastOpened("l01", null))
+        val exam = source.exams.exam("n5-1")!!
+        val store = ExamStore(source.db, source.exams) { ExamNow(1_773_144_000_000, 1_000, 1) }
+        store.start(exam, SectionKind.VOCAB, timed = false, voice = true, begin = true)
+        store.update { session, now ->
+            val question = exam.questions(SectionKind.VOCAB).first().question
+            session.answer(question.id, question.options.lastIndex, now).submit(now)
+        }
+
+        assertTrue(source.backup.export(file))
+        val document = document(source.files.saved.getValue(file))
+        assertEquals(1, document.data.attempts.size)
+        assertTrue(target.backup.restore(document))
+        assertEquals(source.snapshot(), target.snapshot())
     }
 
     @Test

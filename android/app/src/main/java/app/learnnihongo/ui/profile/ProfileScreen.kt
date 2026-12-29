@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -225,6 +227,7 @@ private fun Tile(value: Int, label: String, ground: Color, ink: Color, modifier:
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Words(progress: ProgressUi) {
     KarutaCard(Skill.VOCAB, Modifier.fillMaxWidth(), showKana = false, horizontalAlignment = Alignment.Start) {
@@ -246,7 +249,11 @@ private fun Words(progress: ProgressUi) {
             }
             if (progress.cards == 0) Box(Modifier.weight(1f).fillMaxHeight().clip(Shapes.small).background(Palette.Disabled))
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        // Wraps as whole figures when large text leaves no room for the three side by side.
+        FlowRow(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+        ) {
             Text("${progress.fresh} mới", style = Type.smallStrong)
             Text("${progress.learning} đang học", style = Type.smallStrong)
             Text("${progress.known} đã thuộc", style = Type.smallStrong)

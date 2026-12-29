@@ -141,7 +141,7 @@ object BackupFormat {
     private const val MAX_TEXT = 200
     private const val MAX_COUNT = 1_000_000
     private const val MAX_TIME = 7_258_118_400_000 // the year 2200
-    private val DAYS = LocalDate.of(2000, 1, 1)..LocalDate.of(2200, 1, 1)
+    private val DAYS = LocalDate.of(1970, 1, 1)..LocalDate.of(2200, 1, 1)
 
     private val json = Json { encodeDefaults = true }
     private val lenient = Json { ignoreUnknownKeys = true }
