@@ -329,7 +329,7 @@ def sc_if(hole, inner, hint=True):
 
 
 # ---------------- Japanese sentences ----------------
-HV_GAP = 4  # px kept clear between the Hán Việt labels of neighbouring kanji
+HV_GAP = 2  # px kept clear between the Hán Việt labels of neighbouring kanji
 
 
 def hv_width(text, px, ls=0.0):

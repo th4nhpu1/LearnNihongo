@@ -54,7 +54,7 @@ Các mục ghi "(proposed)" trong use case là đề xuất của Claude. Ngư�
 
 Ba subagent bị dừng trước khi gửi báo cáo. Phiên chính mới xem trạng thái mặc định của 15 màn này, chưa xem các trạng thái khác và chưa bấm thử.
 
-**Lỗi còn thấy trên ảnh:**
+**Lỗi còn thấy trên ảnh** (trước phiên tối 29/12; tình trạng mới xem mục phiên đó):
 
 - Reading, Listening: khoảng trống lớn ở nửa dưới. Ở Listening, nút "Kiểm tra" nằm quá xa câu hỏi.
 - Reading, Speak: các âm Hán Việt đứng sát nhau bị dính ("ĐẠIHỌCSINH", "HỌCSINH").
@@ -76,20 +76,24 @@ python build.py Main
 
 Phiên này chạy trên máy không có Edge hay Chrome nên chưa chụp được ảnh nào. Đã làm:
 
-- Âm Hán Việt dính nhau: cột của mỗi chữ Hán giờ rộng theo bề ngang thật của nhãn (đo từ font Be Vietnam Pro 700, bảng trong `kit/hvwidth.py`), cách nhãn bên cạnh ít nhất 4px. Áp dụng cho Detail, Grammar, Exercise, Speak, Listening, Reading. Mỗi màn khai `kit.Ja(hv_size=..., hv_ls=...)` khớp với CSS của nhãn.
+- Âm Hán Việt dính nhau: cột của mỗi chữ Hán giờ rộng theo bề ngang thật của nhãn (đo từ font Be Vietnam Pro 700, bảng trong `kit/hvwidth.py`), cách nhãn bên cạnh ít nhất 2px (thử 4px thì câu 田中さんは先生です ở Grammar xuống dòng, nút chính bị cắt 33px). Áp dụng cho Detail, Grammar, Exercise, Speak, Listening, Reading. Mỗi màn khai `kit.Ja(hv_size=..., hv_ls=...)` khớp với CSS của nhãn.
 - `build.py` chạy song song (`KARUTA_JOBS`, mặc định 4), tự tìm Edge hoặc Chrome (`KARUTA_BROWSER` để chọn), thêm `--static` (kiểm tra không cần trình duyệt) và `--fit` (đặt lại `height=` vừa trạng thái cao nhất).
 - `preview.js` thêm hai kiểm tra: `HV TOUCH` (nhãn Hán Việt chạm nhau) và đo chiều cao cần cho từng trạng thái.
-- `project/` của Artboard-m7k4, Listening, Speak trước đó cũ hơn nguồn; đã sinh lại. Nguồn Listening đã bỏ `class="push"` ở nút "Kiểm tra" từ trước, nên lỗi nút xa câu hỏi có thể đã hết, cần xem ảnh.
+- `project/` của Artboard-m7k4, Listening, Speak trước đó cũ hơn nguồn; đã sinh lại. Nguồn Listening đã bỏ `class="push"` ở nút "Kiểm tra" từ trước.
 
-Cần làm trên máy có Edge, từ `design/karuta/`:
+Sau đó, trên máy có Edge:
 
-```powershell
-python build.py --fit Reading Listening WordList Profile
-python build.py
-python build.py --canvas
-```
+- Đã chụp đủ 87 trạng thái của bản vá (khi khoảng cách còn là 4px).
+- Ở Nghe, nút "Kiểm tra" đã nằm ngay cạnh câu hỏi.
+- `HV_GAP` giờ là 2px vì 4px làm hỏng Grammar. Đã chụp lại 32 trạng thái của 6 màn dùng nhãn này: không còn nhãn nào dính, không phát sinh lỗi mới.
+- `--fit` không xoá được khoảng trống ở WordList và Profile, chỉ cắt bớt một chút ở Reading.
 
-Rồi xem ảnh: không còn `HV TOUCH`, dòng "ベトナム人の大学生です。" ở Reading vẫn nằm trên một dòng (tính ra rộng 295px trên 300px còn trống).
+Lỗi còn mở, đều có từ trước bản vá:
+
+- Listening, trạng thái "wrong": bị cắt 19px.
+- ExamResult, trạng thái "added": bị cắt 6px.
+- Path: bị cắt 6px.
+- Profile: số 18 chạm vòng kana.
 
 Phần làm thêm cùng phiên (bạn muốn làm tiếp hết rồi duyệt một lượt):
 
@@ -97,12 +101,12 @@ Phần làm thêm cùng phiên (bạn muốn làm tiếp hết rồi duyệt m�
 - Polish phần kiểm được qua mã: màu chữ trên nền đều đạt 4.5:1, riêng chữ phụ #3F4C6B trên nền Hán Việt #FFA08A chỉ 4.33:1 (màn Hán Việt hiện không dùng chữ phụ trên nền này). Vòng kana của Nghe đã dùng #C76A00. S17 không mèo, không chuyển động. Giảm chuyển động tắt mọi animation.
 - `--canvas` giờ xếp lại các bảng 4 cột, hàng sau nằm dưới bảng cao nhất của hàng trước; trước đó Path đè Write, Detail đè Review, Listening đè ExamResult.
 - Viết `DESIGN.md` (bản nháp, ghi rõ phần chưa kiểm chứng).
-- Canvas: chưa đăng. Bản trên canvas vẫn là phiên bản `1798526764-1185` (chưa ai sửa). Sau `--fit` và `--canvas` trên máy có Edge, đăng `design/karuta/project/` (18 file .dc.html và canvas.json) bằng `publish_files`, mode patch.
+- Canvas: chưa đăng. Bản trên canvas vẫn là phiên bản `1798526764-1185` (chưa ai sửa). Sau `--canvas`, đăng `design/karuta/project/` (18 file .dc.html và canvas.json) bằng `publish_files`, mode patch.
 - Android bài 1: chưa làm được. Máy này không tải được Android SDK và Google Maven, và bước này cần bạn duyệt thiết kế cùng điện thoại thật để thử chữ viết, giọng đọc, nhận dạng.
 
 ## Việc tiếp theo
 
-1. Sửa các lỗi còn thấy ở trên. `build.py` chụp từng trạng thái một nên chậm; nên cho chạy song song có giới hạn.
+1. Sửa các lỗi còn thấy ở trên. `build.py` đã chạy song song (`KARUTA_JOBS`).
 2. Chạy `python build.py --canvas`, rồi `python build.py`. Kiểm tra các hàng trên canvas không đè nhau.
 3. Xem ảnh từng màn và từng trạng thái, so với use case, quy tắc phong cách và COPY.md.
 4. Polish theo `reference/polish.md` của skill, rồi chạy bước finish review trong `reference/new-work.md`, mục 7.

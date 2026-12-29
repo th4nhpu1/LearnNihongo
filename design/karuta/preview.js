@@ -107,18 +107,24 @@
     const main = app.querySelector('.main');
     if (main && !main.matches('.scroll') && main.scrollHeight > main.clientHeight + 1) out.push('CLIPPED main needs ' + (main.scrollHeight - main.clientHeight) + 'px more height');
     // Hán Việt labels of neighbouring kanji on one line must not touch ("HỌCSINH")
+    // Columns keep 2px apart (HV_GAP in kit.py); flag only under 1px so subpixel rounding is not a false alarm
     const labs = [...app.querySelectorAll('.jp .ch > .h')].filter(h => !hidden(h)).map(h => [h, h.getBoundingClientRect()]);
     labs.forEach(([h, r], i) => {
       const nx = labs[i + 1];
-      if (nx && Math.abs(nx[1].top - r.top) < 2 && nx[1].left - r.right < 2 && nx[1].left > r.left) out.push('HV TOUCH "' + h.textContent + '|' + nx[0].textContent + '" gap=' + (nx[1].left - r.right).toFixed(1));
+      if (nx && Math.abs(nx[1].top - r.top) < 2 && nx[1].left - r.right < 1 && nx[1].left > r.left) out.push('HV TOUCH "' + h.textContent + '|' + nx[0].textContent + '" gap=' + (nx[1].left - r.right).toFixed(1));
     });
     // Height this state needs: let main and the app take their natural height, measure, put them back
-    if (main && !main.matches('.scroll')) {
+    // A clipped state never has slack
+    if (main && !main.matches('.scroll') && !out.some(x => x.startsWith('CLIPPED'))) {
       const ms = main.style.cssText, as = app.style.cssText;
       main.style.flex = '0 0 auto'; app.style.height = 'auto';
       const fit = Math.max(844, Math.ceil(app.getBoundingClientRect().height / 4) * 4);
+      // Absolutely positioned content (Path) does not count towards natural height; if it hangs below main, the fit is unknown
+      const end = main.getBoundingClientRect().bottom;
+      const loose = [...main.querySelectorAll('*')].some(e => e.offsetParent && main.contains(e.offsetParent) && !e.parentElement.closest('.card') &&
+        getComputedStyle(e).position === 'absolute' && e.getBoundingClientRect().bottom > end + 1);
       main.style.cssText = ms; app.style.cssText = as;
-      if (fit < A.height - 8) out.push('SLACK ' + Math.round(A.height - fit) + 'px empty, fits in ' + fit + 'px');
+      if (!loose && fit < A.height - 8) out.push('SLACK ' + Math.round(A.height - fit) + 'px empty, fits in ' + fit + 'px');
     }
     missing.forEach(m => out.push('HOLE ' + m));
     window.__errors.forEach(m => out.push('JS ' + m));

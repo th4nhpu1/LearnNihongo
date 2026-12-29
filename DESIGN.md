@@ -48,7 +48,7 @@ No gradients, no coloured side borders, no emoji or glyph icons.
 | Japanese | Klee One 600 | 22 in sentences, 30-88 on cards |
 | Hán Việt under kanji | Be Vietnam Pro 700, upper case | 10-12 in sentences, 12-19 on cards |
 
-Furigana is hidden until the kanji is tapped. Hán Việt sits under its own kanji. In sentences each kanji gets a column at least as wide as its label plus 4px when a neighbouring kanji also has a label; widths come from the font's own advance widths (`kit/hvwidth.py`), so labels never run together ("HỌC SINH", not "HỌCSINH").
+Furigana is hidden until the kanji is tapped. Hán Việt sits under its own kanji. In sentences each kanji gets a column at least as wide as its label plus 2px when a neighbouring kanji also has a label; widths come from the font's own advance widths (`kit/hvwidth.py`), so labels never run together ("HỌC SINH", not "HỌCSINH").
 
 ## 4. Shape and space
 
@@ -101,7 +101,7 @@ Behaviour of each screen: `docs/use-case-model.md`. Each screen file lists its s
 
 ## 9. Not verified yet
 
-- No screen has been rendered since the Hán Việt spacing change and the Listening and Speak edits; run `python build.py --fit Reading Listening WordList Profile`, then `python build.py`, and look at every state.
+- All 87 states were rendered with Edge with a 4px Hán Việt gap; that broke Grammar, so the gap is now 2px and the 32 states of the six screens with these labels were rendered again without new problems. Still open: Listening "wrong" clipped 19px, ExamResult "added" clipped 6px, Path clipped 6px, the number 18 on Profile touches the kana circle.
 - Interactions have only run in the local preview, not on the canvas: flip, grading, undo, motion, reduced motion. On Ôn tập, check that the next card's back is not visible.
 - Number figures on the screens are sample data.
-- The polish pass and the finish review (impeccable `reference/polish.md`, `reference/new-work.md` §7) still need the rendered pictures.
+- The polish pass and the finish review (impeccable `reference/polish.md`, `reference/new-work.md` §7) are not done yet.

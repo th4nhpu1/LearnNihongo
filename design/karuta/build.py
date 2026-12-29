@@ -78,7 +78,8 @@ def render(name, s, state_name, state, height):
 
 def build(name, static=False):
     """Write project/<name>.dc.html and start its renders. Returns a function that waits, prints and
-    returns (shots, height, fit, problems): fit is the height that holds every state, or None if unknown."""
+    returns (shots, height, fit, problems): fit is the height that holds every state, or None if unknown
+    (nothing rendered, or a state gave NO REPORT)."""
     mod = importlib.import_module(name)
     s = mod.build()
     kit.write(name, s)
@@ -88,23 +89,28 @@ def build(name, static=False):
     jobs = [] if static else [(st, POOL.submit(render, name, s, st, cfg, height)) for st, cfg in states.items()]
 
     def finish():
-        shots, need = [], []
+        shots, need, unknown = [], [], []
         for st, job in jobs:
             key, found = job.result()
             fits = height  # no CLIPPED or SLACK finding: this state fits the current height
+            clipped = False
             for x in found:
                 m = re.match(r"CLIPPED main needs (\d+)px", x)
-                if m: fits = height + int(m.group(1))
+                if m:  # wins over SLACK; rounded up to a multiple of 4, as SLACK is
+                    fits, clipped = (height + int(m.group(1)) + 3) // 4 * 4, True
                 m = re.match(r"SLACK (\d+)px", x)
-                if m: fits = height - int(m.group(1))
+                if m and not clipped: fits = height - int(m.group(1))
+                if x.startswith("NO REPORT"): unknown.append(st or "default")
             need.append(fits)
             # slack in a shorter state is expected (the board is as tall as the tallest state), so it is not a problem
             problems.extend(f"[{st or 'default'}] {x}" for x in found if not x.startswith("SLACK"))
             shots.append((key, height))
-        fit = max(need) if need else None
+        fit = max(need) if need and not unknown else None
         print(f"{name}: {len(jobs)} state(s) rendered, {len(problems)} problem(s)"
               + (f", fits in {fit}px (now {height}px)" if fit and fit != height else ""))
         for x in problems: print("   ", x)
+        if "--fit" in sys.argv and unknown:
+            print(f"{name}: --fit skipped, height unknown because of NO REPORT in: {', '.join(unknown)}")
         return shots, height, fit, problems
     return finish
 
