@@ -123,4 +123,7 @@ class AppContainer(context: Context) {
         override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
         override fun onActivityDestroyed(activity: Activity) = Unit
     }
+
+    /** What S11 searches; read on first use. */
+    val hanViet by lazy { HanVietRepository(content, { assets.open("kanjidata/jouyou.tsv") }) }
 }
