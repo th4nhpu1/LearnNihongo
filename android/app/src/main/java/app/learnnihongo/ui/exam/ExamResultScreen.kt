@@ -214,7 +214,12 @@ private fun Count(count: CountUi, modifier: Modifier) {
     KarutaCard(count.kind.skill, modifier, size = CardSize.SMALL) {
         Column(Modifier.padding(top = 30.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(count.kind.label, style = Type.smallStrong, textAlign = TextAlign.Center)
-            Text(if (count.leftOut) "Bỏ" else "${count.correct}/${count.total}", style = Type.headline)
+            Text(
+                if (count.leftOut) "Bỏ" else "${count.correct}/${count.total}",
+                style = Type.headline.copy(fontSize = Type.headline.fontSize * 0.8f),
+                maxLines = 1,
+                softWrap = false,
+            )
             val minutes = count.minutes
             Text(
                 when {
@@ -254,7 +259,7 @@ private fun QuestionCard(item: ReviewItemUi, open: Boolean, ui: ResultUi, action
                     Text("${item.section.shortLabel}, câu ${item.number}", style = Type.smallStrong)
                 }
                 val stem = item.prompt.ifEmpty { item.ask }.ifEmpty { item.script.firstOrNull()?.ja.orEmpty() }
-                Text(japaneseInline(stem), style = Type.choice, maxLines = if (open) Int.MAX_VALUE else 2)
+                Text(japaneseInline(keepBlanks(stem)), style = Type.choice, maxLines = if (open) Int.MAX_VALUE else 2)
             }
             Icon(AppIcon.DOWN, Modifier.rotate(if (open) 180f else 0f), size = 20.dp, width = 3f)
         }

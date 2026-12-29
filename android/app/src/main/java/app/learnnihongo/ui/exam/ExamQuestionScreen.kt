@@ -292,7 +292,7 @@ private fun Question(ui: QuestionUi, actions: SessionActions) {
     ui.audio?.let { Audio(it, ui.voiceLost, actions) }
     if (ui.prompt.isNotEmpty()) {
         Text(
-            ui.prompt,
+            keepBlanks(ui.prompt),
             style = Type.japaneseSentence.copy(lineHeight = Type.japaneseSentence.lineHeight * 1.2f),
             color = Palette.Ink,
         )

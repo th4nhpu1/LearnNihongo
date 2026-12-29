@@ -100,6 +100,9 @@ internal fun Passage(lines: List<String>, modifier: Modifier = Modifier) {
     }
 }
 
+/** A line must not break inside a blank "＿＿". */
+internal fun keepBlanks(text: String): String = text.replace("＿＿", "＿\u2060＿")
+
 @Composable
 internal fun Centered(content: @Composable () -> Unit) {
     Box(Modifier.fillMaxWidth(), Alignment.Center) { content() }
