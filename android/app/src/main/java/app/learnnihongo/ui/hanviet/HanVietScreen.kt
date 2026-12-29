@@ -131,13 +131,17 @@ fun HanVietScreen(
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
             .imePadding(),
     ) {
+        // Pinned: a link may open the list further down, and the way out must stay in sight.
+        if (onBack != null) {
+            RoundIconButton(AppIcon.BACK, "Quay lại", onBack, Modifier.padding(start = 20.dp, top = 12.dp))
+        }
         LazyColumn(
             Modifier.weight(1f).fillMaxWidth().testTag("content"),
             state = list,
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            item(key = "head") { Header(onBack) }
+            item(key = "head") { Header() }
             item(key = "search") { SearchField(ui.query, actions.onQuery) }
             if (ui.query.isNotBlank()) {
                 ui.result?.let { results(it, actions) }
@@ -170,9 +174,8 @@ fun HanVietScreen(
 }
 
 @Composable
-private fun Header(onBack: (() -> Unit)?) {
+private fun Header() {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        if (onBack != null) RoundIconButton(AppIcon.BACK, "Quay lại", onBack)
         Text("Hán Việt", style = Type.headline.copy(fontSize = 32.sp), modifier = Modifier.semantics { heading() })
         Text("Đoán âm On từ âm Hán Việt. Đây là xu hướng, có ngoại lệ.", style = Type.small)
     }
