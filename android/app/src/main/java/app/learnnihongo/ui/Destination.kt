@@ -9,6 +9,15 @@ object Routes {
     const val LESSON = "lesson/{lessonId}"
     fun lesson(lessonId: String) = "lesson/$lessonId"
 
+    /** S07. Without [char] the screen goes through the lesson's kanji. */
+    const val WRITE = "write/{lessonId}?char={char}"
+    fun write(lessonId: String, char: String? = null) =
+        if (char == null) "write/$lessonId" else "write/$lessonId?char=$char"
+
+    /** S06. [kind] is "word" or "kanji". */
+    const val DETAIL = "detail/{kind}/{id}"
+    fun detail(kind: String, id: String) = "detail/$kind/$id"
+
     fun placeholder(screen: Placeholder, lessonId: String) = "${screen.route}/$lessonId"
 
     fun part(part: LessonPart, lessonId: String) = placeholder(
@@ -31,7 +40,7 @@ enum class Placeholder(val route: String, val code: String, val title: String, v
     SETUP("setup", "S01", "Chuẩn bị", null),
     GRAMMAR("grammar", "S05", "Ngữ pháp", LessonPart.GRAMMAR),
     WORD_DETAIL("word", "S06", "Chi tiết từ", null),
-    WRITING("writing", "S07", "Viết", LessonPart.WRITING),
+    WRITING("write", "S07", "Viết", LessonPart.WRITING),
     SPEAKING("speaking", "S08", "Nói", LessonPart.SPEAKING),
     EXERCISE("exercise", "S09", "Bài tập ngữ pháp", LessonPart.EXERCISES),
     REVIEW("review", "S10", "Ôn tập", null),

@@ -90,7 +90,8 @@ fun AppNavigation(container: AppContainer, nav: NavHostController = rememberNavC
                 }
             }
         }
-        Placeholder.entries.forEach { screen ->
+        studyScreens(container, nav)
+        Placeholder.entries.filterNot { it in StudyPlaceholders }.forEach { screen ->
             composable("${screen.route}/{lessonId}") {
                 PlaceholderScreen(screen, onClose = { nav.popBackStack() })
             }

@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -134,7 +135,7 @@ fun TopBar(
     ) {
         RoundIconButton(leaveIcon, leaveLabel, onLeave)
         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { progress() }
-        Box(Modifier.heightIn(min = 48.dp).width(48.dp), contentAlignment = Alignment.CenterEnd) {
+        Box(Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp), contentAlignment = Alignment.CenterEnd) {
             count?.let { Text(it, style = Type.buttonCompact) }
         }
     }
