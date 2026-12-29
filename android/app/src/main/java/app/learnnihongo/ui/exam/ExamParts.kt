@@ -19,19 +19,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.learnnihongo.ui.components.AppIcon
 import app.learnnihongo.ui.components.Icon
-import app.learnnihongo.ui.components.TabItem
 import app.learnnihongo.ui.components.japaneseInline
 import app.learnnihongo.ui.components.pressable
 import app.learnnihongo.ui.theme.Palette
 import app.learnnihongo.ui.theme.Shapes
 import app.learnnihongo.ui.theme.Type
-
-/** The tabs as S16 shows them; MainTabs gets "Phòng thi" when the tab is connected. */
-val ExamTabs = listOf(
-    TabItem("Hôm nay", AppIcon.TODAY),
-    TabItem("Lộ trình", AppIcon.PATH),
-    TabItem("Phòng thi", AppIcon.EXAM),
-)
 
 val Indigo = Palette.GroundExam
 

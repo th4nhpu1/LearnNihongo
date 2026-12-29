@@ -5,6 +5,9 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -35,6 +38,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.learnnihongo.ui.theme.Palette
@@ -143,7 +147,10 @@ fun TopBar(
 
 data class TabItem(val label: String, val icon: AppIcon)
 
-/** White bar, 74dp plus the system inset. The active tab has a mint pill and a bold label. */
+/**
+ * White bar, 74dp plus the system inset. The active tab has a mint pill and a bold label. With five tabs and
+ * a large font a label of two words takes two lines and the bar grows.
+ */
 @Composable
 fun TabBar(items: List<TabItem>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, shadow: Boolean = true) {
     Row(
@@ -153,6 +160,7 @@ fun TabBar(items: List<TabItem>, selected: Int, onSelect: (Int) -> Unit, modifie
             .background(Palette.White)
             .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
             .heightIn(min = 74.dp)
+            .height(IntrinsicSize.Min)
             .selectableGroup(),
     ) {
         items.forEachIndexed { index, item ->
@@ -160,11 +168,12 @@ fun TabBar(items: List<TabItem>, selected: Int, onSelect: (Int) -> Unit, modifie
             Column(
                 Modifier
                     .weight(1f)
-                    .heightIn(min = 74.dp)
+                    .fillMaxHeight()
                     .selectable(selected = active, role = Role.Tab, onClick = { onSelect(index) })
-                    .padding(vertical = 8.dp),
+                    .padding(start = 2.dp, end = 2.dp, top = 12.dp, bottom = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+                // From the top, so that the icons stay in one row when only some labels wrap.
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Box(
                     Modifier
@@ -173,7 +182,12 @@ fun TabBar(items: List<TabItem>, selected: Int, onSelect: (Int) -> Unit, modifie
                         .background(if (active) Palette.MintFold else Color.Transparent),
                     contentAlignment = Alignment.Center,
                 ) { Icon(item.icon) }
-                Text(item.label, style = if (active) Type.navActive else Type.nav, maxLines = 1)
+                Text(
+                    item.label,
+                    style = if (active) Type.navActive else Type.nav,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                )
             }
         }
     }

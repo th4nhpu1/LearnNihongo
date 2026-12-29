@@ -16,8 +16,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import app.learnnihongo.data.AppContainer
+import app.learnnihongo.ui.exam.ExamResumeEffect
+import app.learnnihongo.ui.exam.examScreens
 import app.learnnihongo.ui.lesson.LessonScreen
 import app.learnnihongo.ui.lesson.LessonViewModel
+import app.learnnihongo.ui.lessonimport.ImportRoute
 import app.learnnihongo.ui.path.PathScreen
 import app.learnnihongo.ui.path.PathViewModel
 import app.learnnihongo.ui.setup.setupDeps
@@ -35,9 +38,9 @@ fun AppNavigation(container: AppContainer, nav: NavHostController = rememberNavC
     val exit: ExitTransition =
         if (reduced) ExitTransition.None else fadeOut(tween(Motion.SELECTION, easing = Motion.Ease))
 
-    /** The two tabs share one back entry above Hôm nay. */
-    fun openTab(route: String) {
-        nav.navigate(route) {
+    /** The tabs share one back entry above Hôm nay. */
+    fun openTab(index: Int) {
+        nav.navigate(TabRoutes[index]) {
             popUpTo(Routes.TODAY) { saveState = true }
             launchSingleTop = true
             restoreState = true
@@ -64,7 +67,7 @@ fun AppNavigation(container: AppContainer, nav: NavHostController = rememberNavC
                         // UC03 5b: straight back into the part that was left, with S04 behind it.
                         data.resume?.let { nav.navigate(Routes.part(it, data.lessonId)) }
                     },
-                    onTab = { if (it == 1) openTab(Routes.PATH) },
+                    onTab = { if (it != 0) openTab(it) },
                 )
             }
         }
@@ -75,11 +78,13 @@ fun AppNavigation(container: AppContainer, nav: NavHostController = rememberNavC
                 PathScreen(
                     data,
                     onLesson = { nav.navigate(Routes.lesson(it)) },
-                    onTab = { if (it == 0) openTab(Routes.TODAY) },
+                    onTab = { if (it != 1) openTab(it) },
                     onSources = { nav.navigate(Routes.SOURCES) },
+                    onImport = { nav.navigate(Routes.IMPORT) },
                 )
             }
         }
+        composable(Routes.IMPORT) { ImportRoute(container.lessons, onClose = { nav.popBackStack() }) }
         composable(Routes.LESSON) { entry ->
             val lessonId = entry.arguments?.getString("lessonId").orEmpty()
             val model: LessonViewModel =
@@ -97,5 +102,7 @@ fun AppNavigation(container: AppContainer, nav: NavHostController = rememberNavC
         }
         learnScreens(container.studyDeps(), container.setupDeps(), nav)
         practiceScreens(container, nav)
+        examScreens(container, nav, ::openTab)
     }
+    ExamResumeEffect(container, nav)
 }

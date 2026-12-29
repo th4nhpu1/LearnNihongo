@@ -39,7 +39,7 @@ object ExamRoutes {
 }
 
 /**
- * S16 to S18. [onTab] is called for the other tabs: 0 Hôm nay, 1 Lộ trình.
+ * S16 to S18. [onTab] is called with the index in MainTabs of another tab.
  */
 fun NavGraphBuilder.examScreens(container: AppContainer, nav: NavHostController, onTab: (Int) -> Unit) {
     fun toSession() = nav.navigate(ExamRoutes.SESSION) { launchSingleTop = true }

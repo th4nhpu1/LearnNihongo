@@ -9,6 +9,9 @@ object Routes {
     const val PATH = "path"
     const val SOURCES = "sources"
 
+    /** "Nạp bài mới". */
+    const val IMPORT = "lesson-import"
+
     const val LESSON = "lesson/{lessonId}"
     fun lesson(lessonId: String) = "lesson/$lessonId"
 

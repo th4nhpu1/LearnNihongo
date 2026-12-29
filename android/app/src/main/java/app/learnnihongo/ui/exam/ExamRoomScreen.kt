@@ -34,6 +34,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.learnnihongo.core.exam.ExamLevel
 import app.learnnihongo.core.exam.SectionKind
+import app.learnnihongo.ui.MainTabs
 import app.learnnihongo.ui.components.AppButton
 import app.learnnihongo.ui.components.AppDialog
 import app.learnnihongo.ui.components.AppIcon
@@ -105,7 +106,7 @@ fun ExamRoomScreen(ui: RoomUi, actions: RoomActions) {
             History(ui, actions)
             Text("Câu hỏi tự soạn theo kiểu JLPT. Kết quả là ước tính.", style = Type.small, color = OnIndigoSoft)
         }
-        TabBar(ExamTabs, 2, actions.onTab)
+        TabBar(MainTabs, 2, actions.onTab)
     }
     when (val dialog = ui.dialog) {
         null -> Unit

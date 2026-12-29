@@ -68,7 +68,13 @@ import kotlin.math.roundToInt
 
 /** S03: lessons as cards along a winding path. */
 @Composable
-fun PathScreen(state: PathState, onLesson: (String) -> Unit, onTab: (Int) -> Unit, onSources: () -> Unit = {}) {
+fun PathScreen(
+    state: PathState,
+    onLesson: (String) -> Unit,
+    onTab: (Int) -> Unit,
+    onSources: () -> Unit = {},
+    onImport: () -> Unit = {},
+) {
     Column(Modifier.fillMaxSize().background(Palette.GroundPath)) {
         Column(
             Modifier
@@ -84,9 +90,15 @@ fun PathScreen(state: PathState, onLesson: (String) -> Unit, onTab: (Int) -> Uni
             }
             Road(state, onLesson, Modifier.padding(top = 20.dp))
             AppButton(
+                "Nạp bài mới",
+                onImport,
+                Modifier.padding(top = 24.dp).align(Alignment.CenterHorizontally),
+                kind = ButtonKind.SECONDARY,
+            )
+            AppButton(
                 "Nguồn dữ liệu",
                 onSources,
-                Modifier.padding(top = 20.dp).align(Alignment.CenterHorizontally),
+                Modifier.padding(top = 8.dp).align(Alignment.CenterHorizontally),
                 kind = ButtonKind.QUIET,
             )
         }
@@ -105,9 +117,9 @@ private fun Road(state: PathState, onLesson: (String) -> Unit, modifier: Modifie
         content = {
             state.lessons.forEach { overview ->
                 if (overview.lesson.id == state.currentId) {
-                    CurrentLesson(overview) { onLesson(overview.lesson.id) }
+                    CurrentLesson(overview, state.glyphs[overview.lesson.id]) { onLesson(overview.lesson.id) }
                 } else {
-                    OtherLesson(overview) { onLesson(overview.lesson.id) }
+                    OtherLesson(overview, state.glyphs[overview.lesson.id]) { onLesson(overview.lesson.id) }
                 }
             }
             state.upcoming.forEach { Upcoming(it) }
@@ -199,7 +211,7 @@ private fun status(overview: LessonOverview): String = when {
 }
 
 @Composable
-private fun CurrentLesson(overview: LessonOverview, onClick: () -> Unit) {
+private fun CurrentLesson(overview: LessonOverview, glyph: LessonGlyph?, onClick: () -> Unit) {
     val lesson = overview.lesson
     KarutaCard(
         Skill.KANJI,
@@ -214,10 +226,16 @@ private fun CurrentLesson(overview: LessonOverview, onClick: () -> Unit) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.Top) {
                 Row(Modifier.weight(1f), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    // Lesson 1's picture: the kanji for "person".
-                    if (lesson.number == 1) {
-                        Text("人", style = Type.japaneseHero.copy(fontSize = 60.sp))
-                        Text("NHÂN", style = Type.hanVietHero.copy(fontSize = 13.sp), modifier = Modifier.padding(bottom = 10.dp))
+                    if (glyph != null) {
+                        Text(
+                            glyph.text,
+                            style = Type.japaneseHero.copy(fontSize = if (glyph.text.length > 1) 40.sp else 60.sp),
+                            softWrap = false,
+                            modifier = Modifier.clearAndSetSemantics {},
+                        )
+                        glyph.hanViet?.let {
+                            Text(it, style = Type.hanVietHero.copy(fontSize = 13.sp), modifier = Modifier.padding(bottom = 10.dp))
+                        }
                     }
                 }
                 NumberBadge(lesson.number, 48, Palette.Cta)
@@ -258,7 +276,7 @@ private fun CurrentLesson(overview: LessonOverview, onClick: () -> Unit) {
 }
 
 @Composable
-private fun OtherLesson(overview: LessonOverview, onClick: () -> Unit) {
+private fun OtherLesson(overview: LessonOverview, glyph: LessonGlyph?, onClick: () -> Unit) {
     val lesson = overview.lesson
     KarutaCard(
         Skill.VOCAB,
@@ -269,12 +287,29 @@ private fun OtherLesson(overview: LessonOverview, onClick: () -> Unit) {
         horizontalAlignment = Alignment.Start,
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (glyph != null) Glyph(glyph, Palette.Ink, Modifier.align(Alignment.CenterVertically))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("Bài ${lesson.number}: ${lesson.title}", style = Type.title.copy(fontSize = 16.sp))
                 Tags(lesson.genki, lesson.minna)
                 Text(status(overview), style = Type.smallStrong)
             }
             NumberBadge(lesson.number, 30, Palette.PathEdge)
+        }
+    }
+}
+
+@Composable
+private fun Glyph(glyph: LessonGlyph, color: androidx.compose.ui.graphics.Color, modifier: Modifier = Modifier) {
+    Column(modifier.width(70.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            glyph.text,
+            style = Type.japaneseHero.copy(fontSize = if (glyph.text.length > 1) 28.sp else 36.sp),
+            color = color,
+            softWrap = false,
+            modifier = Modifier.clearAndSetSemantics {},
+        )
+        glyph.hanViet?.let {
+            Text(it, style = Type.hanVietHero.copy(fontSize = 13.sp), color = color, textAlign = TextAlign.Center)
         }
     }
 }
@@ -303,18 +338,7 @@ private fun Upcoming(lesson: UpcomingLesson) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Column(Modifier.width(70.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                lesson.glyph,
-                style = Type.japaneseHero.copy(fontSize = if (lesson.glyph.length > 1) 28.sp else 36.sp),
-                color = Palette.Ink2,
-                softWrap = false,
-                modifier = Modifier.clearAndSetSemantics {},
-            )
-            lesson.hanViet?.let {
-                Text(it, style = Type.hanVietHero.copy(fontSize = 13.sp), color = Palette.Ink2, textAlign = TextAlign.Center)
-            }
-        }
+        Glyph(LessonGlyph(lesson.glyph, lesson.hanViet), Palette.Ink2)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("Bài ${lesson.number}: ${lesson.title}", style = Type.title.copy(fontSize = 16.sp), color = Palette.Ink2)
             Tags(listOf(lesson.genki), listOf(lesson.minna))
