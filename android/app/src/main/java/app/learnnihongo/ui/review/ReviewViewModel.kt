@@ -128,7 +128,7 @@ fun reviewUi(
             flipped = serial == flippedSerial,
         )
     } else {
-        // A card whose item is gone from the content still shows, so that it can be graded away.
+        // The repository leaves out cards of items the content lost; the id stands in if one slips through.
         val written = vocab?.ja ?: id
         CardUi(
             serial = serial,

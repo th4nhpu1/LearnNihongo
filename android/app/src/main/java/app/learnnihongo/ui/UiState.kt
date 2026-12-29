@@ -20,7 +20,7 @@ import app.learnnihongo.ui.components.WarningNotice
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
 sealed interface UiState<out T> {
@@ -39,7 +39,7 @@ abstract class ContentViewModel<T>(
 ) : ViewModel() {
     val state: StateFlow<UiState<T>> =
         combine(
-            flow { emit(container.content.content()) },
+            container.content.changes.map { container.content.content() },
             container.progress.lessons,
             container.progress.review,
         ) { content, lessons, review ->

@@ -4,10 +4,12 @@ import android.app.Activity
 import android.app.Application
 import android.content.Context
 import android.os.Bundle
-import app.learnnihongo.core.lesson.LessonShape
+import app.learnnihongo.core.content.ContentLoader
+import app.learnnihongo.core.lessonpack.KanjiDataFile
 import app.learnnihongo.core.srs.StudyCalendar
 import app.learnnihongo.data.db.ProgressDatabase
 import app.learnnihongo.data.db.RoomProgressRepository
+import app.learnnihongo.data.lessonpack.LessonStore
 import app.learnnihongo.device.AndroidAudioSession
 import app.learnnihongo.device.AndroidMainThread
 import app.learnnihongo.device.AndroidRecognitionPlatform
@@ -21,6 +23,7 @@ import app.learnnihongo.device.DeviceSpeaker
 import app.learnnihongo.device.Recognizer
 import app.learnnihongo.device.Recorder
 import app.learnnihongo.device.Speaker
+import java.io.File
 import java.io.FileNotFoundException
 import java.time.Clock
 import java.time.ZoneId
@@ -38,15 +41,22 @@ class AppContainer(context: Context) {
     /** The bundled mock exams. */
     val exams = ExamCatalog.fromAssets(assets)
 
-    val content = ContentRepository(
-        read = { name ->
-            try {
-                assets.open("content/$name").bufferedReader().use { it.readText() }
-            } catch (_: FileNotFoundException) {
-                null
-            }
-        },
-        extraWords = exams::words,
+    private fun readContent(name: String): String? =
+        try {
+            assets.open("content/$name").bufferedReader().use { it.readText() }
+        } catch (_: FileNotFoundException) {
+            null
+        }
+
+    val content: ContentRepository =
+        ContentRepository(::readContent, extraWords = exams::words, extend = { lessons.combine(it).content })
+
+    /** Lessons added on the phone. The import screen uses it as a LessonImporter. */
+    val lessons: LessonStore = LessonStore(
+        folder = File(app.filesDir, "lessons"),
+        bundled = { ContentLoader(::readContent).load() },
+        kanjiData = KanjiDataFile { assets.open("kanjidata/jouyou.tsv") },
+        onChanged = { content.invalidate() },
     )
 
     /** The study day, which starts at 04:00 local time. */
@@ -55,7 +65,13 @@ class AppContainer(context: Context) {
     private val database = ProgressDatabase.open(app)
 
     /** Everything the app saves. */
-    val study: StudyRepository = RoomProgressRepository(database, calendar)
+    val study: StudyRepository = RoomProgressRepository(
+        database,
+        calendar,
+        items = content.changes.map {
+            content.content().getOrNull()?.let { loaded -> loaded.vocabById.keys + loaded.kanjiById.keys }
+        },
+    )
 
     /** The running exam and the finished ones. */
     val examStore = ExamStore(database, exams, AndroidExamClock(app))
@@ -87,15 +103,7 @@ class AppContainer(context: Context) {
         DeviceRecorder.deleteLeftovers(app.cacheDir)
         app.registerActivityLifecycleCallbacks(Foreground())
         // Losing a part (no voice, microphone refused) may complete a lesson.
-        scope.launch {
-            val lessons = content.content().getOrNull()?.lessons ?: return@launch
-            availability.unavailable.collect { unavailable ->
-                lessons.forEach { lesson ->
-                    val shape = LessonShape.of(lesson.kanji.isNotEmpty(), unavailable)
-                    study.updateLesson(lesson.id) { it.settle(shape) }
-                }
-            }
-        }
+        scope.launch { study.keepLessonsSettled(content, availability.unavailable) }
     }
 
     private inner class Foreground : Application.ActivityLifecycleCallbacks {

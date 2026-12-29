@@ -36,8 +36,10 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 
@@ -47,6 +49,11 @@ class RoomProgressRepository(
     private val calendar: StudyCalendar,
     /** How often a collected [today] looks at the clock. */
     private val dayCheckMillis: Long = 30_000,
+    /**
+     * The ids the content has now, null when unknown. A saved card of another item, such as one of a removed
+     * lesson, is left out of everything and kept in the database for when the item comes back.
+     */
+    private val items: Flow<Set<String>?> = flowOf(null),
 ) : StudyRepository {
     private val dao = db.dao()
     private val scheduler = Scheduler(calendar)
@@ -122,7 +129,10 @@ class RoomProgressRepository(
 
     private val reviewTables = arrayOf("review_card", "review_session", "review_queue", "review_log")
 
-    override val reviewState: Flow<ReviewState> = observe(*reviewTables) { loadReview() }
+    override val reviewState: Flow<ReviewState> =
+        items.distinctUntilChanged()
+            .flatMapLatest { known -> observe(*reviewTables) { loadReview(known) } }
+            .distinctUntilChanged()
 
     override val review: Flow<ReviewOverview> =
         combine(reviewState, today) { state, _ -> scheduler.overview(state) }.distinctUntilChanged()
@@ -138,25 +148,27 @@ class RoomProgressRepository(
     ) {
         require(part == LessonPart.VOCABULARY || part == LessonPart.KANJI) { "$part cannot be marked learned" }
         val kind = if (part == LessonPart.KANJI) ItemKind.KANJI else ItemKind.WORD
+        val known = items.first()
         write {
             changeLesson(lessonId) { it.markLearned(part, shape) }
-            changeReview { state -> itemIds.fold(state) { s, id -> scheduler.add(s, id, kind) } }
+            changeReview(known) { state -> itemIds.fold(state) { s, id -> scheduler.add(s, id, kind) } }
         }
     }
 
     override suspend fun addToReview(itemId: String, kind: ItemKind) {
-        write { changeReview { scheduler.add(it, itemId, kind) } }
+        val known = items.first()
+        write { changeReview(known) { scheduler.add(it, itemId, kind) } }
     }
 
-    override suspend fun resumeOrStartReview(): ReviewState = write {
-        changeReview { if (scheduler.resumableSession(it) != null) it else scheduler.startSession(it) }
+    override suspend fun resumeOrStartReview(): ReviewState = reviewWrite { known ->
+        changeReview(known) { if (scheduler.resumableSession(it) != null) it else scheduler.startSession(it) }
     }
 
-    override suspend fun startReview(): ReviewState = write { changeReview(scheduler::startSession) }
+    override suspend fun startReview(): ReviewState = reviewWrite { changeReview(it, scheduler::startSession) }
 
-    override suspend fun grade(grade: Grade, atLogSize: Int?): ReviewState = write {
+    override suspend fun grade(grade: Grade, atLogSize: Int?): ReviewState = reviewWrite { known ->
         var graded = false
-        val state = changeReview {
+        val state = changeReview(known) {
             val session = it.session
             if (session == null || session.isFinished || (atLogSize != null && atLogSize != session.log.size)) {
                 it
@@ -169,9 +181,9 @@ class RoomProgressRepository(
         state
     }
 
-    override suspend fun undoGrade(): ReviewState = write {
+    override suspend fun undoGrade(): ReviewState = reviewWrite { known ->
         var day: LocalDate? = null
-        val state = changeReview {
+        val state = changeReview(known) {
             // The grade is counted on the day it was given, which is the day its card carries.
             day = it.session?.log?.lastOrNull()?.let { last -> it.cards[last.before.key]?.lastReviewed }
             scheduler.undo(it)
@@ -180,13 +192,19 @@ class RoomProgressRepository(
         state
     }
 
+    private suspend fun <T> reviewWrite(block: suspend (Set<String>?) -> T): T {
+        val known = items.first()
+        return write { block(known) }
+    }
+
     private suspend fun countGrade(day: LocalDate, by: Int) {
         val grades = (dao.gradesOn(day) ?: 0) + by
         if (grades > 0) dao.put(ReviewDayRow(day, grades)) else dao.deleteDay(day)
     }
 
-    private suspend fun loadReview(): ReviewState {
-        val cards = dao.cards().associate {
+    private suspend fun loadReview(known: Set<String>?): ReviewState {
+        fun known(itemId: String) = known == null || itemId in known
+        val cards = dao.cards().filter { known(it.itemId) }.associate {
             val key = CardKey(it.itemId, it.direction)
             key to ReviewCard(key, it.kind, it.step, it.due, it.lastReviewed)
         }
@@ -195,7 +213,7 @@ class RoomProgressRepository(
             cards,
             ReviewSession(
                 day = session.day,
-                queue = dao.queue().map { SessionEntry(CardKey(it.itemId, it.direction), it.relearn) },
+                queue = dao.queue().filter { known(it.itemId) }.map { SessionEntry(CardKey(it.itemId, it.direction), it.relearn) },
                 log = dao.log().map {
                     val key = CardKey(it.itemId, it.direction)
                     LogEntry(
@@ -210,8 +228,8 @@ class RoomProgressRepository(
     }
 
     /** Only inside a transaction: loads, applies [change] and writes what differs. */
-    private suspend fun changeReview(change: (ReviewState) -> ReviewState): ReviewState {
-        val old = loadReview()
+    private suspend fun changeReview(known: Set<String>?, change: (ReviewState) -> ReviewState): ReviewState {
+        val old = loadReview(known)
         val new = change(old)
         if (new == old) return old
 
