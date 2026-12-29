@@ -194,10 +194,10 @@ fun SpeakScreen(ui: SpeakUi, actions: SpeakActions) {
             return@Column
         }
         val scroll = rememberScrollState()
-        // A new phrase starts at the top; the self rating comes into view after a recording.
+        // A new phrase starts at the top. After a recording the self rating, or why there is none, comes into view.
         LaunchedEffect(ui.index) { scroll.scrollTo(0) }
-        val recorded = ui.recorder is RecorderState.Recorded
-        LaunchedEffect(recorded) { if (recorded) scroll.scrollTo(scroll.maxValue) }
+        val ended = ui.recorder is RecorderState.Recorded || ui.recorder is RecorderState.Discarded
+        LaunchedEffect(ended) { if (ended) scroll.scrollTo(scroll.maxValue) }
         Column(
             Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(start = 20.dp, end = 20.dp, top = 6.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
