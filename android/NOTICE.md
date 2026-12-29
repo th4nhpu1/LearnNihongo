@@ -9,7 +9,7 @@ Dữ liệu nét chữ lấy từ KanjiVG, bản quyền © 2009/2010/2011 Ulric
 - Trang dự án: https://kanjivg.tagaini.net
 - Mã nguồn: https://github.com/KanjiVG/kanjivg (bản r20260714)
 - Giấy phép: https://creativecommons.org/licenses/by-sa/3.0/
-- Thay đổi: chỉ giữ dữ liệu đường nét (thuộc tính `d`) của các chữ trong bài, theo đúng thứ tự nét, ghi thành `strokes.json`. Tệp này được chia sẻ theo cùng giấy phép CC BY-SA 3.0.
+- Thay đổi: chỉ giữ dữ liệu đường nét (thuộc tính `d`), theo đúng thứ tự nét, của các chữ trong bài (`strokes.json`) và của 2136 chữ Hán thường dụng để soạn bài trên điện thoại (`kanjidata/jouyou.tsv`, từ tệp `kanjivg-20260714-main.zip`). Hai tệp này được chia sẻ theo cùng giấy phép CC BY-SA 3.0.
 
 ## Số nét, cách đọc và âm Hán Việt: KANJIDIC2
 
@@ -21,9 +21,9 @@ This application uses the KANJIDIC2 dictionary file. This file is the property o
 - Giấy phép của EDRDG: https://www.edrdg.org/edrdg/licence.html
 - Giấy phép: Creative Commons Attribution-ShareAlike 4.0, https://creativecommons.org/licenses/by-sa/4.0/
 - Phiên bản: database 2026-363, ngày 2026-12-29
-- Thay đổi: chỉ trích số nét, âm On, âm Kun và âm Hán Việt của các chữ trong bài; âm On đổi sang hiragana, bỏ dấu phân tách okurigana. Phần trích trong `kanji.json` và `vocab.json` được chia sẻ theo cùng giấy phép CC BY-SA 4.0.
+- Thay đổi: chỉ trích số nét, âm On, âm Kun và âm Hán Việt, không lấy nghĩa tiếng Anh. Trong `kanji.json` và `vocab.json` (các chữ trong bài) âm On đổi sang hiragana và bỏ dấu phân tách okurigana; trong `kanjidata/jouyou.tsv` (2136 chữ Hán thường dụng) âm Kun giữ dấu phân tách, số nét lấy theo dữ liệu nét của KanjiVG (khác KANJIDIC2 ở 9 chữ). Các phần trích này được chia sẻ theo cùng giấy phép CC BY-SA 4.0.
 
-Giấy phép của EDRDG yêu cầu ứng dụng có cách cập nhật dữ liệu định kỳ. Khi phát hành bản mới, chạy lại `tools/extract_kanji.py` với tệp KANJIDIC2 mới nhất.
+Giấy phép của EDRDG yêu cầu ứng dụng có cách cập nhật dữ liệu định kỳ. Khi phát hành bản mới, chạy lại `tools/extract_kanjidata.py` và `tools/extract_kanji.py` với tệp KANJIDIC2 mới nhất.
 
 ## Phông chữ
 
@@ -51,7 +51,10 @@ Màn hình "Nguồn dữ liệu" phải nêu các mục trên kèm liên kết. 
 ## Tạo lại dữ liệu
 
 ```
+python tools/extract_kanjidata.py <kanjidic2.xml.gz> <kanjivg-20260714-main.zip>
 python tools/extract_strokes.py <thư mục kanji của KanjiVG>
 python tools/extract_kanji.py <kanjidic2.xml.gz>
 python tools/validate.py <kanjidic2.xml.gz> <thư mục kanji của KanjiVG>
 ```
+
+`extract_strokes.py` và `extract_kanji.py` chỉ cập nhật chữ của bài 1; chữ của các bài sau do trình biên dịch bài điền từ `jouyou.tsv` (xem [docs/soan-bai-moi.md](../docs/soan-bai-moi.md)).

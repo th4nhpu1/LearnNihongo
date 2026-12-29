@@ -1,0 +1,116 @@
+Bài 3: Địa điểm và giá tiền
+Genki: 2
+Minna: 3
+
+TỪ
+ここ | chỗ này, ở đây
+そこ | chỗ đó, ở đó
+あそこ | đằng kia
+どこ | ở đâu
+いくら | bao nhiêu tiền
+円 | えん | yên (tiền Nhật) | bẫy: “viên” như viên thuốc, viên gạch -> yên, đơn vị tiền của Nhật
+百 | ひゃく | một trăm
+千 | せん | một nghìn
+一万 | いちまん | mười nghìn | hv: nhất vạn
+店 | みせ | cửa hàng, quán
+国 | くに | nước, đất nước
+駅 | えき | ga tàu | bẫy: “dịch” như dịch thuật, dịch bệnh -> ga tàu
+トイレ | nhà vệ sinh
+ぎんこう | ngân hàng | viết: 銀行
+くつ | giày | viết: 靴
+パン | bánh mì
+すみません | xin lỗi, cho hỏi
+ください | cho tôi, làm ơn cho
+じゃあ | vậy thì, thế thì
+
+CHỮ HÁN
+一 | nhất | một | on: いち | kun: ひと
+百 | bách | một trăm | on: ひゃく | kun:
+千 | thiên | một nghìn | on: せん | kun: ち
+万 | vạn | mười nghìn | on: まん | kun:
+円 | viên | yên, hình tròn | on: えん | kun: まるい
+店 | điếm | cửa hàng | on: てん | kun: みせ
+国 | quốc | nước | on: こく | kun: くに
+駅 | dịch | ga tàu | on: えき | kun:
+
+NGỮ PHÁP
+
+* ここ・そこ・あそこは N です | Đây / đó / đằng kia là N
+mẫu: ここ(chỗ này) は(đọc “wa”) N(nơi gì) です(lịch sự)
+giải thích: ここ là chỗ người nói, そこ là chỗ người nghe, あそこ là chỗ xa cả hai người. Cách chia gần xa giống これ, それ, あれ nhưng chỉ nơi chốn.
+ここは駅です。 | Đây là nhà ga.
+そこはぎんこうです。 | Chỗ đó là ngân hàng.
+あそこはトイレです。 | Đằng kia là nhà vệ sinh.
+chọn: Đằng kia là ngân hàng. | *あそこはぎんこうです。 | ここはぎんこうです。 | そこはぎんこうです。 | あれはここのぎんこうです。 | vì: Nơi ở xa cả hai người thì dùng あそこ.
+xếp: ここは田中先生の大学です。 | Đây là trường đại học của thầy Tanaka. | cũng: 田中先生の大学はここです。 | vì: ここ đứng trước は; người sở hữu và の đứng ngay trước 大学.
+
+* N はどこですか | N ở đâu
+mẫu: N(vật, nơi) は(đọc “wa”) どこ(ở đâu) ですか(câu hỏi)
+giải thích: どこ nghĩa là “ở đâu”. Trả lời bằng “N は + nơi chốn + です”, không cần động từ “ở”. Khi hỏi người lạ, mở đầu bằng すみません.
+すみません、トイレはどこですか。 | Xin lỗi, nhà vệ sinh ở đâu?
+トイレはあそこです。 | Nhà vệ sinh ở đằng kia.
+駅はどこですか。 | Nhà ga ở đâu?
+điền: すみません、駅は(どこ)ですか。 | この その あの | Xin lỗi, nhà ga ở đâu? | vì: Hỏi nơi chốn dùng どこ. この, その, あの phải có danh từ đi sau.
+chọn: Trả lời câu hỏi “トイレはどこですか。” Nhà vệ sinh ở đằng kia. | *あそこです。 | だれです。 | あのです。 | いくらです。 | vì: Trả lời nơi chốn bằng từ chỉ nơi chốn rồi thêm です. あの không đứng trước です.
+xếp: ぎんこうはどこですか。 | Ngân hàng ở đâu? | vì: Từ để hỏi どこ đứng sau は, đúng vị trí của câu trả lời.
+
+* N はいくらですか | N giá bao nhiêu
+mẫu: N(món hàng) は(đọc “wa”) いくら(bao nhiêu tiền) ですか(câu hỏi)
+giải thích: いくら hỏi giá. Trả lời bằng số tiền rồi thêm 円. Số đọc từ hàng lớn đến hàng nhỏ: 千百円 là một nghìn một trăm yên. Mười nghìn phải nói 一万, không nói riêng 万. Ba trăm đọc là さんびゃく, ba nghìn đọc là さんぜん.
+このくつはいくらですか。 | Đôi giày này giá bao nhiêu?
+一万円です。 | Mười nghìn yên.
+このパンは百円です。 | Cái bánh mì này giá một trăm yên.
+điền: このくつは(いくら)ですか。 | どこ だれ 何 | Đôi giày này giá bao nhiêu? | vì: Hỏi giá dùng いくら. どこ hỏi nơi chốn, だれ hỏi người, 何 hỏi vật.
+chọn: Một nghìn một trăm yên. | *千百円です。 | 百千円です。 | 一万百円です。 | 千百国です。 | vì: Hàng nghìn đứng trước hàng trăm: 千, rồi 百, rồi 円.
+xếp: このパンはいくらですか。 | Cái bánh mì này giá bao nhiêu? | vì: このパン là chủ đề, đứng trước は; いくら đứng trước ですか.
+
+* どこの N ですか | N của nước nào, hãng nào
+mẫu: N1(vật) は(đọc “wa”) どこ(đâu) の(của) N2(danh từ) ですか(câu hỏi)
+giải thích: どこの đứng trước danh từ để hỏi xuất xứ: nước nào hoặc hãng nào làm ra. Trả lời bằng tên nước hoặc tên hãng cùng の, ví dụ 日本の車です. Muốn hỏi rõ là nước nào thì nói どこの国.
+これはどこの車ですか。 | Đây là ô tô của nước nào?
+日本の車です。 | Là ô tô Nhật.
+あのくつはどこの国のくつですか。 | Đôi giày kia là giày nước nào?
+điền: それは(どこ)のパンですか。ベトナムのパンです。 | この その あの | Đó là bánh mì nước nào? Là bánh mì Việt Nam. | vì: Hỏi xuất xứ dùng どこの. この, その, あの không đứng trước の.
+xếp: これはどこの国の車ですか。 | Đây là ô tô của nước nào? | vì: どこの国 là “nước nào”, thêm の車 thành “ô tô của nước nào”.
+
+* N をください | Cho tôi N
+mẫu: N(món hàng) を(đọc “o”) ください(cho tôi)
+giải thích: Dùng khi mua hàng hoặc gọi món. を đánh dấu vật mình muốn lấy và đọc là “o”. Chỉ vào vật rồi nói これをください. じゃあ dùng khi đã quyết định: “vậy thì”.
+これをください。 | Cho tôi cái này.
+パンをください。 | Cho tôi bánh mì.
+じゃあ、そのくつをください。 | Vậy cho tôi đôi giày đó.
+điền: このパン(を)ください。 | の か が | Cho tôi cái bánh mì này. | vì: Vật muốn mua đi với を.
+chọn: Cho tôi đôi giày đó. | *そのくつをください。 | それくつをください。 | そのくつはどこですか。 | そのくつはいくらですか。 | vì: Trước danh từ dùng その; xin mua thì nói をください.
+
+ĐỌC: Trước nhà ga
+ここは日本の駅です。 | Đây là một nhà ga ở Nhật.
+あそこはぎんこうです。 | Đằng kia là ngân hàng.
+そこはパンの店です。 | Chỗ đó là tiệm bánh mì.
+その店のパンは百円です。 | Bánh mì của tiệm đó giá một trăm yên.
+あの店はくつの店です。 | Cửa hàng đằng kia là tiệm giày.
+あの店のくつは一万円です。 | Giày của tiệm đằng kia giá mười nghìn yên.
+日本のくつじゃありません。ベトナムのくつです。 | Đó không phải giày Nhật. Đó là giày Việt Nam.
+hỏi: Ngân hàng ở đâu? | *Đằng kia | Ngay chỗ người nói | Trong tiệm bánh mì | câu 2 | vì: あそこはぎんこうです: ngân hàng ở đằng kia.
+hỏi: Bánh mì giá bao nhiêu? | *100 yên | 1.000 yên | 10.000 yên | câu 4 | vì: その店のパンは百円です: 百円 là 100 yên.
+hỏi: Giày của tiệm đằng kia là giày nước nào? | Nhật | *Việt Nam | Bài không nói | câu 7 | vì: ベトナムのくつです: là giày Việt Nam.
+
+NGHE: Mua giày
+cảnh: Linh xem giày trong một cửa hàng ở Nhật.
+Linh: すみません、このくつはいくらですか。 | Cho hỏi, đôi giày này giá bao nhiêu?
+Người bán: それは一万円です。 | Đôi đó mười nghìn yên.
+Linh: これはどこのくつですか。 | Đây là giày nước nào?
+Người bán: 日本のくつです。 | Là giày Nhật.
+Linh: あのくつはいくらですか。 | Đôi giày đằng kia giá bao nhiêu?
+Người bán: あれは千円です。ベトナムのくつです。 | Đôi đó một nghìn yên. Là giày Việt Nam.
+Linh: じゃあ、あれをください。 | Vậy cho tôi đôi đó.
+Người bán: はい、ありがとうございます。 | Vâng, xin cảm ơn.
+hỏi: Đôi giày Linh hỏi đầu tiên giá bao nhiêu? | 100 yên | 1.000 yên | *10.000 yên | câu 2 | vì: それは一万円です: 一万円 là mười nghìn yên.
+hỏi: Đôi giày đằng kia là giày nước nào? | Nhật | *Việt Nam | Người bán không nói | câu 6 | vì: ベトナムのくつです: là giày Việt Nam.
+hỏi: Linh mua đôi nào? | Đôi giá 10.000 yên | *Đôi giá 1.000 yên | Không mua đôi nào | câu 7 | vì: じゃあ、あれをください: Linh lấy đôi đằng kia, giá 千円.
+
+NÓI
+すみません、トイレはどこですか。 | Xin lỗi, nhà vệ sinh ở đâu?
+このくつはいくらですか。 | Đôi giày này giá bao nhiêu?
+これはどこの車ですか。 | Đây là ô tô của nước nào?
+これをください。 | Cho tôi cái này.
+じゃあ、そのパンをください。 | Vậy cho tôi cái bánh mì đó.

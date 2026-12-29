@@ -1,4 +1,4 @@
-"""Write strokes.json for the lesson's kanji from KanjiVG SVG files.
+"""Update lesson 1's kanji in strokes.json from KanjiVG SVG files; other lessons' entries are kept.
 
 Usage: python extract_strokes.py KANJIVG_DIR
 KANJIVG_DIR holds the files of the KanjiVG "kanji" folder (079c1.svg, ...), release r20260714.
@@ -31,7 +31,7 @@ def main():
         sys.exit(__doc__)
     source = Path(sys.argv[1])
     chars = [k.removeprefix("k-") for k in load("lesson01")["kanji"]]
-    save("strokes", {c: strokes(source / f"{ord(c):05x}.svg", c) for c in chars})
+    save("strokes", {**load("strokes"), **{c: strokes(source / f"{ord(c):05x}.svg", c) for c in chars}})
 
 
 if __name__ == "__main__":

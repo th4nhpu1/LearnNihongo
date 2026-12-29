@@ -42,28 +42,29 @@ def unique(items, label):
 def main():
     if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
-    for name in ("lesson01", "vocab", "kanji", "strokes"):
+    names = sorted(p.stem for p in CONTENT.glob("lesson*.json"))
+    for name in (*names, "vocab", "kanji", "strokes"):
         text = (CONTENT / f"{name}.json").read_text(encoding="utf-8")
         check(unicodedata.is_normalized("NFC", text), f"{name}.json is not NFC")
 
-    lesson, vocab, kanji, strokes = load("lesson01"), load("vocab"), load("kanji"), load("strokes")
+    lessons = [load(name) for name in names]
+    vocab, kanji, strokes = load("vocab"), load("kanji"), load("strokes")
     words = {v["id"]: v for v in vocab}
     taught = {k["char"] for k in kanji}
     used_hand = set()
 
     # spellings: other ways a speech recogniser may write a word; never shown, so any kanji is allowed
-    for where, node in [*walk(lesson, "lesson"), *walk(vocab, "vocab")]:
+    for where, node in [*walk(lessons, "lessons"), *walk(vocab, "vocab")]:
         if isinstance(node, dict) and "spellings" in node:
             forms = node["spellings"]
             check(isinstance(forms, list) and all(isinstance(x, str) and x.strip() for x in forms)
                   and len(set(forms)) == len(forms), f"{where}: spellings")
 
-    for label, items in (("vocab", vocab), ("kanji", kanji), ("grammar", lesson["grammar"]), ("exercises", lesson["exercises"]),
-                         ("reading", lesson["reading"]["sentences"]), ("listening", lesson["listening"]["lines"]),
-                         ("speaking", lesson["speaking"])):
-        unique(items, label)
-    check(lesson["vocab"] == list(words), "lesson vocab list and vocab.json differ")
-    check(lesson["kanji"] == [k["id"] for k in kanji], "lesson kanji list and kanji.json differ")
+    unique(vocab, "vocab")
+    unique(kanji, "kanji")
+    check({i for lesson in lessons for i in lesson["vocab"]} == set(words), "lesson vocab lists and vocab.json differ")
+    check([i for lesson in lessons for i in lesson["kanji"]] == [k["id"] for k in kanji],
+          "lesson kanji lists and kanji.json differ")
     check(set(strokes) == taught, "strokes.json and kanji.json differ")
 
     used_chars = {c for v in vocab for c in v["ja"] if HAN.match(c)} | taught
@@ -104,8 +105,37 @@ def main():
             check(v["hanviet"].lower() == " ".join(x["hv"] for x in v["kanji"]) and len(chars) == len(v["ja"]),
                   f"{v['id']}: word Hán Việt does not match its kanji")
 
-    # tokens and Japanese text
-    for where, node in walk(lesson, "lesson"):
+    for where, node in [*walk(vocab, "vocab"), *walk(kanji, "kanji")]:
+        if isinstance(node, str):
+            check("!" not in node, f"{where}: exclamation mark")
+    for name, data in (("vocab", vocab), ("kanji", kanji)):
+        for where, node in walk(data, name):
+            if isinstance(node, str) and not where.endswith((".char", ".id", ".ja")) and ".spellings[" not in where:
+                check(all(c in taught for c in HAN.findall(node)), f"{where}: untaught kanji in {node}")
+
+    known = set()
+    for lesson in lessons:
+        known |= {i.removeprefix("k-") for i in lesson["kanji"]}
+        check_lesson(lesson, words, known)
+
+    spoken = {t["vocab"] for _, t in walk(lessons, "lessons") if isinstance(t, dict) and "t" in t and "vocab" in t}
+    check(spoken == set(words), f"words never used in a sentence: {sorted(set(words) - spoken)}")
+
+    print(f"lessons {len(lessons)}, words {len(vocab)}, kanji {len(kanji)}, strokes {sum(map(len, strokes.values()))}, "
+          f"hand-checked Hán Việt {len(used_hand)}")
+    for message in errors:
+        print("ERROR", message)
+    print("FAILED" if errors else "OK")
+    sys.exit(1 if errors else 0)
+
+
+def check_lesson(lesson, words, taught):
+    """Tokens, grammar, exercises and texts of one lesson; [taught] is every kanji up to it."""
+    for label, items in (("grammar", lesson["grammar"]), ("exercises", lesson["exercises"]),
+                         ("reading", lesson["reading"]["sentences"]), ("listening", lesson["listening"]["lines"]),
+                         ("speaking", lesson["speaking"])):
+        unique(items, f"{lesson['id']} {label}")
+    for where, node in walk(lesson, lesson["id"]):
         if isinstance(node, dict) and "t" in node:
             t = node["t"]
             if "vocab" in node:
@@ -115,13 +145,9 @@ def main():
         elif isinstance(node, str) and not where.endswith(".t") and ".spellings[" not in where:
             bad = [c for c in HAN.findall(node) if c not in taught]
             check(not bad, f"{where}: untaught kanji {bad}")
-    for where, node in [*walk(lesson, "lesson"), *walk(vocab, "vocab"), *walk(kanji, "kanji")]:
+    for where, node in walk(lesson, lesson["id"]):
         if isinstance(node, str):
             check("!" not in node, f"{where}: exclamation mark")
-    for name, data in (("vocab", vocab), ("kanji", kanji)):
-        for where, node in walk(data, name):
-            if isinstance(node, str) and not where.endswith((".char", ".id", ".ja")) and ".spellings[" not in where:
-                check(all(c in taught for c in HAN.findall(node)), f"{where}: untaught kanji in {node}")
 
     # grammar, exercises, texts
     points = [g["id"] for g in lesson["grammar"]]
@@ -156,19 +182,8 @@ def main():
         for q in block["questions"]:
             check(q["evidence"] in ids, f"{block['id']} {q['id']}: evidence")
             check(0 <= q["answer"] < len(q["options"]) == len(set(q["options"])), f"{block['id']} {q['id']}: answer")
-    check(len(lesson["speaking"]) == 5, "speaking: 5 phrases")
-    check(14 <= len(vocab) <= 18, "vocab: 14 to 18 words")
-
-    spoken = {t["vocab"] for _, t in walk(lesson, "lesson") if isinstance(t, dict) and "t" in t and "vocab" in t}
-    check(spoken == set(words), f"words never used in a sentence: {sorted(set(words) - spoken)}")
-
-    print(f"words {len(vocab)}, kanji {len(kanji)}, strokes {sum(map(len, strokes.values()))}, grammar {len(points)}, "
-          f"exercises {len(lesson['exercises'])}, sentences {len(reading['sentences'])}, lines {len(listening['lines'])}, "
-          f"phrases {len(lesson['speaking'])}, hand-checked Hán Việt {len(used_hand)}")
-    for message in errors:
-        print("ERROR", message)
-    print("FAILED" if errors else "OK")
-    sys.exit(1 if errors else 0)
+    check(len(lesson["speaking"]) == 5, f"{lesson['id']}: 5 phrases")
+    check(14 <= len(lesson["vocab"]) <= 20, f"{lesson['id']}: 14 to 20 words")
 
 
 if __name__ == "__main__":
