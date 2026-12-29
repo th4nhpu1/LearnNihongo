@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>Hôm nay</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;position:relative;background:#fff;color:#14213D;font-family:"M PLUS Rounded 1c",sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:#FFC21A;color:#14213D}
+button,a{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #FFC21A;outline-offset:2px}
+.abs{position:absolute}
+header{position:absolute;left:0;top:0;width:390px;height:278px;background:#1F6FEB;color:#fff;padding:22px 24px 0}
+h1{font-size:22px;font-weight:800;line-height:28px}
+.count{display:flex;align-items:center;gap:14px;margin-top:10px}
+.count b{font-size:112px;font-weight:800;line-height:116px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.count span{font-size:22px;font-weight:700;line-height:30px}
+.go{position:absolute;left:24px;right:24px;bottom:24px;height:56px;border:0;border-radius:28px;background:#FFC21A;color:#14213D;font-size:19px;font-weight:800}
+.go:active{background:#FFD152}
+h2{position:absolute;left:24px;top:296px;font-size:18px;font-weight:800;line-height:24px}
+.done{position:absolute;left:24px;top:322px;font-size:14px;font-weight:500;color:#44516B}
+svg.map{position:absolute;left:0;top:0;pointer-events:none}
+.st{position:absolute;font-size:14px;font-weight:700;line-height:18px;white-space:nowrap}
+.done-l{color:#44516B}
+.here{left:136px;top:573px;background:#FFC21A;font-size:19px;font-weight:800;line-height:24px;padding:5px 14px;border-radius:17px}
+.resume{position:absolute;left:244px;top:564px;height:48px;padding:0 20px;border:2px solid #1F6FEB;border-radius:24px;background:#fff;color:#1556C4;font-size:16px;font-weight:800}
+nav{position:absolute;left:0;bottom:0;width:390px;height:80px;background:#EEF4FE;display:grid;grid-template-columns:repeat(5,1fr)}
+nav a{display:flex;flex-direction:column;align-items:center;padding-top:12px;gap:5px;font-size:12px;font-weight:700;color:#44516B;text-decoration:none;white-space:nowrap}
+nav i{width:56px;height:32px;border-radius:16px;display:grid;place-items:center}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a.on{color:#14213D}
+nav a.on i{background:#1F6FEB;color:#fff}
+.tail{transform-origin:40px 88px;animation:flick 2.4s cubic-bezier(.16,1,.3,1) infinite}
+.bird{animation:hop 2.4s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes flick{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(9deg)}86%{transform:rotate(-3deg)}}
+@keyframes hop{0%,55%,100%{transform:translateY(0)}68%{transform:translateY(-10px)}80%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.tail,.bird{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hôm nay</h1>
+  <div class="count"><b>18</b><span>thẻ đến<br>hạn ôn</span></div>
+  <button class="go">Ôn 18 thẻ</button>
+</header>
+
+<h2>Bài 1: Giới thiệu bản thân</h2>
+<p class="done">Đã xong 2/8 phần</p>
+
+<!-- Route: row 1 (y384) left to right, row 2 (y540) right to left, row 3 (y684) left to right -->
+<svg class="map" width="390" height="844" viewBox="0 0 390 844" fill="none" aria-hidden="true">
+  <g stroke-width="14" stroke-linecap="round">
+    <path d="M44 384H149" stroke="#FF6B35"/>
+    <path d="M149 384H254" stroke="#7B4FE0"/>
+    <path d="M254 384H296C398 384 398 540 296 540H178" stroke="#E83E73"/>
+    <path d="M178 540H90C6 540 6 684 58 684" stroke="#0E9F6E"/>
+    <path d="M58 684H148" stroke="#1F6FEB"/>
+    <path d="M148 684H238" stroke="#FFC21A"/>
+    <path d="M238 684H338" stroke="#FF6B35"/>
+  </g>
+  <!-- done -->
+  <g stroke-width="5" fill="#14213D" stroke="#fff"><circle cx="54" cy="384" r="16"/><circle cx="149" cy="384" r="16"/></g>
+  <path d="M47 384l5 5 9-10M142 384l5 5 9-10" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- next: Kanji -->
+  <circle cx="178" cy="540" r="23" fill="#fff" stroke="#14213D" stroke-width="7"/>
+  <circle cx="178" cy="540" r="9" fill="#FFC21A"/>
+  <!-- open -->
+  <g fill="#fff" stroke="#14213D" stroke-width="4"><circle cx="58" cy="684" r="11"/><circle cx="128" cy="684" r="11"/><circle cx="198" cy="684" r="11"/><circle cx="268" cy="684" r="11"/><circle cx="338" cy="684" r="11"/></g>
+</svg>
+
+<span class="st done-l" style="left:28px;top:407px">Từ vựng</span>
+<span class="st done-l" style="left:116px;top:407px">Ngữ pháp</span>
+<span class="st here">Kanji</span>
+<button class="resume">Học tiếp</button>
+<span class="st" style="left:24px;top:708px;text-align:center;width:68px;white-space:normal">Bài tập<br>ngữ pháp</span>
+<span class="st" style="left:108px;top:708px;width:40px;text-align:center">Đọc</span>
+<span class="st" style="left:178px;top:708px;width:40px;text-align:center">Nghe</span>
+<span class="st" style="left:248px;top:708px;width:40px;text-align:center">Nói</span>
+<span class="st" style="left:318px;top:708px;width:40px;text-align:center">Viết</span>
+
+<!-- chim én: feet rest on the Kanji station -->
+<svg class="abs" overflow="visible" style="left:122px;top:414px" width="134" height="116" viewBox="0 0 134 116" role="img" aria-label="Chim én đội mũ trưởng tàu đang đứng ở ga Kanji">
+ <g class="bird">
+  <!-- forked tail -->
+  <g class="tail">
+   <path d="M50 76C34 82 18 94 2 113C20 108 34 101 46 93Z" fill="#0F2F7A"/>
+   <path d="M56 82C46 92 39 102 34 115C47 108 58 100 66 90Z" fill="#163E99"/>
+  </g>
+  <!-- legs -->
+  <path d="M66 98v11m0 0l-6 2m6-2l6 2M82 97v12m0 0l-6 2m6-2l6 2" stroke="#14213D" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- body and head, deep blue -->
+  <path d="M42 80C42 62 54 52 66 46C64 28 76 17 92 17C109 17 119 30 118 45C117 54 114 58 113 66C111 87 95 101 76 101C58 101 44 93 42 80Z" fill="#163E99" stroke="#fff" stroke-width="3"/>
+  <!-- belly -->
+  <path d="M113 62C112 85 96 99 77 99C66 99 57 95 52 89C72 88 84 74 90 58C98 66 106 66 113 62Z" fill="#fff" stroke="#163E99" stroke-width="2"/>
+  <!-- rust throat and forehead -->
+  <path d="M90 50C98 56 108 56 117 47C117 58 111 67 102 68C94 68 89 60 90 50Z" fill="#B33A22"/>
+  <path d="M110 30C115 33 118 38 118 43L108 40Z" fill="#B33A22"/>
+  <!-- beak -->
+  <path d="M116 41L132 46L116 52Z" fill="#14213D"/>
+  <!-- eye -->
+  <circle cx="102" cy="39" r="8.5" fill="#fff"/><circle cx="104" cy="39.5" r="5.5" fill="#14213D"/><circle cx="106" cy="37.5" r="2" fill="#fff"/>
+  <!-- wing: long, pointed -->
+  <path d="M84 62C74 52 56 56 44 66C32 76 20 82 6 85C26 94 52 95 68 88C80 83 88 73 84 62Z" fill="#0F2F7A" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M68 70C56 72 44 80 30 84" stroke="#4C7BE0" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- conductor cap -->
+  <path d="M75 22C74 8 82 3 93 3C105 3 112 9 110 21C99 17 86 18 75 22Z" fill="#14213D"/>
+  <path d="M75 22C86 17 100 16 110 21L109 26C98 22 87 23 77 27Z" fill="#FFC21A"/>
+  <path d="M100 24C108 21 117 23 120 28C112 29 105 27 100 24Z" fill="#14213D"/>
+  <circle cx="94" cy="11" r="3" fill="#FFC21A"/>
+ </g>
+</svg>
+
+<nav aria-label="Điều hướng chính">
+  <a class="on" aria-current="page"><i><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></i>Hôm nay</a>
+  <a><i><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H17a3.5 3.5 0 000-7H7a3.5 3.5 0 010-7h8.500"/></svg></i>Lộ trình</a>
+  <a><i><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 13l2 2 4-4"/></svg></i>Phòng thi</a>
+  <a><i><svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></svg></i>Hán Việt</a>
+  <a><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.500 4-6 8-6s7 1.500 8 6"/></svg></i>Cá nhân</a>
+</nav>
+</body>
+</html>

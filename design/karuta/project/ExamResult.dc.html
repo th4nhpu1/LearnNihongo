@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>S18 Kết quả</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Klee+One:wght@600&display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+::selection{background:#23304D;color:#fff}
+a{color:#23304D;text-decoration:none}a:hover{color:#23304D}
+.app{width:390px;position:relative;display:flex;flex-direction:column;overflow:hidden;color:#23304D;font:500 15px/1.45 'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;padding:16px 20px 20px;gap:16px}
+h1,h2,h3,p{margin:0}
+h1{font:800 30px/1.25 'Baloo 2',sans-serif;text-wrap:balance}
+h1.display{font-size:38px;line-height:1.15}
+h2{font:700 19px/1.3 'Baloo 2',sans-serif}
+.num{font-family:'Baloo 2',sans-serif;font-weight:800}
+.small{font-size:13px}.muted{color:#3F4C6B}.center{text-align:center}.push{margin-top:auto}
+.ja{font-family:'Klee One',serif;font-weight:600}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #23304D;outline-offset:3px}
+.dark,.dark a:focus-visible{color:#fff}.dark :focus-visible{outline-color:#FFC93C}
+/* skills */
+.sk-vocab{--edge:#1FA36B;--tint:#E2F6EC;--tx:#12663F}
+.sk-grammar{--edge:#2B6FE0;--tint:#E4EEFD;--tx:#1B4FA8}
+.sk-kanji{--edge:#E8452F;--tint:#FDE7E3;--tx:#AE2D19}
+.sk-exercise{--edge:#4B4FC4;--tint:#E8E9FA;--tx:#3A3DA3}
+.sk-reading{--edge:#8A4FD0;--tint:#F1E8FC;--tx:#6A34AD}
+.sk-listening{--edge:#E57A00;--tint:#FFEFD6;--tx:#8A4700}
+.sk-speaking{--edge:#D93A7C;--tint:#FCE6F0;--tx:#A81F5D}
+.sk-writing{--edge:#0B8C93;--tint:#DFF4F5;--tx:#06666B}
+/* karuta card */
+.card{position:relative;background:#fff;border:var(--w) solid var(--edge,#1FA36B);border-radius:var(--r);box-shadow:0 8px 18px -8px rgba(35,48,77,.45);color:#23304D;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.card.hero{--w:12px;--r:22px;--k:54px;padding:20px 12px}
+.card.medium{--w:8px;--r:18px;--k:40px;padding:14px 10px}
+.card.small{--w:5px;--r:14px;--k:30px;padding:10px 8px}
+.kana{position:absolute;top:8px;right:8px;width:var(--k,34px);height:var(--k,34px);border-radius:50%;background:var(--edge,#1FA36B);color:#fff;display:grid;place-items:center;font:600 calc(var(--k,34px)*.56)/1 'Klee One',serif;padding-bottom:2px}
+.sk-listening .kana{background:#C76A00}
+.word{display:flex;justify-content:center;align-items:flex-start}
+.word>span{display:flex;flex-direction:column;align-items:center;min-width:1em;padding:0 2px}
+.word b{font:600 1em/1.2 'Klee One',serif}
+.word>span:has(b:empty){display:none}
+.word i{font:700 12px/1.4 'Be Vietnam Pro',sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;padding:0 3px}
+.hero .word{font-size:88px}.hero .word i{font-size:19px;font-family:'Baloo 2',sans-serif;font-weight:800}
+.medium .word{font-size:48px}.medium .word i{font-size:13px}
+.small .word{font-size:30px}
+.fold{position:relative;align-self:stretch;margin:auto -12px -20px;height:84px;background:#C9F0DD;border-top:4px solid var(--edge);border-radius:50% 50% 10px 10px/18px 18px 10px 10px;display:grid;place-items:center;font:600 13px 'Be Vietnam Pro',sans-serif;color:#12663F}
+/* row */
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:8px 12px 8px 14px;background:#fff;border:0;border-radius:16px;color:#23304D;text-align:left;font-size:15px;line-height:1.4}
+.row.edged{border:4px solid var(--edge)}
+.row .col{flex:1;min-width:0;display:flex;flex-direction:column}
+.row .t{font:700 17px/1.3 'Baloo 2',sans-serif}
+.row .kana{position:static;flex:none;--k:36px}
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:56px;padding:8px 22px;border:3px solid transparent;border-radius:28px;font:800 19px/1.2 'Baloo 2',sans-serif;cursor:pointer;text-align:center;transition:transform .15s cubic-bezier(.16,1,.3,1),filter .15s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.97)}
+.btn.primary,a.btn.primary:hover{background:#C4311C;color:#fff}
+.btn.secondary{background:#fff;color:#23304D;border-color:#23304D}
+.btn.quiet{background:transparent;color:inherit;min-height:48px;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.btn:disabled{background:#D9DEE8;color:#3F4C6B;border-color:#D9DEE8;cursor:default;transform:none;filter:none}
+.icbtn{width:48px;height:48px;flex:none;display:grid;place-items:center;border:0;border-radius:24px;background:#fff;color:#23304D;padding:0;cursor:pointer;box-shadow:0 4px 10px -6px rgba(35,48,77,.5)}
+/* choice */
+.choice{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 14px;background:#fff;border:3px solid #C3CADB;border-radius:18px;color:#23304D;font:600 16px/1.4 'Be Vietnam Pro',sans-serif;text-align:left;cursor:pointer;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.choice .col{flex:1;min-width:0}
+.choice .mark,.choice .state{display:none}
+.choice .state{font:800 14px 'Baloo 2',sans-serif;white-space:nowrap}
+.choice .mark{width:30px;height:30px;flex:none;border-radius:15px;place-items:center;color:#fff}
+.choice.is-idle .mark-idle{display:grid;border:3px solid #6B7690}
+.choice.is-selected{border-color:#23304D;background:#EEF1F8}.choice.is-selected .mark-selected{display:grid;background:#23304D}
+.choice.is-correct{border-color:#12663F;background:#DDF4E8;animation:land .3s cubic-bezier(.16,1,.3,1) both}.choice.is-correct .mark-correct{display:grid;background:#12663F}
+.choice.is-wrong{border-color:#AE2D19;background:#FDE7E3}.choice.is-wrong .mark-wrong{display:grid;background:#AE2D19}
+.choice.is-selected .state-selected,.choice.is-correct .state-correct,.choice.is-wrong .state-wrong{display:block}
+.choice.is-correct .state{color:#12663F}.choice.is-wrong .state{color:#AE2D19}
+.choice:disabled{cursor:default;color:#23304D}
+/* segmented, switch */
+.seg{display:flex;gap:4px;padding:4px;background:#fff;border-radius:28px}
+.seg button{flex:1;min-height:48px;border:0;border-radius:24px;background:transparent;font:700 16px 'Baloo 2',sans-serif;cursor:pointer;padding:0 8px}
+.seg button[aria-pressed=true]{background:#23304D;color:#fff}
+.swrow{display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer}
+.swrow>span{flex:1}
+.sw{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:56px;height:34px;margin:0;border:3px solid #3F4C6B;border-radius:17px;background:#fff;cursor:pointer}
+.sw::before{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:10px;background:#3F4C6B;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.sw:checked{background:#12663F;border-color:#12663F}.sw:checked::before{transform:translateX(22px);background:#fff}
+/* progress: eight mini cards */
+.pips{display:flex;gap:4px;align-items:center}
+.pips i{width:16px;height:22px;border-radius:4px;border:2px solid #23304D;background:#fff}
+.pips i.on{background:var(--edge,#1FA36B)}
+/* top bar */
+.topbar{display:flex;align-items:center;gap:12px;padding:12px 20px 0;flex:none}
+.topbar .pips{flex:1;justify-content:center}.topbar .pips i{width:22px;height:28px;border-radius:5px}
+.topbar .count{min-width:48px;text-align:right;font:800 18px 'Baloo 2',sans-serif}
+/* bottom navigation */
+.nav{flex:none;margin-top:auto;height:74px;background:#fff;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;white-space:nowrap;color:#23304D}
+.nav span.pill{width:56px;height:30px;border-radius:15px;display:grid;place-items:center}
+.nav a[aria-current=page]{font-weight:700}.nav a[aria-current=page] .pill{background:#C9F0DD}
+/* dialog */
+.scrim{position:absolute;inset:0;z-index:20;background:rgba(21,28,48,.62);display:flex;align-items:center;justify-content:center;padding:24px}
+.dialog{width:100%;background:#fff;border-radius:22px;padding:22px 20px 16px;display:flex;flex-direction:column;gap:12px;color:#23304D;animation:land .3s cubic-bezier(.16,1,.3,1) both}
+/* Japanese sentences */
+.jp{font:600 22px/2.4 'Klee One',serif}
+.jp .k{position:relative;display:inline-block;height:48px;min-width:0;margin:0;padding:0;border:0;background:transparent;font:inherit;line-height:48px;vertical-align:baseline;cursor:pointer;border-radius:6px}
+.jp .k::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100%;min-width:48px;transform:translateX(-50%)}
+.jp .k .base{border-bottom:2px dotted #6B7690}
+.jp .k .rt{position:absolute;left:50%;top:-3px;transform:translateX(-50%);font-size:12px;line-height:14px;white-space:nowrap;color:#1B4FA8;pointer-events:none}
+.jp .k .rt.off{visibility:hidden}
+.jp.hv{line-height:2.7}
+.jp .ch{position:relative;display:inline-block;text-align:center;line-height:48px}
+.jp .h{position:absolute;left:50%;top:35px;transform:translateX(-50%);font:700 10px/12px 'Be Vietnam Pro',sans-serif;text-transform:uppercase;white-space:nowrap;color:#23304D}
+.jp.hv .k .base{border-bottom:0}.jp.hv .k .ch>span:first-child{text-decoration:underline dotted #6B7690;text-underline-offset:5px;text-decoration-thickness:2px}
+/* motion */
+.flip{position:relative;perspective:1200px}
+.flip-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:visibility 0s .2s}
+.face.back{transform:rotateY(180deg);visibility:hidden}
+.flip.on .face.back{visibility:visible}.flip.on .face.front{visibility:hidden}
+.flip.on{animation:settle .7s cubic-bezier(.16,1,.3,1)}
+.land{animation:land .3s cubic-bezier(.16,1,.3,1) both}
+.deal{animation:deal .3s cubic-bezier(.16,1,.3,1) both}
+.tilt{transform:rotate(-2.5deg) translateY(-3px);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.fly-left{animation:flyl .26s ease-in forwards}.fly-down{animation:flyd .26s ease-in forwards}
+.fly-up{animation:flyu .26s ease-in forwards}.fly-right{animation:flyr .26s ease-in forwards}
+@keyframes settle{0%,55%{translate:0 0}75%{translate:0 -6px}100%{translate:0 0}}
+@keyframes land{from{transform:translateY(-8px) rotate(-3deg)}to{transform:none}}
+@keyframes deal{from{transform:translateY(16px) scale(.95);opacity:.4}to{transform:none;opacity:1}}
+@keyframes flyl{to{transform:translate(-430px,20px) rotate(-18deg);opacity:0}}
+@keyframes flyr{to{transform:translate(430px,20px) rotate(18deg);opacity:0}}
+@keyframes flyd{to{transform:translate(0,420px) rotate(6deg);opacity:0}}
+@keyframes flyu{to{transform:translate(0,-520px) rotate(-6deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.examres .main{padding:8px 20px 22px;gap:14px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.top h1{font-size:34px;line-height:1.15}
+.top .meta{font-size:13px;color:#DCE0F8;margin-top:6px}
+.top .txt{padding-bottom:14px;flex:1}
+.top .cat{margin:0 0 -24px}
+.score.card{--w:10px;--r:22px;border-color:#FFC93C;padding:14px 16px 16px;align-items:stretch;text-align:left;gap:14px;z-index:1}
+.big{display:flex;align-items:baseline;gap:8px;justify-content:center}
+.big b{font:800 68px/1.05 'Baloo 2',sans-serif;color:#2E3A8C}
+.big span{font:800 19px 'Baloo 2',sans-serif}
+.area{display:flex;flex-direction:column;gap:4px}
+.area .l{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-weight:600}
+.area .l b{font:800 21px 'Baloo 2',sans-serif}
+.meter{position:relative;height:16px;border-radius:8px;background:#E2E5F4}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:#2E3A8C}
+.meter u{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;background:#23304D;border:1px solid #fff;border-radius:2px}
+.area .m{font-size:13px}
+.note{display:flex;gap:10px;background:#FFC93C;color:#23304D;border-radius:16px;padding:12px 14px;font-weight:600}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.counts .card{min-height:128px;--k:30px;justify-content:flex-end;padding:40px 4px 10px;gap:2px}
+.counts b{font:800 28px/1.1 'Baloo 2',sans-serif}
+.counts span.n{font:700 13px/1.3 'Baloo 2',sans-serif;min-height:34px;display:flex;align-items:center;text-wrap:balance}
+.counts span.t{font-size:12px}
+.examres h2{font-size:22px;margin-top:10px}
+.examres .seg button{color:#23304D;font-size:15px;padding:0 4px;white-space:nowrap}.examres .seg button[aria-pressed=true]{color:#fff}
+.qa{flex:none;background:#fff;color:#23304D;border-radius:18px;overflow:hidden}
+.qa.quietq{background:#232D6E;color:#fff;border:2px solid #8F9AD6}
+.qtop{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;padding:8px 12px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.qtop .col{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.qh{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:600}
+.chip{display:flex;align-items:center;gap:4px;padding:2px 9px 2px 7px;border-radius:14px;font:800 13px/1.5 'Baloo 2',sans-serif;white-space:nowrap}
+.ok{background:#DDF4E8;color:#12663F}.no{background:#FDE7E3;color:#AE2D19}.none{border:2px dashed #3F4C6B}.flg{background:#23304D;color:#fff}
+.stem{display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px;font-weight:600}
+.stem .word{font-size:24px;justify-content:flex-start}
+.jv{font:600 18px/1.6 'Klee One',serif}
+.turn{display:flex;flex:none;transform:rotate(0deg);transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.qtop[aria-expanded=true] .turn{transform:rotate(180deg)}
+.qbody{display:flex;flex-direction:column;gap:8px;padding:10px 14px 14px;background:#fff;color:#23304D;border-top:2px solid #E2E5F4}
+.ans{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:baseline;row-gap:2px;margin:0}
+.ans dt{font-size:13px}.ans dd{margin:0}
+.ans .right{color:#12663F}
+.examres .qa .btn{min-height:48px;font-size:16px}
+.qa .btn[aria-pressed=true]{background:#DDF4E8;border-color:#12663F;color:#12663F}
+.lessonlink{display:flex;align-items:center;gap:4px;align-self:flex-start;min-height:48px;font:800 15px 'Baloo 2',sans-serif;text-decoration:underline;text-underline-offset:4px}
+.script{background:#FFEFD6;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px}
+.script p{flex:1}
+.examres .main>.btn.quiet{color:#fff}
+
+</style>
+</helmet>
+<div class="app examres dark" style="height: 1780px; background: #2E3A8C">
+<header class="topbar"><a class="icbtn " href="ExamRoom.dc.html" aria-label="Đóng" style=""><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"/></svg></a><span style='flex: 1'></span><span class="count"></span></header><main class="main"><div class="top"><div class="txt"><h1>Ước tính: đạt</h1><p class="meta">N5, toàn bài, Đề 1<br>29/12/2026, lần làm lại</p></div><svg class="cat " width="96" height="148" viewBox="6 -68 188 290" role="img" aria-label="Mèo giơ thẻ ăn mừng" style="display: block; flex: none; overflow: visible; "><g stroke="#23304D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M140 196C176 204 188 180 178 158" fill="none" stroke="#23304D" stroke-width="23"/><path d="M140 196C176 204 188 180 178 158" fill="none" stroke="#F28C28" stroke-width="16"/><path d="M88 150C48 140 26 108 32 22" fill="none" stroke="#23304D" stroke-width="27"/><path d="M88 150C48 140 26 108 32 22" fill="none" stroke="#fff" stroke-width="20"/><path d="M112 150C152 140 174 108 168 22" fill="none" stroke="#23304D" stroke-width="27"/><path d="M112 150C152 140 174 108 168 22" fill="none" stroke="#fff" stroke-width="20"/><path d="M68 112C50 138 42 190 58 204Q100 214 142 204C158 190 150 138 132 112Z" fill="#fff"/><path d="M140 138C154 162 156 190 142 204Q132 208 120 209C106 180 112 148 140 138Z" fill="#F28C28" stroke="none"/><path d="M68 112C50 138 42 190 58 204Q100 214 142 204C158 190 150 138 132 112" fill="none"/><g transform="translate(80 203) rotate(0)"><ellipse rx="15" ry="12.5" fill="#fff"/><path d="M-5 12v-7M5 12v-7" fill="none" stroke-width="2.5"/></g><g transform="translate(120 203) rotate(0)"><ellipse rx="15" ry="12.5" fill="#fff"/><path d="M-5 12v-7M5 12v-7" fill="none" stroke-width="2.5"/></g><rect x="30" y="-42" width="140" height="62" rx="12" fill="#fff" stroke="#1FA36B" stroke-width="8"/><g fill="none" stroke="#E8452F" stroke-width="4" transform="translate(100 -12) scale(.9)"><path d="M1 -3c5 0 6 8 0 9c-8 1-12-8-7-13c6-7 18-4 19 5c1 11-11 18-21 13c-9-5-11-18-3-25c5-5 12-6 19-4"/><path d="M-20 -8c-9-5-3-18 8-14c0-11 17-11 20-3c9-8 22 2 15 11c11 3 9 17-2 17c4 11-10 19-18 11c-4 10-20 9-21-2c-11 4-19-9-9-15"/></g><path d="M46 62L48 14Q49 6 57 10L86 30Q101 27 115 31L144 12Q152 8 153 17L153 66C166 100 141 126 100 126C58 126 33 98 46 62Z" fill="#fff"/><path d="M47 58L48 14Q49 6 57 10L86 30Q92 46 78 58Q64 70 47 62Z" fill="#23304D"/><path d="M55 22L57 43L73 33Z" fill="#FF9C8F" stroke="none"/><path d="M144 22L126 33L145 46Z" fill="#FF9C8F" stroke="none"/><path d="M63 78Q76 62 89 78M111 78Q124 62 137 78" fill="none" stroke-width="5"/><path d="M94 91h12l-6 7Z" fill="#E8452F" stroke-width="2.5"/><path d="M87 99Q100 124 113 99Q100 104 87 99Z" fill="#FF9C8F" stroke-width="3"/><path d="M55 92L28 87M56 102L31 107M145 92L172 87M144 102L169 107" fill="none" stroke-width="2.5"/><g transform="translate(33 18) rotate(-12)"><ellipse rx="15" ry="12.5" fill="#fff"/><path d="M-5 -12v7M5 -12v7" fill="none" stroke-width="2.5"/></g><g transform="translate(167 18) rotate(12)"><ellipse rx="15" ry="12.5" fill="#fff"/><path d="M-5 -12v7M5 -12v7" fill="none" stroke-width="2.5"/></g></g></svg></div><section class="card score"><p class="big"><b>120</b><span>/180 ước tính</span></p><div class="area"><div class="l"><span>Kiến thức ngôn ngữ và đọc</span><b>78/120</b></div><div class="meter" aria-hidden="true"><i style="width:65.0%"></i><u style="left:31.7%"></u></div><span class="m">Tối thiểu 38, đã vượt</span></div><div class="area"><div class="l"><span>Nghe</span><b>42/60</b></div><div class="meter" aria-hidden="true"><i style="width:70.0%"></i><u style="left:31.7%"></u></div><span class="m">Tối thiểu 19, đã vượt</span></div><p class="small center">Mốc đỗ N5: 80/180 và đủ điểm tối thiểu cả hai nhóm.</p></section><p class="note"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg><span>Điểm JLPT thật có thể chênh lệch đáng kể. Ước tính quy đổi từ số câu đúng của từng nhóm.</span></p><h2>Câu đúng theo phần</h2><div class="counts"><div class="card small sk-vocab"><span class="kana" lang="ja" aria-hidden="true">ご</span><span class="n">Từ vựng và kanji</span><b>14/20</b><span class="t">17 phút</span></div><div class="card small sk-grammar"><span class="kana" lang="ja" aria-hidden="true">ぶ</span><span class="n">Ngữ pháp và đọc</span><b>12/20</b><span class="t">38 phút</span></div><div class="card small sk-listening"><span class="kana" lang="ja" aria-hidden="true">き</span><span class="n">Nghe</span><b>7/10</b><span class="t">30 phút</span></div></div><h2>Xem lại câu hỏi</h2><div class="seg" role="group" aria-label="Lọc câu"><button type="button" aria-pressed="{{ allOn }}" onClick="{{ allPick }}">Tất cả</button><button type="button" aria-pressed="{{ wrongOn }}" onClick="{{ wrongPick }}">Sai</button><button type="button" aria-pressed="{{ blankOn }}" onClick="{{ blankPick }}">Bỏ trống</button><button type="button" aria-pressed="{{ flagOn }}" onClick="{{ flagPick }}">Đánh dấu</button></div><sc-if value="{{ show1 }}" hint-placeholder-val="{{ true }}"><article class="qa quietq"><button type="button" class="qtop" onClick="{{ t1 }}" aria-expanded="{{ e1 }}"><span class="col"><span class="qh"><span class="chip ok"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Đúng</span><span>Từ vựng, câu 1</span></span><span class="stem"><span>Cách đọc của</span><span class="word"><span><b lang="ja">学</b><i>HỌC</i></span><span><b lang="ja">生</b><i>SINH</i></span></span></span></span><span class="turn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 9l7 7 7-7"/></svg></span></button><sc-if value="{{ e1 }}" hint-placeholder-val="{{ false }}"><div class="qbody"><dl class="ans"><dt>Bạn chọn</dt><dd><span class="jv" lang="ja">がくせい</span></dd><dt>Đáp án đúng</dt><dd class="right"><span class="jv" lang="ja">がくせい</span></dd></dl><p class="small">学生 (HỌC SINH) đọc là がくせい: sinh viên, học sinh.</p><button type="button" class="btn secondary" onClick="{{ a1 }}" aria-pressed="{{ a1On }}">{{ a1Label }}</button></div></sc-if></article></sc-if><sc-if value="{{ show2 }}" hint-placeholder-val="{{ true }}"><article class="qa"><button type="button" class="qtop" onClick="{{ t2 }}" aria-expanded="{{ e2 }}"><span class="col"><span class="qh"><span class="chip no"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 7l10 10M17 7L7 17"/></svg>Chưa đúng</span><span>Từ vựng, câu 2</span></span><span class="stem"><span>Cách đọc của</span><span class="word"><span><b lang="ja">先</b><i>TIÊN</i></span><span><b lang="ja">生</b><i>SINH</i></span></span></span></span><span class="turn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 9l7 7 7-7"/></svg></span></button><sc-if value="{{ e2 }}" hint-placeholder-val="{{ true }}"><div class="qbody"><dl class="ans"><dt>Bạn chọn</dt><dd><span class="jv" lang="ja">せんせ</span></dd><dt>Đáp án đúng</dt><dd class="right"><span class="jv" lang="ja">せんせい</span></dd></dl><p class="small">生 (SINH) ở đây đọc dài là せい, đừng bỏ い.</p><a class="lessonlink" href="Lesson1.dc.html">Xem bài 1<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 5l7 7-7 7"/></svg></a><button type="button" class="btn secondary" onClick="{{ a2 }}" aria-pressed="{{ a2On }}">{{ a2Label }}</button></div></sc-if></article></sc-if><sc-if value="{{ show3 }}" hint-placeholder-val="{{ true }}"><article class="qa"><button type="button" class="qtop" onClick="{{ t3 }}" aria-expanded="{{ e3 }}"><span class="col"><span class="qh"><span class="chip none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14"/></svg>Bỏ trống</span><span>Từ vựng, câu 3</span></span><span class="stem"><span>Chữ Hán của</span><span class="jv" lang="ja">やま</span></span></span><span class="turn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 9l7 7 7-7"/></svg></span></button><sc-if value="{{ e3 }}" hint-placeholder-val="{{ false }}"><div class="qbody"><dl class="ans"><dt>Bạn chọn</dt><dd>Bỏ trống</dd><dt>Đáp án đúng</dt><dd class="right"><span class="jv" lang="ja">山</span></dd></dl><p class="small">山 (SƠN) là núi. 川 (XUYÊN) là sông.</p><button type="button" class="btn secondary" onClick="{{ a3 }}" aria-pressed="{{ a3On }}">{{ a3Label }}</button></div></sc-if></article></sc-if><sc-if value="{{ show4 }}" hint-placeholder-val="{{ true }}"><article class="qa"><button type="button" class="qtop" onClick="{{ t4 }}" aria-expanded="{{ e4 }}"><span class="col"><span class="qh"><span class="chip no"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 7l10 10M17 7L7 17"/></svg>Chưa đúng</span><span class="chip flg"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></svg>Đánh dấu</span><span>Ngữ pháp, câu 1</span></span><span class="stem"><span class="jv" lang="ja">まいあさ　７じ（　）おきます。</span></span></span><span class="turn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 9l7 7 7-7"/></svg></span></button><sc-if value="{{ e4 }}" hint-placeholder-val="{{ false }}"><div class="qbody"><dl class="ans"><dt>Bạn chọn</dt><dd><span class="jv" lang="ja">で</span></dd><dt>Đáp án đúng</dt><dd class="right"><span class="jv" lang="ja">に</span></dd></dl><p class="small">Mốc thời gian cụ thể đi với trợ từ に. で chỉ nơi diễn ra hành động.</p></div></sc-if></article></sc-if><sc-if value="{{ show5 }}" hint-placeholder-val="{{ false }}"><article class="qa quietq"><button type="button" class="qtop" onClick="{{ t5 }}" aria-expanded="{{ e5 }}"><span class="col"><span class="qh"><span class="chip ok"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Đúng</span><span>Nghe, câu 1</span></span><span class="stem"><span class="jv" lang="ja">いま　なんじですか。</span></span></span><span class="turn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 9l7 7 7-7"/></svg></span></button><sc-if value="{{ e5 }}" hint-placeholder-val="{{ false }}"><div class="qbody"><dl class="ans"><dt>Bạn chọn</dt><dd><span class="jv" lang="ja">４じ</span></dd><dt>Đáp án đúng</dt><dd class="right"><span class="jv" lang="ja">４じ</span></dd></dl><p class="small">４じ đọc là よじ, không đọc よんじ.</p><div class="script"><span class="jv" lang="ja">A：いま　なんじですか。<br>B：よじです。</span><span style="flex:1"></span><button type="button" class="icbtn " aria-label="Nghe lại đoạn hội thoại" style=""><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12a7 7 0 107-7H7M10 2L7 5l3 3"/></svg></button></div></div></sc-if></article></sc-if><sc-if value="{{ canMore }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn quiet " onClick="{{ showMore }}" style=""><span>Xem thêm câu</span></button></sc-if><a class="btn primary push" href="ExamRoom.dc.html" style=""><span>Về phòng thi</span></a></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 1780}}'>
+class Component extends DCLogic {
+
+state = { f: 'all', added: {}, more: false, open: { 2: true } };
+renderVals() {
+  const s = this.state, out = {};
+  for (const k of ['all', 'wrong', 'blank', 'flag']) {
+    out[k + 'On'] = s.f === k;
+    out[k + 'Pick'] = () => this.setState({ f: k });
+  }
+  const tags = { 1: ['right'], 2: ['wrong'], 3: ['blank'], 4: ['wrong', 'flag'], 5: ['right'] };
+  for (let k = 1; k <= 5; k++) {
+    out['show' + k] = (s.f === 'all' || tags[k].includes(s.f)) && (k < 5 || s.more);
+    const on = !!s.added[k];
+    out['a' + k + 'On'] = on;
+    out['a' + k + 'Label'] = on ? 'Đã thêm vào thẻ ôn' : 'Thêm vào thẻ ôn';
+    const open = !!s.open[k];
+    out['e' + k] = open;
+    out['t' + k] = () => this.setState({ open: { ...s.open, [k]: !open } });
+    out['a' + k] = () => this.setState({ added: { ...s.added, [k]: !on } });
+  }
+  out.canMore = s.f === 'all' && !s.more;
+  out.showMore = () => this.setState({ more: true });
+  return out;
+}
+
+}
+</script>
+</body>
+</html>

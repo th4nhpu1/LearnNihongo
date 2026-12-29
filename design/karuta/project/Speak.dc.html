@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>S08 Nói</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Klee+One:wght@600&display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+::selection{background:#23304D;color:#fff}
+a{color:#23304D;text-decoration:none}a:hover{color:#23304D}
+.app{width:390px;position:relative;display:flex;flex-direction:column;overflow:hidden;color:#23304D;font:500 15px/1.45 'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;padding:16px 20px 20px;gap:16px}
+h1,h2,h3,p{margin:0}
+h1{font:800 30px/1.25 'Baloo 2',sans-serif;text-wrap:balance}
+h1.display{font-size:38px;line-height:1.15}
+h2{font:700 19px/1.3 'Baloo 2',sans-serif}
+.num{font-family:'Baloo 2',sans-serif;font-weight:800}
+.small{font-size:13px}.muted{color:#3F4C6B}.center{text-align:center}.push{margin-top:auto}
+.ja{font-family:'Klee One',serif;font-weight:600}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #23304D;outline-offset:3px}
+.dark,.dark a:focus-visible{color:#fff}.dark :focus-visible{outline-color:#FFC93C}
+/* skills */
+.sk-vocab{--edge:#1FA36B;--tint:#E2F6EC;--tx:#12663F}
+.sk-grammar{--edge:#2B6FE0;--tint:#E4EEFD;--tx:#1B4FA8}
+.sk-kanji{--edge:#E8452F;--tint:#FDE7E3;--tx:#AE2D19}
+.sk-exercise{--edge:#4B4FC4;--tint:#E8E9FA;--tx:#3A3DA3}
+.sk-reading{--edge:#8A4FD0;--tint:#F1E8FC;--tx:#6A34AD}
+.sk-listening{--edge:#E57A00;--tint:#FFEFD6;--tx:#8A4700}
+.sk-speaking{--edge:#D93A7C;--tint:#FCE6F0;--tx:#A81F5D}
+.sk-writing{--edge:#0B8C93;--tint:#DFF4F5;--tx:#06666B}
+/* karuta card */
+.card{position:relative;background:#fff;border:var(--w) solid var(--edge,#1FA36B);border-radius:var(--r);box-shadow:0 8px 18px -8px rgba(35,48,77,.45);color:#23304D;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.card.hero{--w:12px;--r:22px;--k:54px;padding:20px 12px}
+.card.medium{--w:8px;--r:18px;--k:40px;padding:14px 10px}
+.card.small{--w:5px;--r:14px;--k:30px;padding:10px 8px}
+.kana{position:absolute;top:8px;right:8px;width:var(--k,34px);height:var(--k,34px);border-radius:50%;background:var(--edge,#1FA36B);color:#fff;display:grid;place-items:center;font:600 calc(var(--k,34px)*.56)/1 'Klee One',serif;padding-bottom:2px}
+.sk-listening .kana{background:#C76A00}
+.word{display:flex;justify-content:center;align-items:flex-start}
+.word>span{display:flex;flex-direction:column;align-items:center;min-width:1em;padding:0 2px}
+.word b{font:600 1em/1.2 'Klee One',serif}
+.word>span:has(b:empty){display:none}
+.word i{font:700 12px/1.4 'Be Vietnam Pro',sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;padding:0 3px}
+.hero .word{font-size:88px}.hero .word i{font-size:19px;font-family:'Baloo 2',sans-serif;font-weight:800}
+.medium .word{font-size:48px}.medium .word i{font-size:13px}
+.small .word{font-size:30px}
+.fold{position:relative;align-self:stretch;margin:auto -12px -20px;height:84px;background:#C9F0DD;border-top:4px solid var(--edge);border-radius:50% 50% 10px 10px/18px 18px 10px 10px;display:grid;place-items:center;font:600 13px 'Be Vietnam Pro',sans-serif;color:#12663F}
+/* row */
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:8px 12px 8px 14px;background:#fff;border:0;border-radius:16px;color:#23304D;text-align:left;font-size:15px;line-height:1.4}
+.row.edged{border:4px solid var(--edge)}
+.row .col{flex:1;min-width:0;display:flex;flex-direction:column}
+.row .t{font:700 17px/1.3 'Baloo 2',sans-serif}
+.row .kana{position:static;flex:none;--k:36px}
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:56px;padding:8px 22px;border:3px solid transparent;border-radius:28px;font:800 19px/1.2 'Baloo 2',sans-serif;cursor:pointer;text-align:center;transition:transform .15s cubic-bezier(.16,1,.3,1),filter .15s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.97)}
+.btn.primary,a.btn.primary:hover{background:#C4311C;color:#fff}
+.btn.secondary{background:#fff;color:#23304D;border-color:#23304D}
+.btn.quiet{background:transparent;color:inherit;min-height:48px;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.btn:disabled{background:#D9DEE8;color:#3F4C6B;border-color:#D9DEE8;cursor:default;transform:none;filter:none}
+.icbtn{width:48px;height:48px;flex:none;display:grid;place-items:center;border:0;border-radius:24px;background:#fff;color:#23304D;padding:0;cursor:pointer;box-shadow:0 4px 10px -6px rgba(35,48,77,.5)}
+/* choice */
+.choice{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 14px;background:#fff;border:3px solid #C3CADB;border-radius:18px;color:#23304D;font:600 16px/1.4 'Be Vietnam Pro',sans-serif;text-align:left;cursor:pointer;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.choice .col{flex:1;min-width:0}
+.choice .mark,.choice .state{display:none}
+.choice .state{font:800 14px 'Baloo 2',sans-serif;white-space:nowrap}
+.choice .mark{width:30px;height:30px;flex:none;border-radius:15px;place-items:center;color:#fff}
+.choice.is-idle .mark-idle{display:grid;border:3px solid #6B7690}
+.choice.is-selected{border-color:#23304D;background:#EEF1F8}.choice.is-selected .mark-selected{display:grid;background:#23304D}
+.choice.is-correct{border-color:#12663F;background:#DDF4E8;animation:land .3s cubic-bezier(.16,1,.3,1) both}.choice.is-correct .mark-correct{display:grid;background:#12663F}
+.choice.is-wrong{border-color:#AE2D19;background:#FDE7E3}.choice.is-wrong .mark-wrong{display:grid;background:#AE2D19}
+.choice.is-selected .state-selected,.choice.is-correct .state-correct,.choice.is-wrong .state-wrong{display:block}
+.choice.is-correct .state{color:#12663F}.choice.is-wrong .state{color:#AE2D19}
+.choice:disabled{cursor:default;color:#23304D}
+/* segmented, switch */
+.seg{display:flex;gap:4px;padding:4px;background:#fff;border-radius:28px}
+.seg button{flex:1;min-height:48px;border:0;border-radius:24px;background:transparent;font:700 16px 'Baloo 2',sans-serif;cursor:pointer;padding:0 8px}
+.seg button[aria-pressed=true]{background:#23304D;color:#fff}
+.swrow{display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer}
+.swrow>span{flex:1}
+.sw{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:56px;height:34px;margin:0;border:3px solid #3F4C6B;border-radius:17px;background:#fff;cursor:pointer}
+.sw::before{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:10px;background:#3F4C6B;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.sw:checked{background:#12663F;border-color:#12663F}.sw:checked::before{transform:translateX(22px);background:#fff}
+/* progress: eight mini cards */
+.pips{display:flex;gap:4px;align-items:center}
+.pips i{width:16px;height:22px;border-radius:4px;border:2px solid #23304D;background:#fff}
+.pips i.on{background:var(--edge,#1FA36B)}
+/* top bar */
+.topbar{display:flex;align-items:center;gap:12px;padding:12px 20px 0;flex:none}
+.topbar .pips{flex:1;justify-content:center}.topbar .pips i{width:22px;height:28px;border-radius:5px}
+.topbar .count{min-width:48px;text-align:right;font:800 18px 'Baloo 2',sans-serif}
+/* bottom navigation */
+.nav{flex:none;margin-top:auto;height:74px;background:#fff;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;white-space:nowrap;color:#23304D}
+.nav span.pill{width:56px;height:30px;border-radius:15px;display:grid;place-items:center}
+.nav a[aria-current=page]{font-weight:700}.nav a[aria-current=page] .pill{background:#C9F0DD}
+/* dialog */
+.scrim{position:absolute;inset:0;z-index:20;background:rgba(21,28,48,.62);display:flex;align-items:center;justify-content:center;padding:24px}
+.dialog{width:100%;background:#fff;border-radius:22px;padding:22px 20px 16px;display:flex;flex-direction:column;gap:12px;color:#23304D;animation:land .3s cubic-bezier(.16,1,.3,1) both}
+/* Japanese sentences */
+.jp{font:600 22px/2.4 'Klee One',serif}
+.jp .k{position:relative;display:inline-block;height:48px;min-width:0;margin:0;padding:0;border:0;background:transparent;font:inherit;line-height:48px;vertical-align:baseline;cursor:pointer;border-radius:6px}
+.jp .k::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100%;min-width:48px;transform:translateX(-50%)}
+.jp .k .base{border-bottom:2px dotted #6B7690}
+.jp .k .rt{position:absolute;left:50%;top:-3px;transform:translateX(-50%);font-size:12px;line-height:14px;white-space:nowrap;color:#1B4FA8;pointer-events:none}
+.jp .k .rt.off{visibility:hidden}
+.jp.hv{line-height:2.7}
+.jp .ch{position:relative;display:inline-block;text-align:center;line-height:48px}
+.jp .h{position:absolute;left:50%;top:35px;transform:translateX(-50%);font:700 10px/12px 'Be Vietnam Pro',sans-serif;text-transform:uppercase;white-space:nowrap;color:#23304D}
+.jp.hv .k .base{border-bottom:0}.jp.hv .k .ch>span:first-child{text-decoration:underline dotted #6B7690;text-underline-offset:5px;text-decoration-thickness:2px}
+/* motion */
+.flip{position:relative;perspective:1200px}
+.flip-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:visibility 0s .2s}
+.face.back{transform:rotateY(180deg);visibility:hidden}
+.flip.on .face.back{visibility:visible}.flip.on .face.front{visibility:hidden}
+.flip.on{animation:settle .7s cubic-bezier(.16,1,.3,1)}
+.land{animation:land .3s cubic-bezier(.16,1,.3,1) both}
+.deal{animation:deal .3s cubic-bezier(.16,1,.3,1) both}
+.tilt{transform:rotate(-2.5deg) translateY(-3px);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.fly-left{animation:flyl .26s ease-in forwards}.fly-down{animation:flyd .26s ease-in forwards}
+.fly-up{animation:flyu .26s ease-in forwards}.fly-right{animation:flyr .26s ease-in forwards}
+@keyframes settle{0%,55%{translate:0 0}75%{translate:0 -6px}100%{translate:0 0}}
+@keyframes land{from{transform:translateY(-8px) rotate(-3deg)}to{transform:none}}
+@keyframes deal{from{transform:translateY(16px) scale(.95);opacity:.4}to{transform:none;opacity:1}}
+@keyframes flyl{to{transform:translate(-430px,20px) rotate(-18deg);opacity:0}}
+@keyframes flyr{to{transform:translate(430px,20px) rotate(18deg);opacity:0}}
+@keyframes flyd{to{transform:translate(0,420px) rotate(6deg);opacity:0}}
+@keyframes flyu{to{transform:translate(0,-520px) rotate(-6deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.speak .topbar{padding-top:10px}
+.speak .topbar .pips i{width:26px}
+.speak .main{padding:10px 20px 14px;gap:10px}
+.speak h1{font-size:24px}
+.phrase.card.hero{--k:46px;padding:14px 12px 14px;justify-content:flex-start}
+.phrase h1{align-self:flex-start;text-align:left;padding-right:52px;font-size:22px;line-height:1.3;min-height:38px}
+.phrase .jp.hv{margin-top:2px;line-height:2.55}
+.phrase .jp.hv+.jp.hv{margin-top:0;line-height:2.75}
+.phrase .jp.hv .k{height:72px;line-height:52px}
+.phrase .jp.hv .ch{line-height:52px}
+.phrase .jp.hv .h{top:53px;font-size:12px;line-height:16px}
+.phrase .vi{font-size:15px;line-height:1.45;margin-top:6px}
+.ears{display:flex;gap:10px;align-self:stretch;margin-top:12px}
+.ears button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:0;border-radius:26px;background:#FCE6F0;color:#23304D;font:800 16px 'Baloo 2',sans-serif;cursor:pointer}
+.ears button[aria-pressed=true]{background:#A81F5D;color:#fff}
+.ears button:active{transform:scale(.97)}
+.playnote{font-size:12px;line-height:18px;min-height:18px;color:#3F4C6B;margin-top:4px;margin-bottom:-8px}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.microw{display:flex;align-items:center;justify-content:center;gap:14px;height:124px}
+.mic{position:relative;width:112px;height:112px;flex:none;border-radius:56px;border:6px solid #fff;background:#C4311C;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 10px 20px -8px rgba(35,48,77,.55);transition:transform .15s cubic-bezier(.16,1,.3,1)}
+.mic:active{transform:scale(.95)}
+.mic.live{background:#23304D;border-color:#D93A7C}
+.wave{display:flex;align-items:center;gap:5px;width:54px;height:72px;justify-content:center}
+.wave i{width:6px;border-radius:3px;background:#A81F5D;animation:bar .5s ease-in-out infinite alternate}
+.wave i:nth-child(1){height:24px}.wave i:nth-child(2){height:52px;animation-delay:.12s}.wave i:nth-child(3){height:38px;animation-delay:.28s}.wave i:nth-child(4){height:66px;animation-delay:.2s}
+@keyframes bar{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.cue{font:800 18px/1.3 'Baloo 2',sans-serif;text-align:center}
+.sim{font-size:12px;line-height:1.4;text-align:center;color:#3F4C6B}
+.result{background:#fff;border-radius:22px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px;animation:land .3s cubic-bezier(.16,1,.3,1) both}
+.result h2{font-size:21px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 12px;border-radius:12px;background:#E2F6EC;border:2px solid #12663F;font:600 19px/1.2 'Klee One',serif}
+.chips li svg{color:#12663F}
+.chips li.miss{background:#fff;border:3px dashed #AE2D19;color:#AE2D19}
+.chips li.miss svg{color:#AE2D19}
+.chips li.miss small{font:700 12px/1.3 'Be Vietnam Pro',sans-serif}
+.again{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:3px solid #23304D;border-radius:26px;background:#fff;font:800 17px 'Baloo 2',sans-serif;cursor:pointer}
+.compare{display:flex;flex-direction:column;gap:10px}
+.compare h2{font-size:18px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.trio button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:76px;padding:6px 2px;border:3px solid #D93A7C;border-radius:18px;background:#fff;font:700 13px/1.25 'Be Vietnam Pro',sans-serif;cursor:pointer}
+.trio button[aria-pressed=true]{background:#A81F5D;border-color:#A81F5D;color:#fff}
+.trio button:disabled{border-style:dashed;border-color:#6B7690;color:#3F4C6B;background:transparent;cursor:default}
+.rate{display:flex;flex-direction:column;gap:6px}
+.rate .seg button{display:flex;align-items:center;justify-content:center;gap:6px}
+.rate .seg button[aria-pressed=false] svg{visibility:hidden}
+.pitch{font-size:13px;line-height:1.45;text-align:center}
+.missing{background:#fff;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+
+</style>
+</helmet>
+<div class="app speak" style="height: 940px; background: #FCE6F0">
+<header class="topbar"><a class="icbtn " href="Lesson1.dc.html" aria-label="Đóng" style=""><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"/></svg></a><span class="pips sk-speaking" role="img" aria-label="Câu 2 trên 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="count">2/5</span></header><main class="main"><div class="card hero sk-speaking phrase" style=""><span class="kana" lang="ja" aria-hidden="true">は</span><h1>Nghe rồi nói theo</h1><p class="jp hv " lang="ja" style="font-size: 28px; ">はじめまして。</p><p class="jp hv " lang="ja" style="font-size: 28px; "><button type="button" class="k" onClick="{{ t1 }}" aria-pressed="{{ p1 }}" aria-label="私, chạm để hiện cách đọc"><span class="rt {{ f1 }}">わたし</span><span class="base"><span class="ch" style="min-width: 18px"><span>私</span><span class="h" lang="vi">TƯ</span></span></span></button>は<button type="button" class="k" onClick="{{ t2 }}" aria-pressed="{{ p2 }}" aria-label="学生, chạm để hiện cách đọc"><span class="rt {{ f2 }}">がくせい</span><span class="base"><span class="ch" style="min-width: 25px"><span>学</span><span class="h" lang="vi">HỌC</span></span><span class="ch" style="min-width: 32px"><span>生</span><span class="h" lang="vi">SINH</span></span></span></button>です。</p><p class="vi">Rất vui được gặp bạn. Tôi là sinh viên.</p><div class="ears"><button type="button" aria-pressed="{{ normal }}" onClick="{{ hear }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>Nghe</button><button type="button" aria-pressed="{{ slow }}" onClick="{{ hearSlow }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9.5a3.5 3.5 0 010 5"/></svg>Nghe chậm</button></div><p class="playnote" role="status">{{ playNote }}</p></div><sc-if value="{{ idle }}" hint-placeholder-val="{{ true }}"><div class="stage"><div class="microw"><button type="button" class="mic" onClick="{{ mic }}" aria-label="Bấm để nói"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button></div><p class="cue">Bấm để nói</p><p class="sim">Bản xem thử không thu âm, kết quả là mẫu.</p></div></sc-if><sc-if value="{{ listening }}" hint-placeholder-val="{{ false }}"><div class="stage"><div class="microw"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" class="mic live" onClick="{{ mic }}" aria-label="Dừng nghe"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><p class="cue" role="status">Đang nghe. Bấm để dừng.</p><p class="sim">Mô phỏng, micro không bật.</p></div></sc-if><sc-if value="{{ result }}" hint-placeholder-val="{{ false }}"><section class="result" role="status"><h2>Nhận ra 4/5 từ</h2><ul class="chips"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span lang='ja'>はじめまして</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span lang='ja'>私</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span lang='ja'>は</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span lang='ja'>学生</span></li><li class="miss"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 7l10 10M17 7L7 17"/></svg><span lang="ja">です</span><small>chưa nhận ra</small></li></ul><p class="sim">Kết quả mẫu: bản xem thử chưa thu âm thật.</p><button type="button" class="again" onClick="{{ mic }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>Nói lại</button></section></sc-if><sc-if value="{{ noPack }}" hint-placeholder-val="{{ false }}"><section class="missing"><p>Chưa có gói nhận dạng tiếng Nhật. Vẫn ghi âm và nghe lại được.</p><button type="button" class="again" style="padding: 0 20px" onClick="{{ ask }}">Mở cài đặt</button><sc-if value="{{ asked }}" hint-placeholder-val="{{ false }}"><p class="sim" role="status">Bản xem thử không mở cài đặt thật.</p></sc-if></section></sc-if><section class="compare"><h2>Ghi âm và so sánh</h2><div class="trio"><button type="button" onClick="{{ record }}" aria-pressed="{{ recOn }}"><sc-if value="{{ notOn }}" hint-placeholder-val="{{ true }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></sc-if><sc-if value="{{ recOn }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></sc-if><span>{{ recLabel }}</span></button><button type="button" onClick="{{ model }}" aria-pressed="{{ heardModel }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg><span>Câu mẫu</span></button><button type="button" onClick="{{ mine }}" aria-pressed="{{ heardMine }}" disabled="{{ noRec }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M8 5l11 7-11 7z"/></svg><span>Bản của bạn</span></button></div><p class="sim" role="status">{{ recNote }}</p><sc-if value="{{ recorded }}" hint-placeholder-val="{{ false }}"><div class="rate land"><div class="seg" role="group" aria-label="Bạn tự đánh giá"><button type="button" aria-pressed="{{ isOk }}" onClick="{{ ok }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Ổn</button><button type="button" aria-pressed="{{ isMore }}" onClick="{{ more }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Cần luyện thêm</button></div></div></sc-if></section><p class="pitch push">Chỉ so từ nhận ra được, không chấm cao độ.</p><sc-if value="{{ result }}" hint-placeholder-val="{{ false }}"><a class="btn primary " href="Lesson1.dc.html" style=""><span>Tiếp tục</span></a></sc-if><sc-if value="{{ notResult }}" hint-placeholder-val="{{ true }}"><a class="btn quiet " href="Lesson1.dc.html" style=""><span>Tiếp tục</span></a></sc-if></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 940}, "coGoi": {"editor": "boolean", "default": true}}'>
+class Component extends DCLogic {
+
+state = { open: {}, playing: '', mic: 'idle', rec: '', heard: '', self: '', asked: false };
+play(kind) {
+  this.setState({ playing: kind });
+  clearTimeout(this.pt);
+  this.pt = setTimeout(() => this.setState({ playing: '' }), 2200);
+}
+listen() {
+  clearTimeout(this.mt);
+  if (this.state.mic === 'listening') { this.setState({ mic: 'result' }); return; }
+  this.setState({ mic: 'listening', playing: '' });
+  this.mt = setTimeout(() => this.setState({ mic: 'result' }), 4000);
+}
+renderVals() {
+  const s = this.state;
+  const pack = this.props.coGoi !== false;
+  const out = {
+    pack, noPack: !pack,
+    normal: s.playing === 'normal', slow: s.playing === 'slow',
+    playNote: s.playing ? 'Mô phỏng phát ' + (s.playing === 'slow' ? 'chậm' : 'câu mẫu') + ', không có tiếng.' : '',
+    hear: () => this.play('normal'), hearSlow: () => this.play('slow'),
+    idle: pack && s.mic === 'idle', listening: pack && s.mic === 'listening', result: pack && s.mic === 'result',
+    notResult: !(pack && s.mic === 'result'),
+    mic: () => this.listen(),
+    recOn: s.rec === 'on', recorded: s.rec === 'done', noRec: s.rec !== 'done',
+    recLabel: s.rec === 'on' ? 'Dừng ghi' : s.rec === 'done' ? 'Ghi lại' : 'Ghi âm',
+    recNote: s.rec === 'on' ? 'Đang ghi (mô phỏng), tối đa 15 giây.' : s.rec === 'done' ? 'Bản ghi mô phỏng, chưa thu âm thật.' : 'Ghi âm rồi nghe hai bản để so sánh.',
+    notOn: s.rec !== 'on',
+    record: () => this.setState({ rec: s.rec === 'on' ? 'done' : 'on', heard: '', self: '' }),
+    heardModel: s.heard === 'model', heardMine: s.heard === 'mine',
+    model: () => this.setState({ heard: 'model' }), mine: () => this.setState({ heard: 'mine' }),
+    isOk: s.self === 'ok', isMore: s.self === 'more',
+    ok: () => this.setState({ self: 'ok' }), more: () => this.setState({ self: 'more' }),
+    asked: s.asked, ask: () => this.setState({ asked: true })
+  };
+for (let k = 1; k <= 2; k++) { const on = !!(this.state.open || {})[k]; out['f' + k] = on ? '' : 'off'; out['p' + k] = on; out['t' + k] = () => this.setState({ open: { ...(this.state.open || {}), [k]: !on } }); }
+  return out;
+}
+
+}
+</script>
+</body>
+</html>

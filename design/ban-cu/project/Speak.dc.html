@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>S08 Luyện nói</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#2A4A8A;text-decoration:none}a:hover{color:#1D3566}
+.app{width:390px;box-sizing:border-box;display:flex;flex-direction:column;background:#F5F7FA;color:#16202E;font-family:'Be Vietnam Pro',sans-serif;font-size:15px;line-height:1.55;overflow:hidden}
+.main{flex:1;display:flex;flex-direction:column;padding:24px 20px 20px;gap:20px}
+h1{margin:0;font-size:24px;line-height:1.35;font-weight:700}h2{margin:0;font-size:17px;line-height:1.45;font-weight:600}p{margin:0}
+.sub{color:#526074}.grow{margin-top:auto}
+.btn{box-sizing:border-box;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;border-radius:12px;border:1px solid #2A4A8A;background:#FFFFFF;color:#2A4A8A;font:600 16px/1.4 'Be Vietnam Pro',sans-serif;cursor:pointer;text-align:center}
+.btn.primary{background:#2A4A8A;color:#FFFFFF}a.btn.primary:hover{color:#FFFFFF}
+.ico{box-sizing:border-box;width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid #D5DCE6;background:#FFFFFF;color:#2A4A8A;padding:0;cursor:pointer}
+.list{display:flex;flex-direction:column;border-top:1px solid #D5DCE6}
+.row{box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 0;border:0;border-bottom:1px solid #D5DCE6;background:transparent;color:#16202E;font:400 15px/1.5 'Be Vietnam Pro',sans-serif;text-align:left;width:100%}
+a.row:hover{color:#16202E}
+.col{display:flex;flex-direction:column;flex:1;min-width:0}
+.ja{font-family:'Klee One',serif;font-weight:600}.jas{font-family:'Zen Kaku Gothic New',sans-serif}
+.hv{font:600 11px/18px 'Be Vietnam Pro',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2A4A8A;min-height:18px;white-space:nowrap}
+.line{display:flex;flex-wrap:wrap;align-items:flex-start;row-gap:4px}
+.w{display:flex;flex-direction:column;align-items:center;border:0;background:transparent;padding:0;margin:0;color:inherit;font:inherit}
+button.w{cursor:pointer;min-height:64px;position:relative}button.w::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:100%;min-width:48px;transform:translateX(-50%)}
+.line .gl .c{padding:0 1px}.line .hv{letter-spacing:0}
+.sw{appearance:none;-webkit-appearance:none;box-sizing:border-box;position:relative;flex:none;width:52px;height:32px;margin:0;border:2px solid #526074;border-radius:16px;background:#FFFFFF;cursor:pointer}
+.sw::before{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:10px;background:#526074}
+.sw:checked{background:#2A4A8A;border-color:#2A4A8A}.sw:checked::before{left:24px;background:#FFFFFF}
+.btn:disabled{background:#D5DCE6;border-color:#D5DCE6;color:#3B475A;cursor:default}
+.opt{justify-content:flex-start;text-align:left;font-weight:400;color:#16202E}.opt:disabled{color:#16202E}
+.rd{font:500 12px/16px 'Zen Kaku Gothic New',sans-serif;color:#526074;height:16px;white-space:nowrap}
+.gl{display:flex}.c{display:flex;flex-direction:column;align-items:center}.gl .c{padding:0 2px}
+.quiet{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;color:#2A4A8A;font:600 15px/1.4 'Be Vietnam Pro',sans-serif;text-decoration:underline;cursor:pointer;padding:0 8px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.seg .btn{min-height:48px;font-size:15px}
+.g{font-family:'Klee One',serif;font-weight:600;line-height:1.4}
+.top{display:flex;align-items:center;gap:12px;padding:12px 20px 0}
+.bar{flex:1;height:6px;background:#D5DCE6;border-radius:3px;overflow:hidden}.bar i{display:block;height:6px;background:#2A4A8A}
+.count{font-size:15px;color:#526074;white-space:nowrap}
+.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#FFFFFF;border-top:1px solid #D5DCE6;height:72px}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;white-space:nowrap;color:#526074}
+.nav a[aria-current=page]{color:#2A4A8A;font-weight:700;box-shadow:none;background:#E6ECF7}
+.tag{font-size:13px;color:#526074}
+.cell{position:relative;box-sizing:border-box;width:104px;height:104px;background:#FFFFFF;border:1px solid #526074}
+.cell svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.cell span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Klee One',serif;font-weight:600;font-size:68px}
+
+</style>
+</helmet>
+<div class="app" style="height: 1110px">
+<header class="top"><a class="ico" href="Lesson1.dc.html" aria-label="Đóng"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"/></svg></a><div class="bar" aria-hidden="true"><i style="width: 40%"></i></div><span class="count">2/5</span></header><main class="main" style="gap: 18px"><h1 style="font-size: 20px">Nghe rồi nói theo</h1><div><div class="line"><span class="w"><span class="rd"></span><span class="g" lang="ja" style="font-size: 28px">はじめまして。</span><span class="hv"></span></span></div><div class="line"><button type="button" class="w" onClick="{{ t1 }}" aria-pressed="{{ p1 }}" aria-label="私, chạm để hiện hoặc ẩn cách đọc"><span class="rd" lang="ja" style="visibility: {{ v1 }}">わたし</span><span class="gl"><span class="c"><span class="g" lang="ja" style="font-size: 28px">私</span><span class="hv">TƯ</span></span></span></button><span class="w"><span class="rd"></span><span class="g" lang="ja" style="font-size: 28px">は</span><span class="hv"></span></span><button type="button" class="w" onClick="{{ t2 }}" aria-pressed="{{ p2 }}" aria-label="学生, chạm để hiện hoặc ẩn cách đọc"><span class="rd" lang="ja" style="visibility: {{ v2 }}">がくせい</span><span class="gl"><span class="c"><span class="g" lang="ja" style="font-size: 28px">学</span><span class="hv">HỌC</span></span><span class="c"><span class="g" lang="ja" style="font-size: 28px">生</span><span class="hv">SINH</span></span></span></button><span class="w"><span class="rd"></span><span class="g" lang="ja" style="font-size: 28px">です。</span><span class="hv"></span></span></div><p style="margin-top: 6px">Rất vui được gặp bạn. Tôi là sinh viên.</p></div><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><button type="button" class="btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>Nghe</button><button type="button" class="btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9.5a3.5 3.5 0 010 5"/></svg>Nghe chậm</button></div><div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><button type="button" class="btn primary" aria-label="Bấm để nói" style="width: 88px; height: 88px; border-radius: 44px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><span class="sub">Bấm để nói lại</span></div><section style="border-top: 1px solid #D5DCE6; padding-top: 14px; display: flex; flex-direction: column; gap: 10px"><h2>Máy nghe được · thiếu 1 từ</h2><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="display: flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 8px; background: #E6ECF7"><span style="display: flex; color: #2A4A8A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="c"><span class="g" lang="ja" style="font-size: 20px">はじめまして</span><span class="hv"></span></span></span><span style="display: flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 8px; background: #E6ECF7"><span style="display: flex; color: #2A4A8A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span style="display: flex"><span class="c" style="padding: 0 2px"><span class="g" lang="ja" style="font-size: 20px">私</span><span class="hv">TƯ</span></span></span></span><span style="display: flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 8px; background: #E6ECF7"><span style="display: flex; color: #2A4A8A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="c"><span class="g" lang="ja" style="font-size: 20px">は</span><span class="hv"></span></span></span><span style="display: flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 8px; background: #E6ECF7"><span style="display: flex; color: #2A4A8A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span style="display: flex"><span class="c" style="padding: 0 2px"><span class="g" lang="ja" style="font-size: 20px">学</span><span class="hv">HỌC</span></span><span class="c" style="padding: 0 2px"><span class="g" lang="ja" style="font-size: 20px">生</span><span class="hv">SINH</span></span></span></span><span style="display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; border: 2px dashed #B3372B; color: #B3372B"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="ja" lang="ja" style="font-size: 20px">です</span><span style="font-size: 13px; font-weight: 700">thiếu</span></span></div></section><section><h2 style="margin-bottom: 8px">Ghi âm và so sánh</h2><div class="list"><button type="button" class="row" style="cursor: pointer"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 5l12 7-12 7z"/></svg></span><span class="col">Phát câu mẫu</span></button><button type="button" class="row" style="cursor: pointer"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 5l12 7-12 7z"/></svg></span><span class="col">Phát bản ghi của bạn</span></button></div></section><section><h2 style="margin-bottom: 8px">Bạn tự đánh giá</h2><div class="seg"><button type="button" class="btn" onClick="{{ okPick }}" aria-pressed="{{ okOn }}" style="background: {{ okBg }}; color: {{ okFg }}">Ổn</button><button type="button" class="btn" onClick="{{ morePick }}" aria-pressed="{{ moreOn }}" style="background: {{ moreBg }}; color: {{ moreFg }}">Cần luyện thêm</button></div></section><p class="sub">Không chấm cao độ (pitch accent). Máy chỉ so sánh những từ nhận ra được.</p></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 1110}}'>
+class Component extends DCLogic {
+state = { open: {}, self: '' };
+renderVals() {
+const out = {};
+for (let k = 1; k <= 2; k++) {
+const on = !!this.state.open[k];
+out['v' + k] = on ? 'visible' : 'hidden';
+out['p' + k] = on;
+out['t' + k] = () => this.setState({ open: { ...this.state.open, [k]: !on } });
+}
+for (const k of ["ok", "more"]) {
+const on = this.state.self === k;
+out[k + 'On'] = on;
+out[k + 'Bg'] = on ? '#2A4A8A' : '#FFFFFF';
+out[k + 'Fg'] = on ? '#FFFFFF' : '#2A4A8A';
+out[k + 'Pick'] = () => this.setState({ self: k });
+}
+return out;
+}
+}
+</script>
+</body>
+</html>

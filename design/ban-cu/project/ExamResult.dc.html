@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>S18 Kết quả</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#2A4A8A;text-decoration:none}a:hover{color:#1D3566}
+.app{width:390px;box-sizing:border-box;display:flex;flex-direction:column;background:#F5F7FA;color:#16202E;font-family:'Be Vietnam Pro',sans-serif;font-size:15px;line-height:1.55;overflow:hidden}
+.main{flex:1;display:flex;flex-direction:column;padding:24px 20px 20px;gap:20px}
+h1{margin:0;font-size:24px;line-height:1.35;font-weight:700}h2{margin:0;font-size:17px;line-height:1.45;font-weight:600}p{margin:0}
+.sub{color:#526074}.grow{margin-top:auto}
+.btn{box-sizing:border-box;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;border-radius:12px;border:1px solid #2A4A8A;background:#FFFFFF;color:#2A4A8A;font:600 16px/1.4 'Be Vietnam Pro',sans-serif;cursor:pointer;text-align:center}
+.btn.primary{background:#2A4A8A;color:#FFFFFF}a.btn.primary:hover{color:#FFFFFF}
+.ico{box-sizing:border-box;width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid #D5DCE6;background:#FFFFFF;color:#2A4A8A;padding:0;cursor:pointer}
+.list{display:flex;flex-direction:column;border-top:1px solid #D5DCE6}
+.row{box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 0;border:0;border-bottom:1px solid #D5DCE6;background:transparent;color:#16202E;font:400 15px/1.5 'Be Vietnam Pro',sans-serif;text-align:left;width:100%}
+a.row:hover{color:#16202E}
+.col{display:flex;flex-direction:column;flex:1;min-width:0}
+.ja{font-family:'Klee One',serif;font-weight:600}.jas{font-family:'Zen Kaku Gothic New',sans-serif}
+.hv{font:600 11px/18px 'Be Vietnam Pro',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2A4A8A;min-height:18px;white-space:nowrap}
+.line{display:flex;flex-wrap:wrap;align-items:flex-start;row-gap:4px}
+.w{display:flex;flex-direction:column;align-items:center;border:0;background:transparent;padding:0;margin:0;color:inherit;font:inherit}
+button.w{cursor:pointer;min-height:64px;position:relative}button.w::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:100%;min-width:48px;transform:translateX(-50%)}
+.line .gl .c{padding:0 1px}.line .hv{letter-spacing:0}
+.sw{appearance:none;-webkit-appearance:none;box-sizing:border-box;position:relative;flex:none;width:52px;height:32px;margin:0;border:2px solid #526074;border-radius:16px;background:#FFFFFF;cursor:pointer}
+.sw::before{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:10px;background:#526074}
+.sw:checked{background:#2A4A8A;border-color:#2A4A8A}.sw:checked::before{left:24px;background:#FFFFFF}
+.btn:disabled{background:#D5DCE6;border-color:#D5DCE6;color:#3B475A;cursor:default}
+.opt{justify-content:flex-start;text-align:left;font-weight:400;color:#16202E}.opt:disabled{color:#16202E}
+.rd{font:500 12px/16px 'Zen Kaku Gothic New',sans-serif;color:#526074;height:16px;white-space:nowrap}
+.gl{display:flex}.c{display:flex;flex-direction:column;align-items:center}.gl .c{padding:0 2px}
+.quiet{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;color:#2A4A8A;font:600 15px/1.4 'Be Vietnam Pro',sans-serif;text-decoration:underline;cursor:pointer;padding:0 8px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.seg .btn{min-height:48px;font-size:15px}
+.g{font-family:'Klee One',serif;font-weight:600;line-height:1.4}
+.top{display:flex;align-items:center;gap:12px;padding:12px 20px 0}
+.bar{flex:1;height:6px;background:#D5DCE6;border-radius:3px;overflow:hidden}.bar i{display:block;height:6px;background:#2A4A8A}
+.count{font-size:15px;color:#526074;white-space:nowrap}
+.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#FFFFFF;border-top:1px solid #D5DCE6;height:72px}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;white-space:nowrap;color:#526074}
+.nav a[aria-current=page]{color:#2A4A8A;font-weight:700;box-shadow:none;background:#E6ECF7}
+.tag{font-size:13px;color:#526074}
+.cell{position:relative;box-sizing:border-box;width:104px;height:104px;background:#FFFFFF;border:1px solid #526074}
+.cell svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.cell span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Klee One',serif;font-weight:600;font-size:68px}
+
+</style>
+</helmet>
+<div class="app" style="height: 1810px">
+<header class="top"><a class="ico" href="ExamRoom.dc.html" aria-label="Đóng"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"/></svg></a><strong>Kết quả thi thử</strong></header><main class="main" style="gap: 18px"><section><h1 style="font-size: 20px">N5 · Toàn bài · 29/12/2026</h1><p style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 56px; line-height: 1.2; font-weight: 700; color: #2A4A8A">120</span><span style="font-weight: 600">/180 · ước tính</span></p><p class="sub">Quy đổi riêng từng nhóm từ số câu đúng (26/40 và 7/10). Điểm JLPT thật có thể chênh lệch đáng kể.</p></section><section><h2 style="margin-bottom: 8px">Hai nhóm điểm (ước tính)</h2><div class="list"><div class="row" style="min-height: 60px"><span class="col"><span>Kiến thức ngôn ngữ và đọc</span><span class="tag">Tối thiểu 38/120</span></span><strong style="white-space: nowrap">78/120</strong></div><div class="row" style="min-height: 60px"><span class="col"><span>Nghe</span><span class="tag">Tối thiểu 19/60</span></span><strong style="white-space: nowrap">42/60</strong></div><div class="row" style="min-height: 60px"><span class="col"><span>Tổng</span><span class="tag">Mốc đỗ N5: 80/180</span></span><strong style="white-space: nowrap">120/180</strong></div></div></section><section><h2 style="margin-bottom: 8px">Số câu đúng theo phần</h2><div class="list"><div class="row" style="min-height: 48px; padding: 6px 0"><span class="col">Từ vựng và kanji</span><strong>14/20</strong></div><div class="row" style="min-height: 48px; padding: 6px 0"><span class="col">Ngữ pháp và đọc</span><strong>12/20</strong></div><div class="row" style="min-height: 48px; padding: 6px 0"><span class="col">Nghe</span><strong>7/10</strong></div></div></section><section style="display: flex; flex-direction: column; gap: 8px"><h2>Xem lại câu hỏi</h2><div class="seg" role="group" aria-label="Lọc câu"><button type="button" class="btn" onClick="{{ allPick }}" aria-pressed="{{ allOn }}" style="background: {{ allBg }}; color: {{ allFg }}">Tất cả (50)</button><button type="button" class="btn" onClick="{{ badPick }}" aria-pressed="{{ badOn }}" style="background: {{ badBg }}; color: {{ badFg }}">Câu sai (17)</button></div><div style="border-top: 1px solid #D5DCE6"><sc-if value="{{ showRight }}" hint-placeholder-val="{{ true }}"><article style="border-bottom: 1px solid #D5DCE6; padding: 14px 0; display: flex; flex-direction: column; gap: 8px"><p style="display: flex; align-items: center; gap: 8px; color: #2A4A8A; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Đúng · Câu 1</p><div>Cách đọc của <span style="display: inline-flex; vertical-align: top"><span class="c" style="padding: 0 1px"><span class="g" lang="ja" style="font-size: 24px">学</span><span class="hv">HỌC</span></span><span class="c" style="padding: 0 1px"><span class="g" lang="ja" style="font-size: 24px">生</span><span class="hv">SINH</span></span></span></div><p><span class="sub">Bạn chọn:</span> <span class="jas" lang="ja" style="font-size: 18px; color: #2A4A8A">がくせい</span></p><p><span class="sub">Đáp án:</span> <span class="jas" lang="ja" style="font-size: 18px; font-weight: 700">がくせい</span></p><p><span class="jas" lang="ja">学生</span> (HỌC SINH) đọc là <span class="jas" lang="ja">がくせい</span>: sinh viên, học sinh.</p><button type="button" class="btn" onClick="{{ a1Tog }}" aria-pressed="{{ a1On }}" style="min-height: 48px; font-size: 15px">{{ a1Label }}</button></article></sc-if><article style="border-bottom: 1px solid #D5DCE6; padding: 14px 0; display: flex; flex-direction: column; gap: 8px"><p style="display: flex; align-items: center; gap: 8px; color: #B3372B; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"/></svg>Sai · Câu 2</p><div>Cách đọc của <span style="display: inline-flex; vertical-align: top"><span class="c" style="padding: 0 1px"><span class="g" lang="ja" style="font-size: 24px">先</span><span class="hv">TIÊN</span></span><span class="c" style="padding: 0 1px"><span class="g" lang="ja" style="font-size: 24px">生</span><span class="hv">SINH</span></span></span></div><p><span class="sub">Bạn chọn:</span> <span class="jas" lang="ja" style="font-size: 18px; color: #B3372B">せんせ</span></p><p><span class="sub">Đáp án:</span> <span class="jas" lang="ja" style="font-size: 18px; font-weight: 700">せんせい</span></p><p><span class="jas" lang="ja">生</span> (SINH) ở đây đọc dài là <span class="jas" lang="ja">せい</span>, đừng bỏ <span class="jas" lang="ja">い</span>.</p><button type="button" class="btn" onClick="{{ a2Tog }}" aria-pressed="{{ a2On }}" style="min-height: 48px; font-size: 15px">{{ a2Label }}</button></article><article style="border-bottom: 1px solid #D5DCE6; padding: 14px 0; display: flex; flex-direction: column; gap: 8px"><p style="display: flex; align-items: center; gap: 8px; color: #B3372B; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"/></svg>Sai · Câu 3</p><div>Chữ Hán của <span class="jas" lang="ja" style="font-size: 18px">やま</span></div><p><span class="sub">Bạn chọn:</span> <span class="jas" lang="ja" style="font-size: 18px; color: #B3372B">川</span></p><p><span class="sub">Đáp án:</span> <span class="jas" lang="ja" style="font-size: 18px; font-weight: 700">山</span></p><p><div style="display: flex; gap: 16px"><span style="display: inline-flex; vertical-align: top"><span class="c" style="padding: 0 1px"><span class="g" lang="ja" style="font-size: 24px">川</span><span class="hv">XUYÊN</span></span></span><span>sông</span><span style="display: inline-flex; vertical-align: top"><span class="c" style="padding: 0 1px"><span class="g" lang="ja" style="font-size: 24px">山</span><span class="hv">SƠN</span></span></span><span>núi</span></div></p><button type="button" class="btn" onClick="{{ a3Tog }}" aria-pressed="{{ a3On }}" style="min-height: 48px; font-size: 15px">{{ a3Label }}</button></article></div><button type="button" class="quiet">Xem thêm câu</button></section><a class="btn primary grow" href="ExamRoom.dc.html">Về phòng thi</a></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 1810}}'>
+class Component extends DCLogic {
+state = { open: {}, f: 'all', added: {} };
+renderVals() {
+const out = {};
+for (const k of ["all", "bad"]) {
+const on = this.state.f === k;
+out[k + 'On'] = on;
+out[k + 'Bg'] = on ? '#2A4A8A' : '#FFFFFF';
+out[k + 'Fg'] = on ? '#FFFFFF' : '#2A4A8A';
+out[k + 'Pick'] = () => this.setState({ f: k });
+}
+out.showRight = this.state.f === 'all';
+for (let k = 1; k <= 3; k++) {
+const on = !!this.state.added[k];
+out['a' + k + 'On'] = on;
+out['a' + k + 'Label'] = on ? 'Đã thêm vào ôn tập' : 'Thêm vào ôn tập';
+out['a' + k + 'Tog'] = () => this.setState({ added: { ...this.state.added, [k]: !on } });
+}
+return out;
+}
+}
+</script>
+</body>
+</html>

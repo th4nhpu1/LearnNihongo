@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>Hôm nay — karuta</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#23304D;--yellow:#FFC93C;--green:#1FA36B;--deep:#12663F;--red:#E8452F;--cta:#C4311C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;background:var(--yellow);color:var(--ink);font:500 14px/1.4 "Be Vietnam Pro",sans-serif;position:relative}
+::selection{background:var(--ink);color:#fff}
+h1{position:absolute;left:20px;top:22px;font:800 38px/1.1 "Baloo 2",sans-serif}
+.due{position:absolute;left:20px;top:70px;font:700 19px/1.3 "Baloo 2",sans-serif}
+.stage{position:absolute;left:0;top:0;width:390px;height:844px;pointer-events:none}
+.jp{font-family:"Klee One",serif;font-weight:600}
+.cta{position:absolute;left:20px;right:20px;top:556px;height:56px;border:0;border-radius:28px;background:var(--cta);color:#fff;font:800 21px "Baloo 2",sans-serif;cursor:pointer}
+.lesson{position:absolute;left:12px;right:12px;top:628px;height:132px;border-radius:22px;background:var(--deep);color:#fff;padding:14px 16px}
+.lesson h2{font:700 18px/1.25 "Baloo 2",sans-serif}
+.row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px}
+.row p{font-size:13px;line-height:1.35}
+.row b{display:block;font:700 19px/1.3 "Baloo 2",sans-serif}
+.bar{display:flex;gap:4px;margin-bottom:8px}
+.bar i{width:17px;height:8px;border-radius:4px;background:#4F9275}
+.bar i.on{background:var(--yellow)}
+.go{height:48px;padding:0 22px;border:0;border-radius:24px;background:#fff;color:var(--deep);font:800 17px "Baloo 2",sans-serif;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.lesson button:focus-visible{outline-color:var(--yellow)}
+nav{position:absolute;left:0;right:0;bottom:0;height:74px;background:#fff;display:grid;grid-template-columns:repeat(5,1fr)}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink);text-decoration:none;font-size:11.5px;white-space:nowrap}
+nav span{width:56px;height:30px;border-radius:15px;display:grid;place-items:center}
+nav [aria-current]{font-weight:700}
+nav [aria-current] span{background:#C9F0DD}
+nav svg{width:23px;height:23px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.paw{transform-origin:118px 128px;animation:reach 2.8s cubic-bezier(.16,1,.3,1) infinite}
+.top{transform-origin:150px 420px;animation:flip 2.8s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes reach{0%,45%,100%{transform:none}62%{transform:translate(-6px,-7px) rotate(5deg)}}
+@keyframes flip{0%,52%,100%{transform:none}68%{transform:rotate(-2.5deg) translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.paw,.top{animation:none}}
+</style></head><body>
+<h1>Hôm nay</h1>
+<p class="due">18 thẻ đến hạn ôn</p>
+
+<svg class="stage" viewBox="0 0 390 844" role="img" aria-label="Thẻ karuta 学生, HỌC SINH, và một chú mèo đang với tay lật thẻ">
+  <!-- pile -->
+  <g stroke="#1FA36B" stroke-width="10" fill="#fff">
+    <g transform="rotate(-17 130 330)"><rect x="42" y="170" width="190" height="280" rx="18"/></g>
+    <g transform="rotate(13 235 290)"><rect x="142" y="142" width="196" height="284" rx="18"/>
+      <text class="jp" x="284" y="236" font-size="58" fill="#23304D" stroke="none" text-anchor="middle">本</text>
+      <circle cx="301" cy="178" r="21" fill="#E8452F" stroke="none"/><text class="jp" x="301" y="187" font-size="25" fill="#fff" stroke="none" text-anchor="middle">ほ</text></g>
+  </g>
+  <g class="top"><g transform="rotate(-5 165 324)">
+    <rect x="50" y="160" width="228" height="326" rx="22" fill="#fff" stroke="#1FA36B" stroke-width="12"/>
+    <circle cx="236" cy="203" r="27" fill="#E8452F"/>
+    <text class="jp" x="236" y="214" font-size="31" fill="#fff" text-anchor="middle">が</text>
+    <text class="jp" x="164" y="318" font-size="86" fill="#23304D" text-anchor="middle" lang="ja">学生</text>
+    <text x="164" y="360" font-family="Baloo 2" font-weight="800" font-size="24" fill="#23304D" text-anchor="middle">HỌC SINH</text>
+    <text class="jp" x="164" y="440" font-size="26" fill="#23304D" text-anchor="middle" aria-hidden="true">がくせい</text>
+    <!-- fold: covers the reading until flipped -->
+    <path d="M56 396 Q164 382 272 396 L272 462 Q272 480 254 480 L74 480 Q56 480 56 462Z" fill="#C9F0DD"/>
+    <path d="M56 396 Q164 382 272 396" fill="none" stroke="#1FA36B" stroke-width="4"/>
+    <path d="M140 438q24 -22 48 0m0 0l-1 -13m1 13l-13 -1" fill="none" stroke="#12663F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g></g>
+
+  <!-- cat, Mão: drawn in a 180x190 box -->
+  <g transform="translate(206 368) scale(.99)" stroke="#23304D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M142 160C178 158 180 116 160 108C148 103 141 116 151 122C164 130 158 145 138 143Z" fill="#F28C28"/>
+    <path d="M62 112C50 134 48 166 58 177Q100 186 148 176C166 150 150 108 116 102Z" fill="#fff"/>
+    <path d="M140 116C158 132 160 156 148 175Q136 178 124 177C112 150 120 122 140 116Z" fill="#F28C28" stroke="none"/>
+    <path d="M62 112C50 134 48 166 58 177Q100 186 148 176C166 150 150 108 116 102" fill="none"/>
+    <path d="M124 177C118 160 122 146 136 142" fill="none"/>
+    <path d="M88 138V167C76 168 76 180 88 180H103Q113 179 108 170Q104 167 104 162V136" fill="#fff"/>
+    <path d="M88 180v-6M97 180v-6" fill="none" stroke-width="2.5"/>
+    <!-- head -->
+    <path id="head" d="M46 62L48 14Q49 6 57 10L86 30Q101 27 115 31L144 12Q152 8 153 17L153 66C166 100 141 126 100 126C58 126 33 98 46 62Z" fill="#fff"/>
+    <path d="M47 58L48 14Q49 6 57 10L86 30Q92 46 78 58Q64 70 47 62Z" fill="#23304D"/>
+    <path d="M55 22L57 43L73 33Z" fill="#FF9C8F" stroke="none"/>
+    <path d="M144 22L126 33L145 46Z" fill="#FF9C8F" stroke="none"/>
+    <g fill="#FFD23F" stroke-width="3"><ellipse cx="76" cy="74" rx="13" ry="14"/><ellipse cx="124" cy="74" rx="13" ry="14"/></g>
+    <g fill="#23304D" stroke="none"><ellipse cx="73" cy="73" rx="6.5" ry="10"/><ellipse cx="121" cy="73" rx="6.5" ry="10"/></g>
+    <g fill="#fff" stroke="none"><circle cx="71" cy="69" r="3"/><circle cx="119" cy="69" r="3"/></g>
+    <path d="M94 91h12l-6 7Z" fill="#E8452F" stroke-width="2.5"/>
+    <path d="M100 98q-2 9 -11 6M100 98q2 9 11 6" fill="none" stroke-width="3"/>
+    <path d="M55 92L28 87M56 102L31 107M145 92L172 87M144 102L169 107" fill="none" stroke-width="2.5"/>
+    <!-- reaching paw -->
+    <g class="paw"><path d="M80 126C62 122 48 104 34 88C24 74 2 82 8 99C14 108 22 108 28 112C40 134 58 152 82 150" fill="#fff"/>
+      <path d="M12 89l9 6M21 81l6 9" fill="none" stroke-width="2.5"/></g>
+  </g>
+</svg>
+
+<button class="cta">Ôn 18 thẻ</button>
+
+<section class="lesson">
+  <h2>Bài 1: Giới thiệu bản thân</h2>
+  <div class="row">
+    <div>
+      <p>Đã xong 2/8 phần</p>
+      <div class="bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p>Tiếp theo: <strong>Kanji</strong></p>
+    </div>
+    <button class="go">Học tiếp</button>
+  </div>
+</section>
+
+<nav aria-label="Điều hướng chính">
+  <a href="#" aria-current="page"><span><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>Hôm nay</a>
+  <a href="#"><span><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span>Lộ trình</a>
+  <a href="#"><span><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg></span>Phòng thi</a>
+  <a href="#"><span><svg viewBox="0 0 24 24"><path d="M12 6C9.5 4 6 4 3 5v14c3-1 6.500-1 9 1 2.500-2 6-2 9-1V5c-3-1-6.500-1-9 1zM12 6v14"/></svg></span>Hán Việt</a>
+  <a href="#"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/></svg></span>Cá nhân</a>
+</nav>
+</body></html>

@@ -1,0 +1,182 @@
+{
+ "v": 3,
+ "attachments": {},
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-29T06:26:11.162Z"
+ },
+ "title": "Japanese learning app screens",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Artboard-m7k4.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 900,
+   "title": "S01 Chuẩn bị",
+   "is_interactive": true,
+   "handmade": true
+  },
+  "Main.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "S02 Hôm nay",
+   "is_interactive": true
+  },
+  "Path.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "S03 Lộ trình",
+   "is_interactive": true
+  },
+  "Lesson1.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 900,
+   "title": "S04 Bài 1",
+   "is_interactive": true
+  },
+  "Grammar.dc.html": {
+   "x": 0,
+   "y": 1020,
+   "w": 390,
+   "h": 844,
+   "title": "S05 Ngữ pháp",
+   "is_interactive": true
+  },
+  "Detail.dc.html": {
+   "x": 470,
+   "y": 1020,
+   "w": 390,
+   "h": 1070,
+   "title": "S06 学生",
+   "is_interactive": true
+  },
+  "Write.dc.html": {
+   "x": 940,
+   "y": 1020,
+   "w": 390,
+   "h": 900,
+   "title": "S07 Viết 山",
+   "is_interactive": true
+  },
+  "Speak.dc.html": {
+   "x": 1410,
+   "y": 1020,
+   "w": 390,
+   "h": 1110,
+   "title": "S08 Luyện nói",
+   "is_interactive": true
+  },
+  "Exercise.dc.html": {
+   "x": 0,
+   "y": 2250,
+   "w": 390,
+   "h": 844,
+   "title": "S09 Bài tập ngữ pháp",
+   "is_interactive": true
+  },
+  "Review.dc.html": {
+   "x": 470,
+   "y": 2250,
+   "w": 390,
+   "h": 844,
+   "title": "S10 Ôn tập",
+   "is_interactive": true
+  },
+  "HanViet.dc.html": {
+   "x": 940,
+   "y": 2250,
+   "w": 390,
+   "h": 844,
+   "title": "S11 Hán Việt",
+   "is_interactive": true
+  },
+  "Profile.dc.html": {
+   "x": 1410,
+   "y": 2250,
+   "w": 390,
+   "h": 1700,
+   "title": "S12 Cá nhân",
+   "is_interactive": true
+  },
+  "Reading.dc.html": {
+   "x": 0,
+   "y": 4070,
+   "w": 390,
+   "h": 1180,
+   "title": "S13 Đọc",
+   "is_interactive": true
+  },
+  "Listening.dc.html": {
+   "x": 470,
+   "y": 4070,
+   "w": 390,
+   "h": 1260,
+   "title": "S14 Nghe",
+   "is_interactive": true
+  },
+  "WordList.dc.html": {
+   "x": 940,
+   "y": 4070,
+   "w": 390,
+   "h": 1150,
+   "title": "S15 Danh sách từ",
+   "is_interactive": true
+  },
+  "ExamRoom.dc.html": {
+   "x": 1410,
+   "y": 4070,
+   "w": 390,
+   "h": 960,
+   "title": "S16 Phòng thi",
+   "is_interactive": true
+  },
+  "ExamQuestion.dc.html": {
+   "x": 0,
+   "y": 5450,
+   "w": 390,
+   "h": 1100,
+   "title": "S17 Làm bài thi",
+   "is_interactive": true
+  },
+  "ExamResult.dc.html": {
+   "x": 470,
+   "y": 5450,
+   "w": 390,
+   "h": 1810,
+   "title": "S18 Kết quả",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Artboard-m7k4.dc.html",
+  "Main.dc.html",
+  "Path.dc.html",
+  "Lesson1.dc.html",
+  "Grammar.dc.html",
+  "Detail.dc.html",
+  "Write.dc.html",
+  "Speak.dc.html",
+  "Exercise.dc.html",
+  "Review.dc.html",
+  "HanViet.dc.html",
+  "Profile.dc.html",
+  "Reading.dc.html",
+  "Listening.dc.html",
+  "WordList.dc.html",
+  "ExamRoom.dc.html",
+  "ExamQuestion.dc.html",
+  "ExamResult.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>S14 Nghe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#2A4A8A;text-decoration:none}a:hover{color:#1D3566}
+.app{width:390px;box-sizing:border-box;display:flex;flex-direction:column;background:#F5F7FA;color:#16202E;font-family:'Be Vietnam Pro',sans-serif;font-size:15px;line-height:1.55;overflow:hidden}
+.main{flex:1;display:flex;flex-direction:column;padding:24px 20px 20px;gap:20px}
+h1{margin:0;font-size:24px;line-height:1.35;font-weight:700}h2{margin:0;font-size:17px;line-height:1.45;font-weight:600}p{margin:0}
+.sub{color:#526074}.grow{margin-top:auto}
+.btn{box-sizing:border-box;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;border-radius:12px;border:1px solid #2A4A8A;background:#FFFFFF;color:#2A4A8A;font:600 16px/1.4 'Be Vietnam Pro',sans-serif;cursor:pointer;text-align:center}
+.btn.primary{background:#2A4A8A;color:#FFFFFF}a.btn.primary:hover{color:#FFFFFF}
+.ico{box-sizing:border-box;width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid #D5DCE6;background:#FFFFFF;color:#2A4A8A;padding:0;cursor:pointer}
+.list{display:flex;flex-direction:column;border-top:1px solid #D5DCE6}
+.row{box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 0;border:0;border-bottom:1px solid #D5DCE6;background:transparent;color:#16202E;font:400 15px/1.5 'Be Vietnam Pro',sans-serif;text-align:left;width:100%}
+a.row:hover{color:#16202E}
+.col{display:flex;flex-direction:column;flex:1;min-width:0}
+.ja{font-family:'Klee One',serif;font-weight:600}.jas{font-family:'Zen Kaku Gothic New',sans-serif}
+.hv{font:600 11px/18px 'Be Vietnam Pro',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2A4A8A;min-height:18px;white-space:nowrap}
+.line{display:flex;flex-wrap:wrap;align-items:flex-start;row-gap:4px}
+.w{display:flex;flex-direction:column;align-items:center;border:0;background:transparent;padding:0;margin:0;color:inherit;font:inherit}
+button.w{cursor:pointer;min-height:64px;position:relative}button.w::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:100%;min-width:48px;transform:translateX(-50%)}
+.line .gl .c{padding:0 1px}.line .hv{letter-spacing:0}
+.sw{appearance:none;-webkit-appearance:none;box-sizing:border-box;position:relative;flex:none;width:52px;height:32px;margin:0;border:2px solid #526074;border-radius:16px;background:#FFFFFF;cursor:pointer}
+.sw::before{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:10px;background:#526074}
+.sw:checked{background:#2A4A8A;border-color:#2A4A8A}.sw:checked::before{left:24px;background:#FFFFFF}
+.btn:disabled{background:#D5DCE6;border-color:#D5DCE6;color:#3B475A;cursor:default}
+.opt{justify-content:flex-start;text-align:left;font-weight:400;color:#16202E}.opt:disabled{color:#16202E}
+.rd{font:500 12px/16px 'Zen Kaku Gothic New',sans-serif;color:#526074;height:16px;white-space:nowrap}
+.gl{display:flex}.c{display:flex;flex-direction:column;align-items:center}.gl .c{padding:0 2px}
+.quiet{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;color:#2A4A8A;font:600 15px/1.4 'Be Vietnam Pro',sans-serif;text-decoration:underline;cursor:pointer;padding:0 8px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.seg .btn{min-height:48px;font-size:15px}
+.g{font-family:'Klee One',serif;font-weight:600;line-height:1.4}
+.top{display:flex;align-items:center;gap:12px;padding:12px 20px 0}
+.bar{flex:1;height:6px;background:#D5DCE6;border-radius:3px;overflow:hidden}.bar i{display:block;height:6px;background:#2A4A8A}
+.count{font-size:15px;color:#526074;white-space:nowrap}
+.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#FFFFFF;border-top:1px solid #D5DCE6;height:72px}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;white-space:nowrap;color:#526074}
+.nav a[aria-current=page]{color:#2A4A8A;font-weight:700;box-shadow:none;background:#E6ECF7}
+.tag{font-size:13px;color:#526074}
+.cell{position:relative;box-sizing:border-box;width:104px;height:104px;background:#FFFFFF;border:1px solid #526074}
+.cell svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.cell span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Klee One',serif;font-weight:600;font-size:68px}
+
+</style>
+</helmet>
+<div class="app" style="height: 1260px">
+<header class="top"><a class="ico" href="Lesson1.dc.html" aria-label="Đóng"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"/></svg></a><div class="bar" aria-hidden="true"><i style="width: 100%"></i></div><span class="count">1/1</span></header><main class="main" style="gap: 16px"><div><h1 style="font-size: 20px">Nghe hội thoại</h1><p class="sub">Hai người: Tanaka và Linh gặp nhau lần đầu.</p></div><div style="display: flex; justify-content: center; align-items: center; gap: 24px"><button type="button" class="btn primary" aria-label="Phát hội thoại" style="width: 88px; height: 88px; border-radius: 44px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 5l12 7-12 7z"/></svg></button><button type="button" class="btn">Nghe lại từ đầu</button></div><div class="seg" role="group" aria-label="Tốc độ"><button type="button" class="btn" onClick="{{ slowPick }}" aria-pressed="{{ slowOn }}" style="background: {{ slowBg }}; color: {{ slowFg }}">Chậm</button><button type="button" class="btn" onClick="{{ normPick }}" aria-pressed="{{ normOn }}" style="background: {{ normBg }}; color: {{ normFg }}">Thường</button></div><section style="display: flex; flex-direction: column; gap: 10px"><h2>Linh làm gì?</h2><div style="display: flex; flex-direction: column; gap: 8px"><button type="button" class="btn opt" onClick="{{ q0Pick }}" disabled="{{ checked }}" aria-pressed="{{ q0On }}" style="border-width: 2px; border-color: {{ q0Line }}; background: {{ q0Bg }}"><span style="width: 20px; flex: none; font-weight: 700">{{ q0Mark }}</span><span class="col">Sinh viên<span style="font-size: 13px; font-weight: 700; color: {{ q0Ink }}">{{ q0Note }}</span></span></button><button type="button" class="btn opt" onClick="{{ q1Pick }}" disabled="{{ checked }}" aria-pressed="{{ q1On }}" style="border-width: 2px; border-color: {{ q1Line }}; background: {{ q1Bg }}"><span style="width: 20px; flex: none; font-weight: 700">{{ q1Mark }}</span><span class="col">Giáo viên<span style="font-size: 13px; font-weight: 700; color: {{ q1Ink }}">{{ q1Note }}</span></span></button><button type="button" class="btn opt" onClick="{{ q2Pick }}" disabled="{{ checked }}" aria-pressed="{{ q2On }}" style="border-width: 2px; border-color: {{ q2Line }}; background: {{ q2Bg }}"><span style="width: 20px; flex: none; font-weight: 700">{{ q2Mark }}</span><span class="col">Nhân viên công ty<span style="font-size: 13px; font-weight: 700; color: {{ q2Ink }}">{{ q2Note }}</span></span></button></div><sc-if value="{{ right }}" hint-placeholder-val="{{ false }}"><p role="status" style="color: #2A4A8A"><strong>Đúng.</strong> Linh trả lời mình là sinh viên.</p></sc-if><sc-if value="{{ wrong }}" hint-placeholder-val="{{ false }}"><p role="status" style="color: #B3372B"><strong>Chưa đúng.</strong> Xem câu trả lời của Linh bên dưới.</p></sc-if></section><sc-if value="{{ unchecked }}" hint-placeholder-val="{{ true }}"><p class="sub" style="border-top: 1px solid #D5DCE6; padding-top: 12px">Lời thoại sẽ hiện sau khi bạn bấm Kiểm tra.</p></sc-if><sc-if value="{{ checked }}" hint-placeholder-val="{{ false }}"><section><h2>Lời thoại</h2><div style="display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #D5DCE6; padding: 10px 0"><div class="col"><span style="font-weight: 700; font-size: 13px; color: #526074">Tanaka</span><div class="line"><span class="w"><span class="rd"></span><span class="g" lang="ja" style="font-size: 24px">はじめまして。</span><span class="hv"></span></span></div><span>Rất vui được gặp bạn.</span></div><button type="button" class="ico" aria-label="Nghe lại câu của Tanaka: Rất vui được gặp bạn."><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button></div><div style="display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #D5DCE6; padding: 10px 0"><div class="col"><span style="font-weight: 700; font-size: 13px; color: #526074">Linh</span><div class="line"><span class="w"><span class="rd"></span><span class="g" lang="ja" style="font-size: 24px">はじめまして。リンです。</span><span class="hv"></span></span></div><span>Rất vui được gặp anh. Tôi là Linh.</span></div><button type="button" class="ico" aria-label="Nghe lại câu của Linh: Rất vui được gặp anh. Tôi là Linh."><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button></div><div style="display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #D5DCE6; padding: 10px 0"><div class="col"><span style="font-weight: 700; font-size: 13px; color: #526074">Tanaka</span><div class="line"><span class="w"><span class="rd"></span><span class="g" lang="ja" style="font-size: 24px">リンさんは</span><span class="hv"></span></span><button type="button" class="w" onClick="{{ t1 }}" aria-pressed="{{ p1 }}" aria-label="先生, chạm để hiện hoặc ẩn cách đọc"><span class="rd" lang="ja" style="visibility: {{ v1 }}">せんせい</span><span class="gl"><span class="c"><span class="g" lang="ja" style="font-size: 24px">先</span><span class="hv">TIÊN</span></span><span class="c"><span class="g" lang="ja" style="font-size: 24px">生</span><span class="hv">SINH</span></span></span></button><span class="w"><span class="rd"></span><span class="g" lang="ja" style="font-size: 24px">ですか。</span><span class="hv"></span></span></div><span>Linh là giáo viên à?</span></div><button type="button" class="ico" aria-label="Nghe lại câu của Tanaka: Linh là giáo viên à?"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button></div><div style="display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #D5DCE6; padding: 10px 0"><div class="col"><span style="font-weight: 700; font-size: 13px; color: #526074">Linh</span><div class="line"><span class="w"><span class="rd"></span><span class="g" lang="ja" style="font-size: 24px">いいえ、</span><span class="hv"></span></span><button type="button" class="w" onClick="{{ t2 }}" aria-pressed="{{ p2 }}" aria-label="学生, chạm để hiện hoặc ẩn cách đọc"><span class="rd" lang="ja" style="visibility: {{ v2 }}">がくせい</span><span class="gl"><span class="c"><span class="g" lang="ja" style="font-size: 24px">学</span><span class="hv">HỌC</span></span><span class="c"><span class="g" lang="ja" style="font-size: 24px">生</span><span class="hv">SINH</span></span></span></button><span class="w"><span class="rd"></span><span class="g" lang="ja" style="font-size: 24px">です。</span><span class="hv"></span></span></div><span>Không, tôi là sinh viên.</span></div><button type="button" class="ico" aria-label="Nghe lại câu của Linh: Không, tôi là sinh viên."><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button></div></section></sc-if><sc-if value="{{ unchecked }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn primary grow" onClick="{{ check }}" disabled="{{ noPick }}">Kiểm tra</button></sc-if><sc-if value="{{ checked }}" hint-placeholder-val="{{ false }}"><a class="btn primary grow" href="Lesson1.dc.html">Tiếp tục</a></sc-if></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 1260}}'>
+class Component extends DCLogic {
+state = { open: {}, speed: 'norm', ans: -1, done: false };
+renderVals() {
+const out = {};
+for (let k = 1; k <= 2; k++) {
+const on = !!this.state.open[k];
+out['v' + k] = on ? 'visible' : 'hidden';
+out['p' + k] = on;
+out['t' + k] = () => this.setState({ open: { ...this.state.open, [k]: !on } });
+}
+for (const k of ["slow", "norm"]) {
+const on = this.state.speed === k;
+out[k + 'On'] = on;
+out[k + 'Bg'] = on ? '#2A4A8A' : '#FFFFFF';
+out[k + 'Fg'] = on ? '#FFFFFF' : '#2A4A8A';
+out[k + 'Pick'] = () => this.setState({ speed: k });
+}
+const a = this.state.ans;
+const done = this.state.done;
+for (let i = 0; i < 3; i++) {
+const on = a === i;
+const good = i === 0;
+const bad = done && on && !good;
+out['q' + i + 'On'] = on;
+out['q' + i + 'Mark'] = done ? (good ? '✓' : (on ? '✕' : '○')) : (on ? '●' : '○');
+out['q' + i + 'Note'] = !done ? '' : good ? (on ? 'Bạn chọn · đúng' : 'Đáp án đúng') : (on ? 'Bạn chọn · sai' : '');
+out['q' + i + 'Ink'] = bad ? '#B3372B' : '#2A4A8A';
+out['q' + i + 'Line'] = bad ? '#B3372B' : (done ? good : on) ? '#2A4A8A' : '#D5DCE6';
+out['q' + i + 'Bg'] = (done ? good : on) ? '#E6ECF7' : '#FFFFFF';
+out['q' + i + 'Pick'] = () => this.setState({ ans: i });
+}
+out.checked = done;
+out.unchecked = !done;
+out.noPick = a < 0;
+out.right = done && a === 0;
+out.wrong = done && a > 0;
+out.check = () => this.setState({ done: true });
+return out;
+}
+}
+</script>
+</body>
+</html>

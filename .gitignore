@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+
+# Rendered by design/karuta/build.py; only the overview images are kept
+design/karuta/preview/*
+!design/karuta/preview/giao-dien-*.png
+!design/karuta/preview/sheet-cat.png
+
+# Local tool state
+.impeccable/questions/
+.claude/settings.local.json
