@@ -97,7 +97,7 @@ hỏi: Linh có quyển từ điển nào? | Từ điển tiếng Anh | *Từ đ
 hỏi: Cái ô kia là của ai? | Của Linh | Của Mai | *Của thầy Tanaka | câu 8 | vì: Câu cuối cho biết đó là ô của thầy Tanaka.
 
 NGHE: Chiếc chìa khóa
-cảnh: Linh nhặt được một chiếc chìa khóa và hỏi Mai.
+cảnh: Linh nhặt được một chiếc chìa khóa có chữ Mitsubishi và hỏi Mai.
 Linh: マイさん、これはマイさんのかぎですか。 | Mai ơi, đây là chìa khóa của bạn phải không?
 Mai: いいえ、私のじゃありません。何のかぎですか。 | Không, không phải của mình. Chìa khóa gì thế?
 Linh: 車のかぎです。 | Chìa khóa ô tô.

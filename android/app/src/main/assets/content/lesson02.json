@@ -49,7 +49,7 @@
   "listening": {
     "id": "h02",
     "title": "Chiếc chìa khóa",
-    "situation": "Linh nhặt được một chiếc chìa khóa và hỏi Mai.",
+    "situation": "Linh nhặt được một chiếc chìa khóa có chữ Mitsubishi và hỏi Mai.",
     "speakers": ["Linh", "Mai"],
     "lines": [
       {"id": "l02-l71b30929", "speaker": 0, "ja": [{"t": "マイ", "kind": "name", "role": "tên người"}, {"t": "さん", "vocab": "v-san"}, {"t": "、"}, {"t": "これ", "vocab": "v-これ"}, {"t": "は", "kind": "particle", "role": "chủ đề, đọc “wa”"}, {"t": "マイ", "kind": "name", "role": "tên người"}, {"t": "さん", "vocab": "v-san"}, {"t": "の", "kind": "particle", "role": "nối hai danh từ"}, {"t": "かぎ", "vocab": "v-かぎ"}, {"t": "です"}, {"t": "か", "kind": "particle", "role": "câu hỏi"}, {"t": "。"}], "vi": "Mai ơi, đây là chìa khóa của bạn phải không?"},
