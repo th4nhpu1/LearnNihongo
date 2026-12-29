@@ -1,7 +1,6 @@
 package app.learnnihongo.ui.listening
 
 import android.app.Activity
-import android.content.ActivityNotFoundException
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -104,7 +103,13 @@ class ListeningActions(
 )
 
 @Composable
-fun ListeningRoute(container: AppContainer, lessonId: String, onClose: () -> Unit, onDetail: (String, String) -> Unit) {
+fun ListeningRoute(
+    container: AppContainer,
+    lessonId: String,
+    onClose: () -> Unit,
+    onDetail: (String, String) -> Unit,
+    onSetup: () -> Unit,
+) {
     val context = LocalContext.current
     val model: ListeningViewModel = viewModel(
         key = "listening/$lessonId",
@@ -148,11 +153,8 @@ fun ListeningRoute(container: AppContainer, lessonId: String, onClose: () -> Uni
                     onDetail(kind, id)
                 },
                 onInstallVoice = {
-                    try {
-                        context.startActivity(container.speaker.installVoiceIntent())
-                    } catch (_: ActivityNotFoundException) {
-                        // A phone without a voice installer.
-                    }
+                    model.stop()
+                    onSetup()
                 },
                 onRetryVoice = model::retryVoice,
             ),

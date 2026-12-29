@@ -7,6 +7,8 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import app.learnnihongo.ui.AppNavigation
+import app.learnnihongo.ui.setup.SetupGate
+import app.learnnihongo.ui.setup.setupDeps
 import app.learnnihongo.ui.theme.LearnNihongoTheme
 
 class MainActivity : ComponentActivity() {
@@ -16,6 +18,7 @@ class MainActivity : ComponentActivity() {
         val bars = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
         enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
         val container = (application as LearnNihongoApp).container
-        setContent { LearnNihongoTheme { AppNavigation(container) } }
+        val setup = container.setupDeps()
+        setContent { LearnNihongoTheme { SetupGate(setup) { AppNavigation(container) } } }
     }
 }

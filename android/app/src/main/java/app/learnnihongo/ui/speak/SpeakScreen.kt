@@ -124,7 +124,7 @@ private fun Context.open(intent: Intent) {
 }
 
 @Composable
-fun SpeakRoute(container: AppContainer, lessonId: String, onClose: () -> Unit) {
+fun SpeakRoute(container: AppContainer, lessonId: String, onClose: () -> Unit, onSetup: () -> Unit) {
     val context = LocalContext.current
     val app = context.applicationContext
     val model: SpeakViewModel = viewModel(
@@ -168,7 +168,7 @@ fun SpeakRoute(container: AppContainer, lessonId: String, onClose: () -> Unit) {
                         Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)),
                     )
                 },
-                onInstallVoice = { context.open(container.speaker.installVoiceIntent()) },
+                onInstallVoice = onSetup,
                 onNext = model::next,
                 onAgain = model::again,
             ),
@@ -528,7 +528,8 @@ private fun Summary(summary: SpeakSummary, actions: SpeakActions, modifier: Modi
             Text("Xong phần nói", style = Type.headline, modifier = Modifier.semantics { heading() })
             Text("Đã thử ${summary.attempted}/${summary.total} câu")
             if (summary.rows.isEmpty()) {
-                Text("Không có câu nào cần luyện lại.")
+                // With nothing tried there is nothing to say about what needs practice.
+                if (summary.attempted > 0) Text("Không có câu nào cần luyện lại.")
             } else {
                 Text("Câu nên luyện lại", style = Type.title, modifier = Modifier.semantics { heading() })
                 summary.rows.forEach { row ->

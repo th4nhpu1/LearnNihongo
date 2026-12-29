@@ -55,6 +55,8 @@ import app.learnnihongo.ui.theme.LocalReducedMotion
 import app.learnnihongo.ui.theme.Motion
 import app.learnnihongo.ui.theme.Palette
 import app.learnnihongo.ui.theme.Skill
+import kotlin.math.cos
+import kotlin.math.sin
 
 private const val BOX = 109f
 private val Grid = Color(0xFF9FCDD1)
@@ -77,6 +79,7 @@ fun WritingBox(
     modifier: Modifier = Modifier,
 ) {
     val paths = remember(ui.paths) { ui.paths.map { PathParser().parsePathString(it).toPath() } }
+    val badges = remember(paths) { badgePositions(paths.map(::start)) }
     var drawn by remember(ui.char) { mutableStateOf(emptyList<Offset>()) }
     val touch by rememberUpdatedState(onTouch)
     val stroke by rememberUpdatedState(onStroke)
@@ -165,9 +168,7 @@ fun WritingBox(
                             i == done -> ink(part(path, progress.value - done), Palette.Ink)
                         }
                     }
-                    ui.paths.indices.forEach { i ->
-                        if (i <= done) number(i, ui.paths[i], typeface)
-                    }
+                    badges.forEachIndexed { i, at -> if (i <= done) number(i, at, typeface) }
                 } else {
                     if (practice.mode == WritingMode.TRACE && writing) paths.forEach { ink(it, Template, 6.5f) }
                     paths.take(current).forEach { ink(it, Palette.Ink) }
@@ -175,7 +176,7 @@ fun WritingBox(
                     if (writing) {
                         val wrongWay = ui.rejected?.verdict == StrokeVerdict.WRONG_DIRECTION
                         if (practice.isHintShown || wrongWay || practice.assist != Assist.NONE) {
-                            guide(current, ui.paths[current], paths[current], typeface)
+                            guide(current, paths[current], typeface)
                         }
                         if (tracing) ink(part(paths[current], trace.value), Teal.copy(alpha = 0.55f))
                     }
@@ -219,7 +220,7 @@ private fun DrawScope.polyline(points: List<Offset>, color: Color, width: Float)
 }
 
 /** The start point, numbered, the stroke as a dashed line and an arrow head at its end. */
-private fun DrawScope.guide(index: Int, data: String, path: Path, typeface: android.graphics.Typeface) {
+private fun DrawScope.guide(index: Int, path: Path, typeface: android.graphics.Typeface) {
     drawPath(
         path, Teal,
         style = Stroke(1.8f, cap = StrokeCap.Round, join = StrokeJoin.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3.3f, 3.3f))),
@@ -242,14 +243,37 @@ private fun DrawScope.guide(index: Int, data: String, path: Path, typeface: andr
         }
         drawPath(head, Teal)
     }
-    number(index, data, typeface)
+    number(index, inside(start(path)), typeface)
 }
 
-private fun DrawScope.number(index: Int, data: String, typeface: android.graphics.Typeface) {
-    val path = PathParser().parsePathString(data).toPath()
-    val start = PathMeasure().also { it.setPath(path, false) }.getPosition(0f)
-    val at = Offset(start.x.coerceIn(5f, BOX - 5f), start.y.coerceIn(5f, BOX - 5f))
-    drawCircle(Teal, 5f, at)
+private const val BADGE = 5f
+
+private fun start(path: Path): Offset = PathMeasure().also { it.setPath(path, false) }.getPosition(0f)
+
+private fun inside(at: Offset) = Offset(at.x.coerceIn(BADGE, BOX - BADGE), at.y.coerceIn(BADGE, BOX - BADGE))
+
+/** Where each stroke's number goes: on its start, or beside it when an earlier number is already there. */
+internal fun badgePositions(starts: List<Offset>): List<Offset> {
+    val placed = mutableListOf<Offset>()
+    fun free(at: Offset) = placed.all { (it - at).getDistance() >= 2 * BADGE }
+    starts.forEach { start ->
+        val wanted = inside(start)
+        placed += sequenceOf(wanted)
+            .plus(
+                (1..3).asSequence().flatMap { ring ->
+                    (0 until 8).asSequence().map { turn ->
+                        val angle = turn * Math.PI / 4
+                        inside(wanted + Offset(cos(angle).toFloat(), sin(angle).toFloat()) * (ring * (2 * BADGE + 0.5f)))
+                    }
+                },
+            )
+            .firstOrNull(::free) ?: wanted
+    }
+    return placed
+}
+
+private fun DrawScope.number(index: Int, at: Offset, typeface: android.graphics.Typeface) {
+    drawCircle(Teal, BADGE, at)
     val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
         color = Palette.White.toArgb()
         textSize = 6.5f

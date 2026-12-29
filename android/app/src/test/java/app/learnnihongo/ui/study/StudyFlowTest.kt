@@ -193,6 +193,24 @@ class StudyFlowTest {
         click("Tiếp tục")
         waitForText("2/5")
     }
+
+    @Test
+    fun `a speaking summary with nothing tried does not say that nothing needs practice`() {
+        val model = SpeakViewModel(
+            world.content, world.study, speaker, FakeRecognizer(), FakeRecorder(), FakeAvailability(), world.settings,
+            SavedStateHandle(), "l01",
+        ) { true }
+        show {
+            val state by model.state.collectAsStateWithLifecycle()
+            StateScreen(state, Skill.SPEAKING.tint) { ui -> SpeakScreen(ui, SpeakActions(onNext = model::next)) }
+        }
+        repeat(5) {
+            waitForText("${it + 1}/5")
+            click("Tiếp tục")
+        }
+        waitForText("Đã thử 0/5 câu")
+        check(compose.onAllNodesWithText("Không có câu nào cần luyện lại.").fetchSemanticsNodes().isEmpty())
+    }
 }
 
 private fun androidx.compose.ui.test.SemanticsNodeInteraction.assert(matcher: androidx.compose.ui.test.SemanticsMatcher) =

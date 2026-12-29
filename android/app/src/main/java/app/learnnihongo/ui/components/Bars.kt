@@ -136,7 +136,7 @@ fun TopBar(
         RoundIconButton(leaveIcon, leaveLabel, onLeave)
         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { progress() }
         Box(Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp), contentAlignment = Alignment.CenterEnd) {
-            count?.let { Text(it, style = Type.buttonCompact) }
+            count?.let { Text(it, style = Type.buttonCompact, softWrap = false) }
         }
     }
 }
