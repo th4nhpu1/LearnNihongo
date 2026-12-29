@@ -40,6 +40,53 @@
         {"id": "n4-1-s1-q27", "prompt": "よてい", "options": ["来週のよていは、まだわかりません。", "この店はよていが多いので、入れません。", "テストの前に、よていをしておきました。", "テレビで、あしたの天気のよていを見ました。"], "answer": 0, "explanation": "よてい là dự định, lịch trình. Học trước là よしゅう, đặt chỗ là よやく, dự báo thời tiết là よほう.", "words": ["v-yotei"]},
         {"id": "n4-1-s1-q28", "prompt": "そだてる", "options": ["きゃくが来るので、部屋をそだててください。", "このにもつを二かいへそだててください。", "母はにわで花をそだてるのが好きです。", "駅で友だちをそだててから、いっしょに行きました。"], "answer": 2, "explanation": "そだてる là nuôi, trồng cho lớn. Ba câu còn lại cần まつ (đợi), かたづける (dọn), はこぶ (mang).", "words": ["v-sodateru"]}
       ]}
+    ]},
+    {"id": "n4-1-s2", "kind": "grammar", "minutes": 55, "groups": [
+      {"id": "n4-1-s2-g01", "type": "grammar-form", "instruction": "Chọn từ hoặc dạng ngữ pháp thích hợp cho chỗ trống.", "questions": [
+        {"id": "n4-1-s2-q01", "prompt": "雨がふりそうだから、かさを持っていった＿＿がいいですよ。", "options": ["もの", "よう", "こと", "ほう"], "answer": 3, "explanation": "Lời khuyên: Vた + ほうがいい.", "words": ["v-hou"]},
+        {"id": "n4-1-s2-q02", "prompt": "子どものとき、私はいやだったが、母に毎日そうじを＿＿。", "options": ["してくれました", "させました", "させられました", "してあげました"], "answer": 2, "explanation": "Bị mẹ bắt làm: thể sai khiến bị động させられる. させました là mình bắt mẹ làm, ngược nghĩa.", "words": ["v-saseru"]},
+        {"id": "n4-1-s2-q03", "prompt": "この漢字はむずかしくて、私には＿＿。", "options": ["読みやすいです", "読ませません", "読めません", "読んであります"], "answer": 2, "explanation": "Khó nên không đọc được: thể khả năng 読めません.", "words": []},
+        {"id": "n4-1-s2-q04", "prompt": "出かける＿＿、まどをしめてください。", "options": ["前に", "まま", "あとで", "間に"], "answer": 0, "explanation": "Đóng cửa sổ trước khi ra ngoài: Vる + 前に.", "words": []},
+        {"id": "n4-1-s2-q05", "prompt": "先生はもうお帰りに＿＿。", "options": ["しました", "なりました", "いたしました", "ありました"], "answer": 1, "explanation": "Kính ngữ: お + V(bỏ ます) + になる. する và いたす dùng cho khiêm nhường ngữ.", "words": []},
+        {"id": "n4-1-s2-q06", "prompt": "日本へ来て、なっとうが食べられる＿＿。", "options": ["そうにしました", "ようになりました", "ためになりました", "ことにしました"], "answer": 1, "explanation": "Thể khả năng + ようになる: trước không ăn được, nay ăn được.", "words": ["v-you"]},
+        {"id": "n4-1-s2-q07", "prompt": "このくすりは、ごはんを食べた＿＿で飲んでください。", "options": ["あいだ", "とき", "まえ", "あと"], "answer": 3, "explanation": "Vた + あとで: sau khi làm gì.", "words": ["v-kusuri"]},
+        {"id": "n4-1-s2-q08", "prompt": "あしたは早く起きなければならないので、今ばんは早くねる＿＿。", "options": ["ことがあります", "ところでした", "ようです", "ことにします"], "answer": 3, "explanation": "Tự quyết định làm gì: Vる + ことにする.", "words": []},
+        {"id": "n4-1-s2-q09", "prompt": "弟は勉強しないで、ゲームをして＿＿います。", "options": ["ばかり", "まで", "ほど", "しか"], "answer": 0, "explanation": "Vて + ばかりいる: suốt ngày chỉ làm một việc (ý chê).", "words": ["v-bakari"]},
+        {"id": "n4-1-s2-q10", "prompt": "ニュースによると、あしたはゆきがふる＿＿です。", "options": ["そう", "こと", "もの", "まま"], "answer": 0, "explanation": "Truyền lại điều nghe được: thể thường + そうです, thường đi với によると.", "words": []},
+        {"id": "n4-1-s2-q11", "prompt": "このケーキはおいし＿＿ですね。", "options": ["らしい", "みたい", "よう", "そう"], "answer": 3, "explanation": "Trông có vẻ (nhìn mà đoán): tính từ đuôi い bỏ い + そう. よう, らしい, みたい phải đi sau おいしい đầy đủ.", "words": []},
+        {"id": "n4-1-s2-q12", "prompt": "ひっこしのとき、友だちがわたしをてつだって＿＿。", "options": ["くれました", "もらいました", "ほしいです", "あげました"], "answer": 0, "explanation": "Chủ ngữ là bạn, người được giúp là tôi: 〜てくれる.", "words": ["v-tetsudau"]},
+        {"id": "n4-1-s2-q13", "prompt": "何度よんでも、へんじが＿＿。", "options": ["あるはずです", "ありました", "ありません", "あるでしょう"], "answer": 2, "explanation": "何度〜ても: dù gọi bao nhiêu lần vẫn không có trả lời.", "words": ["v-henji"]}
+      ]},
+      {"id": "n4-1-s2-g02", "type": "composition", "instruction": "Sắp xếp các từ và chọn từ đứng ở vị trí ★.", "questions": [
+        {"id": "n4-1-s2-q14", "prompt": "この町には　＿＿　＿＿　★　＿＿が少ないです。", "options": ["が", "安心してあそべる", "公園", "子ども"], "answer": 1, "explanation": "Câu đúng: この町には子どもが安心してあそべる公園が少ないです.", "words": ["v-anshin"]},
+        {"id": "n4-1-s2-q15", "prompt": "ゆうべは、まどを　＿＿　＿＿　★　＿＿。", "options": ["まま", "開けた", "ねて", "しまいました"], "answer": 2, "explanation": "Câu đúng: まどを開けたままねてしまいました. Vた + まま: giữ nguyên trạng thái.", "words": []},
+        {"id": "n4-1-s2-q16", "prompt": "わたしは　＿＿　＿＿　★　＿＿、日本のれきしがすきになりました。", "options": ["先生に", "すすめられた", "本を", "読んで"], "answer": 2, "explanation": "Câu đúng: 先生にすすめられた本を読んで.", "words": ["v-susumeru"]},
+        {"id": "n4-1-s2-q17", "prompt": "あの人は　＿＿　＿＿　★　＿＿とても上手です。", "options": ["のが", "歌う", "ほんとうに", "歌を"], "answer": 1, "explanation": "Câu đúng: あの人は歌を歌うのがほんとうにとても上手です.", "words": ["v-utau"]}
+      ]},
+      {"id": "n4-1-s2-g03", "type": "text-grammar", "instruction": "Đọc bài và chọn từ thích hợp cho từng chỗ trống.", "passage": ["日本に来て半年になりました。来たばかりのころは、日本語がぜんぜん［1］。店で何か聞かれても、「はい」と言うだけでした。", "［2］、今は少しずつ話せるようになりました。アルバイトの店の人たちが、ゆっくり話してくれるからです。わからないことばがあると、やさしいことばで［3］。", "来年は大学の試験をうけるつもりです。ごうかくできるように、これからも毎日勉強を［4］と思っています。"], "questions": [
+        {"id": "n4-1-s2-q18", "prompt": "［1］", "options": ["わかりませんでした", "わかりません", "わかりました", "わかるでしょう"], "answer": 0, "explanation": "Kể về lúc mới đến (quá khứ) và đi với ぜんぜん nên dùng わかりませんでした.", "words": []},
+        {"id": "n4-1-s2-q19", "prompt": "［2］", "options": ["それで", "でも", "だから", "それに"], "answer": 1, "explanation": "Trước không hiểu, nay nói được: hai ý trái ngược, dùng でも.", "words": []},
+        {"id": "n4-1-s2-q20", "prompt": "［3］", "options": ["説明してもらいます", "説明してくれます", "説明させます", "説明してあげます"], "answer": 1, "explanation": "Chủ ngữ là người ở chỗ làm, giải thích cho mình: 〜てくれる.", "words": ["v-setsumei"]},
+        {"id": "n4-1-s2-q21", "prompt": "［4］", "options": ["つづけてもらおう", "つづけたがろう", "つづけられた", "つづけよう"], "answer": 3, "explanation": "Ý định của bản thân: thể ý chí + と思っています.", "words": ["v-tsuzukeru"]}
+      ]},
+      {"id": "n4-1-s2-g04", "type": "reading-short", "instruction": "Đọc đoạn văn và trả lời câu hỏi.", "passage": ["学生のみなさんへ", "あしたの日本語のクラスは、山本先生がお休みなので、ありません。そのかわりに、来週の金曜日の午後にクラスをします。しゅくだいは、あしたの午前中にじむしょの前のはこに入れてください。"], "questions": [
+        {"id": "n4-1-s2-q22", "prompt": "あした、学生は何をしなければなりませんか。", "options": ["午前中にしゅくだいを出します。", "山本先生にしゅくだいをわたします。", "金曜日の午後にしゅくだいを出します。", "午後のクラスに出ます。"], "answer": 0, "explanation": "Mai nghỉ học, nhưng bài tập phải bỏ vào hộp trước văn phòng trong buổi sáng.", "words": ["v-kawari"]}
+      ]},
+      {"id": "n4-1-s2-g05", "type": "reading-short", "instruction": "Đọc đoạn văn và trả lời câu hỏi.", "passage": ["わたしは前は朝ごはんを食べませんでした。朝は時間がなくて、少しでも長くねていたかったからです。でも、午前中はいつも元気が出ませんでした。医者にそう言うと、「バナナ一本でもいいから、食べたほうがいいですよ」と言われました。今は毎朝、かんたんなものを食べています。"], "questions": [
+        {"id": "n4-1-s2-q23", "prompt": "この人が朝ごはんを食べるようになったのは、どうしてですか。", "options": ["バナナが大すきになったからです。", "朝の時間が前より長くなったからです。", "医者に食べたほうがいいと言われたからです。", "早く起きるようになったからです。"], "answer": 2, "explanation": "Trước đây bỏ bữa sáng, sau khi bác sĩ khuyên nên ăn thì mới ăn.", "words": ["v-you"]}
+      ]},
+      {"id": "n4-1-s2-g06", "type": "reading-short", "instruction": "Đọc đoạn văn và trả lời câu hỏi.", "passage": ["田中さん", "三時ごろ、さくら社の中村さんから電話がありました。あしたのかいぎの時間を二時から四時にかえたいそうです。かいぎの部屋が四時に使えるかどうかしらべてから、今日中に中村さんに電話してください。", "さとう"], "questions": [
+        {"id": "n4-1-s2-q24", "prompt": "田中さんは、まず何をしなければなりませんか。", "options": ["さとうさんに電話します。", "かいぎの部屋が四時に使えるかどうかしらべます。", "かいぎの時間を二時にします。", "中村さんに電話します。"], "answer": 1, "explanation": "Phải kiểm tra phòng họp có dùng được lúc 4 giờ không rồi mới gọi cho ông Nakamura.", "words": ["v-shiraberu"]}
+      ]},
+      {"id": "n4-1-s2-g07", "type": "reading-mid", "instruction": "Đọc bài và trả lời các câu hỏi.", "passage": ["わたしは子どものころ、やさいがきらいでした。とくにトマトは、見るのもいやでした。母はいろいろな料理を作ってくれましたが、わたしはいつもトマトだけのこしていました。", "小学三年生の夏、そふの家へ行きました。そふははたけでやさいを作っていて、わたしに「てつだってくれないか」と言いました。毎朝、水をやったり、むしをとったりするのはたいへんでしたが、赤くなっていくトマトを見るのは楽しみでした。", "ある日、そふがとったばかりのトマトをくれました。食べてみると、とてもあまくて、おいしかったです。それから、トマトが大すきになりました。大人になった今は、小さいにわで自分でトマトをそだてています。"], "questions": [
+        {"id": "n4-1-s2-q25", "prompt": "子どものころ、この人はどうでしたか。", "options": ["母にトマトを食べさせてもらえませんでした。", "いつもトマトを食べないでのこしていました。", "トマトを見るのが楽しみでした。", "母が作る料理は何でも食べませんでした。"], "answer": 1, "explanation": "Đoạn đầu: lúc nào cũng chỉ chừa lại cà chua.", "words": ["v-nokosu", "v-yasai"]},
+        {"id": "n4-1-s2-q26", "prompt": "この人は、そふの家で何をしましたか。", "options": ["そふと店でトマトを買いました。", "にわで花をそだてました。", "そふと料理を作りました。", "毎朝、はたけの仕事をてつだいました。"], "answer": 3, "explanation": "Ông nhờ giúp; sáng nào cũng tưới nước, bắt sâu ngoài ruộng.", "words": ["v-tetsudau", "v-sodateru"]},
+        {"id": "n4-1-s2-q27", "prompt": "この人はどうしてトマトがすきになりましたか。", "options": ["大人になって、トマトの味がかわったからです。", "母がトマトを上手に料理してくれたからです。", "そふに、のこしてはいけないと言われたからです。", "自分がてつだってそだてたトマトを食べて、おいしかったからです。"], "answer": 3, "explanation": "Quả cà chua do chính mình chăm, ăn thử thấy ngọt và ngon.", "words": ["v-sodateru"]}
+      ]},
+      {"id": "n4-1-s2-g08", "type": "info-search", "instruction": "Đọc thông báo và trả lời các câu hỏi.", "passage": ["みどり市　料理教室のお知らせ", "A　日本料理　毎週火曜日　午前十時〜十二時　一回1,500円", "B　中国料理　毎週木曜日　午後六時半〜八時半　一回1,800円", "C　パン作り　毎週土曜日　午前十時〜十二時　一回2,000円", "D　おかし作り　毎週日曜日　午後二時〜四時　一回1,200円", "・市に住んでいる人、市の中ではたらいている人がさんかできます。", "・もうしこみは、クラスが始まる日の一週間前までに、電話かメールでしてください。"], "questions": [
+        {"id": "n4-1-s2-q28", "prompt": "キムさんは市の中の会社で、月曜日から金曜日の午前九時から午後六時まではたらいています。土曜日と日曜日は休みです。料理代は一回千五百円までがいいです。キムさんに合うのはどれですか。", "options": ["Dのおかし作り", "Aの日本料理", "Cのパン作り", "Bの中国料理"], "answer": 0, "explanation": "A trùng giờ làm; B là 1.800 yên, C là 2.000 yên đều quá mức. Chỉ D (Chủ nhật, 1.200 yên) phù hợp.", "words": ["v-sanka", "v-ryouri"]},
+        {"id": "n4-1-s2-q29", "prompt": "パン作りのクラスは五月十五日の土曜日に始まります。いつまでにもうしこまなければなりませんか。", "options": ["五月十四日", "五月十五日", "五月八日", "五月二十二日"], "answer": 2, "explanation": "Phải đăng ký chậm nhất một tuần trước ngày bắt đầu: 15 trừ 7 là ngày 8 tháng 5.", "words": ["v-moushikomu"]}
+      ]}
     ]}
   ],
   "words": [
@@ -70,6 +117,25 @@
     {"id": "v-enryo", "ja": "えんりょ", "kana": "えんりょ", "vi": "ngại, khách sáo", "hanviet": null, "kanji": []},
     {"id": "v-koshou", "ja": "こしょう", "kana": "こしょう", "vi": "hỏng hóc (máy móc)", "hanviet": null, "kanji": []},
     {"id": "v-yotei", "ja": "よてい", "kana": "よてい", "vi": "dự định, kế hoạch", "hanviet": null, "kanji": []},
-    {"id": "v-sodateru", "ja": "そだてる", "kana": "そだてる", "vi": "nuôi, trồng", "hanviet": null, "kanji": []}
+    {"id": "v-sodateru", "ja": "そだてる", "kana": "そだてる", "vi": "nuôi, trồng", "hanviet": null, "kanji": []},
+    {"id": "v-hou", "ja": "ほうがいい", "kana": "ほうがいい", "vi": "nên (làm gì)", "hanviet": null, "kanji": []},
+    {"id": "v-saseru", "ja": "させる", "kana": "させる", "vi": "bắt, cho phép làm", "hanviet": null, "kanji": []},
+    {"id": "v-you", "ja": "ようになる", "kana": "ようになる", "vi": "trở nên có thể", "hanviet": null, "kanji": []},
+    {"id": "v-kusuri", "ja": "くすり", "kana": "くすり", "vi": "thuốc", "hanviet": null, "kanji": []},
+    {"id": "v-bakari", "ja": "ばかり", "kana": "ばかり", "vi": "chỉ toàn", "hanviet": null, "kanji": []},
+    {"id": "v-tetsudau", "ja": "てつだう", "kana": "てつだう", "vi": "giúp một tay", "hanviet": null, "kanji": []},
+    {"id": "v-henji", "ja": "へんじ", "kana": "へんじ", "vi": "sự trả lời, hồi âm", "hanviet": null, "kanji": []},
+    {"id": "v-anshin", "ja": "安心", "kana": "あんしん", "vi": "yên tâm", "hanviet": "an tâm", "kanji": [{"char": "安", "kana": "あん", "hv": "an"}, {"char": "心", "kana": "しん", "hv": "tâm"}]},
+    {"id": "v-susumeru", "ja": "すすめる", "kana": "すすめる", "vi": "khuyên, giới thiệu", "hanviet": null, "kanji": []},
+    {"id": "v-utau", "ja": "歌う", "kana": "うたう", "vi": "hát", "hanviet": null, "kanji": [{"char": "歌", "kana": "うた", "hv": "ca"}]},
+    {"id": "v-setsumei", "ja": "説明", "kana": "せつめい", "vi": "giải thích", "hanviet": "thuyết minh", "kanji": [{"char": "説", "kana": "せつ", "hv": "thuyết"}, {"char": "明", "kana": "めい", "hv": "minh"}]},
+    {"id": "v-tsuzukeru", "ja": "つづける", "kana": "つづける", "vi": "tiếp tục", "hanviet": null, "kanji": []},
+    {"id": "v-kawari", "ja": "かわりに", "kana": "かわりに", "vi": "thay vào đó", "hanviet": null, "kanji": []},
+    {"id": "v-shiraberu", "ja": "しらべる", "kana": "しらべる", "vi": "tìm hiểu, kiểm tra", "hanviet": null, "kanji": []},
+    {"id": "v-nokosu", "ja": "のこす", "kana": "のこす", "vi": "để lại, chừa lại", "hanviet": null, "kanji": []},
+    {"id": "v-yasai", "ja": "やさい", "kana": "やさい", "vi": "rau", "hanviet": null, "kanji": []},
+    {"id": "v-sanka", "ja": "さんか", "kana": "さんか", "vi": "tham gia", "hanviet": null, "kanji": []},
+    {"id": "v-ryouri", "ja": "りょうり", "kana": "りょうり", "vi": "món ăn, việc nấu ăn", "hanviet": null, "kanji": []},
+    {"id": "v-moushikomu", "ja": "もうしこむ", "kana": "もうしこむ", "vi": "đăng ký", "hanviet": null, "kanji": []}
   ]
 }
