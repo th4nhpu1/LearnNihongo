@@ -135,6 +135,25 @@ class ExamViewModelTest {
         model.question("given back") { it.audio!!.phase == AudioPhase.READY && it.audio!!.failed }
     }
 
+    /** The end of the sound or an interruption may come before the play is saved. */
+    @Test
+    fun whatTheVoiceReportsAtOnceIsNotLost() {
+        world.read { world.store.start(world.n5, SectionKind.LISTENING, timed = true, voice = true, begin = true) }
+        val model = world.sessionModel()
+        model.question()
+        model.play()
+        model.play()
+        assertEquals(1, world.speaker.spoken.size)
+        world.speaker.interrupt()
+        model.question("interrupted") { it.audio!!.phase == AudioPhase.AGAIN }
+
+        model.show(2)
+        model.question { it.number == 2 }
+        model.play()
+        world.speaker.playback.value = Playback()
+        model.question("heard") { it.audio!!.phase == AudioPhase.HEARD }
+    }
+
     @Test
     fun anItemThatWasPlayingWhenTheAppClosedCountsAsInterrupted() {
         world.read {

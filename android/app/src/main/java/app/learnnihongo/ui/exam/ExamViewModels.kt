@@ -178,6 +178,9 @@ class ExamSessionViewModel(
     private val lock = Mutex()
 
     private var session: ExamSession? = null
+
+    /** The exam on screen, so that [play] does not have to wait for it. */
+    private var onScreen: Exam? = null
     private var shown = SessionUi()
     private var finished: Long? = null
     private var playingId: String? = null
@@ -196,6 +199,7 @@ class ExamSessionViewModel(
             loaded.fold(
                 onSuccess = { exams ->
                     val exam: Exam? = current?.let { s -> exams.firstOrNull { it.id == s.examId } }
+                    onScreen = exam
                     shown = if (current != null && exam != null && current.phase != ExamPhase.FINISHED) {
                         if (current.phase == ExamPhase.BREAK) {
                             SessionUi(breakUi(current, exam, sound.voice, sound.volumeZero), null, dialog)
@@ -344,16 +348,20 @@ class ExamSessionViewModel(
         if (playingId != null || speaker.voice.value != VoiceState.READY) return
         speaker.refreshVolume()
         if (speaker.volumeZero.value || !current.current.playsOf(id).canPlay) return
+        val item = onScreen?.questions(SectionKind.LISTENING)?.firstOrNull { it.question.id == id } ?: return
         audioFailed.value = false
+        // The voice starts in this call, not after the database write: an end or an interruption that
+        // comes during the write must find the item playing, or it would be lost.
+        heard = false
+        playingId = id
+        // Launched first, so that whatever the voice reports next is saved after it.
         viewModelScope.launch {
-            val exam = catalog.exam(current.examId) ?: return@launch
-            val item = exam.questions(SectionKind.LISTENING).firstOrNull { it.question.id == id } ?: return@launch
             apply { s, now -> s.playStarted(id, now) }
-            if (session?.current?.playsOf(id)?.playing != true) return@launch
-            heard = false
-            playingId = id
-            speaker.play(item.spoken().map { (speakerIndex, text) -> SpokenLine(text, speakerIndex) }, from = 0)
+            if (playingId == id && session?.current?.playsOf(id)?.playing != true) stopAudio()
         }
+        speaker.play(item.spoken().map { (speakerIndex, text) -> SpokenLine(text, speakerIndex) }, from = 0)
+        // The same state as before is not sent again, so look once.
+        speaker.playback.value.let { heardSoFar(it.playing, it.interrupted, it.error) }
     }
 
     fun ask(which: SessionDialog) {
