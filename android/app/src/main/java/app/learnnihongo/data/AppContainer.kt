@@ -35,19 +35,30 @@ class AppContainer(context: Context) {
     private val app = context.applicationContext as Application
     private val assets = app.assets
 
-    val content = ContentRepository({ name ->
-        try {
-            assets.open("content/$name").bufferedReader().use { it.readText() }
-        } catch (_: FileNotFoundException) {
-            null
-        }
-    })
+    /** The bundled mock exams. */
+    val exams = ExamCatalog.fromAssets(assets)
+
+    val content = ContentRepository(
+        read = { name ->
+            try {
+                assets.open("content/$name").bufferedReader().use { it.readText() }
+            } catch (_: FileNotFoundException) {
+                null
+            }
+        },
+        extraWords = exams::words,
+    )
 
     /** The study day, which starts at 04:00 local time. */
     val calendar = StudyCalendar(Clock.systemUTC()) { ZoneId.systemDefault() }
 
+    private val database = ProgressDatabase.open(app)
+
     /** Everything the app saves. */
-    val study: StudyRepository = RoomProgressRepository(ProgressDatabase.open(app), calendar)
+    val study: StudyRepository = RoomProgressRepository(database, calendar)
+
+    /** The running exam and the finished ones. */
+    val examStore = ExamStore(database, exams, AndroidExamClock(app))
 
     /** What the S02 to S04 screens read. The debug gallery swaps in sample data. */
     var progress: ProgressRepository = study
