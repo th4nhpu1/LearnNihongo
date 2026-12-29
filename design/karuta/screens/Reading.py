@@ -95,8 +95,7 @@ renderVals() {
 def _w(k, chars):
     """One tappable word, built like kit.Ja's hv markup; Hán Việt under each kanji."""
     surface, reading = WORDS[k][0], WORDS[k][1]
-    base = "".join(f'<span class="ch" style="min-width: {len(h or "") * 7 + 2}px"><span>{c}</span>'
-                   + (f'<span class="h" lang="vi">{h}</span>' if h else "") + "</span>" for c, h in chars)
+    base = kit.hv_base(chars, 11)  # 11px: .passage .jp.hv .h
     rt = f'<span class="rt {{{{ f{k} }}}}">{reading}</span>' if reading else ""
     return (f'<button type="button" class="k {{{{ sel{k} }}}}" onClick="{{{{ t{k} }}}}" aria-pressed="{{{{ p{k} }}}}" '
             f'aria-label="{surface}, xem cách đọc và nghĩa">{rt}<span class="base">{base}</span></button>')

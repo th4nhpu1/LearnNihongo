@@ -37,7 +37,7 @@ CSS = """
 
 
 def build():
-    ja = kit.Ja()
+    ja = kit.Ja(hv_size=12, hv_ls=.01)  # matches .jp.hv .h in CSS
     watashi = ("わたし", [("私", "TƯ")])
     examples = [
         (["<span class=nw>", watashi, "は</span><span class=nw>", ("がくせい", [("学", "HỌC"), ("生", "SINH")]), "です。</span>"], "Tôi là sinh viên."),

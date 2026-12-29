@@ -1,6 +1,10 @@
-"""python build.py [Name ...]   build, render and check screens (all of screens/*.py if none given)
-   python build.py --canvas      copy each screen's height into project/canvas.json (run once, alone)"""
+"""python build.py [Name ...]     build, render and check screens (all of screens/*.py if none given)
+   python build.py --static [Name ...]   build and run the static checks only, no browser
+   python build.py --fit [Name ...]      render, then set height= in screens/<Name>.py to fit the tallest state
+   python build.py --canvas        copy each screen's height into project/canvas.json (run once, alone)
+   Renders run in parallel: KARUTA_JOBS (default 4) browser runs at a time."""
 import sys, os, io, re, json, glob, html, subprocess, importlib
+from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -56,28 +60,65 @@ def preview_page(name, s, state):
             f"<script>window.__preview={cfg}</script><script>{js}</script></body></html>")
 
 
-def build(name):
+JOBS = max(1, int(os.environ.get("KARUTA_JOBS", "4")))
+POOL = ThreadPoolExecutor(JOBS)
+
+
+def render(name, s, state_name, state, height):
+    """Screenshot and check one state; returns (key, findings)."""
+    key = name + ("-" + state_name if state_name else "")
+    path = os.path.join(kit.PREVIEW, key + ".html")
+    io.open(path, "w", encoding="utf-8").write(preview_page(name, s, state))
+    kit.shot(path, os.path.join(kit.PREVIEW, key + ".png"), 390, height)
+    url = "file:///" + path.replace(os.sep, "/") + "?check"
+    dom = kit.edge(url, 390, height, "--dump-dom").decode("utf-8", "replace")
+    m = re.search(r'<pre id="report">(.*?)</pre>', dom, re.S)
+    return key, (json.loads(html.unescape(m.group(1))) if m else ["NO REPORT (script error?)"])
+
+
+def build(name, static=False):
+    """Write project/<name>.dc.html and start its renders. Returns a function that waits, prints and
+    returns (shots, height, fit, problems): fit is the height that holds every state, or None if unknown."""
     mod = importlib.import_module(name)
     s = mod.build()
     kit.write(name, s)
     height = int(re.search(r'class="app [^"]*" style="height: (\d+)px', s).group(1))
     problems = static_check(name, s)
-    shots = []
-    for state_name, state in getattr(mod, "STATES", {"": {}}).items():
-        key = name + ("-" + state_name if state_name else "")
-        path = os.path.join(kit.PREVIEW, key + ".html")
-        io.open(path, "w", encoding="utf-8").write(preview_page(name, s, state))
-        png = os.path.join(kit.PREVIEW, key + ".png")
-        kit.shot(path, png, 390, height)
-        url = "file:///" + path.replace(os.sep, "/") + "?check"
-        dom = kit.edge(url, 390, height, "--dump-dom").decode("utf-8", "replace")
-        m = re.search(r'<pre id="report">(.*?)</pre>', dom, re.S)
-        found = json.loads(html.unescape(m.group(1))) if m else ["NO REPORT (script error?)"]
-        problems += [f"[{state_name or 'default'}] {x}" for x in found]
-        shots.append((key, height))
-    print(f"{name}: {len(shots)} state(s), {len(problems)} problem(s)")
-    for x in problems: print("   ", x)
-    return shots
+    states = getattr(mod, "STATES", {"": {}})
+    jobs = [] if static else [(st, POOL.submit(render, name, s, st, cfg, height)) for st, cfg in states.items()]
+
+    def finish():
+        shots, need = [], []
+        for st, job in jobs:
+            key, found = job.result()
+            fits = height  # no CLIPPED or SLACK finding: this state fits the current height
+            for x in found:
+                m = re.match(r"CLIPPED main needs (\d+)px", x)
+                if m: fits = height + int(m.group(1))
+                m = re.match(r"SLACK (\d+)px", x)
+                if m: fits = height - int(m.group(1))
+            need.append(fits)
+            # slack in a shorter state is expected (the board is as tall as the tallest state), so it is not a problem
+            problems.extend(f"[{st or 'default'}] {x}" for x in found if not x.startswith("SLACK"))
+            shots.append((key, height))
+        fit = max(need) if need else None
+        print(f"{name}: {len(jobs)} state(s) rendered, {len(problems)} problem(s)"
+              + (f", fits in {fit}px (now {height}px)" if fit and fit != height else ""))
+        for x in problems: print("   ", x)
+        return shots, height, fit, problems
+    return finish
+
+
+def set_height(name, fit):
+    """Rewrite the height= argument of kit.page(...) in screens/<name>.py."""
+    path = os.path.join(BASE, "screens", name + ".py")
+    src = io.open(path, encoding="utf-8").read()
+    new, n = re.subn(r"(kit\.page\((?:[^()]|\([^()]*\))*?height=)\d+", lambda m: m.group(1) + str(fit), src, count=1)
+    if n:
+        io.open(path, "w", encoding="utf-8", newline="\n").write(new)
+        print(f"{name}: height set to {fit}px")
+    else:
+        print(f"{name}: could not find height= in kit.page(...), set {fit}px by hand")
 
 
 def sheet(out, shots, cols=4):
@@ -103,10 +144,25 @@ def canvas():
 
 
 if __name__ == "__main__":
-    if "--canvas" in sys.argv:
+    args = sys.argv[1:]
+    flags = {a for a in args if a.startswith("--")}
+    names = [a for a in args if not a.startswith("--")] or sorted(
+        os.path.basename(f)[:-3] for f in glob.glob(os.path.join(BASE, "screens", "*.py")))
+    if "--canvas" in flags:
         canvas()
+    elif "--static" in flags:
+        bad = sum(len(build(n, static=True)()[3]) for n in names)
+        sys.exit(1 if bad else 0)
     else:
         os.makedirs(kit.PREVIEW, exist_ok=True)
-        names = sys.argv[1:] or sorted(os.path.basename(f)[:-3] for f in glob.glob(os.path.join(BASE, "screens", "*.py")))
-        shots = [x for n in names for x in build(n)]
+        waits = [(n, build(n)) for n in names]  # all renders queue at once, JOBS at a time
+        shots = []
+        for n, wait in waits:
+            got, height, fit, _ = wait()
+            shots += got
+            if "--fit" in flags and fit and fit != height:
+                set_height(n, fit)
+        POOL.shutdown()
         sheet("sheet-" + (names[0] if len(names) == 1 else "screens"), shots)
+        if "--fit" in flags:
+            print("heights changed: run python build.py again for fresh pictures, then --canvas")

@@ -130,7 +130,7 @@ def _choice(i, text):
 
 
 def build():
-    ja = kit.Ja()
+    ja = kit.Ja(hv_size=11)  # matches .say .jp.hv .h in CSS
     S, T = [("先", "TIÊN"), ("生", "SINH")], [("学", "HỌC"), ("生", "SINH")]
     lines = [("Tanaka", ["はじめまして。"], "Rất vui được gặp bạn."),
              ("Linh", ["はじめまして。リンです。"], "Rất vui được gặp anh. Tôi là Linh."),

@@ -1,6 +1,6 @@
 # Handoff: LearnNihongo
 
-Cập nhật: 29/12/2026, buổi tối. **Đang tạm dừng theo yêu cầu của người dùng.** App Android học tiếng Nhật cho một người dùng nói tiếng Việt.
+Cập nhật: 29/12/2026, buổi tối. App Android học tiếng Nhật cho một người dùng nói tiếng Việt.
 
 ## Tóm tắt
 
@@ -71,6 +71,25 @@ Cần Python 3 và Microsoft Edge (đường dẫn Edge nằm trong `kit/kit.py`
 ```powershell
 python build.py Main
 ```
+
+## Phiên 29/12/2026, tối (nhánh `design/karuta-hanviet-spacing`)
+
+Phiên này chạy trên máy không có Edge hay Chrome nên chưa chụp được ảnh nào. Đã làm:
+
+- Âm Hán Việt dính nhau: cột của mỗi chữ Hán giờ rộng theo bề ngang thật của nhãn (đo từ font Be Vietnam Pro 700, bảng trong `kit/hvwidth.py`), cách nhãn bên cạnh ít nhất 4px. Áp dụng cho Detail, Grammar, Exercise, Speak, Listening, Reading. Mỗi màn khai `kit.Ja(hv_size=..., hv_ls=...)` khớp với CSS của nhãn.
+- `build.py` chạy song song (`KARUTA_JOBS`, mặc định 4), tự tìm Edge hoặc Chrome (`KARUTA_BROWSER` để chọn), thêm `--static` (kiểm tra không cần trình duyệt) và `--fit` (đặt lại `height=` vừa trạng thái cao nhất).
+- `preview.js` thêm hai kiểm tra: `HV TOUCH` (nhãn Hán Việt chạm nhau) và đo chiều cao cần cho từng trạng thái.
+- `project/` của Artboard-m7k4, Listening, Speak trước đó cũ hơn nguồn; đã sinh lại. Nguồn Listening đã bỏ `class="push"` ở nút "Kiểm tra" từ trước, nên lỗi nút xa câu hỏi có thể đã hết, cần xem ảnh.
+
+Cần làm trên máy có Edge, từ `design/karuta/`:
+
+```powershell
+python build.py --fit Reading Listening WordList Profile
+python build.py
+python build.py --canvas
+```
+
+Rồi xem ảnh: không còn `HV TOUCH`, dòng "ベトナム人の大学生です。" ở Reading vẫn nằm trên một dòng (tính ra rộng 295px trên 300px còn trống).
 
 ## Việc tiếp theo
 

@@ -48,7 +48,7 @@ CSS = """
 
 
 def build():
-    ja = kit.Ja()
+    ja = kit.Ja(hv_size=12, hv_ls=.01)  # matches .jp.hv .h in CSS
     hero = ('<div class="card hero sk-vocab big">' + kit.kana("vocab") + '<span class="reading" lang="ja">がくせい</span>' +
             kit.word([("学", "HỌC"), ("生", "SINH")]) + "<h1>sinh viên, học sinh</h1><p>Bài 1: Giới thiệu bản thân</p></div>")
     acts = ('<div class="acts">' + kit.btn("Nghe", "secondary", icon_name="sound") +

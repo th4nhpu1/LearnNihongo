@@ -88,7 +88,7 @@ def _opt(i, ch):
 
 
 def build():
-    ja = kit.Ja()
+    ja = kit.Ja(hv_size=12, hv_ls=.01)  # matches .jp.hv .h in CSS
     blank = ('<span class="blank" role="img" aria-label="{{ blankLabel }}">' +
              kit.sc_if("filled", '<span class="put {{ putCls }}">{{ put }}</span>', False) + "</span>")
     line = ja.jp([("わたし", [("私", "TƯ")]), blank, ("がくせい", [("学", "HỌC"), ("生", "SINH")]), "です。"], hv=True, size=30)

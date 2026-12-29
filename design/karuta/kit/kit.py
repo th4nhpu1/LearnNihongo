@@ -1,11 +1,32 @@
 """Karuta kit. Every screen is a Python module in screens/ that imports this. See README.md."""
-import io, os, json, subprocess, shutil, tempfile
+import io, os, json, math, subprocess, shutil, tempfile, unicodedata
 from cat import cat, cat_group  # noqa: F401  (re-exported)
+from hvwidth import W as _HVW, AVG as _HVAVG
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROJECT = os.path.join(ROOT, "project")
 PREVIEW = os.path.join(ROOT, "preview")
-EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+# Headless browser for screenshots and checks. Set KARUTA_BROWSER to override; otherwise the first one found.
+_BROWSERS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+             r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+             r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+             "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+             "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]
+
+
+def _find_browser():
+    if os.environ.get("KARUTA_BROWSER"):
+        return os.environ["KARUTA_BROWSER"]
+    for b in _BROWSERS:
+        if os.path.exists(b):
+            return b
+    for b in ("microsoft-edge", "google-chrome", "chromium", "chromium-browser"):
+        if shutil.which(b):
+            return shutil.which(b)
+    return _BROWSERS[0]
+
+
+EDGE = _find_browser()
 
 # ---------------- tokens ----------------
 INK = "#23304D"
@@ -308,13 +329,45 @@ def sc_if(hole, inner, hint=True):
 
 
 # ---------------- Japanese sentences ----------------
+HV_GAP = 4  # px kept clear between the Hán Việt labels of neighbouring kanji
+
+
+def hv_width(text, px, ls=0.0):
+    """Width in px of an upper-case Hán Việt label in Be Vietnam Pro 700 at px, with letter-spacing ls (em)."""
+    t = unicodedata.normalize("NFC", text.upper())
+    return sum(_HVW.get(c, _HVAVG) for c in t) / 1000 * px + ls * px * len(t)
+
+
+def hv_cols(chars, px=10, ls=0.0, gap=HV_GAP):
+    """min-width (px) of each kanji column in a word: [(kanji, hanviet or None), ...].
+    A label next to another label gets gap px of room so the two never touch ("HỌC SINH", not "HỌCSINH")."""
+    lab = [bool(h) for _, h in chars]
+    out = []
+    for i, (_, h) in enumerate(chars):
+        if not h:
+            out.append(0)
+            continue
+        near = (i > 0 and lab[i - 1]) or (i + 1 < len(chars) and lab[i + 1])
+        out.append(math.ceil(hv_width(h, px, ls) + (gap if near else 0)))
+    return out
+
+
+def hv_base(chars, px=10, ls=0.0):
+    """The .ch columns of one word, Hán Việt under each kanji (hv mode of Ja.jp)."""
+    return "".join(f'<span class="ch" style="min-width: {w}px"><span>{c}</span>'
+                   + (f'<span class="h" lang="vi">{h}</span>' if h else "") + "</span>"
+                   for (c, h), w in zip(chars, hv_cols(chars, px, ls)))
+
+
 class Ja:
     """One per screen. Segments: plain str (kana, punctuation) or (reading, kanji) or
     (reading, [(kanji, hanviet), ...]). Only the kanji part is tappable.
+    hv_size and hv_ls must match the screen's CSS for .jp.hv .h (font-size in px, letter-spacing in em).
     Put script(...) state: jp.state() and jp.vals() in renderVals, see README."""
 
-    def __init__(self):
+    def __init__(self, hv_size=10, hv_ls=0.0):
         self.n = 0
+        self.hv_size, self.hv_ls = hv_size, hv_ls
 
     def jp(self, segs, hv=False, size=22, cls="", style=""):
         out = f'<p class="jp {"hv " if hv else ""}{cls}" lang="ja" style="font-size: {size}px; {style}">'
@@ -327,8 +380,7 @@ class Ja:
             k = self.n = self.n + 1
             word_ = "".join(c for c, _ in chars)
             if hv:  # one column per kanji, wide enough for its Hán Việt
-                base = "".join(f'<span class="ch" style="min-width: {len(h or "") * 7 + 4}px"><span>{c}</span>'
-                               + (f'<span class="h" lang="vi">{h}</span>' if h else "") + "</span>" for c, h in chars)
+                base = hv_base(chars, self.hv_size, self.hv_ls)
             else:
                 base = word_
             out += (f'<button type="button" class="k" onClick="{{{{ t{k} }}}}" aria-pressed="{{{{ p{k} }}}}" '

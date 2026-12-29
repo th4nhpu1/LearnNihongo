@@ -106,6 +106,20 @@
     });
     const main = app.querySelector('.main');
     if (main && !main.matches('.scroll') && main.scrollHeight > main.clientHeight + 1) out.push('CLIPPED main needs ' + (main.scrollHeight - main.clientHeight) + 'px more height');
+    // Hán Việt labels of neighbouring kanji on one line must not touch ("HỌCSINH")
+    const labs = [...app.querySelectorAll('.jp .ch > .h')].filter(h => !hidden(h)).map(h => [h, h.getBoundingClientRect()]);
+    labs.forEach(([h, r], i) => {
+      const nx = labs[i + 1];
+      if (nx && Math.abs(nx[1].top - r.top) < 2 && nx[1].left - r.right < 2 && nx[1].left > r.left) out.push('HV TOUCH "' + h.textContent + '|' + nx[0].textContent + '" gap=' + (nx[1].left - r.right).toFixed(1));
+    });
+    // Height this state needs: let main and the app take their natural height, measure, put them back
+    if (main && !main.matches('.scroll')) {
+      const ms = main.style.cssText, as = app.style.cssText;
+      main.style.flex = '0 0 auto'; app.style.height = 'auto';
+      const fit = Math.max(844, Math.ceil(app.getBoundingClientRect().height / 4) * 4);
+      main.style.cssText = ms; app.style.cssText = as;
+      if (fit < A.height - 8) out.push('SLACK ' + Math.round(A.height - fit) + 'px empty, fits in ' + fit + 'px');
+    }
     missing.forEach(m => out.push('HOLE ' + m));
     window.__errors.forEach(m => out.push('JS ' + m));
     const pre = document.createElement('pre'); pre.id = 'report'; pre.textContent = JSON.stringify(out); document.body.appendChild(pre);

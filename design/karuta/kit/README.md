@@ -7,6 +7,12 @@
    It writes `project/<Name>.dc.html`, renders every state to `preview/<Name>[-state].png` (+ `preview/sheet-<Name>.png`) and prints problems (tags, holes, links, overflow, clipping, 48px targets, contrast, text under a kana circle). Look at the PNGs.
 3. After everyone is done, one person runs `python build.py --canvas` and `python build.py`.
 
+Other modes:
+- `python build.py --static [Name ...]` writes `project/` and runs only the checks that need no browser (tags, holes, links, emoji). Works on any machine.
+- `python build.py --fit [Name ...]` renders every state, then rewrites `height=` in `screens/<Name>.py` to the smallest height (at least 844px) that holds the tallest state. Run `python build.py` again afterwards for fresh pictures, then `--canvas`. Main and Review use the default height and are left alone.
+- Renders run `KARUTA_JOBS` browsers at a time (default 4). The browser is Edge, or Chrome/Chromium if Edge is missing; set `KARUTA_BROWSER` to a path to choose one.
+- Besides the checks above, a render reports `HV TOUCH` when two Hán Việt labels on one line touch, and prints `fits in Npx` when the board is taller or shorter than its tallest state needs.
+
 Clickable prototype: open `preview/<Name>.html` in a browser (links between built screens work).
 
 ```python
@@ -56,6 +62,7 @@ Skill keys: vocab grammar kanji exercise reading listening speaking writing. CSS
 ```python
 ja = kit.Ja()          # one per screen
 html = ja.jp([("わたし", "私"), "は", ("がくせい", [("学","HỌC"),("生","SINH")]), "です。"])   # hv=True shows Hán Việt under
+# kit.Ja(hv_size=12, hv_ls=.01) when the screen's CSS makes .jp.hv .h 12px with .01em letter-spacing: column widths are measured from Be Vietnam Pro so labels never touch
 script = "state = { open: {} };\nrenderVals() { const out = {};\n" + ja.js() + "\nreturn out; }"
 ```
 Call `ja.jp` for every sentence before `ja.js()`. To force all furigana on, set `state.open = {1:true, ...}`.

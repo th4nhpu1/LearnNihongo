@@ -109,7 +109,7 @@ renderVals() {
 
 
 def build():
-    ja = kit.Ja()
+    ja = kit.Ja(hv_size=12)  # matches .phrase .jp.hv .h in CSS
     pips = ('<span class="pips sk-speaking" role="img" aria-label="Câu 2 trên 5">' +
             '<i class="on"></i>' * 2 + "<i></i>" * 3 + "</span>")
     jp = ja.jp(["はじめまして。"], hv=True, size=28, cls="plain") + ja.jp([("わたし", [("私", "TƯ")]), "は", ("がくせい", [("学", "HỌC"), ("生", "SINH")]), "です。"], hv=True, size=28)
