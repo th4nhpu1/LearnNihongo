@@ -97,7 +97,8 @@ class WordsViewModel(
 ) : ViewModel() {
     private val audio = ScreenAudio(deps.speaker)
     private val kanjiTab = handle.getStateFlow(TAB, openKanji)
-    private val allReadings = handle.getStateFlow(ALL_READINGS, false)
+    /** Null until the learner uses the switch here: then the setting decides. */
+    private val allReadings = handle.getStateFlow<Boolean?>(ALL_READINGS, null)
     private val revealed = handle.getStateFlow(REVEALED, arrayListOf<String>())
     private val justMarked = handle.getStateFlow(MARKED, arrayListOf<String>())
 
@@ -118,7 +119,9 @@ class WordsViewModel(
 
     private data class Ui(val kanji: Boolean, val all: Boolean, val revealed: List<String>, val marked: List<String>, val start: Int?)
 
-    private val ui = combine(kanjiTab, allReadings, revealed, justMarked, startAt) { k, a, r, m, s -> Ui(k, a, r, m, s) }
+    private val readings = combine(allReadings, deps.settings) { chosen, settings -> chosen ?: settings.alwaysShowFurigana }
+
+    private val ui = combine(kanjiTab, readings, revealed, justMarked, startAt) { k, a, r, m, s -> Ui(k, a, r, m, s) }
 
     val state: StateFlow<UiState<WordsState>> =
         combine(

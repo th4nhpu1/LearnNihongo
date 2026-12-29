@@ -9,6 +9,7 @@ class FakeSpeaker(state: VoiceState = VoiceState.READY) : Speaker {
     override val voice = MutableStateFlow(state)
     override val playback = MutableStateFlow(Playback())
     override val volumeZero = MutableStateFlow(false)
+    override var preferredSpeed = Speed.NORMAL
 
     /** Texts asked for, in order. */
     val spoken = mutableListOf<String>()
@@ -19,7 +20,11 @@ class FakeSpeaker(state: VoiceState = VoiceState.READY) : Speaker {
 
     override fun speak(text: String, speed: Speed) = play(listOf(SpokenLine(text)), speed, 0)
 
+    /** The speed of the last play. */
+    var lastSpeed: Speed? = null
+
     override fun play(lines: List<SpokenLine>, speed: Speed, from: Int?) {
+        lastSpeed = speed
         if (voice.value != VoiceState.READY || lines.isEmpty()) return
         val start = (from ?: playback.value.line ?: 0).coerceIn(0, lines.lastIndex)
         spoken += lines[start].text

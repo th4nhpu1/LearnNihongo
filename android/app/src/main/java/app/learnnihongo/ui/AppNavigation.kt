@@ -27,6 +27,8 @@ import app.learnnihongo.ui.lesson.LessonViewModel
 import app.learnnihongo.ui.lessonimport.ImportRoute
 import app.learnnihongo.ui.path.PathScreen
 import app.learnnihongo.ui.path.PathViewModel
+import app.learnnihongo.ui.profile.RestoreFromBackup
+import app.learnnihongo.ui.profile.profileScreens
 import app.learnnihongo.ui.setup.setupDeps
 import app.learnnihongo.ui.theme.LocalReducedMotion
 import app.learnnihongo.ui.theme.Motion
@@ -105,11 +107,12 @@ fun AppNavigation(container: AppContainer, nav: NavHostController = rememberNavC
                 }
             }
         }
-        learnScreens(container.studyDeps(), container.setupDeps(), nav)
+        learnScreens(container.studyDeps(), container.setupDeps(), nav) { RestoreFromBackup(container) }
         practiceScreens(container, nav)
         examScreens(container, nav, ::openTab)
         hanVietScreens(container, nav, bottomBar = { TabBar(MainTabs, 3, { if (it != 3) openTab(it) }) })
         kanaScreens(container, nav)
+        profileScreens(container, nav, ::openTab)
     }
     ExamResumeEffect(container, nav)
 }

@@ -32,7 +32,7 @@ class ScreenAudio(private val speaker: Speaker) {
         } else {
             speaker.stop()
             key.value = id
-            speaker.play(listOf(app.learnnihongo.device.SpokenLine(text)), from = 0)
+            speaker.play(listOf(app.learnnihongo.device.SpokenLine(text)), speaker.preferredSpeed, 0)
         }
     }
 

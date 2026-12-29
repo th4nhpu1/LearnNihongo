@@ -28,6 +28,8 @@ abstract class ProgressDatabase : RoomDatabase() {
 
     abstract fun examDao(): ExamDao
 
+    abstract fun backupDao(): BackupDao
+
     companion object {
         const val NAME = "progress.db"
 

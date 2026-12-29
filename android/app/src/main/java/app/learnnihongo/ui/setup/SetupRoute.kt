@@ -26,6 +26,7 @@ import androidx.navigation.compose.rememberNavController
 import app.learnnihongo.data.AppContainer
 import app.learnnihongo.ui.kana.KanaRoutes
 import app.learnnihongo.ui.kana.kanaScreens
+import app.learnnihongo.ui.profile.RestoreFromBackup
 import app.learnnihongo.data.ContentRepository
 import app.learnnihongo.device.Recognizer
 import app.learnnihongo.device.Speaker
@@ -50,7 +51,13 @@ fun AppContainer.setupDeps() = SetupDeps(
 ) { settings.setSetupDone(true) }
 
 @Composable
-fun SetupRoute(deps: SetupDeps, first: Boolean, onDone: () -> Unit, onKana: () -> Unit = {}) {
+fun SetupRoute(
+    deps: SetupDeps,
+    first: Boolean,
+    onDone: () -> Unit,
+    onKana: () -> Unit = {},
+    restore: @Composable () -> Unit = {},
+) {
     val model: SetupViewModel = viewModel(
         key = "setup",
         factory = viewModelFactory {
@@ -79,6 +86,7 @@ fun SetupRoute(deps: SetupDeps, first: Boolean, onDone: () -> Unit, onKana: () -
             onKana = onKana,
         ),
         installFailed,
+        restore,
     )
 }
 
@@ -88,7 +96,13 @@ fun FirstRun(container: AppContainer, deps: SetupDeps, onDone: () -> Unit) {
     val nav = rememberNavController()
     NavHost(nav, startDestination = FIRST_SETUP) {
         composable(FIRST_SETUP) {
-            SetupRoute(deps, first = true, onDone = onDone, onKana = { nav.navigate(KanaRoutes.KANA) })
+            SetupRoute(
+                deps,
+                first = true,
+                onDone = onDone,
+                onKana = { nav.navigate(KanaRoutes.KANA) },
+                restore = { RestoreFromBackup(container) },
+            )
         }
         kanaScreens(container, nav)
     }

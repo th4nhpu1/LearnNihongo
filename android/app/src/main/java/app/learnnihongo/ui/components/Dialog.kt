@@ -54,6 +54,8 @@ fun AppDialog(
     primary: DialogAction,
     others: List<DialogAction> = emptyList(),
     safe: DialogAction = primary,
+    /** Between the text and the buttons. */
+    extra: @Composable () -> Unit = {},
 ) {
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         val view = LocalView.current
@@ -70,7 +72,7 @@ fun AppDialog(
                 .padding(24.dp),
             contentAlignment = Alignment.Center,
         ) {
-            DialogCard(title, text, primary, others, safe)
+            DialogCard(title, text, primary, others, safe, extra = extra)
         }
     }
 }
@@ -83,6 +85,7 @@ internal fun DialogCard(
     others: List<DialogAction>,
     safe: DialogAction,
     modifier: Modifier = Modifier,
+    extra: @Composable () -> Unit = {},
 ) {
     val focus = remember { FocusRequester() }
     val reduced = LocalReducedMotion.current
@@ -112,6 +115,7 @@ internal fun DialogCard(
     ) {
         Text(title, style = Type.title, modifier = Modifier.semantics { heading() })
         Text(text)
+        extra()
         (listOf(primary) + others).forEachIndexed { index, action ->
             AppButton(
                 action.label,

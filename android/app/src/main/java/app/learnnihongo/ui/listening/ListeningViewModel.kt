@@ -166,6 +166,8 @@ class ListeningViewModel(
 
     init {
         viewModelScope.launch {
+            // The setting is where the toggle starts; a choice made on this screen stays.
+            if (!saved.contains(SLOW)) player.value = player.value.copy(speed = settings.settings.first().speechSpeed)
             val loaded = contentRepository.content()
             content.value = loaded
             val asked = questions

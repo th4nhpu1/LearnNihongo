@@ -27,13 +27,13 @@ class Scheduler(private val calendar: StudyCalendar) {
     }
 
     /** Replaces any earlier session. With nothing due the state has no session. */
-    fun startSession(state: ReviewState): ReviewState {
+    fun startSession(state: ReviewState, limit: Int = SESSION_LIMIT): ReviewState {
         val today = calendar.today()
         val queue = state.cards.values
             .filter { it.due <= today }
             .sortedWith(compareBy({ it.due }, { it.key.itemId }, { it.key.direction }))
             .distinctBy { it.key.itemId }
-            .take(SESSION_LIMIT)
+            .take(limit)
             .map { SessionEntry(it.key) }
         return state.copy(session = if (queue.isEmpty()) null else ReviewSession(today, queue))
     }

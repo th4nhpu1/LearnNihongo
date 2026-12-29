@@ -44,13 +44,18 @@ private fun optional(name: String) = navArgument(name) {
 }
 
 /** S01, S05, S06, S09, S15 and the data sources page. */
-fun NavGraphBuilder.learnScreens(deps: StudyDeps, setup: SetupDeps, nav: NavHostController) {
+fun NavGraphBuilder.learnScreens(
+    deps: StudyDeps,
+    setup: SetupDeps,
+    nav: NavHostController,
+    restore: @Composable () -> Unit = {},
+) {
     val back: () -> Unit = { nav.popBackStack() }
 
     fun openSetup(lessonId: String): () -> Unit = { nav.navigate(Routes.setup(lessonId)) }
 
     composable(Routes.SETUP) {
-        SetupRoute(setup, first = false, onDone = back, onKana = { nav.navigate(KanaRoutes.KANA) })
+        SetupRoute(setup, first = false, onDone = back, onKana = { nav.navigate(KanaRoutes.KANA) }, restore = restore)
     }
 
     composable(Routes.SOURCES) { SourcesScreen(back) }

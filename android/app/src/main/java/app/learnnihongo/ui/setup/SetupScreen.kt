@@ -52,7 +52,13 @@ data class SetupActions(
 
 /** S01: what works on this phone, and how to add what is missing (UC01). */
 @Composable
-fun SetupScreen(state: SetupState, actions: SetupActions, installFailed: Boolean = false) {
+fun SetupScreen(
+    state: SetupState,
+    actions: SetupActions,
+    installFailed: Boolean = false,
+    /** "Khôi phục từ bản sao lưu" (UC13). */
+    restore: @Composable () -> Unit = {},
+) {
     StudyScaffold(
         ground = Palette.GroundToday,
         top = {
@@ -94,6 +100,7 @@ fun SetupScreen(state: SetupState, actions: SetupActions, installFailed: Boolean
             Text("Thiếu mục nào cũng vẫn vào học được.", Modifier.fillMaxWidth(), style = Type.bodyStrong)
         }
         AppButton("Ôn kana trước", actions.onKana, Modifier.fillMaxWidth(), kind = ButtonKind.SECONDARY)
+        restore()
     }
 }
 
