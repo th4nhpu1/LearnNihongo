@@ -61,12 +61,12 @@
         {"id": "n4-1-s2-q14", "prompt": "この町には　＿＿　＿＿　★　＿＿が少ないです。", "options": ["が", "安心してあそべる", "公園", "子ども"], "answer": 1, "explanation": "Câu đúng: この町には子どもが安心してあそべる公園が少ないです.", "words": ["v-anshin"]},
         {"id": "n4-1-s2-q15", "prompt": "ゆうべは、まどを　＿＿　＿＿　★　＿＿。", "options": ["まま", "開けた", "ねて", "しまいました"], "answer": 2, "explanation": "Câu đúng: まどを開けたままねてしまいました. Vた + まま: giữ nguyên trạng thái.", "words": []},
         {"id": "n4-1-s2-q16", "prompt": "わたしは　＿＿　＿＿　★　＿＿、日本のれきしがすきになりました。", "options": ["先生に", "すすめられた", "本を", "読んで"], "answer": 2, "explanation": "Câu đúng: 先生にすすめられた本を読んで.", "words": ["v-susumeru"]},
-        {"id": "n4-1-s2-q17", "prompt": "あの人は　＿＿　＿＿　★　＿＿とても上手です。", "options": ["歌う", "のが", "ほんとうに", "歌を"], "answer": 1, "explanation": "Câu đúng: あの人は歌を歌うのがほんとうにとても上手です.", "words": ["v-utau"]}
+        {"id": "n4-1-s2-q17", "prompt": "けんこうのために、毎朝　＿＿　＿＿　★　＿＿います。", "options": ["して", "ように", "歩く", "駅まで"], "answer": 1, "explanation": "Câu đúng: けんこうのために、毎朝駅まで歩くようにしています. Vる + ようにしている: cố gắng giữ một thói quen.", "words": ["v-aruku"]}
       ]},
-      {"id": "n4-1-s2-g03", "type": "text-grammar", "instruction": "Đọc bài và chọn từ thích hợp cho từng chỗ trống.", "passage": ["日本に来て半年になりました。来たばかりのころは、日本語がぜんぜん［1］。店で何か聞かれても、「はい」と言うだけでした。", "［2］、今は少しずつ話せるようになりました。アルバイトの店の人たちが、ゆっくり話してくれるからです。わからないことばがあると、やさしいことばで［3］。", "来年は大学の試験をうけるつもりです。ごうかくできるように、これからも毎日勉強を［4］と思っています。"], "questions": [
+      {"id": "n4-1-s2-g03", "type": "text-grammar", "instruction": "Đọc bài và chọn từ thích hợp cho từng chỗ trống.", "passage": ["日本に来て半年になりました。来たばかりのころは、日本語がぜんぜん［1］。店で何か聞かれても、「はい」と言うだけでした。", "［2］、今は少しずつ話せるようになりました。アルバイトの店の人たちが、ゆっくり話してくれるからです。わからないことばがあると、店の人がやさしいことばで［3］。", "来年は大学の試験をうけるつもりです。ごうかくできるように、これからも毎日勉強を［4］と思っています。"], "questions": [
         {"id": "n4-1-s2-q18", "prompt": "［1］", "options": ["わかりませんでした", "わかりません", "わかりました", "わかるでしょう"], "answer": 0, "explanation": "Kể về lúc mới đến (quá khứ) và đi với ぜんぜん nên dùng わかりませんでした.", "words": []},
         {"id": "n4-1-s2-q19", "prompt": "［2］", "options": ["それで", "でも", "だから", "それに"], "answer": 1, "explanation": "Trước không hiểu, nay nói được: hai ý trái ngược, dùng でも.", "words": []},
-        {"id": "n4-1-s2-q20", "prompt": "［3］", "options": ["説明してもらいます", "説明してくれます", "説明させます", "説明してあげます"], "answer": 1, "explanation": "Chủ ngữ là người ở chỗ làm, giải thích cho mình: 〜てくれる.", "words": ["v-setsumei"]},
+        {"id": "n4-1-s2-q20", "prompt": "［3］", "options": ["説明してもらいます", "説明してくれます", "説明させます", "説明してあげます"], "answer": 1, "explanation": "Chủ ngữ là 店の人, giải thích cho mình: 〜てくれる. てもらう cần người nhận làm chủ ngữ.", "words": ["v-setsumei"]},
         {"id": "n4-1-s2-q21", "prompt": "［4］", "options": ["つづけてもらおう", "つづけたがろう", "つづけられた", "つづけよう"], "answer": 3, "explanation": "Ý định của bản thân: thể ý chí + と思っています.", "words": ["v-tsuzukeru"]}
       ]},
       {"id": "n4-1-s2-g04", "type": "reading-short", "instruction": "Đọc đoạn văn và trả lời câu hỏi.", "passage": ["学生のみなさんへ", "あしたの日本語のクラスは、山本先生がお休みなので、ありません。そのかわりに、来週の金曜日の午後にクラスをします。しゅくだいは、あしたの午前中にじむしょの前のはこに入れてください。"], "questions": [
@@ -165,7 +165,7 @@
     {"id": "v-henji", "ja": "へんじ", "kana": "へんじ", "vi": "sự trả lời, hồi âm", "hanviet": null, "kanji": []},
     {"id": "v-anshin", "ja": "安心", "kana": "あんしん", "vi": "yên tâm", "hanviet": "an tâm", "kanji": [{"char": "安", "kana": "あん", "hv": "an"}, {"char": "心", "kana": "しん", "hv": "tâm"}]},
     {"id": "v-susumeru", "ja": "すすめる", "kana": "すすめる", "vi": "khuyên, giới thiệu", "hanviet": null, "kanji": []},
-    {"id": "v-utau", "ja": "歌う", "kana": "うたう", "vi": "hát", "hanviet": null, "kanji": [{"char": "歌", "kana": "うた", "hv": "ca"}]},
+    {"id": "v-aruku", "ja": "歩く", "kana": "あるく", "vi": "đi bộ", "hanviet": null, "kanji": [{"char": "歩", "kana": "ある", "hv": "bộ"}]}
     {"id": "v-setsumei", "ja": "説明", "kana": "せつめい", "vi": "giải thích", "hanviet": "thuyết minh", "kanji": [{"char": "説", "kana": "せつ", "hv": "thuyết"}, {"char": "明", "kana": "めい", "hv": "minh"}]},
     {"id": "v-tsuzukeru", "ja": "つづける", "kana": "つづける", "vi": "tiếp tục", "hanviet": null, "kanji": []},
     {"id": "v-kawari", "ja": "かわりに", "kana": "かわりに", "vi": "thay vào đó", "hanviet": null, "kanji": []},
