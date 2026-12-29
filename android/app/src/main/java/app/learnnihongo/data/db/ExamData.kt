@@ -10,6 +10,7 @@ import androidx.room.Upsert
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
+import kotlinx.serialization.Serializable
 
 /** At most one row, [id] 0: the running exam, as the JSON of core's ExamSession. */
 @Entity(tableName = "exam_session")
@@ -19,6 +20,7 @@ data class ExamSessionRow(
 )
 
 /** A finished exam, as the JSON of core's ExamAttempt. */
+@Serializable
 @Entity(tableName = "exam_attempt")
 data class ExamAttemptRow(
     val examId: String,
@@ -28,6 +30,7 @@ data class ExamAttemptRow(
 )
 
 /** A set that was started once, also if that attempt was abandoned. */
+@Serializable
 @Entity(tableName = "exam_taken")
 data class ExamTakenRow(@PrimaryKey val examId: String)
 

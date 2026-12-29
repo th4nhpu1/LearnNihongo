@@ -1,3 +1,5 @@
+@file:UseSerializers(DaySerializer::class)
+
 package app.learnnihongo.data.db
 
 import androidx.room.Entity
@@ -10,6 +12,21 @@ import app.learnnihongo.core.srs.ItemKind
 import app.learnnihongo.core.strokes.WritingMode
 import app.learnnihongo.data.SelfAssessment
 import java.time.LocalDate
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.UseSerializers
+import kotlinx.serialization.descriptors.PrimitiveKind
+import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
+import kotlinx.serialization.descriptors.SerialDescriptor
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
+
+/** A day as in the database; also how a backup file writes it. */
+object DaySerializer : KSerializer<LocalDate> {
+    override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("Day", PrimitiveKind.LONG)
+    override fun serialize(encoder: Encoder, value: LocalDate) = encoder.encodeLong(value.toEpochDay())
+    override fun deserialize(decoder: Decoder): LocalDate = LocalDate.ofEpochDay(decoder.decodeLong())
+}
 
 /** Days are stored as days since 1970-01-01. Enums are stored by name, so never rename a constant. */
 class Converters {
@@ -20,13 +37,18 @@ class Converters {
     fun toDay(value: Long?): LocalDate? = value?.let(LocalDate::ofEpochDay)
 }
 
-/** A row exists once the lesson was touched. */
+/**
+ * The rows are also what a backup file holds (data/backup): renaming a field needs a new backup version.
+ * A row exists once the lesson was touched.
+ */
+@Serializable
 @Entity(tableName = "lesson_progress")
 data class LessonRow(
     @PrimaryKey val lessonId: String,
     val completed: Boolean,
 )
 
+@Serializable
 @Entity(tableName = "part_progress", primaryKeys = ["lessonId", "part"])
 data class PartRow(
     val lessonId: String,
@@ -40,6 +62,7 @@ data class PartRow(
     val scoredOn: LocalDate?,
 )
 
+@Serializable
 @Entity(tableName = "review_card", primaryKeys = ["itemId", "direction"])
 data class CardRow(
     val itemId: String,
@@ -51,12 +74,14 @@ data class CardRow(
 )
 
 /** At most one row, [id] 0: the current or just finished review session. */
+@Serializable
 @Entity(tableName = "review_session")
 data class SessionRow(
     val day: LocalDate,
     @PrimaryKey val id: Int = 0,
 )
 
+@Serializable
 @Entity(tableName = "review_queue")
 data class QueueRow(
     @PrimaryKey val position: Int,
@@ -66,6 +91,7 @@ data class QueueRow(
 )
 
 /** One grade, with the card as it was before it. */
+@Serializable
 @Entity(tableName = "review_log")
 data class LogRow(
     @PrimaryKey val seq: Int,
@@ -82,6 +108,7 @@ data class LogRow(
 )
 
 /** How many cards were graded on a study day. Outlives the session log. */
+@Serializable
 @Entity(tableName = "review_day")
 data class ReviewDayRow(
     @PrimaryKey val day: LocalDate,
@@ -89,6 +116,7 @@ data class ReviewDayRow(
 )
 
 /** One question of a lesson's exercise session. [firstCorrect] is null until first answered. */
+@Serializable
 @Entity(tableName = "exercise_question", primaryKeys = ["lessonId", "position"])
 data class ExerciseRow(
     val lessonId: String,
@@ -100,6 +128,7 @@ data class ExerciseRow(
 )
 
 /** The current attempt at a reading or listening; [part] is READING or LISTENING. */
+@Serializable
 @Entity(tableName = "comprehension", primaryKeys = ["lessonId", "part"])
 data class ComprehensionRow(
     val lessonId: String,
@@ -109,6 +138,7 @@ data class ComprehensionRow(
     val position: Int,
 )
 
+@Serializable
 @Entity(tableName = "comprehension_answer", primaryKeys = ["lessonId", "part", "questionId"])
 data class AnswerRow(
     val lessonId: String,
@@ -117,6 +147,7 @@ data class AnswerRow(
     val chosen: Int,
 )
 
+@Serializable
 @Entity(tableName = "tapped_word", primaryKeys = ["lessonId", "part", "vocabId"])
 data class TappedRow(
     val lessonId: String,
@@ -127,6 +158,7 @@ data class TappedRow(
 )
 
 /** One character written to its last stroke. */
+@Serializable
 @Entity(tableName = "writing_result")
 data class WritingRow(
     val character: String,
@@ -138,6 +170,7 @@ data class WritingRow(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
 )
 
+@Serializable
 @Entity(tableName = "speaking_phrase", primaryKeys = ["lessonId", "phraseId"])
 data class PhraseRow(
     val lessonId: String,
@@ -150,6 +183,7 @@ data class PhraseRow(
 )
 
 /** At most one row, [id] 0. */
+@Serializable
 @Entity(tableName = "last_opened")
 data class LastOpenedRow(
     val lessonId: String,

@@ -6,6 +6,8 @@ import android.content.Context
 import android.os.Bundle
 import app.learnnihongo.core.lesson.LessonShape
 import app.learnnihongo.core.srs.StudyCalendar
+import app.learnnihongo.data.backup.AndroidBackupFiles
+import app.learnnihongo.data.backup.BackupStore
 import app.learnnihongo.data.db.ProgressDatabase
 import app.learnnihongo.data.db.RoomProgressRepository
 import app.learnnihongo.device.AndroidAudioSession
@@ -21,6 +23,7 @@ import app.learnnihongo.device.DeviceSpeaker
 import app.learnnihongo.device.Recognizer
 import app.learnnihongo.device.Recorder
 import app.learnnihongo.device.Speaker
+import java.io.File
 import java.io.FileNotFoundException
 import java.time.Clock
 import java.time.ZoneId
@@ -29,6 +32,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 
 /** The app's few shared objects, created by hand. One per process. */
 class AppContainer(context: Context) {
@@ -122,5 +126,15 @@ class AppContainer(context: Context) {
         override fun onActivityPaused(activity: Activity) = Unit
         override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
         override fun onActivityDestroyed(activity: Activity) = Unit
+    }
+
+    /** Export and restore (UC13). */
+    val backup = BackupStore(
+        database, settings, AndroidBackupFiles(app.contentResolver), File(app.filesDir, "restore"), exams, calendar,
+    )
+
+    init {
+        // A restore that was cut off is finished or forgotten before any screen reads what is saved.
+        if (backup.interrupted) runBlocking { backup.recover() }
     }
 }
