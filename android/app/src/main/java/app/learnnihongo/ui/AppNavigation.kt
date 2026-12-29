@@ -44,14 +44,7 @@ fun AppNavigation(container: AppContainer, nav: NavHostController = rememberNavC
     val exit: ExitTransition =
         if (reduced) ExitTransition.None else fadeOut(tween(Motion.SELECTION, easing = Motion.Ease))
 
-    /** The tabs share one back entry above Hôm nay. */
-    fun openTab(index: Int) {
-        nav.navigate(TabRoutes[index]) {
-            popUpTo(Routes.TODAY) { saveState = true }
-            launchSingleTop = true
-            restoreState = true
-        }
-    }
+    fun openTab(index: Int) = nav.openTab(index)
 
     NavHost(
         nav,
