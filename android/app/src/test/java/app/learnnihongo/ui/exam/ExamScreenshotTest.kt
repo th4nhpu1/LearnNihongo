@@ -46,7 +46,7 @@ private class Shot(
 
 private const val END = 100_000f
 
-/** Draws every state of S16, S17 and S18 to build/screens/<size>/, made by the real view models. */
+/** Draws every state of S16, S17 and S18 to build/screens/exam-<size>/, made by the real view models. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = android.app.Application::class)
@@ -81,8 +81,11 @@ class ExamScreenshotTest {
 
     private fun draw(folder: String) {
         val shots = room() + session() + result()
-        val out = File("build/screens/$folder").apply { mkdirs() }
-        out.listFiles().orEmpty().filter { it.name.startsWith("exam-") }.forEach { it.delete() }
+        // A folder of its own: the study screenshot test empties build/screens/<size>.
+        val out = File("build/screens/exam-$folder").apply {
+            deleteRecursively()
+            mkdirs()
+        }
         var current by mutableStateOf<Shot?>(null)
         compose.setContent {
             LearnNihongoTheme(reducedMotion = true) {
