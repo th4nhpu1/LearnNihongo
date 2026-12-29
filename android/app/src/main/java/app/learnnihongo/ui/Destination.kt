@@ -9,6 +9,20 @@ object Routes {
     const val LESSON = "lesson/{lessonId}"
     fun lesson(lessonId: String) = "lesson/$lessonId"
 
+    /** S06 for one word or kanji. Without an item the screen says it was not found. */
+    const val WORD = "word/{lessonId}?item={itemId}"
+    fun word(lessonId: String, itemId: String) = "word/$lessonId?item=${android.net.Uri.encode(itemId)}"
+
+    /** S07 for one character; without it, the lesson's own set. */
+    const val WRITE = "write/{lessonId}?char={char}"
+    fun write(lessonId: String, char: String) = "write/$lessonId?char=${android.net.Uri.encode(char)}"
+
+    /** S05 at [point] is a look at the rule from a question of S09. */
+    const val GRAMMAR = "grammar/{lessonId}?point={point}"
+    fun grammarPoint(lessonId: String, grammarId: String) = "grammar/$lessonId?point=${android.net.Uri.encode(grammarId)}"
+
+    const val SOURCES = "sources"
+
     fun placeholder(screen: Placeholder, lessonId: String) = "${screen.route}/$lessonId"
 
     fun part(part: LessonPart, lessonId: String) = placeholder(

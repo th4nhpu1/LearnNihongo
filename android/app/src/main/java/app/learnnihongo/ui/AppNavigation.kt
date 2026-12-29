@@ -21,6 +21,7 @@ import app.learnnihongo.ui.lesson.LessonViewModel
 import app.learnnihongo.ui.path.PathScreen
 import app.learnnihongo.ui.path.PathViewModel
 import app.learnnihongo.ui.placeholder.PlaceholderScreen
+import app.learnnihongo.ui.setup.setupDeps
 import app.learnnihongo.ui.theme.LocalReducedMotion
 import app.learnnihongo.ui.theme.Motion
 import app.learnnihongo.ui.theme.Palette
@@ -59,7 +60,11 @@ fun AppNavigation(container: AppContainer, nav: NavHostController = rememberNavC
                 TodayScreen(
                     data,
                     onReview = { nav.navigate(Routes.placeholder(Placeholder.REVIEW, data.lessonId)) },
-                    onContinue = { nav.navigate(Routes.lesson(data.lessonId)) },
+                    onContinue = {
+                        nav.navigate(Routes.lesson(data.lessonId))
+                        // UC03 5b: straight back into the part that was left, with S04 behind it.
+                        data.resume?.let { nav.navigate(Routes.part(it, data.lessonId)) }
+                    },
                     onTab = { if (it == 1) openTab(Routes.PATH) },
                 )
             }
@@ -72,6 +77,7 @@ fun AppNavigation(container: AppContainer, nav: NavHostController = rememberNavC
                     data,
                     onLesson = { nav.navigate(Routes.lesson(it)) },
                     onTab = { if (it == 0) openTab(Routes.TODAY) },
+                    onSources = { nav.navigate(Routes.SOURCES) },
                 )
             }
         }
@@ -90,7 +96,10 @@ fun AppNavigation(container: AppContainer, nav: NavHostController = rememberNavC
                 }
             }
         }
-        Placeholder.entries.forEach { screen ->
+        studyScreens(container.studyDeps(), container.setupDeps(), nav)
+        // Until S07 is merged; S06 opens it for one character.
+        composable(Routes.WRITE) { PlaceholderScreen(Placeholder.WRITING, onClose = { nav.popBackStack() }) }
+        Placeholder.entries.filterNot { it in StudyScreens }.forEach { screen ->
             composable("${screen.route}/{lessonId}") {
                 PlaceholderScreen(screen, onClose = { nav.popBackStack() })
             }

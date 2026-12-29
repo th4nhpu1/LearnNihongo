@@ -47,6 +47,8 @@ import androidx.compose.ui.unit.sp
 import app.learnnihongo.data.LessonOverview
 import app.learnnihongo.data.UpcomingLesson
 import app.learnnihongo.ui.MainTabs
+import app.learnnihongo.ui.components.AppButton
+import app.learnnihongo.ui.components.ButtonKind
 import app.learnnihongo.ui.components.AppIcon
 import app.learnnihongo.ui.components.Cat
 import app.learnnihongo.ui.components.CatPose
@@ -66,7 +68,7 @@ import kotlin.math.roundToInt
 
 /** S03: lessons as cards along a winding path. */
 @Composable
-fun PathScreen(state: PathState, onLesson: (String) -> Unit, onTab: (Int) -> Unit) {
+fun PathScreen(state: PathState, onLesson: (String) -> Unit, onTab: (Int) -> Unit, onSources: () -> Unit = {}) {
     Column(Modifier.fillMaxSize().background(Palette.GroundPath)) {
         Column(
             Modifier
@@ -81,6 +83,12 @@ fun PathScreen(state: PathState, onLesson: (String) -> Unit, onTab: (Int) -> Uni
                 Text("Một lộ trình gộp Genki và Minna no Nihongo.", style = Type.small)
             }
             Road(state, onLesson, Modifier.padding(top = 20.dp))
+            AppButton(
+                "Nguồn dữ liệu",
+                onSources,
+                Modifier.padding(top = 20.dp).align(Alignment.CenterHorizontally),
+                kind = ButtonKind.QUIET,
+            )
         }
         TabBar(MainTabs, 1, onTab)
     }
