@@ -3,11 +3,13 @@ import kit
 
 STATES = {
     "": {},
-    "restore": {"state": {"dialog": True}},
+    "end": {"state": {"__scrollEnd": True}},
+    "restore": {"state": {"dialog": True, "__scrollEnd": True}},
     "restored": {"state": {"restored": True}},
     "exported": {"state": {"exported": True, "slow": True, "rem": False, "furi": True, "per": 60}},
     "no-voice": {"props": {"coGiong": False, "coNhanDang": False}},
     "empty": {"props": {"coDuLieu": False}},
+    "empty-end": {"props": {"coDuLieu": False}, "state": {"__scrollEnd": True}},
 }
 
 CSS = """
@@ -17,8 +19,8 @@ CSS = """
 .peek{position:relative;z-index:2;align-self:flex-end;margin:-52px 14px -24px 0}
 .peek .cat{margin-bottom:-16px}
 .board{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}
-.due.card{grid-row:span 2;--w:10px;--r:22px;--k:40px;gap:0;padding:12px 8px}
-.due .num{font-size:64px;line-height:1.05;margin-top:32px}
+.due.card{grid-row:span 2;--w:10px;--r:22px;--k:34px;gap:0;padding:12px 8px}
+.due .num{font-size:64px;line-height:1.05;margin-top:36px}
 .due .l{font:800 17px 'Baloo 2',sans-serif}
 .due .go{display:flex;align-items:center;gap:4px;margin-top:6px;font:700 13px 'Be Vietnam Pro',sans-serif;color:#12663F;text-decoration:underline;text-underline-offset:4px}
 .tile{display:flex;align-items:flex-end;gap:10px;border-radius:18px;background:#12663F;color:#fff;padding:8px 14px 12px;min-height:86px}
@@ -69,7 +71,7 @@ label.line{cursor:pointer}
 .backup .two .btn{font-size:16px;padding:6px 8px}
 .profile .backup .btn.quiet{color:#fff}
 .backup :focus-visible{outline-color:#FFC93C}
-.profile .scrim{align-items:flex-end;padding-bottom:110px}
+.backup .why{font-size:13px;margin-top:-4px}
 .cmp{display:grid;grid-template-columns:minmax(0,1.2fr) 1fr 1fr;gap:4px 8px;font-size:13px;align-items:baseline}
 .cmp b{font:800 17px 'Baloo 2',sans-serif;text-align:right}
 .cmp em{font-style:normal;font-weight:700;text-align:right}
@@ -79,11 +81,26 @@ label.line{cursor:pointer}
 
 SCRIPT = r"""
 state = { rem: true, furi: false, slow: false, time: '20:00', per: 50, dialog: false, restored: false, exported: false };
+focusOn(sel) { setTimeout(() => { const e = document.querySelector(sel); e && e.focus({ preventScroll: true }); }, 0); }
+close() { this.setState({ dialog: false }); this.focusOn('.backup .ask'); }
+componentDidMount() {
+  this.esc = e => { if (e.key === 'Escape' && this.state.dialog) this.close(); };
+  document.addEventListener('keydown', this.esc);
+  if (this.state.dialog) this.focusOn('.dialog .safe');
+}
+componentWillUnmount() { document.removeEventListener('keydown', this.esc); }
 renderVals() {
   const s = this.state;
-  const voice = this.props.coGiong ?? true, rec = this.props.coNhanDang ?? true, data = this.props.coDuLieu ?? true;
+  const voice = this.props.coGiong ?? true, rec = this.props.coNhanDang ?? true, own = this.props.coDuLieu ?? true;
+  const data = own || s.restored;
+  // restored: the figures of the backup shown in the dialog; undo brings the learner's own back
+  const v = s.restored
+    ? { due: 12, days: 3, deck: 30, attempts: 2, latest: '12/20 câu đúng, 22/12/2026', fresh: 8, learning: 22, parts: 1, gram: 0, exer: 0, speak: 0, write: 0 }
+    : own
+      ? { due: 18, days: 5, deck: 42, attempts: 3, latest: '120/180 ước tính, 29/12/2026', fresh: 10, learning: 32, parts: 2, gram: 1, exer: 3, speak: 2, write: 1 }
+      : { days: 0, deck: 0, attempts: 0 };
   return {
-    data, noData: !data,
+    ...v, data, noData: !data, one: v.parts === 1, two: v.parts === 2,
     voice, noVoice: !voice, rec, noRec: !rec,
     rem: s.rem, remTog: () => this.setState({ rem: !s.rem }),
     furi: s.furi, furiTog: () => this.setState({ furi: !s.furi }),
@@ -91,11 +108,11 @@ renderVals() {
     isSlow: s.slow, isNorm: !s.slow, slow: () => this.setState({ slow: true }), norm: () => this.setState({ slow: false }),
     per: s.per, noLess: s.per <= 10, noMore: s.per >= 200,
     less: () => this.setState({ per: s.per - 10 }), more: () => this.setState({ per: s.per + 10 }),
-    dialog: s.dialog, ask: () => this.setState({ dialog: true }), cancel: () => this.setState({ dialog: false }),
-    restore: () => this.setState({ dialog: false, restored: true, exported: false }),
+    dialog: s.dialog, ask: () => { this.setState({ dialog: true }); this.focusOn('.dialog .safe'); }, cancel: () => this.close(),
+    restore: () => { this.setState({ dialog: false, restored: true, exported: false }); this.focusOn('.backup .undo'); },
     restored: s.restored, undo: () => this.setState({ restored: false }),
     exported: s.exported, doExport: () => this.setState({ exported: true }),
-    lastBackup: s.exported ? '29/12/2026' : '22/12/2026'
+    backupLine: s.exported ? 'Sao lưu gần nhất: 29/12/2026' : data ? 'Sao lưu gần nhất: 22/12/2026' : 'Chưa có bản sao lưu'
   };
 }
 """
@@ -116,20 +133,20 @@ def build():
     progress = (
         '<div class="peek">' + kit.cat("peek", 104, label="") + "</div>"
         '<div class="board"><a class="card due sk-vocab" href="Review.dc.html">' + kit.kana("vocab") +
-        '<span class="num">18</span><span class="l">thẻ đến hạn</span><span class="go">Ôn ngay' + kit.icon("next", 16, 3) + "</span></a>"
-        '<div class="tile"><b>5</b><span>ngày<br>đã học</span></div>'
-        '<div class="tile y"><b>42</b><span>thẻ trong<br>bộ ôn</span></div></div>'
-        '<a class="exams" href="ExamRoom.dc.html"><span class="col"><b>3 lần thi thử đã làm</b>'
-        '<span class="small muted">Gần nhất: 120/180 ước tính, 29/12/2026</span></span>' + kit.icon("next", 22, 2.8) + "</a>")
+        '<span class="num">{{ due }}</span><span class="l">thẻ đến hạn</span><span class="go">Ôn ngay' + kit.icon("next", 16, 3) + "</span></a>"
+        '<div class="tile"><b>{{ days }}</b><span>ngày<br>đã học</span></div>'
+        '<div class="tile y"><b>{{ deck }}</b><span>thẻ trong<br>bộ ôn</span></div></div>'
+        '<a class="exams" href="ExamRoom.dc.html"><span class="col"><b>{{ attempts }} lần thi thử đã làm</b>'
+        '<span class="small muted">Gần nhất: {{ latest }}</span></span>' + kit.icon("next", 22, 2.8) + "</a>")
     cards = ('<div class="card small sk-vocab stack">' + kit.kana("vocab") +
              '<span class="kana second" lang="ja" aria-hidden="true">じ</span><b class="t">Từ vựng và kanji</b>'
-             '<div class="sbar" aria-hidden="true"><i style="flex:10;background:#C3CADB"></i><i style="flex:32;background:#1FA36B"></i></div>'
-             '<div class="skey"><span><b>10</b> mới</span><span><b>32</b> đang học</span><span><b>0</b> đã thuộc</span></div></div>')
-    skills = ('<div class="lhead"><h2>Bài 1</h2><span class="prog">' + kit.pips(2, 8, label="Đã xong 2 trên 8 phần") +
-              '2/8 phần</span></div><p class="small">Bài đã hoàn thành: 0</p>' + cards + '<div class="skills">' +
-              _sk("grammar", "1/1", "Ngữ pháp", "mẫu câu") + _sk("exercise", "3/8", "Bài tập", "câu") +
+             '<div class="sbar" aria-hidden="true"><i style="flex:{{ fresh }};background:#C3CADB"></i><i style="flex:{{ learning }};background:#1FA36B"></i></div>'
+             '<div class="skey"><span><b>{{ fresh }}</b> mới</span><span><b>{{ learning }}</b> đang học</span><span><b>0</b> đã thuộc</span></div></div>')
+    skills = ('<div class="lhead"><h2>Bài 1</h2><span class="prog">' + kit.sc_if("two", kit.pips(2, 8, label="Đã xong 2 trên 8 phần") + "2/8 phần") +
+              kit.sc_if("one", kit.pips(1, 8, label="Đã xong 1 trên 8 phần") + "1/8 phần", False) + '</span></div><p class="small">Bài đã hoàn thành: 0</p>' + cards + '<div class="skills">' +
+              _sk("grammar", "{{ gram }}/1", "Ngữ pháp", "mẫu câu") + _sk("exercise", "{{ exer }}/8", "Bài tập", "câu") +
               _sk("reading", "0/1", "Đọc", "bài đọc") + _sk("listening", "0/1", "Nghe", "bài nghe") +
-              _sk("speaking", "2/5", "Nói", "câu đã luyện") + _sk("writing", "1/4", "Viết", "chữ đã tập") + "</div>")
+              _sk("speaking", "{{ speak }}/5", "Nói", "câu đã luyện") + _sk("writing", "{{ write }}/4", "Viết", "chữ đã tập") + "</div>")
     empty = ('<div class="blankp">' + kit.cat("sleep", 180) + "<h2>Chưa có tiến độ</h2><p>Số liệu hiện sau khi bạn học phần đầu tiên.</p>" +
              kit.btn("Vào bài 1", href="Lesson1.dc.html") + "</div>")
     warn = lambda hole, text: kit.sc_if(hole, f'<p class="warn" role="status">{kit.icon("warn", 24, 2.4)}<span>{text}</span></p>', False)
@@ -154,18 +171,19 @@ def build():
               _status("true", None, "Quyền micro", "Đã cho phép") + _status("true", None, "Quyền thông báo", "Đã cho phép") +
               "</div>" + kit.btn("Mở cài đặt Android", "quiet") + "</div>")
     msg = lambda t: f'<p class="msg" role="status">{kit.icon("check", 20, 3)}<span>{t}</span></p>'
-    backup = ('<h2>Sao lưu</h2><section class="backup"><p class="d">Sao lưu gần nhất: {{ lastBackup }}</p>' +
+    backup = ('<h2>Sao lưu</h2><section class="backup"><p class="d">{{ backupLine }}</p>' +
               kit.sc_if("exported", msg("Đã xuất bản sao lưu."), False) +
               kit.sc_if("restored", msg("Đã khôi phục bản sao lưu 22/12/2026.") +
-                        kit.btn("Hoàn tác", "quiet", on="undo", icon_name="undo"), False) +
+                        kit.btn("Hoàn tác", "quiet", on="undo", icon_name="undo", cls="undo"), False) +
               "<p>Khôi phục sẽ thay toàn bộ tiến độ hiện tại.</p>" +
-              '<div class="two">' + kit.btn("Xuất bản sao lưu", on="doExport") + kit.btn("Khôi phục", "secondary", on="ask") + "</div></section>")
+              '<div class="two">' + kit.btn("Xuất bản sao lưu", on="doExport", disabled="noData") + kit.btn("Khôi phục", "secondary", on="ask", cls="ask") + "</div>" +
+              kit.sc_if("noData", '<p class="why">Chưa có tiến độ để xuất.</p>', False) + "</section>")
     cmp_ = ('<span class="cmp"><span></span><em>Sao lưu 22/12</em><em>Hiện tại</em>'
-            '<span>Ngày đã học</span><b>3</b><b>5</b><span>Thẻ trong bộ ôn</span><b>30</b><b>42</b>'
-            '<span>Lần thi thử</span><b>2</b><b>3</b></span>')
+            '<span>Ngày đã học</span><b>3</b><b>{{ days }}</b><span>Thẻ trong bộ ôn</span><b>30</b><b>{{ deck }}</b>'
+            '<span>Lần thi thử</span><b>2</b><b>{{ attempts }}</b></span>')
     dialog = kit.sc_if("dialog", kit.dialog("Thay tiến độ hiện tại?", "Khôi phục sẽ thay toàn bộ tiến độ hiện tại.",
-                       cmp_ + kit.btn("Khôi phục", on="restore") + kit.btn("Hủy", "secondary", on="cancel")), False)
-    body = ('<main class="main"><h1>Cá nhân</h1>' + kit.sc_if("data", progress + skills) +
+                       cmp_ + kit.btn("Khôi phục", on="restore") + kit.btn("Hủy", "secondary", on="cancel", cls="safe")), False)
+    body = ('<main class="main scroll"><h1>Cá nhân</h1>' + kit.sc_if("data", progress + skills) +
             kit.sc_if("noData", empty, False) + settings + device + backup + "</main>" + kit.nav("Profile") + dialog)
-    return kit.page("S12 Cá nhân", body, ground=kit.GROUND["me"], height=1820, css=CSS, script=SCRIPT, cls="profile",
+    return kit.page("S12 Cá nhân", body, ground=kit.GROUND["me"], height=844, css=CSS, script=SCRIPT, cls="profile",
                     props={k: {"editor": "boolean", "default": True} for k in ("coGiong", "coNhanDang", "coDuLieu")})

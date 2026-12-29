@@ -3,10 +3,11 @@ import kit
 
 STATES = {
     "": {},
-    "wrong": {"state": {"f": "wrong"}},
-    "blank": {"state": {"f": "blank"}},
-    "flagged": {"state": {"f": "flag"}},
-    "added": {"state": {"added": {"2": True}, "more": True}},
+    "end": {"state": {"__scrollEnd": True}},
+    "wrong": {"state": {"f": "wrong", "__scrollEnd": True}},
+    "blank": {"state": {"f": "blank", "__scrollEnd": True}},
+    "flagged": {"state": {"f": "flag", "__scrollEnd": True}},
+    "added": {"state": {"added": {"2": True}, "more": True, "__scrollEnd": True}},
 }
 
 CSS = """
@@ -42,7 +43,7 @@ CSS = """
 .qh{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:600}
 .chip{display:flex;align-items:center;gap:4px;padding:2px 9px 2px 7px;border-radius:14px;font:800 13px/1.5 'Baloo 2',sans-serif;white-space:nowrap}
 .ok{background:#DDF4E8;color:#12663F}.no{background:#FDE7E3;color:#AE2D19}.none{border:2px dashed #3F4C6B}.flg{background:#23304D;color:#fff}
-.stem{display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px;font-weight:600}
+.stem{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;font-weight:600}
 .stem .word{font-size:24px;justify-content:flex-start}
 .jv{font:600 18px/1.6 'Klee One',serif}
 .turn{display:flex;flex:none;transform:rotate(0deg);transition:transform .2s cubic-bezier(.16,1,.3,1)}
@@ -65,7 +66,8 @@ renderVals() {
   const s = this.state, out = {};
   for (const k of ['all', 'wrong', 'blank', 'flag']) {
     out[k + 'On'] = s.f === k;
-    out[k + 'Pick'] = () => this.setState({ f: k });
+    // a filtered list shows its answers straight away
+    out[k + 'Pick'] = () => this.setState({ f: k, open: k === 'all' ? { 2: true } : {} });
   }
   const tags = { 1: ['right'], 2: ['wrong'], 3: ['blank'], 4: ['wrong', 'flag'], 5: ['right'] };
   for (let k = 1; k <= 5; k++) {
@@ -73,7 +75,7 @@ renderVals() {
     const on = !!s.added[k];
     out['a' + k + 'On'] = on;
     out['a' + k + 'Label'] = on ? 'Đã thêm vào thẻ ôn' : 'Thêm vào thẻ ôn';
-    const open = !!s.open[k];
+    const open = s.open[k] ?? (s.f !== 'all' && tags[k].includes(s.f));
     out['e' + k] = open;
     out['t' + k] = () => this.setState({ open: { ...s.open, [k]: !open } });
     out['a' + k] = () => this.setState({ added: { ...s.added, [k]: !on } });
@@ -147,7 +149,7 @@ def build():
            extra='<div class="script">' + _ja("A：いま　なんじですか。<br>B：よじです。") + '<span style="flex:1"></span>' +
            kit.icbtn("replay", "Nghe lại đoạn hội thoại") + "</div>"))
     more = kit.sc_if("canMore", kit.btn("Xem thêm câu", "quiet", on="showMore"))
-    body = (kit.topbar(close="ExamRoom.dc.html") + '<main class="main">' + head + score + note + counts +
-            "<h2>Xem lại câu hỏi</h2>" + seg + qs + more +
-            kit.btn("Về phòng thi", href="ExamRoom.dc.html", cls="push") + "</main>")
-    return kit.page("S18 Kết quả", body, ground=kit.GROUND["exam"], height=1780, css=CSS, script=SCRIPT, cls="examres dark")
+    body = (kit.topbar(close="ExamRoom.dc.html") + '<main class="main scroll">' + head + score + note + counts +
+            "<h2>Xem lại câu hỏi</h2>" + seg + qs + more + "</main>" +
+            kit.footer(kit.btn("Về phòng thi", href="ExamRoom.dc.html")))
+    return kit.page("S18 Kết quả", body, ground=kit.GROUND["exam"], height=844, css=CSS, script=SCRIPT, cls="examres dark")

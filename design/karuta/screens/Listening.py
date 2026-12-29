@@ -11,17 +11,30 @@ STATES = {
     "wrong": {"state": {"ans": 1, "done": True, "open": {"1": True}}},
     "replay-line": {"state": {"ans": 0, "done": True, "one": 4}},
     "no-voice": {"props": {"coGiong": False}},
+    "right-end": {"state": {"ans": 0, "done": True, "__scrollEnd": True}},
+    "wrong-end": {"state": {"ans": 1, "done": True, "__scrollEnd": True}},
 }
 
 CSS = """
 .listen .topbar{padding-top:10px}
-.listen .main{padding:8px 20px 20px;gap:12px}
+.listen .main{padding:8px 20px 10px;gap:10px}
 .listen h1{font-size:24px}
 .intro{display:flex;flex-direction:column;gap:2px}
 .intro p{font-size:14px}
 .player{position:relative;background:#fff;border:8px solid #E57A00;border-radius:22px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 18px -8px rgba(35,48,77,.45)}
 .player>.kana{--k:40px;background:#C76A00}
-.catbox{display:flex;justify-content:center;margin-bottom:-4px}
+.catbox{display:flex;justify-content:center;margin-bottom:-6px}
+.player.compact{display:grid;grid-template-columns:minmax(0,1fr) 48px 32px;column-gap:8px;row-gap:8px;padding:8px 10px 10px}
+.compact .deck{gap:10px}
+.compact .play{width:60px;height:60px;border-radius:30px}
+.compact .now{gap:0;padding:0}
+.compact .now b{font-size:17px}
+.compact .wave{height:22px}
+.compact .wave.on i{max-height:22px}
+.compact .replay{grid-column:2;grid-row:1;align-self:end;width:48px;height:48px;padding:0;margin-bottom:6px}
+.compact .replay span{display:none}
+.compact .seg{grid-column:1/-1}
+.compact>.kana{--k:30px;top:19px;right:10px}
 .deck{display:flex;align-items:center;gap:14px}
 .play{width:88px;height:88px;flex:none;border-radius:44px;border:0;background:#8A4700;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 8px 16px -8px rgba(35,48,77,.6);transition:transform .15s cubic-bezier(.16,1,.3,1)}
 .play:active{transform:scale(.95)}
@@ -58,15 +71,18 @@ CSS = """
 .who b{font:800 15px 'Baloo 2',sans-serif;flex:1}
 .who .icbtn{background:#FFEFD6;box-shadow:none}
 .who .icbtn[aria-pressed=true]{background:#8A4700;color:#fff}
-.say .jp.hv{font-size:21px;line-height:64px}
-.say .jp.hv.plain{line-height:44px}
+.say .jp.hv{font-size:21px;line-height:48px}
 .who .icbtn{margin-bottom:-6px}
 .fb .ja{display:block;font-size:15px}
-.say .jp.hv .k{height:64px}
-.say .jp.hv .h{top:45px;font-size:11px;line-height:14px}
+.say .jp.hv .k{height:48px}
+.say .jp.hv{--hv-below:12px}
+.say .jp.hv .h{top:41px;font-size:11px;line-height:14px}
 .say .vi{font-size:13px;line-height:1.45}
 .keytag{display:flex;align-items:center;gap:4px;font:700 12px/1.6 'Be Vietnam Pro',sans-serif;color:#12663F;margin-top:2px}
-.novoice{background:#fff;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.novoice{flex:1;position:relative;background:#fff;border:8px solid #E57A00;border-radius:22px;padding:20px 16px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;box-shadow:0 8px 18px -8px rgba(35,48,77,.45)}
+.novoice>.kana{--k:40px;background:#C76A00}
+.novoice h2{font-size:21px}
+.quiz .btn.quiet{align-self:center}
 """
 
 SCRIPT = r"""
@@ -78,6 +94,7 @@ run(n) {
   this.setState({ line: n, one: 0 });
   this.pt = setTimeout(() => { if (n < 4) this.run(n + 1); else this.setState({ line: 0 }); }, this.state.speed === 'slow' ? 2400 : 1500);
 }
+toTop() { setTimeout(() => { const m = document.querySelector('.listen .main'); if (m) m.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }, 60); }
 one(n) {
   this.stop();
   this.setState({ one: n, line: 0 });
@@ -91,7 +108,8 @@ renderVals() {
     playing: s.line > 0, stopped: !s.line,
     waveCls: s.line ? 'on' : '',
     nowTitle: !voice ? 'Chưa nghe được' : s.line ? this.SPEAKERS[s.line - 1] + ' đang nói' : 'Hội thoại 4 câu',
-    nowSub: s.line ? 'Câu ' + s.line + '/4. Mô phỏng, không có tiếng.' : 'Bản xem thử không phát âm thanh.',
+    nowSub: s.line ? 'Câu ' + s.line + '/4' : s.done ? 'Nghe lại để đối chiếu.' : 'Có thể nghe nhiều lần.',
+    playerCls: s.done ? 'compact' : '',
     playLabel: s.line ? 'Dừng' : 'Nghe',
     toggle: () => { if (s.line) { this.stop(); this.setState({ line: 0 }); } else this.run(1); },
     replay: () => this.run(1),
@@ -116,8 +134,8 @@ renderVals() {
   out.locked = s.done || !voice;
   out.right = s.done && s.ans === 0;
   out.wrong = s.done && s.ans > 0;
-  out.check = () => { this.stop(); this.setState({ done: true, line: 0 }); };
-  out.retry = () => { this.stop(); this.setState({ done: false, ans: -1, line: 0, one: 0, open: {} }); };
+  out.check = () => { this.stop(); this.setState({ done: true, line: 0 }); this.toTop(); };
+  out.retry = () => { this.stop(); this.setState({ done: false, ans: -1, line: 0, one: 0, open: {} }); this.toTop(); };
 """ + "%JA%" + r"""
   return out;
 }
@@ -144,31 +162,31 @@ def build():
                  f'aria-label="Nghe lại câu của {who}: {vi}">{kit.icon("sound")}</button></div>' +
                  ja.jp(segs, hv=True, size=21, cls="plain" if len(segs) == 1 else "") + f'<p class="vi">{vi}</p>' +
                  (f'<span class="keytag">{kit.icon("flag", 14, 2.6)}Câu trả lời nằm ở đây</span>' if key else "") + "</div>")
-    player = ('<section class="player" aria-label="Trình phát">' + kit.kana("listening") +
-              kit.sc_if("cat", '<div class="catbox">' + kit.cat("headphones", 118) + "</div>") +
+    player = ('<section class="player {{ playerCls }}" aria-label="Trình phát">' + kit.kana("listening") +
+              kit.sc_if("cat", '<div class="catbox">' + kit.cat("headphones", 92) + "</div>") +
               '<div class="deck"><button type="button" class="play" onClick="{{ toggle }}" disabled="{{ silent }}" aria-label="{{ playLabel }}">' +
               kit.sc_if("stopped", kit.icon("play", 42, 2.4)) + kit.sc_if("playing", kit.icon("stop", 38, 2.4), False) + "</button>"
               '<div class="now" role="status"><b>{{ nowTitle }}</b><span class="wave {{ waveCls }}" aria-hidden="true">' + "<i></i>" * 6 +
               '</span><span class="sub">{{ nowSub }}</span></div></div>' +
               kit.segmented([("Bình thường", "{{ isNorm }}", "norm"), ("Nghe chậm", "{{ isSlow }}", "slow")], "Tốc độ") +
-              '<button type="button" class="replay" onClick="{{ replay }}" disabled="{{ silent }}">' + kit.icon("replay", 22, 2.2) + "Nghe lại từ đầu</button></section>")
-    novoice = kit.sc_if("noVoice", '<section class="novoice"><div style="align-self: center">' + kit.cat("headphones", 150) + '</div><p>Chưa có giọng đọc tiếng Nhật. Phần Nghe tạm khóa cho đến khi cài.</p>'
-                        '<button type="button" class="replay" style="padding: 0 20px" onClick="{{ ask }}">Mở cài đặt</button>' +
-                        kit.sc_if("asked", '<p class="later" role="status">Bản xem thử không mở cài đặt thật.</p>', False) + "</section>", False)
+              '<button type="button" class="replay" onClick="{{ replay }}" disabled="{{ silent }}" aria-label="Nghe lại từ đầu">' + kit.icon("replay", 22, 2.2) + "<span>Nghe lại từ đầu</span></button></section>")
+    novoice = kit.sc_if("noVoice", '<section class="novoice">' + kit.kana("listening") + kit.cat("headphones", 210) +
+                        '<h2>Chưa nghe được</h2><p>Chưa có giọng đọc tiếng Nhật. Phần Nghe tạm khóa cho đến khi cài.</p>'
+                        '<button type="button" class="replay" style="padding: 0 24px" onClick="{{ ask }}">Mở cài đặt</button>' +
+                        kit.sc_if("asked", '<p class="later" role="status">Cài xong thì quay lại đây.</p>', False) + "</section>", False)
     fb = lambda cls, ic, head: (f'<div class="fb {cls}" role="status">{kit.icon(ic, 24, 3.2)}<div><b>{head}</b>'
                                 '<p>Linh trả lời mình là sinh viên: <span lang="ja" class="ja">いいえ、学生です。</span></p></div></div>')
     quiz = ('<section class="quiz"><h2>Linh làm gì?</h2>' + _choice(0, "Sinh viên") + _choice(1, "Giáo viên") +
             _choice(2, "Nhân viên công ty") + kit.sc_if("right", fb("", "check", "Đúng"), False) +
-            kit.sc_if("wrong", fb("no", "cross", "Chưa đúng"), False) + "</section>")
+            kit.sc_if("wrong", fb("no", "cross", "Chưa đúng"), False) +
+            kit.sc_if("wrong", kit.btn("Làm lại", "quiet", on="retry", icon_name="replay"), False) + "</section>")
     later = kit.sc_if("todo", '<p class="later">Lời thoại hiện sau khi kiểm tra.</p>')
     script = kit.sc_if("done", '<section class="script"><h2>Lời thoại</h2>' + says + "</section>", False)
-    foot = ('<div style="display: flex; flex-direction: column; gap: 4px">' +
-            kit.sc_if("todo", kit.btn("Kiểm tra", on="check", disabled="noPick")) +
-            kit.sc_if("done", kit.btn("Tiếp tục", href="Lesson1.dc.html"), False) +
-            kit.sc_if("noVoice", kit.btn("Về bài 1", href="Lesson1.dc.html"), False) +
-            kit.sc_if("wrong", kit.btn("Làm lại", "quiet", on="retry", icon_name="replay"), False) + "</div>")
+    foot = kit.footer(kit.sc_if("todo", kit.btn("Kiểm tra", on="check", disabled="noPick")) +
+                      kit.sc_if("done", kit.btn("Tiếp tục", href="Lesson1.dc.html"), False) +
+                      kit.sc_if("noVoice", kit.btn("Về bài 1", href="Lesson1.dc.html"), False))
     body = (kit.topbar(close="Lesson1.dc.html") +
-            '<main class="main"><div class="intro"><h1>Nghe: Chào hỏi</h1><p>Tanaka và Linh gặp nhau lần đầu.</p></div>' +
-            novoice + kit.sc_if("voice", player + quiz) + later + script + foot + "</main>")
-    return kit.page("S14 Nghe", body, ground=kit.SKILLS["listening"][3], height=1500, css=CSS, cls="listen",
+            '<main class="main scroll"><div class="intro"><h1>Nghe: Chào hỏi</h1><p>Tanaka và Linh gặp nhau lần đầu.</p></div>' +
+            novoice + kit.sc_if("voice", player + quiz) + later + script + "</main>" + foot)
+    return kit.page("S14 Nghe", body, ground=kit.SKILLS["listening"][3], height=844, css=CSS, cls="listen",
                     script=SCRIPT.replace("%JA%", ja.js()), props={"coGiong": {"editor": "boolean", "default": True}})

@@ -15,7 +15,7 @@
    "x": 0,
    "y": 0,
    "w": 390,
-   "h": 890,
+   "h": 844,
    "title": "S01 Chuẩn bị",
    "is_interactive": true,
    "handmade": true
@@ -32,7 +32,7 @@
    "x": 940,
    "y": 0,
    "w": 390,
-   "h": 1228,
+   "h": 844,
    "title": "S03 Lộ trình",
    "is_interactive": true
   },
@@ -46,23 +46,23 @@
   },
   "Grammar.dc.html": {
    "x": 0,
-   "y": 1358,
+   "y": 974,
    "w": 390,
-   "h": 1010,
+   "h": 844,
    "title": "S05 Ngữ pháp",
    "is_interactive": true
   },
   "Detail.dc.html": {
    "x": 470,
-   "y": 1358,
+   "y": 974,
    "w": 390,
-   "h": 1278,
+   "h": 844,
    "title": "S06 学生",
    "is_interactive": true
   },
   "Write.dc.html": {
    "x": 940,
-   "y": 1358,
+   "y": 974,
    "w": 390,
    "h": 844,
    "title": "S07 Viết 山",
@@ -70,15 +70,15 @@
   },
   "Speak.dc.html": {
    "x": 1410,
-   "y": 1358,
+   "y": 974,
    "w": 390,
-   "h": 880,
+   "h": 844,
    "title": "S08 Luyện nói",
    "is_interactive": true
   },
   "Exercise.dc.html": {
    "x": 0,
-   "y": 2766,
+   "y": 1948,
    "w": 390,
    "h": 844,
    "title": "S09 Bài tập ngữ pháp",
@@ -86,7 +86,7 @@
   },
   "Review.dc.html": {
    "x": 470,
-   "y": 2766,
+   "y": 1948,
    "w": 390,
    "h": 844,
    "title": "S10 Ôn tập",
@@ -94,65 +94,65 @@
   },
   "HanViet.dc.html": {
    "x": 940,
-   "y": 2766,
+   "y": 1948,
    "w": 390,
-   "h": 920,
+   "h": 844,
    "title": "S11 Hán Việt",
    "is_interactive": true
   },
   "Profile.dc.html": {
    "x": 1410,
-   "y": 2766,
+   "y": 1948,
    "w": 390,
-   "h": 1820,
+   "h": 844,
    "title": "S12 Cá nhân",
    "is_interactive": true
   },
   "Reading.dc.html": {
    "x": 0,
-   "y": 4716,
+   "y": 2922,
    "w": 390,
-   "h": 1200,
+   "h": 844,
    "title": "S13 Đọc",
    "is_interactive": true
   },
   "Listening.dc.html": {
    "x": 470,
-   "y": 4716,
+   "y": 2922,
    "w": 390,
-   "h": 1500,
+   "h": 844,
    "title": "S14 Nghe",
    "is_interactive": true
   },
   "WordList.dc.html": {
    "x": 940,
-   "y": 4716,
+   "y": 2922,
    "w": 390,
-   "h": 1072,
+   "h": 844,
    "title": "S15 Danh sách từ",
    "is_interactive": true
   },
   "ExamRoom.dc.html": {
    "x": 1410,
-   "y": 4716,
+   "y": 2922,
    "w": 390,
-   "h": 1264,
+   "h": 844,
    "title": "S16 Phòng thi",
    "is_interactive": true
   },
   "ExamQuestion.dc.html": {
    "x": 0,
-   "y": 6346,
+   "y": 3896,
    "w": 390,
-   "h": 1066,
+   "h": 844,
    "title": "S17 Làm bài thi",
    "is_interactive": true
   },
   "ExamResult.dc.html": {
    "x": 470,
-   "y": 6346,
+   "y": 3896,
    "w": 390,
-   "h": 1780,
+   "h": 844,
    "title": "S18 Kết quả",
    "is_interactive": true
   }

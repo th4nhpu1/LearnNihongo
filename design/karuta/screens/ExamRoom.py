@@ -3,6 +3,7 @@ import kit
 
 STATES = {
     "": {},
+    "end": {"state": {"__scrollEnd": True}},
     "n4": {"state": {"lv": "n4"}},
     "untimed": {"state": {"timed": False}},
     "no-voice": {"props": {"coGiong": False}},
@@ -10,6 +11,7 @@ STATES = {
 
 CSS = """
 .examr .main{gap:14px;padding:18px 20px 22px}
+.slot{display:contents}
 .hd{display:flex;justify-content:space-between;align-items:flex-end;height:116px}
 .hd h1{font-size:38px;line-height:1.1;padding-bottom:22px}
 .hd .cat{margin:0 4px -14px 0;position:relative;z-index:2}
@@ -51,6 +53,11 @@ CSS = """
 
 SCRIPT = r"""
 state = { lv: 'n5', timed: true };
+// switching level keeps the reading position
+level(lv) {
+  const main = document.querySelector('.examr .main'), top = main ? main.scrollTop : 0;
+  this.setState({ lv }, () => { if (main) main.scrollTop = top; });
+}
 renderVals() {
   const n5 = this.state.lv === 'n5';
   const voice = this.props.coGiong ?? true;
@@ -58,7 +65,7 @@ renderVals() {
   return {
     isN5: n5, isN4: !n5, level: n5 ? 'N5' : 'N4',
     onN5: n5, onN4: !n5,
-    toN5: () => this.setState({ lv: 'n5' }), toN4: () => this.setState({ lv: 'n4' }),
+    toN5: () => this.level('n5'), toN4: () => this.level('n4'),
     t1: m[0], t2: m[1], t3: m[2], tAll: m[0] + m[1] + m[2],
     voice, noVoice: !voice,
     taken: n5 ? 'Đã làm, lần này tính là làm lại' : 'Chưa làm',
@@ -76,6 +83,11 @@ def _part(skill, name, hole):
     return f'<a class="card small sk-{skill}" href="ExamQuestion.dc.html">{kit.kana(skill)}<b>{name}</b>{mins}</a>'
 
 
+def _slot(html):
+    """Keeps the siblings in place when a condition flips, so the page is not rebuilt around the learner."""
+    return f'<div class="slot">{html}</div>'
+
+
 def build():
     head = '<div class="hd"><h1>Phòng thi</h1>' + kit.cat("headband", 112) + "</div>"
     seg = kit.segmented([("N5", "{{ onN5 }}", "toN5"), ("N4", "{{ onN4 }}", "toN4")], "Cấp độ")
@@ -89,7 +101,7 @@ def build():
     full = ('<div class="setwrap"><section class="card set"><div class="sethead"><h2>Đề 1</h2>'
             f'<span class="pick">{kit.icon("check", 18, 3.2)}Đang chọn</span></div>'
             '<p class="small">{{ level }}, ba phần liên tiếp. {{ taken }}.</p>' + bar +
-            '<div class="legend"><span>Tổng cộng {{ tAll }} phút</span></div>' +
+            '<div class="legend"><span>Tổng cộng {{ tAll }} phút, luôn tính giờ</span></div>' +
             kit.btn("Thi toàn bài {{ level }}", href="ExamQuestion.dc.html") + "</section></div>")
     timer = ('<label class="timer"><span>Tính giờ</span><input type="checkbox" class="sw" role="switch" '
              'checked="{{ timed }}" onChange="{{ togTimed }}"></label>')
@@ -110,6 +122,6 @@ def build():
                       h("Nghe", "15/12/2026", "5/10", "câu đúng") + "</div>") +
             kit.sc_if("isN4", '<p class="empty">Chưa có bài thi thử N4 nào.</p>', False))
     foot = '<p class="foot">Câu hỏi tự soạn theo kiểu JLPT. Kết quả là ước tính.</p>'
-    body = '<main class="main">' + head + seg + n4 + novoice + full + parts + hist + foot + "</main>" + kit.nav("ExamRoom")
-    return kit.page("S16 Phòng thi", body, ground=kit.GROUND["exam"], height=1264, css=CSS, script=SCRIPT, cls="examr dark",
+    body = '<main class="main scroll">' + head + seg + _slot(n4) + _slot(novoice) + full + parts + _slot(hist) + foot + "</main>" + kit.nav("ExamRoom")
+    return kit.page("S16 Phòng thi", body, ground=kit.GROUND["exam"], height=844, css=CSS, script=SCRIPT, cls="examr dark",
                     props={"coGiong": {"editor": "boolean", "default": True}})

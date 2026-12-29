@@ -5,6 +5,7 @@ import kit
 
 STATES = {
     "": {},
+    "end": {"state": {"__scrollEnd": True}},
     "picked": {"state": {"ans": {"0": 1, "1": 1, "2": 1, "3": 2}, "flags": {"2": True, "4": True}}},
     "first": {"state": {"q": 0}},
     "last": {"state": {"q": 4}},
@@ -50,7 +51,7 @@ CSS = """
 .examq .choice.is-selected .mark-selected{background:#2E3A8C}
 .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .nums .btn{min-height:52px;padding:6px 10px;font-size:17px}
-.ov{margin:6px -20px 0;padding:16px 20px;background:#EEF0FB;display:flex;flex-direction:column;gap:10px}
+.ov{margin:6px -20px 0;flex:none;padding:16px 20px;background:#EEF0FB;display:flex;flex-direction:column;gap:10px}
 .ov h2{color:#2E3A8C}
 .key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;font-weight:600}
 .key span{display:flex;align-items:center;gap:5px}
@@ -66,15 +67,23 @@ CSS = """
 SCRIPT = r"""
 state = { q: 2, ans: { 0: 1, 1: 1, 3: 2 }, flags: { 4: true }, dialog: '', left: 1905 };
 QS = __QS__;
+focusSafe() { setTimeout(() => { const e = document.querySelector('.examq .dialog .safe'); e && e.focus({ preventScroll: true }); }, 0); }
+open(dialog) { this.from = document.activeElement; this.setState({ dialog }); this.focusSafe(); }
+close() { this.setState({ dialog: '' }); this.from && this.from.focus && this.from.focus({ preventScroll: true }); }
+// another question starts at its top
+show(q) { this.setState({ q }); const m = document.querySelector('.examq .main'); if (m) m.scrollTop = 0; }
 componentDidMount() {
+  this.esc = e => { if (e.key === 'Escape' && (this.state.dialog === 'submit' || this.state.dialog === 'leave')) this.close(); };
+  document.addEventListener('keydown', this.esc);
+  if (this.state.dialog) this.focusSafe();
   const end = Date.now() + this.state.left * 1000;
   this.tick = setInterval(() => {
     const left = Math.max(0, Math.round((end - Date.now()) / 1000));
-    if (left !== this.state.left) this.setState(left ? { left } : { left, dialog: 'timeup' });
+    if (left !== this.state.left) { this.setState(left ? { left } : { left, dialog: 'timeup' }); if (!left) this.focusSafe(); }
     if (!left) clearInterval(this.tick);
   }, 500);
 }
-componentWillUnmount() { clearInterval(this.tick); }
+componentWillUnmount() { clearInterval(this.tick); document.removeEventListener('keydown', this.esc); }
 renderVals() {
   const s = this.state, q = s.q, item = this.QS[q];
   const has = n => s.ans[n] !== undefined;
@@ -83,8 +92,8 @@ renderVals() {
     clock: Math.floor(s.left / 60) + ':' + String(s.left % 60).padStart(2, '0'),
     flagOn: !!s.flags[q], flagLabel: s.flags[q] ? 'Đã đánh dấu' : 'Đánh dấu',
     flag: () => this.setState({ flags: { ...s.flags, [q]: !s.flags[q] } }),
-    noPrev: q === 0, noNext: q === this.QS.length - 1,
-    prev: () => this.setState({ q: q - 1 }), next: () => this.setState({ q: q + 1 })
+    noPrev: q === 0, isLast: q === this.QS.length - 1, notLast: q < this.QS.length - 1,
+    prev: () => this.show(q - 1), next: () => this.show(q + 1)
   };
   item[1].forEach((t, i) => {
     out['o' + i] = t;
@@ -101,7 +110,7 @@ renderVals() {
       n: n + 1, done: d, blank: !d, flagged: f, off: n >= this.QS.length,
       cls: (d ? 'done ' : '') + (n === q ? 'cur' : ''),
       label: 'Câu ' + (n + 1) + (d ? ', đã trả lời' : ', bỏ trống') + (f ? ', đánh dấu' : '') + (n === q ? ', đang làm' : ''),
-      go: () => this.setState({ q: n })
+      go: () => this.show(n)
     });
   }
   const blank = 20 - done;
@@ -109,8 +118,8 @@ renderVals() {
     cells, done, flagged, blank,
     submitText: blank ? 'Còn ' + blank + ' câu trống, tính là sai. Nộp rồi không mở lại được.' : 'Không còn câu trống. Nộp rồi không mở lại được.',
     isSubmit: s.dialog === 'submit', isLeave: s.dialog === 'leave', isTimeup: s.dialog === 'timeup',
-    askSubmit: () => this.setState({ dialog: 'submit' }), askLeave: () => this.setState({ dialog: 'leave' }),
-    close: () => this.setState({ dialog: '' })
+    askSubmit: () => this.open('submit'), askLeave: () => this.open('leave'),
+    close: () => this.close()
   });
 }
 """.replace("__QS__", json.dumps(QUESTIONS, ensure_ascii=False))
@@ -125,7 +134,8 @@ def build():
     opts = "".join(kit.choice(f"{{{{ o{i} }}}}", state=f"{{{{ s{i} }}}}", on=f"p{i}").replace(
         '<span class="col">', '<span class="col" lang="ja">') for i in range(4))
     nums = ('<div class="nums">' + kit.btn("Câu trước", "secondary", on="prev", disabled="noPrev") +
-            kit.btn("Câu sau", "primary", on="next", disabled="noNext") + "</div>")
+            kit.sc_if("notLast", kit.btn("Câu sau", on="next")) +
+            kit.sc_if("isLast", kit.btn("Nộp phần thi", on="askSubmit"), False) + "</div>")
     cell = ('<sc-for list="{{ cells }}" as="c" hint-placeholder-count="20">'
             '<button type="button" class="cell {{ c.cls }}" onClick="{{ c.go }}" disabled="{{ c.off }}" aria-label="{{ c.label }}">'
             '<span>{{ c.n }}</span><span class="ic">' +
@@ -135,17 +145,17 @@ def build():
             "</span></button></sc-for>")
     key = ('<p class="key"><span>' + kit.icon("check", 16, 3.4) + "Đã trả lời {{ done }}</span><span>" +
            kit.icon("flag", 16, 2.8) + "Đánh dấu {{ flagged }}</span><span>" + kit.icon("minus", 16, 3) + "Bỏ trống {{ blank }}</span></p>")
-    main = ('<main class="main"><div class="qhead"><h1>Câu {{ num }}/20</h1>' + flag + "</div>"
+    main = ('<main class="main scroll"><div class="qhead"><h1>Câu {{ num }}/20</h1>' + flag + "</div>"
             '<p class="small">Chọn từ đúng cho chỗ trống.</p><p class="q" lang="ja">{{ text }}</p>'
-            f'<div class="opts">{opts}</div>' + nums +
+            f'<div class="opts">{opts}</div>' +
             '<section class="ov"><h2>Danh sách câu</h2>' + key + f'<div class="grid">{cell}</div></section>' +
-            kit.btn("Nộp phần thi", "secondary", on="askSubmit") + "</main>")
+            kit.sc_if("notLast", kit.btn("Nộp phần thi", "secondary", on="askSubmit")) + "</main>")
     dialogs = (
         kit.sc_if("isSubmit", kit.dialog("Nộp phần thi?", "{{ submitText }}",
-                  kit.btn("Nộp phần thi", href="ExamResult.dc.html") + kit.btn("Làm tiếp", "secondary", on="close")), False) +
+                  kit.btn("Nộp phần thi", href="ExamResult.dc.html") + kit.btn("Làm tiếp", "secondary", on="close", cls="safe")), False) +
         kit.sc_if("isLeave", kit.dialog("Rời bài thi?", "Đồng hồ vẫn chạy khi bạn rời đi. Bỏ bài thi thì không lưu kết quả.",
-                  kit.btn("Làm tiếp", on="close") + kit.btn("Nộp phần thi", "secondary", href="ExamResult.dc.html") +
+                  kit.btn("Làm tiếp", on="close", cls="safe") + kit.btn("Nộp phần thi", "secondary", href="ExamResult.dc.html") +
                   kit.btn("Bỏ bài thi", "quiet", href="ExamRoom.dc.html")), False) +
         kit.sc_if("isTimeup", kit.dialog("Hết giờ", "Phần thi đã được nộp. Câu trống tính là sai.",
-                  kit.btn("Xem kết quả", href="ExamResult.dc.html")), False))
-    return kit.page("S17 Làm bài thi", bar + main + dialogs, ground="#FFFFFF", height=1066, css=CSS, script=SCRIPT, cls="examq")
+                  kit.btn("Xem kết quả", href="ExamResult.dc.html", cls="safe")), False))
+    return kit.page("S17 Làm bài thi", bar + main + kit.footer(nums) + dialogs, ground="#FFFFFF", height=844, css=CSS, script=SCRIPT, cls="examq")

@@ -5,6 +5,8 @@ STATES = {
     "": {},
     "learned": {"state": {"learned": True}},
     "vocab": {"state": {"tab": "voc"}},
+    "end": {"state": {"__scrollEnd": True}},
+    "vocab-end": {"state": {"tab": "voc", "__scrollEnd": True}},
 }
 
 # (chars, meaning, wide)
@@ -26,6 +28,7 @@ VOCAB = [
 CSS = """
 .wl .main{position:relative;gap:14px;padding:10px 20px 20px}
 .wl .topbar{position:relative}
+.wl .foot-bar{background:transparent}
 .wash{position:absolute;inset:0;background:var(--tint)}
 .wl h1+p{font-size:13px}
 .wl .seg button{display:flex;align-items:center;justify-content:center;gap:8px}
@@ -35,16 +38,20 @@ CSS = """
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tile.card{align-items:stretch;justify-content:flex-start;padding:0;--k:28px;overflow:hidden}
 .tile .kana{top:6px;right:6px;pointer-events:none}
-.tile .open{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:66px;padding:8px 4px 0}
+.tile .open{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:66px;padding:10px 4px 6px}
 .tile .word{font-size:30px}
 .tile.long .open{padding-right:26px}
 .kanjigrid .tile .word{font-size:52px}
-.tile .foot{display:flex;align-items:center;gap:4px;padding:0 4px 4px 10px;min-height:52px}
-.tile .mean{flex:1;min-width:0;font:700 13px/1.3 'Be Vietnam Pro',sans-serif;align-self:stretch;display:flex;align-items:center}
+.tile .foot{display:flex;align-items:center;gap:8px;padding:0 4px 4px 10px;min-height:52px}
+.tile .mean{flex:1;min-width:0;font:700 13px/1.3 'Be Vietnam Pro',sans-serif;align-self:stretch;display:flex;align-items:center;text-wrap:balance}
 .tile .icbtn{background:var(--tint);color:var(--tx);box-shadow:none}
 .tile .icbtn:active{transform:scale(.9)}
 .tile.wide{grid-column:1/-1;flex-direction:row;align-items:center}
-.tile.wide .open{align-items:flex-start;min-height:72px;padding:6px 8px 6px 14px}
+.tile.wide .open{align-items:flex-start;gap:6px;min-height:80px;padding:10px 8px 10px 14px}
+/* wide rows: Japanese, Hán Việt and meaning share one left edge */
+.tile.wide .word{justify-content:flex-start;gap:8px}
+.tile.wide .word>span{align-items:flex-start;padding:0;min-width:0!important}
+.tile.wide .word i{padding:0}
 .tile.wide .word{font-size:26px}
 .tile.wide .open .mean{flex:none;align-self:flex-start}
 .tile.wide .icbtn{margin-right:44px}
@@ -52,17 +59,17 @@ CSS = """
 .grid .hop:nth-child(2){animation-delay:.04s}.grid .hop:nth-child(3){animation-delay:.08s}.grid .hop:nth-child(4){animation-delay:.12s}
 .grid .hop:nth-child(5){animation-delay:.16s}.grid .hop:nth-child(6){animation-delay:.2s}.grid .hop:nth-child(7){animation-delay:.24s}.grid .hop:nth-child(8){animation-delay:.28s}
 @keyframes hop{0%{transform:none}45%{transform:translateY(-9px) rotate(-3deg)}100%{transform:none}}
-.note{text-align:center;font-size:13px}
-.donebox{display:flex;align-items:center;gap:14px;background:#12663F;color:#fff;border-radius:22px;padding:12px 18px}
+.note{text-align:center;font-size:13px;line-height:1.4}
+.donebox{display:flex;align-items:center;gap:14px;background:#12663F;color:#fff;border-radius:18px;padding:6px 14px}
 .donebox h2{display:flex;align-items:center;gap:8px}
 .donebox p{font-size:13px;line-height:1.45}
-.bottom{margin-top:auto;display:flex;flex-direction:column;gap:10px}
 """
 
 SCRIPT = r"""
 state = { tab: 'kan', learned: false };
 renderVals() {
   const s = this.state;
+  const toTop = () => { const m = document.querySelector('.wl .main'); if (m) m.scrollTop = 0; };
   const isKan = s.tab === 'kan', isVoc = !isKan;
   const kanDone = s.learned, open = isKan && !kanDone;
   const done = kanDone ? 3 : 2;
@@ -74,8 +81,8 @@ renderVals() {
     kanOn: String(isKan), vocOn: String(isVoc),
     justKan: isKan && kanDone,
     hop: isKan && kanDone ? 'hop' : '',
-    pickKan: () => this.setState({ tab: 'kan' }),
-    pickVoc: () => this.setState({ tab: 'voc' }),
+    pickKan: () => this.setState({ tab: 'kan' }, toTop),
+    pickVoc: () => this.setState({ tab: 'voc' }, toTop),
     mark: () => this.setState({ learned: true })
   };
 }
@@ -108,15 +115,15 @@ def build():
            _tab("kanji", "kanOn", "pickKan", "kanDone") + "</div>")
     kanji = '<div class="grid kanjigrid">' + "".join(_tile("kanji", c, m, extra="{{ hop }}") for c, m in KANJI) + "</div>"
     vocab = '<div class="grid">' + "".join(_tile("vocab", c, m, w) for c, m, w in VOCAB) + "</div>"
-    mark = ('<div class="bottom"><p class="note">Các thẻ này vào lịch ôn từ ngày mai.</p>' +
-            kit.btn("Đánh dấu đã học", on="mark") + "</div>")
-    done = lambda name: ('<div class="bottom"><div class="donebox land" role="status">' + kit.cat("happy", 64, label="") +
+    mark = '<p class="note">Các thẻ này vào lịch ôn từ ngày mai.</p>' + kit.btn("Đánh dấu đã học", on="mark")
+    done = lambda name: ('<div class="donebox land" role="status">' + kit.cat("happy", 56, label="") +
                          f'<div><h2>{kit.icon("check", 22, 3.2)}{name} đã học</h2><p>Các thẻ này vào lịch ôn từ ngày mai.</p></div></div>' +
-                         kit.btn("Về bài học", "secondary", href="Lesson1.dc.html") + "</div>")
+                         kit.btn("Về bài học", "secondary", href="Lesson1.dc.html"))
     body = ('<div class="wash {{ skcls }}" aria-hidden="true"></div>' +
             kit.topbar(kit.pips_live(), "{{ count }}", close="Lesson1.dc.html") +
-            '<main class="main"><div><h1>Danh sách từ</h1><p>Bài 1: Giới thiệu bản thân</p></div>' + seg +
+            '<main class="main scroll"><div><h1>Danh sách từ</h1><p>Bài 1: Giới thiệu bản thân</p></div>' + seg +
             kit.sc_if("isKan", kanji) + kit.sc_if("isVoc", vocab, False) +
-            kit.sc_if("open", mark) + kit.sc_if("justKan", done("Kanji"), False) + kit.sc_if("isVoc", done("Từ vựng"), False) +
-            "</main>")
-    return kit.page("S15 Danh sách từ", body, ground=kit.SKILLS["kanji"][3], height=1072, css=CSS, script=SCRIPT, cls="wl")
+            "</main>" +
+            kit.footer(kit.sc_if("open", mark) + kit.sc_if("justKan", done("Kanji"), False) +
+                       kit.sc_if("isVoc", done("Từ vựng"), False)))
+    return kit.page("S15 Danh sách từ", body, ground=kit.SKILLS["kanji"][3], height=844, css=CSS, script=SCRIPT, cls="wl")

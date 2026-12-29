@@ -1,7 +1,8 @@
 """S05 Ngữ pháp (UC03). The pattern is the hero on a blue card, then three example sentences."""
 import kit
 
-STATES = {"": {}, "furigana": {"state": {"open": {str(k): True for k in range(1, 7)}}}}
+STATES = {"": {}, "furigana": {"state": {"open": {str(k): True for k in range(1, 7)}}},
+          "end": {"state": {"__scrollEnd": True}}}
 
 CSS = """
 /* Han Viet gets its own line under the glyphs */
@@ -54,8 +55,8 @@ def build():
             '</h1><p class="means">A là B</p></div></div>')
     explain = ('<p class="explain"><span class="ja" lang="ja">は</span> đánh dấu chủ đề của câu; làm trợ từ thì đọc là “wa”, không phải “ha”. '
                '<span class="ja" lang="ja">です</span> đứng cuối câu, giúp câu lịch sự.</p>')
-    body = (kit.topbar(kit.pips(2, 8), "2/8", close="Lesson1.dc.html") + '<main class="main">' + hero + explain +
+    body = (kit.topbar(kit.pips(2, 8), "2/8", close="Lesson1.dc.html") + '<main class="main scroll">' + hero + explain +
             '<p class="hint muted">Chạm vào chữ Hán để hiện cách đọc.</p>' + ex +
-            kit.btn("Đã hiểu, làm bài tập", href="Exercise.dc.html", cls="push") + "</main>")
+            "</main>" + kit.footer(kit.btn("Đã hiểu, làm bài tập", href="Exercise.dc.html")))
     script = "state = { open: {} };\nrenderVals() { const out = {};\n" + ja.js() + "\nreturn out; }"
-    return kit.page("S05 Ngữ pháp", body, ground=kit.SKILLS["grammar"][3], height=1010, css=CSS, script=script, cls="gram")
+    return kit.page("S05 Ngữ pháp", body, ground=kit.SKILLS["grammar"][3], height=844, css=CSS, script=script, cls="gram")

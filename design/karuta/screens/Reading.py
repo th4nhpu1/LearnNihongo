@@ -9,21 +9,23 @@ STATES = {
     "picked": {"state": {"ans": 1}},
     "right": {"state": {"ans": 0, "done": True}},
     "wrong": {"state": {"ans": 1, "done": True, "tr": True, "word": 1, "open": {"1": True}}},
+    "end": {"state": {"__scrollEnd": True}},
+    "wrong-end": {"state": {"ans": 1, "done": True, "__scrollEnd": True}},
 }
 
 CSS = """
 .reading .topbar{padding-top:10px}
 .reading .main{padding:10px 20px 20px;gap:12px}
+.reading .btn.quiet{align-self:center}
 .passage.card.hero{--w:10px;--k:46px;padding:12px 10px 8px;align-items:stretch;justify-content:flex-start;text-align:left}
 .passage h1{font-size:21px;line-height:1.3;padding-right:52px;min-height:40px;display:flex;align-items:center}
-.passage .jp.hv{font-size:22px;line-height:68px;margin-top:4px}
-.passage .jp.hv .k{height:66px}
-.passage .jp.hv .h{top:47px;font-size:11px;line-height:14px}
-.passage .jp.hv .plain{line-height:50px}
-.passage .jp.hv .plain .k{height:48px}
-.sent{display:block;border:3px solid transparent;border-radius:12px;padding:0 2px}
+.passage .jp.hv{font-size:22px;line-height:48px;margin-top:4px;padding:0}
+.passage .jp.hv .k{height:48px;line-height:48px}
+.passage .jp.hv .h{top:41px;font-size:11px;line-height:14px}
+.sent{display:block;border:3px solid transparent;border-radius:12px;padding:4px 2px 8px}
 .sent.key{border:3px dashed #12663F;background:#DDF4E8}
-.keytag{display:flex;align-items:center;gap:4px;font:700 12px/1.6 'Be Vietnam Pro',sans-serif;color:#12663F;padding:0 6px 2px}
+.keytag{display:none;align-items:center;gap:4px;font:700 12px/1.6 'Be Vietnam Pro',sans-serif;color:#12663F;padding:4px 4px 0}
+.sent.key .keytag{display:flex}
 .jp .k.sel{background:#E4D3FA}
 .gloss{min-height:92px;margin-top:6px;padding:8px 12px;border-radius:14px;background:#F1E8FC;display:flex;flex-direction:column;justify-content:center}
 .gloss .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -59,6 +61,16 @@ WORDS = {
 
 SCRIPT = r"""
 state = { open: {}, word: 0, tr: false, ans: -1, done: false };
+componentDidMount() { if (this.state.done) document.fonts.ready.then(() => this.reveal(false)); }
+// after checking: the answer sentence and the feedback in one view, the sentence first if both do not fit
+reveal(smooth) {
+  const m = document.querySelector('.reading .main'), key = m && m.querySelector('.sent.key'), fb = m && (m.querySelector('.again') || m.querySelector('.fb'));
+  if (!key || !fb) return;
+  const at = e => e.getBoundingClientRect(), base = at(m).top - m.scrollTop;
+  const top = Math.min(at(key).top - base - 8, at(fb).bottom - base - m.clientHeight + 12);
+  const still = !smooth || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  m.scrollTo({ top: Math.max(0, top), behavior: still ? 'auto' : 'smooth' });
+}
 renderVals() {
   const s = this.state;
   const out = {};
@@ -70,7 +82,8 @@ renderVals() {
     out['f' + k] = (s.open || {})[k] ? '' : 'off';
     out['t' + k] = () => this.setState({ word: sel ? 0 : k, open: { ...(s.open || {}), [k]: !sel } });
   }
-  out.noWord = !s.word;
+  out.noWord = !s.word && !s.done;
+  out.gl = !!s.word || !s.done;
   out.tr = s.tr;
   out.trLabel = s.tr ? 'Ẩn bản dịch' : 'Xem bản dịch';
   out.trTog = () => this.setState({ tr: !s.tr });
@@ -85,8 +98,8 @@ renderVals() {
   out.right = s.done && s.ans === 0;
   out.wrong = s.done && s.ans > 0;
   out.keyCls = s.done ? 'key' : '';
-  out.check = () => this.setState({ done: true });
-  out.reread = () => this.setState({ done: false, ans: -1, tr: false, word: 0, open: {} });
+  out.check = () => { this.setState({ done: true, word: 0, tr: false }); setTimeout(() => this.reveal(true), 60); };
+  out.reread = () => { this.setState({ done: false, ans: -1, tr: false, word: 0, open: {} }); document.querySelector('.reading .main').scrollTop = 0; };
   return out;
 }
 """
@@ -110,8 +123,8 @@ def build():
     passage = ('<div class="jp hv" lang="ja"><span class="sent plain">はじめまして。</span>'
                '<span class="sent">' + _w(1, [("私", "TƯ")]) + 'はリンです。</span>'
                '<span class="sent {{ keyCls }}">' + _w(2, [("ベトナム", None), ("人", "NHÂN")]) + 'の' +
-               _w(3, [("大", "ĐẠI"), ("学", "HỌC"), ("生", "SINH")]) + 'です。</span>' +
-               kit.sc_if("done", f'<span class="keytag" lang="vi">{kit.icon("flag", 14, 2.6)}Câu trả lời nằm ở đây</span>', False) +
+               _w(3, [("大", "ĐẠI"), ("学", "HỌC"), ("生", "SINH")]) + 'です。' +
+               f'<span class="keytag" lang="vi">{kit.icon("flag", 14, 2.6)}Câu trả lời nằm ở đây</span></span>'
                '<span class="sent plain">' + _w(4, [("どうぞよろしく", None)]) + '。</span></div>')
     gloss = ""
     for k, (surface, reading, hv, meaning) in WORDS.items():
@@ -119,8 +132,8 @@ def build():
         rd = f'<span lang="ja">{reading}</span>' if reading else ""
         gloss += kit.sc_if(f"g{k}", f'<div class="top"><b lang="ja">{surface}</b>{rd}{hvl}</div>'
                            f'<div class="mean"><p>{meaning}</p><a href="Detail.dc.html">Chi tiết</a></div>', False)
-    gloss = ('<div class="gloss" role="status">' + gloss +
-             kit.sc_if("noWord", '<p class="hint">Chạm vào từ gạch chân để xem cách đọc và nghĩa.</p>') + "</div>")
+    gloss = kit.sc_if("gl", '<div class="gloss" role="status">' + gloss +
+                      kit.sc_if("noWord", '<p class="hint">Chạm vào từ gạch chân để xem cách đọc và nghĩa.</p>') + "</div>")
     tr = ('<button type="button" class="trbtn" onClick="{{ trTog }}" aria-expanded="{{ tr }}">{{ trLabel }}</button>' +
           kit.sc_if("tr", '<p class="vi">Rất vui được gặp bạn. Tôi là Linh, sinh viên đại học người Việt Nam. Rất mong được giúp đỡ.</p>', False))
     card = kit.card("hero", "reading", "<h1>Đọc: Linh tự giới thiệu</h1>" + passage + gloss + tr, cls="passage")
@@ -128,10 +141,9 @@ def build():
                                 '<p><span lang="ja" class="ja">ベトナム人の大学生です。</span> Là sinh viên đại học người Việt Nam.</p></div></div>')
     quiz = ('<section class="quiz"><h2>Linh là ai?</h2>' + _choice(0, "Sinh viên đại học người Việt Nam") +
             _choice(1, "Giáo viên người Nhật") + _choice(2, "Giáo viên người Việt Nam") +
-            kit.sc_if("right", fb("", "check", "Đúng"), False) + kit.sc_if("wrong", fb("no", "cross", "Chưa đúng"), False) + "</section>")
-    foot = ('<div style="display: flex; flex-direction: column; gap: 4px">' +
-            kit.sc_if("todo", kit.btn("Kiểm tra", on="check", disabled="noPick")) +
-            kit.sc_if("done", kit.btn("Tiếp tục", href="Lesson1.dc.html"), False) +
-            kit.sc_if("wrong", kit.btn("Đọc lại", "quiet", on="reread", icon_name="replay"), False) + "</div>")
-    body = kit.topbar(close="Lesson1.dc.html") + '<main class="main">' + card + quiz + foot + "</main>"
-    return kit.page("S13 Đọc", body, ground=kit.SKILLS["reading"][3], height=1200, css=CSS, script=SCRIPT, cls="reading")
+            kit.sc_if("right", fb("", "check", "Đúng"), False) + kit.sc_if("wrong", fb("no", "cross", "Chưa đúng"), False) +
+            kit.sc_if("wrong", kit.btn("Đọc lại", "quiet", on="reread", icon_name="replay", cls="again"), False) + "</section>")
+    foot = kit.footer(kit.sc_if("todo", kit.btn("Kiểm tra", on="check", disabled="noPick")) +
+                      kit.sc_if("done", kit.btn("Tiếp tục", href="Lesson1.dc.html"), False))
+    body = kit.topbar(close="Lesson1.dc.html") + '<main class="main scroll">' + card + quiz + "</main>" + foot
+    return kit.page("S13 Đọc", body, ground=kit.SKILLS["reading"][3], height=844, css=CSS, script=SCRIPT, cls="reading")

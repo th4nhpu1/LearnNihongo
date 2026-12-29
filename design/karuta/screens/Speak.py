@@ -11,12 +11,15 @@ STATES = {
     "recording": {"state": {"mic": "result", "rec": "on"}},
     "recorded": {"state": {"mic": "result", "rec": "done", "heard": "mine", "self": "ok"}},
     "no-pack": {"props": {"coGoi": False}},
+    "no-pack-recorded": {"props": {"coGoi": False}, "state": {"rec": "done"}},
+    "recorded-end": {"state": {"mic": "result", "rec": "done", "heard": "mine", "self": "ok", "__scrollEnd": True}},
 }
 
 CSS = """
 .speak .topbar{padding-top:10px}
 .speak .topbar .pips i{width:26px}
-.speak .main{padding:10px 20px 14px;gap:10px}
+.speak .main{padding:6px 20px 12px;gap:8px}
+.speak .compare{gap:8px}
 .speak h1{font-size:24px}
 .phrase.card.hero{--k:46px;padding:14px 12px 14px;justify-content:flex-start}
 .phrase h1{align-self:flex-start;text-align:left;padding-right:52px;font-size:22px;line-height:1.3;min-height:38px}
@@ -26,10 +29,10 @@ CSS = """
 .phrase .jp.hv .ch{line-height:52px}
 .phrase .jp.hv .h{top:53px;font-size:12px;line-height:16px}
 .phrase .jp.hv .ch{margin:0 3px}
-.phrase .jp.hv.plain{line-height:1.9;margin-top:0}
+.phrase .jp.hv.plain{line-height:1.5;margin-top:0}
 .result .head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .phrase .vi{font-size:15px;line-height:1.45;margin-top:6px}
-.ears{display:flex;gap:10px;align-self:stretch;margin-top:12px}
+.ears{display:flex;gap:10px;align-self:stretch;margin-top:8px}
 .ears button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:0;border-radius:26px;background:#FCE6F0;color:#23304D;font:800 16px 'Baloo 2',sans-serif;cursor:pointer}
 .ears button[aria-pressed=true]{background:#A81F5D;color:#fff}
 .ears button:active{transform:scale(.97)}
@@ -64,7 +67,13 @@ CSS = """
 .rate .seg button{display:flex;align-items:center;justify-content:center;gap:6px}
 .rate .seg button[aria-pressed=false] svg{visibility:hidden}
 .pitch{font-size:13px;line-height:1.45;text-align:center}
-.missing{background:#fff;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.missing{background:#fff;border-radius:18px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.missing p{flex:1;font-size:13px;line-height:1.45}
+.missing .again{flex:none;font-size:15px}
+.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.solo .microw{height:96px}
+.solo .mic{width:96px;height:96px;border-radius:48px}
+.duo button{min-height:64px}
 """
 
 SCRIPT = r"""
@@ -80,22 +89,32 @@ listen() {
   this.setState({ mic: 'listening', playing: '' });
   this.mt = setTimeout(() => this.setState({ mic: 'result' }), 4000);
 }
+toggleRec() {
+  const stop = this.state.rec === 'on';
+  this.setState({ rec: stop ? 'done' : 'on', heard: '', self: '' });
+  // the self rating appears below the fold
+  if (stop) setTimeout(() => { const m = document.querySelector('.speak .main'); if (m) m.scrollTo({ top: m.scrollHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }, 60);
+}
 renderVals() {
   const s = this.state;
   const pack = this.props.coGoi !== false;
   const out = {
     pack, noPack: !pack,
     normal: s.playing === 'normal', slow: s.playing === 'slow',
-    playNote: s.playing ? 'Mô phỏng phát ' + (s.playing === 'slow' ? 'chậm' : 'câu mẫu') + ', không có tiếng.' : '',
+    playNote: s.playing ? 'Đang phát ' + (s.playing === 'slow' ? 'chậm' : 'câu mẫu') : '',
     hear: () => this.play('normal'), hearSlow: () => this.play('slow'),
     idle: pack && s.mic === 'idle', listening: pack && s.mic === 'listening', result: pack && s.mic === 'result',
-    notResult: !(pack && s.mic === 'result'),
+    next: (pack && s.mic === 'result') || s.rec === 'done',
+    skip: !((pack && s.mic === 'result') || s.rec === 'done'),
+    cue: s.rec === 'on' ? 'Đang ghi. Bấm để dừng.' : s.rec === 'done' ? 'Bấm để ghi lại' : 'Bấm để ghi âm',
+    micLabel: s.rec === 'on' ? 'Dừng ghi' : s.rec === 'done' ? 'Ghi lại' : 'Ghi âm',
+    liveCls: s.rec === 'on' ? 'live' : '',
     mic: () => this.listen(),
     recOn: s.rec === 'on', recorded: s.rec === 'done', noRec: s.rec !== 'done',
     recLabel: s.rec === 'on' ? 'Dừng ghi' : s.rec === 'done' ? 'Ghi lại' : 'Ghi âm',
-    recNote: s.rec === 'on' ? 'Đang ghi (mô phỏng), tối đa 15 giây.' : s.rec === 'done' ? 'Bản ghi mô phỏng, chưa thu âm thật.' : 'Ghi âm rồi nghe hai bản để so sánh.',
+    recNote: s.rec === 'on' ? 'Đang ghi, tối đa 15 giây' : s.rec === 'done' ? 'Đã ghi âm. Nghe hai bản để so sánh.' : 'Ghi âm rồi nghe hai bản để so sánh.',
     notOn: s.rec !== 'on',
-    record: () => this.setState({ rec: s.rec === 'on' ? 'done' : 'on', heard: '', self: '' }),
+    record: () => this.toggleRec(),
     heardModel: s.heard === 'model', heardMine: s.heard === 'mine',
     model: () => this.setState({ heard: 'model' }), mine: () => this.setState({ heard: 'mine' }),
     isOk: s.self === 'ok', isMore: s.self === 'more',
@@ -122,33 +141,38 @@ def build():
     gap = '<span class="wave" aria-hidden="true"></span>'
     idle = kit.sc_if("idle", '<div class="stage"><div class="microw"><button type="button" class="mic" onClick="{{ mic }}" aria-label="Bấm để nói">' +
                      kit.icon("mic", 46, 2.2) + '</button></div><p class="cue">Bấm để nói</p>'
-                     '<p class="sim">Bản xem thử không thu âm, kết quả là mẫu.</p></div>')
+                     '<p class="sim">Chỉ so từ nhận ra được, không chấm cao độ.</p></div>')
     listening = kit.sc_if("listening", '<div class="stage"><div class="microw">' + wave +
                           '<button type="button" class="mic live" onClick="{{ mic }}" aria-label="Dừng nghe">' + kit.icon("stop", 40, 2.4) + "</button>" + wave +
-                          '</div><p class="cue" role="status">Đang nghe. Bấm để dừng.</p><p class="sim">Mô phỏng, micro không bật.</p></div>', False)
+                          '</div><p class="cue" role="status">Đang nghe. Bấm để dừng.</p><p class="sim">Chỉ so từ nhận ra được, không chấm cao độ.</p></div>', False)
     chip = lambda w: f"<li>{kit.icon('check', 18, 3.2)}<span lang='ja'>{w}</span></li>"
     result = kit.sc_if("result", '<section class="result" role="status"><div class="head"><h2>Nhận ra 4/5 từ</h2>'
                        '<button type="button" class="again" onClick="{{ mic }}">' + kit.icon("mic", 22, 2.2) + 'Nói lại</button></div><ul class="chips">' +
                        "".join(chip(w) for w in ["はじめまして", "私", "は", "学生"]) +
                        f'<li class="miss">{kit.icon("cross", 18, 3.2)}<span lang="ja">です</span><small>chưa nhận ra</small></li></ul>'
-                       '<p class="sim">Kết quả mẫu, chưa thu âm thật. Chỉ so từ nhận ra được, không chấm cao độ.</p></section>', False)
-    missing = kit.sc_if("noPack", '<section class="missing"><p>Chưa có gói nhận dạng tiếng Nhật. Vẫn ghi âm và nghe lại được.</p>'
-                        '<button type="button" class="again" style="padding: 0 20px" onClick="{{ ask }}">Mở cài đặt</button>' +
-                        kit.sc_if("asked", '<p class="sim" role="status">Bản xem thử không mở cài đặt thật.</p>', False) + "</section>", False)
+                       '<p class="sim">Chỉ so từ nhận ra được, không chấm cao độ.</p></section>', False)
+    missing = kit.sc_if("noPack", '<section class="missing"><p>Chưa có gói nhận dạng tiếng Nhật. Vẫn ghi âm và nghe lại được.'
+                        + kit.sc_if("asked", ' <span role="status">Cài xong thì quay lại đây.</span>', False) +
+                        '</p><button type="button" class="again" onClick="{{ ask }}">Mở cài đặt</button></section>', False)
+    others = ('<button type="button" onClick="{{ model }}" aria-pressed="{{ heardModel }}">' + kit.icon("sound", 26) + "<span>Câu mẫu</span></button>"
+              '<button type="button" onClick="{{ mine }}" aria-pressed="{{ heardMine }}" disabled="{{ noRec }}">' + kit.icon("play", 26) + "<span>Bản của bạn</span></button></div>")
     trio = ('<div class="trio">'
             '<button type="button" onClick="{{ record }}" aria-pressed="{{ recOn }}">' +
-            kit.sc_if("notOn", kit.icon("mic", 26)) + kit.sc_if("recOn", kit.icon("stop", 26), False) + "<span>{{ recLabel }}</span></button>"
-            '<button type="button" onClick="{{ model }}" aria-pressed="{{ heardModel }}">' + kit.icon("sound", 26) + "<span>Câu mẫu</span></button>"
-            '<button type="button" onClick="{{ mine }}" aria-pressed="{{ heardMine }}" disabled="{{ noRec }}">' + kit.icon("play", 26) + "<span>Bản của bạn</span></button></div>")
+            kit.sc_if("notOn", kit.icon("mic", 26)) + kit.sc_if("recOn", kit.icon("stop", 26), False) + "<span>{{ recLabel }}</span></button>" + others)
+    # without the speech pack, recording is the main activity: it takes the big microphone
+    solo = ('<div class="stage solo"><div class="microw"><button type="button" class="mic {{ liveCls }}" onClick="{{ record }}" aria-label="{{ micLabel }}">' +
+            kit.sc_if("notOn", kit.icon("mic", 46, 2.2)) + kit.sc_if("recOn", kit.icon("stop", 40, 2.4), False) +
+            '</button></div><p class="cue">{{ cue }}</p></div>')
     rate = kit.sc_if("recorded", '<div class="rate land">' + kit.segmented(
         [(kit.icon("check", 18, 3.2) + "Ổn", "{{ isOk }}", "ok"), (kit.icon("check", 18, 3.2) + "Cần luyện thêm", "{{ isMore }}", "more")],
         "Bạn tự đánh giá") + "</div>", False)
-    compare = ('<section class="compare"><h2>Ghi âm và so sánh</h2>' + trio +
-               '<p class="sim" role="status">{{ recNote }}</p>' + rate + "</section>")
-    pitch = kit.sc_if("notResult", '<p class="pitch push">Chỉ so từ nhận ra được, không chấm cao độ.</p>')
-    nxt = (kit.sc_if("result", kit.btn("Tiếp tục", href="Lesson1.dc.html", cls="push"), False) +
-           kit.sc_if("notResult", kit.btn("Tiếp tục", "quiet", href="Lesson1.dc.html")))
-    body = (kit.topbar(pips, "2/5", close="Lesson1.dc.html") + '<main class="main">' +
-            card + idle + listening + result + missing + compare + pitch + nxt + "</main>")
-    return kit.page("S08 Nói", body, ground=kit.SKILLS["speaking"][3], height=880, css=CSS, cls="speak",
+    head = '<h2>Ghi âm và so sánh</h2>'
+    note = '<p class="sim" role="status">{{ recNote }}</p>'
+    compare = (kit.sc_if("pack", '<section class="compare">' + head + trio + note + rate + "</section>") +
+               kit.sc_if("noPack", '<section class="compare">' + head + solo + '<div class="trio duo">' + others + note + rate + "</section>", False))
+    nxt = (kit.sc_if("next", kit.btn("Tiếp tục", href="Lesson1.dc.html"), False) +
+           kit.sc_if("skip", kit.btn("Tiếp tục", "secondary", href="Lesson1.dc.html")))
+    body = (kit.topbar(pips, "2/5", close="Lesson1.dc.html") + '<main class="main scroll">' +
+            card + idle + listening + result + compare + missing + "</main>" + kit.footer(nxt))
+    return kit.page("S08 Nói", body, ground=kit.SKILLS["speaking"][3], height=844, css=CSS, cls="speak",
                     script=SCRIPT.replace("%JA%", ja.js()), props={"coGoi": {"editor": "boolean", "default": True}})
