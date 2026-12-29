@@ -165,7 +165,7 @@
     {"id": "v-henji", "ja": "へんじ", "kana": "へんじ", "vi": "sự trả lời, hồi âm", "hanviet": null, "kanji": []},
     {"id": "v-anshin", "ja": "安心", "kana": "あんしん", "vi": "yên tâm", "hanviet": "an tâm", "kanji": [{"char": "安", "kana": "あん", "hv": "an"}, {"char": "心", "kana": "しん", "hv": "tâm"}]},
     {"id": "v-susumeru", "ja": "すすめる", "kana": "すすめる", "vi": "khuyên, giới thiệu", "hanviet": null, "kanji": []},
-    {"id": "v-aruku", "ja": "歩く", "kana": "あるく", "vi": "đi bộ", "hanviet": null, "kanji": [{"char": "歩", "kana": "ある", "hv": "bộ"}]}
+    {"id": "v-aruku", "ja": "歩く", "kana": "あるく", "vi": "đi bộ", "hanviet": null, "kanji": [{"char": "歩", "kana": "ある", "hv": "bộ"}]},
     {"id": "v-setsumei", "ja": "説明", "kana": "せつめい", "vi": "giải thích", "hanviet": "thuyết minh", "kanji": [{"char": "説", "kana": "せつ", "hv": "thuyết"}, {"char": "明", "kana": "めい", "hv": "minh"}]},
     {"id": "v-tsuzukeru", "ja": "つづける", "kana": "つづける", "vi": "tiếp tục", "hanviet": null, "kanji": []},
     {"id": "v-kawari", "ja": "かわりに", "kana": "かわりに", "vi": "thay vào đó", "hanviet": null, "kanji": []},
