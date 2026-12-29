@@ -528,7 +528,8 @@ private fun Summary(summary: SpeakSummary, actions: SpeakActions, modifier: Modi
             Text("Xong phần nói", style = Type.headline, modifier = Modifier.semantics { heading() })
             Text("Đã thử ${summary.attempted}/${summary.total} câu")
             if (summary.rows.isEmpty()) {
-                Text("Không có câu nào cần luyện lại.")
+                // With nothing tried there is nothing to say about what needs practice.
+                if (summary.attempted > 0) Text("Không có câu nào cần luyện lại.")
             } else {
                 Text("Câu nên luyện lại", style = Type.title, modifier = Modifier.semantics { heading() })
                 summary.rows.forEach { row ->
