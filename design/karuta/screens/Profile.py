@@ -56,7 +56,7 @@ CSS = """
 .warn{display:flex;gap:10px;background:#FFC93C;border-radius:16px;padding:10px 14px;font-weight:600}
 .panel .btn.quiet{width:100%;color:#12663F}
 label.line{cursor:pointer}
-.profile .seg{background:#DDF0E7;flex:none;width:180px;padding:2px}
+.profile .seg{background:#DDF0E7;flex:none;width:220px;padding:2px}
 .profile .seg button{font-size:15px}
 .profile input[type=time]{height:48px;width:100px;border:3px solid #3F4C6B;border-radius:14px;background:#fff;color:#23304D;padding:0 6px;font:800 16px 'Baloo 2',sans-serif}
 .step{display:flex;align-items:center;gap:6px}
@@ -144,7 +144,7 @@ def build():
                    '<input type="time" aria-label="Giờ nhắc" value="{{ time }}" onChange="{{ timeSet }}">') +
                 sw("Luôn hiện furigana", "Tắt: chạm vào chữ Hán để xem", "furi", "furiTog") +
                 '<div class="line"><span class="col"><b class="t">Tốc độ đọc</b></span>' +
-                kit.segmented([("Chậm", "{{ isSlow }}", "slow"), ("Thường", "{{ isNorm }}", "norm")], "Tốc độ đọc") + "</div>"
+                kit.segmented([("Bình thường", "{{ isNorm }}", "norm"), ("Nghe chậm", "{{ isSlow }}", "slow")], "Tốc độ đọc") + "</div>"
                 '<div class="line"><span class="col"><b class="t">Số thẻ mỗi phiên</b></span>' + step + "</div></div>")
     device = ('<h2>Giọng nói và quyền</h2>' +
               warn("noVoice", "Chưa có giọng đọc tiếng Nhật. Phần Nghe tạm khóa cho đến khi cài.") +
