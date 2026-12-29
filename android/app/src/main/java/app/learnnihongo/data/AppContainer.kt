@@ -23,6 +23,7 @@ import app.learnnihongo.device.DeviceSpeaker
 import app.learnnihongo.device.Recognizer
 import app.learnnihongo.device.Recorder
 import app.learnnihongo.device.Speaker
+import app.learnnihongo.reminder.Reminders
 import java.io.File
 import java.io.FileNotFoundException
 import java.time.Clock
@@ -30,6 +31,7 @@ import java.time.ZoneId
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -143,5 +145,16 @@ class AppContainer(context: Context) {
         // Settings that no screen reads for itself (UC14).
         (study as RoomProgressRepository).sessionLimit = { settings.settings.first().cardsPerSession }
         scope.launch { settings.settings.collect { speaker.preferredSpeed = it.speechSpeed } }
+    }
+
+    /** The daily reminder (UC15). */
+    val reminders = Reminders(app, settings, study, calendar)
+
+    init {
+        // Follows the switch and the time, also after a restore; setting it again on each start is harmless.
+        scope.launch {
+            settings.settings.map { it.reminderOn to it.reminderMinutes }.distinctUntilChanged()
+                .collect { (on, minutes) -> reminders.apply(on, minutes) }
+        }
     }
 }
