@@ -32,5 +32,6 @@ tasks.test {
     inputs.files(fileTree("../app/src/main/assets/content")).withPropertyName("content")
     inputs.files(fileTree("../app/src/main/assets/kanjidata")).withPropertyName("kanjidata")
     inputs.files(fileTree("../../lessons")).withPropertyName("lessons")
+    inputs.files(fileTree("../app/src/main/assets/exams")).withPropertyName("exams")
     testLogging { showStandardStreams = true; events("skipped", "failed") }
 }
