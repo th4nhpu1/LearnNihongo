@@ -1,0 +1,115 @@
+package app.learnnihongo.data
+
+import android.app.Activity
+import android.app.Application
+import android.content.Context
+import android.os.Bundle
+import app.learnnihongo.core.lesson.LessonShape
+import app.learnnihongo.core.srs.StudyCalendar
+import app.learnnihongo.data.db.ProgressDatabase
+import app.learnnihongo.data.db.RoomProgressRepository
+import app.learnnihongo.device.AndroidAudioSession
+import app.learnnihongo.device.AndroidMainThread
+import app.learnnihongo.device.AndroidRecognitionPlatform
+import app.learnnihongo.device.AndroidRecorderPlatform
+import app.learnnihongo.device.AndroidTtsFactory
+import app.learnnihongo.device.Availability
+import app.learnnihongo.device.DeviceAvailability
+import app.learnnihongo.device.DeviceRecognizer
+import app.learnnihongo.device.DeviceRecorder
+import app.learnnihongo.device.DeviceSpeaker
+import app.learnnihongo.device.Recognizer
+import app.learnnihongo.device.Recorder
+import app.learnnihongo.device.Speaker
+import java.io.FileNotFoundException
+import java.time.Clock
+import java.time.ZoneId
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+
+/** The app's few shared objects, created by hand. One per process. */
+class AppContainer(context: Context) {
+    private val app = context.applicationContext as Application
+    private val assets = app.assets
+
+    val content = ContentRepository({ name ->
+        try {
+            assets.open("content/$name").bufferedReader().use { it.readText() }
+        } catch (_: FileNotFoundException) {
+            null
+        }
+    })
+
+    /** The study day, which starts at 04:00 local time. */
+    val calendar = StudyCalendar(Clock.systemUTC()) { ZoneId.systemDefault() }
+
+    /** Everything the app saves. */
+    val study: StudyRepository = RoomProgressRepository(ProgressDatabase.open(app), calendar)
+
+    /** What the S02 to S04 screens read. The debug gallery swaps in sample data. */
+    var progress: ProgressRepository = study
+
+    val settings = SettingsStore.open(app)
+
+    private val main = AndroidMainThread()
+
+    val speaker: Speaker = DeviceSpeaker(AndroidTtsFactory(app, main), AndroidAudioSession(app), main)
+
+    val availability: Availability = DeviceAvailability(
+        speaker.voice,
+        settings.settings.map { it.microphoneRefused },
+    ) { DeviceAvailability.microphoneGranted(app) }
+
+    /** One per S08; call release() on leaving. */
+    fun newRecognizer(): Recognizer = DeviceRecognizer(AndroidRecognitionPlatform(app), main)
+
+    /** One per S08; call release() on leaving. */
+    fun newRecorder(): Recorder =
+        DeviceRecorder(app.cacheDir, AndroidRecorderPlatform(app), AndroidAudioSession(app), main)
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    init {
+        DeviceRecorder.deleteLeftovers(app.cacheDir)
+        app.registerActivityLifecycleCallbacks(Foreground())
+        // Losing a part (no voice, microphone refused) may complete a lesson.
+        scope.launch {
+            val lessons = content.content().getOrNull()?.lessons ?: return@launch
+            availability.unavailable.collect { unavailable ->
+                lessons.forEach { lesson ->
+                    val shape = LessonShape.of(lesson.kanji.isNotEmpty(), unavailable)
+                    study.updateLesson(lesson.id) { it.settle(shape) }
+                }
+            }
+        }
+    }
+
+    private inner class Foreground : Application.ActivityLifecycleCallbacks {
+        private var started = 0
+
+        override fun onActivityStarted(activity: Activity) {
+            started++
+        }
+
+        override fun onActivityResumed(activity: Activity) {
+            study.refresh()
+            availability.refresh()
+            speaker.refreshVolume()
+        }
+
+        override fun onActivityStopped(activity: Activity) {
+            if (--started <= 0 && !activity.isChangingConfigurations) {
+                started = 0
+                speaker.interrupt()
+            }
+        }
+
+        override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
+        override fun onActivityPaused(activity: Activity) = Unit
+        override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
+        override fun onActivityDestroyed(activity: Activity) = Unit
+    }
+}

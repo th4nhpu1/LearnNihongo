@@ -1,0 +1,42 @@
+package app.learnnihongo.data
+
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import java.io.File
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+
+class SettingsStoreTest {
+    @get:Rule
+    val folder = TemporaryFolder()
+
+    private fun open(file: File, job: Job) =
+        SettingsStore(PreferenceDataStoreFactory.create(scope = CoroutineScope(Dispatchers.IO + job)) { file })
+
+    @Test
+    fun settingsSurviveReopening() = runBlocking {
+        val file = File(folder.root, "settings.preferences_pb")
+        val first = Job()
+        val store = open(file, first)
+        assertEquals(Settings(), store.settings.first())
+        store.setAlwaysShowFurigana(true)
+        store.setReduceMotion(false)
+        store.setSetupDone(true)
+        store.setMicrophoneRefused(true)
+        first.cancelAndJoin()
+
+        val second = Job()
+        val again = open(file, second)
+        assertEquals(Settings(true, false, true, true), again.settings.first())
+        again.setReduceMotion(null)
+        assertEquals(null, again.settings.first().reduceMotion)
+        second.cancelAndJoin()
+    }
+}

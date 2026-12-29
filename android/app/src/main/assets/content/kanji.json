@@ -1,0 +1,10 @@
+[
+  {"id": "k-私", "char": "私", "hv": ["tư"], "vi": "tôi, riêng", "on": ["し"], "kun": ["わたし"], "strokes": 7, "words": ["v-watashi"]},
+  {"id": "k-先", "char": "先", "hv": ["tiên", "tiến"], "vi": "trước", "on": ["せん"], "kun": ["さき"], "strokes": 6, "words": ["v-sensei"]},
+  {"id": "k-生", "char": "生", "hv": ["sinh", "sanh"], "vi": "sống, sinh ra", "on": ["せい", "しょう"], "kun": ["いきる", "うまれる"], "strokes": 5, "words": ["v-sensei", "v-gakusei", "v-daigakusei"]},
+  {"id": "k-学", "char": "学", "hv": ["học"], "vi": "học", "on": ["がく"], "kun": ["まなぶ"], "strokes": 8, "words": ["v-gakusei", "v-daigaku", "v-daigakusei"]},
+  {"id": "k-大", "char": "大", "hv": ["đại", "thái"], "vi": "to, lớn", "on": ["だい", "たい"], "kun": ["おおきい"], "strokes": 3, "words": ["v-daigaku", "v-daigakusei"]},
+  {"id": "k-人", "char": "人", "hv": ["nhân"], "vi": "người", "on": ["じん", "にん"], "kun": ["ひと"], "strokes": 2, "words": ["v-nihonjin", "v-betonamujin"]},
+  {"id": "k-日", "char": "日", "hv": ["nhật"], "vi": "mặt trời, ngày", "on": ["にち", "じつ"], "kun": ["ひ", "か"], "strokes": 4, "words": ["v-nihon", "v-nihonjin"]},
+  {"id": "k-本", "char": "本", "hv": ["bản", "bổn"], "vi": "sách, gốc", "on": ["ほん"], "kun": ["もと"], "strokes": 5, "words": ["v-nihon", "v-nihonjin"]}
+]

@@ -1,0 +1,185 @@
+[
+  {
+    "id": "v-watashi",
+    "ja": "私",
+    "kana": "わたし",
+    "vi": "tôi",
+    "hanviet": null,
+    "kanji": [{"char": "私", "kana": "わたし", "hv": "tư"}],
+    "note": "Cách xưng lịch sự, nam nữ đều dùng được. Khi đã rõ đang nói về mình thì thường lược đi.",
+    "falseFriend": null
+  },
+  {
+    "id": "v-sensei",
+    "ja": "先生",
+    "kana": "せんせい",
+    "vi": "giáo viên",
+    "hanviet": "tiên sinh",
+    "kanji": [{"char": "先", "kana": "せん", "hv": "tiên"}, {"char": "生", "kana": "せい", "hv": "sinh"}],
+    "note": "Dùng để gọi hoặc nói về giáo viên, bác sĩ. Khi nói nghề của chính mình, người Nhật thường dùng きょうし.",
+    "falseFriend": {"assumed": "ông, ngài (nghĩa của “tiên sinh”)", "actual": "giáo viên; cũng dùng để gọi bác sĩ"}
+  },
+  {
+    "id": "v-gakusei",
+    "ja": "学生",
+    "kana": "がくせい",
+    "vi": "sinh viên, học sinh",
+    "hanviet": "học sinh",
+    "kanji": [{"char": "学", "kana": "がく", "hv": "học"}, {"char": "生", "kana": "せい", "hv": "sinh"}],
+    "note": "Thường chỉ sinh viên, không giống từ “học sinh” trong tiếng Việt vốn chỉ người học phổ thông.",
+    "falseFriend": null
+  },
+  {
+    "id": "v-daigaku",
+    "ja": "大学",
+    "kana": "だいがく",
+    "vi": "đại học, trường đại học",
+    "hanviet": "đại học",
+    "kanji": [{"char": "大", "kana": "だい", "hv": "đại"}, {"char": "学", "kana": "がく", "hv": "học"}],
+    "note": null,
+    "falseFriend": null
+  },
+  {
+    "id": "v-daigakusei",
+    "ja": "大学生",
+    "kana": "だいがくせい",
+    "vi": "sinh viên đại học",
+    "hanviet": "đại học sinh",
+    "kanji": [
+      {"char": "大", "kana": "だい", "hv": "đại"},
+      {"char": "学", "kana": "がく", "hv": "học"},
+      {"char": "生", "kana": "せい", "hv": "sinh"}
+    ],
+    "note": null,
+    "falseFriend": null
+  },
+  {
+    "id": "v-nihon",
+    "ja": "日本",
+    "kana": "にほん",
+    "vi": "Nhật Bản",
+    "hanviet": "Nhật Bản",
+    "kanji": [{"char": "日", "kana": "に", "hv": "nhật"}, {"char": "本", "kana": "ほん", "hv": "bản"}],
+    "note": "Cũng đọc là にっぽん. Trong từ này 日 đọc là に, không theo cách đọc thường gặp にち.",
+    "falseFriend": null
+  },
+  {
+    "id": "v-nihonjin",
+    "ja": "日本人",
+    "kana": "にほんじん",
+    "vi": "người Nhật",
+    "hanviet": null,
+    "kanji": [
+      {"char": "日", "kana": "に", "hv": "nhật"},
+      {"char": "本", "kana": "ほん", "hv": "bản"},
+      {"char": "人", "kana": "じん", "hv": "nhân"}
+    ],
+    "note": "人 ở đây đọc là じん, âm Hán Việt là “nhân”, nghĩa là người.",
+    "falseFriend": null
+  },
+  {
+    "id": "v-betonamu",
+    "ja": "ベトナム",
+    "kana": "ベトナム",
+    "vi": "Việt Nam",
+    "hanviet": null,
+    "kanji": [],
+    "note": null,
+    "falseFriend": null
+  },
+  {
+    "id": "v-betonamujin",
+    "ja": "ベトナム人",
+    "kana": "ベトナムじん",
+    "vi": "người Việt Nam",
+    "hanviet": null,
+    "kanji": [{"char": "人", "kana": "じん", "hv": "nhân"}],
+    "note": "Tên nước + 人 (じん) là người nước đó.",
+    "falseFriend": null
+  },
+  {
+    "id": "v-nihongo",
+    "ja": "にほんご",
+    "kana": "にほんご",
+    "spellings": ["日本語"],
+    "vi": "tiếng Nhật",
+    "hanviet": null,
+    "kanji": [],
+    "note": null,
+    "falseFriend": null
+  },
+  {
+    "id": "v-kaishain",
+    "ja": "かいしゃいん",
+    "kana": "かいしゃいん",
+    "spellings": ["会社員"],
+    "vi": "nhân viên công ty",
+    "hanviet": null,
+    "kanji": [],
+    "note": null,
+    "falseFriend": null
+  },
+  {
+    "id": "v-tomodachi",
+    "ja": "ともだち",
+    "kana": "ともだち",
+    "spellings": ["友達", "友だち"],
+    "vi": "bạn, bạn bè",
+    "hanviet": null,
+    "kanji": [],
+    "note": null,
+    "falseFriend": null
+  },
+  {
+    "id": "v-hajimemashite",
+    "ja": "はじめまして",
+    "kana": "はじめまして",
+    "spellings": ["初めまして", "始めまして"],
+    "vi": "rất vui được gặp bạn",
+    "hanviet": null,
+    "kanji": [],
+    "note": "Chỉ nói khi gặp lần đầu, trước khi tự giới thiệu.",
+    "falseFriend": null
+  },
+  {
+    "id": "v-douzoyoroshiku",
+    "ja": "どうぞよろしく",
+    "kana": "どうぞよろしく",
+    "spellings": ["どうぞ宜しく"],
+    "vi": "rất mong được giúp đỡ",
+    "hanviet": null,
+    "kanji": [],
+    "note": "Nói ở cuối phần tự giới thiệu. Cách nói lịch sự hơn: どうぞよろしくおねがいします.",
+    "falseFriend": null
+  },
+  {
+    "id": "v-hai",
+    "ja": "はい",
+    "kana": "はい",
+    "vi": "vâng, đúng vậy",
+    "hanviet": null,
+    "kanji": [],
+    "note": null,
+    "falseFriend": null
+  },
+  {
+    "id": "v-iie",
+    "ja": "いいえ",
+    "kana": "いいえ",
+    "vi": "không, không phải",
+    "hanviet": null,
+    "kanji": [],
+    "note": null,
+    "falseFriend": null
+  },
+  {
+    "id": "v-san",
+    "ja": "さん",
+    "kana": "さん",
+    "vi": "anh, chị (đặt sau tên người khác)",
+    "hanviet": null,
+    "kanji": [],
+    "note": "Không dùng sau tên của chính mình.",
+    "falseFriend": null
+  }
+]
