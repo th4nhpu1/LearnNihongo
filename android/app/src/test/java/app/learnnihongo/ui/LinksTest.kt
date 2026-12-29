@@ -1,7 +1,9 @@
 package app.learnnihongo.ui
 
+import app.learnnihongo.core.hanviet.SoundPattern
 import app.learnnihongo.core.lesson.LessonPart
 import app.learnnihongo.ui.detail.detail
+import app.learnnihongo.ui.detail.soundHints
 import app.learnnihongo.ui.study.bundled
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -26,5 +28,15 @@ class LinksTest {
         assertEquals("write/l01?char=%E4%BA%BA", Routes.write("l01", "人"))
         assertEquals("grammar/l01", Routes.part(LessonPart.GRAMMAR, "l01"))
         LessonPart.entries.forEach { assertEquals(false, "{" in Routes.part(it, "l01")) }
+    }
+
+    @Test
+    fun `S06 links each kanji of a word to the sound pattern it fits`() {
+        val hints = soundHints(detail(bundled, "v-gakusei")!!)
+        assertEquals(listOf(SoundPattern.C_CH, SoundPattern.NG_NH), hints.map { it.pattern })
+        assertEquals(listOf("がく", "せい"), hints.map { it.on })
+        assertEquals(listOf("c", "nh"), hints.map { it.ending })
+        // 人 is "nhân" and じん or にん: one row, whatever the number of readings.
+        assertEquals(listOf(SoundPattern.N_M), soundHints(detail(bundled, "k-人")!!).map { it.pattern })
     }
 }

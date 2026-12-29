@@ -26,7 +26,10 @@ object HanVietRoutes {
     fun pattern(pattern: SoundPattern) = "$HANVIET?pattern=${Uri.encode(pattern.name)}"
 }
 
-/** S11. Pass [bottomBar] when S11 is a tab; without it the screen has a back button. */
+/**
+ * S11. Pass [bottomBar] when S11 is a tab; without it the screen has a back button. Opened at a pattern
+ * (from S06) it is a look from that screen, so it has the back button and no tab bar either way.
+ */
 fun NavGraphBuilder.hanVietScreens(
     container: AppContainer,
     nav: NavHostController,
@@ -45,6 +48,7 @@ fun NavGraphBuilder.hanVietScreens(
             },
         )
         val state by model.state.collectAsStateWithLifecycle()
+        val bar = bottomBar.takeIf { start == null }
         StateScreen(state, Palette.GroundHanViet) { ui ->
             HanVietScreen(
                 ui,
@@ -56,8 +60,9 @@ fun NavGraphBuilder.hanVietScreens(
                     onReveal = model::reveal,
                     onOpen = { lessonId, id -> nav.navigate(Routes.word(lessonId, id)) },
                 ),
-                onBack = if (bottomBar == null) ({ nav.popBackStack(); Unit }) else null,
-                bottomBar = bottomBar,
+                onBack = if (bar == null) ({ nav.popBackStack(); Unit }) else null,
+                bottomBar = bar,
+                showFirst = SoundPattern.entries.firstOrNull { it.name == start },
             )
         }
     }

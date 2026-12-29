@@ -89,6 +89,9 @@ private val Ground = Palette.GroundHanViet
 /** The pale row the design puts an example on. */
 private val RowGround = androidx.compose.ui.graphics.Color(0xFFFFF0EC)
 
+/** The heading, the search field and the tabs. */
+private const val ITEMS_ABOVE_PATTERNS = 3
+
 private fun upper(text: String) = text.uppercase(VietnameseLocale)
 
 /**
@@ -101,6 +104,7 @@ fun HanVietScreen(
     actions: HanVietActions,
     onBack: (() -> Unit)? = null,
     bottomBar: (@Composable () -> Unit)? = null,
+    showFirst: SoundPattern? = null,
 ) {
     val typing = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     val list = rememberLazyListState()
@@ -111,6 +115,12 @@ fun HanVietScreen(
             shown = ui.query to ui.tab.name
             list.scrollToItem(0)
         }
+    }
+    // A link to a pattern further down brings it into view, once.
+    var brought by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (!brought && showFirst != null && showFirst.ordinal > 0) list.scrollToItem(ITEMS_ABOVE_PATTERNS + showFirst.ordinal)
+        brought = true
     }
     val footer = ui.query.isBlank() && ui.tab == HanVietTab.PATTERNS && !typing
     val tabs = bottomBar.takeUnless { typing }

@@ -20,7 +20,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import app.learnnihongo.data.AppContainer
+import app.learnnihongo.ui.kana.KanaRoutes
+import app.learnnihongo.ui.kana.kanaScreens
 import app.learnnihongo.data.ContentRepository
 import app.learnnihongo.device.Recognizer
 import app.learnnihongo.device.Speaker
@@ -45,7 +50,7 @@ fun AppContainer.setupDeps() = SetupDeps(
 ) { settings.setSetupDone(true) }
 
 @Composable
-fun SetupRoute(deps: SetupDeps, first: Boolean, onDone: () -> Unit) {
+fun SetupRoute(deps: SetupDeps, first: Boolean, onDone: () -> Unit, onKana: () -> Unit = {}) {
     val model: SetupViewModel = viewModel(
         key = "setup",
         factory = viewModelFactory {
@@ -71,19 +76,38 @@ fun SetupRoute(deps: SetupDeps, first: Boolean, onDone: () -> Unit) {
                 }
             },
             onDownload = model::download,
+            onKana = onKana,
         ),
         installFailed,
     )
 }
 
-/** Shows S01 until it has been finished once, then [content]. */
+/** S01 before the app's own graph exists, with the kana refresher one step away (UC01 step 4). */
 @Composable
-fun SetupGate(deps: SetupDeps, content: @Composable () -> Unit) {
+fun FirstRun(container: AppContainer, deps: SetupDeps, onDone: () -> Unit) {
+    val nav = rememberNavController()
+    NavHost(nav, startDestination = FIRST_SETUP) {
+        composable(FIRST_SETUP) {
+            SetupRoute(deps, first = true, onDone = onDone, onKana = { nav.navigate(KanaRoutes.KANA) })
+        }
+        kanaScreens(container, nav)
+    }
+}
+
+private const val FIRST_SETUP = "first-setup"
+
+/** Shows [firstRun] until S01 has been finished once, then [content]. */
+@Composable
+fun SetupGate(
+    deps: SetupDeps,
+    firstRun: @Composable (done: () -> Unit) -> Unit = { done -> SetupRoute(deps, first = true, onDone = done) },
+    content: @Composable () -> Unit,
+) {
     val done by remember(deps) { deps.done }.collectAsStateWithLifecycle(null)
     val scope = rememberCoroutineScope()
     when (done) {
         null -> Box(Modifier.fillMaxSize().background(Palette.GroundToday))
         true -> content()
-        false -> SetupRoute(deps, first = true) { scope.launch { deps.setDone() } }
+        false -> firstRun { scope.launch { deps.setDone() } }
     }
 }

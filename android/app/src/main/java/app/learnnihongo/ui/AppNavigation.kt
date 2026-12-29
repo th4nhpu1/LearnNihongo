@@ -16,6 +16,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import app.learnnihongo.data.AppContainer
+import app.learnnihongo.ui.components.TabBar
+import app.learnnihongo.ui.hanviet.hanVietScreens
+import app.learnnihongo.ui.kana.KanaRoutes
+import app.learnnihongo.ui.kana.kanaScreens
 import app.learnnihongo.ui.exam.ExamResumeEffect
 import app.learnnihongo.ui.exam.examScreens
 import app.learnnihongo.ui.lesson.LessonScreen
@@ -81,6 +85,7 @@ fun AppNavigation(container: AppContainer, nav: NavHostController = rememberNavC
                     onTab = { if (it != 1) openTab(it) },
                     onSources = { nav.navigate(Routes.SOURCES) },
                     onImport = { nav.navigate(Routes.IMPORT) },
+                    onKana = { nav.navigate(KanaRoutes.KANA) },
                 )
             }
         }
@@ -103,6 +108,8 @@ fun AppNavigation(container: AppContainer, nav: NavHostController = rememberNavC
         learnScreens(container.studyDeps(), container.setupDeps(), nav)
         practiceScreens(container, nav)
         examScreens(container, nav, ::openTab)
+        hanVietScreens(container, nav, bottomBar = { TabBar(MainTabs, 3, { if (it != 3) openTab(it) }) })
+        kanaScreens(container, nav)
     }
     ExamResumeEffect(container, nav)
 }

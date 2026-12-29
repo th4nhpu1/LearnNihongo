@@ -26,6 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.learnnihongo.core.content.CharUnit
+import app.learnnihongo.core.hanviet.SoundPattern
 import app.learnnihongo.core.srs.ItemKind
 import app.learnnihongo.ui.components.AppButton
 import app.learnnihongo.ui.components.AppIcon
@@ -59,6 +60,7 @@ data class DetailActions(
     val onWrite: (String) -> Unit = {},
     val onOpen: (String) -> Unit = {},
     val onSetup: () -> Unit = {},
+    val onPattern: (SoundPattern) -> Unit = {},
 )
 
 /** S06: one word or kanji (UC04). */
@@ -114,6 +116,8 @@ fun DetailScreen(state: DetailState, actions: DetailActions) {
                 }
             }
         }
+        val sounds = soundHints(detail)
+        if (sounds.isNotEmpty()) Sounds(sounds, actions.onPattern)
         state.example?.let { Example(state, it, actions.onPlayExample) }
     }
 }
@@ -280,6 +284,34 @@ private fun Words(words: List<WordRow>, onOpen: (String) -> Unit) {
                 Text(word.meaning, style = Type.small)
             }
             Icon(AppIcon.NEXT, Modifier.width(20.dp), size = 20.dp)
+        }
+    }
+}
+
+@Composable
+private fun Sounds(hints: List<SoundHint>, onPattern: (SoundPattern) -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().clip(Shapes.hero).background(Palette.GroundHanViet).padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text("Quy luật âm", style = Type.title, modifier = Modifier.padding(horizontal = 4.dp).semantics { heading() })
+        hints.forEach { hint ->
+            val gives = if (hint.pattern == SoundPattern.NG_NH) "âm dài" else hint.pattern.split(hint.on)!!.second
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 52.dp)
+                    .pressable(radius = 16.dp, onClickLabel = "Xem quy tắc") { onPattern(hint.pattern) }
+                    .clip(Shapes.row)
+                    .background(Palette.White)
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(japaneseInline("Đuôi -${hint.ending} thường thành $gives"), Modifier.weight(1f), style = Type.small)
+                Text(japaneseText(hint.on), style = Type.japaneseSentence.copy(fontSize = 16.sp))
+                Icon(AppIcon.NEXT, size = 20.dp)
+            }
         }
     }
 }

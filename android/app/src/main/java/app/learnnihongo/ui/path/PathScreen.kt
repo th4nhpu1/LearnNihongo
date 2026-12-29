@@ -74,6 +74,7 @@ fun PathScreen(
     onTab: (Int) -> Unit,
     onSources: () -> Unit = {},
     onImport: () -> Unit = {},
+    onKana: () -> Unit = {},
 ) {
     Column(Modifier.fillMaxSize().background(Palette.GroundPath)) {
         Column(
@@ -88,7 +89,7 @@ fun PathScreen(
                 Text("Lộ trình N5", style = Type.headline.copy(fontSize = 34.sp), modifier = Modifier.semantics { heading() })
                 Text("Một lộ trình gộp Genki và Minna no Nihongo.", style = Type.small)
             }
-            Road(state, onLesson, Modifier.padding(top = 20.dp))
+            Road(state, onLesson, onKana, Modifier.padding(top = 20.dp))
             AppButton(
                 "Nạp bài mới",
                 onImport,
@@ -108,13 +109,16 @@ fun PathScreen(
 
 /** Cards alternate left and right; the trail is drawn through their measured places. */
 @Composable
-private fun Road(state: PathState, onLesson: (String) -> Unit, modifier: Modifier) {
-    val count = state.lessons.size + state.upcoming.size
+private fun Road(state: PathState, onLesson: (String) -> Unit, onKana: () -> Unit, modifier: Modifier) {
+    // The kana refresher is the first stop, before the lessons.
+    val count = 1 + state.lessons.size + state.upcoming.size
     val centres = remember(count) { Array(count) { Offset.Zero } }
-    val catIndex = state.lessons.indexOfFirst { it.lesson.id == state.currentId }
+    val current = state.lessons.indexOfFirst { it.lesson.id == state.currentId }
+    val catIndex = if (current < 0) -1 else current + 1
     Layout(
         modifier = modifier.fillMaxWidth().drawBehind { trail(centres) },
         content = {
+            KanaStop(onKana)
             state.lessons.forEach { overview ->
                 if (overview.lesson.id == state.currentId) {
                     CurrentLesson(overview, state.glyphs[overview.lesson.id]) { onLesson(overview.lesson.id) }
@@ -136,7 +140,7 @@ private fun Road(state: PathState, onLesson: (String) -> Unit, modifier: Modifie
         val catWidth = min(130.dp.roundToPx(), width - cardRight + 16.dp.roundToPx())
         val cat = measurables.last().measure(Constraints.fixedWidth(catWidth))
 
-        val lefts = cards.indices.map { if (it % 2 == 0) margin else width - margin - cardWidth }
+        val lefts = cards.indices.map { if (it % 2 == 0) width - margin - cardWidth else margin }
         val tops = IntArray(cards.size)
         var y = 0
         cards.forEachIndexed { i, card ->
@@ -147,7 +151,7 @@ private fun Road(state: PathState, onLesson: (String) -> Unit, modifier: Modifie
         layout(width, (y - gap).coerceAtLeast(0)) {
             cards.forEachIndexed { i, card -> card.place(lefts[i], tops[i]) }
             if (catIndex >= 0) {
-                val x = if (catIndex % 2 == 0) lefts[catIndex] + cardWidth - 16.dp.roundToPx() else lefts[catIndex] - catWidth + 16.dp.roundToPx()
+                val x = if (catIndex % 2 == 1) lefts[catIndex] + cardWidth - 16.dp.roundToPx() else lefts[catIndex] - catWidth + 16.dp.roundToPx()
                 cat.place(x.coerceIn(0, width - catWidth), tops[catIndex] + (cards[catIndex].height * 0.22f).roundToInt())
             }
         }
@@ -163,7 +167,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.trail(centres: Arra
         for (i in 1 until centres.size) {
             val a = centres[i - 1]
             val b = centres[i]
-            val side = if (i % 2 == 1) far + near else near - near
+            val side = if (i % 2 == 0) far + near else near - near
             cubicTo(side, a.y, side, b.y, b.x, b.y)
         }
     }
@@ -177,6 +181,27 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.trail(centres: Arra
             pathEffect = PathEffect.dashPathEffect(floatArrayOf(1.dp.toPx(), 16.dp.toPx())),
         ),
     )
+}
+
+@Composable
+private fun KanaStop(onClick: () -> Unit) {
+    KarutaCard(
+        Skill.VOCAB,
+        size = CardSize.SMALL,
+        showKana = false,
+        edge = Palette.PathEdge,
+        onClick = onClick,
+        onClickLabel = "Mở phần ôn kana",
+        horizontalAlignment = Alignment.Start,
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Glyph(LessonGlyph("あア", null), Palette.Ink, Modifier.align(Alignment.CenterVertically))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("Ôn kana", style = Type.title.copy(fontSize = 16.sp))
+                Text("Tuỳ chọn: hiragana, katakana", style = Type.smallStrong)
+            }
+        }
+    }
 }
 
 @Composable

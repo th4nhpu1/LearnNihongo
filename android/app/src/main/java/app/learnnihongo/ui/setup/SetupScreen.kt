@@ -47,6 +47,7 @@ data class SetupActions(
     val onRetryVoice: () -> Unit = {},
     val onInstallVoice: () -> Unit = {},
     val onDownload: () -> Unit = {},
+    val onKana: () -> Unit = {},
 )
 
 /** S01: what works on this phone, and how to add what is missing (UC01). */
@@ -92,6 +93,7 @@ fun SetupScreen(state: SetupState, actions: SetupActions, installFailed: Boolean
         if (missing) {
             Text("Thiếu mục nào cũng vẫn vào học được.", Modifier.fillMaxWidth(), style = Type.bodyStrong)
         }
+        AppButton("Ôn kana trước", actions.onKana, Modifier.fillMaxWidth(), kind = ButtonKind.SECONDARY)
     }
 }
 

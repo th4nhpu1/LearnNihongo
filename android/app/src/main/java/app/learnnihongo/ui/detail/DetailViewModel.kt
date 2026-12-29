@@ -8,6 +8,7 @@ import app.learnnihongo.core.content.FalseFriend
 import app.learnnihongo.core.content.Kanji
 import app.learnnihongo.core.content.Vocab
 import app.learnnihongo.core.content.isKanji
+import app.learnnihongo.core.hanviet.SoundPattern
 import app.learnnihongo.core.srs.CardKey
 import app.learnnihongo.core.srs.Direction
 import app.learnnihongo.core.srs.ItemKind
@@ -134,6 +135,17 @@ data class DetailState(
     val alwaysFurigana: Boolean = false,
     val audio: AudioUi = AudioUi(),
 )
+
+/** A sound pattern that fits one of the item's kanji (UC04 step 5): "-[ending]" gives the [on] reading. */
+data class SoundHint(val pattern: SoundPattern, val ending: String, val on: String)
+
+/** Each pattern once, judged by the reading of the kanji that comes first: the one of this word. */
+fun soundHints(detail: Detail): List<SoundHint> = detail.kanji.mapNotNull { kanji ->
+    val hanViet = kanji.hanViet.firstOrNull() ?: return@mapNotNull null
+    val pattern = SoundPattern.entries.firstOrNull { it.appliesTo(hanViet) } ?: return@mapNotNull null
+    val on = kanji.on.firstOrNull(pattern::matches) ?: return@mapNotNull null
+    SoundHint(pattern, SoundPattern.ending(hanViet)!!, on)
+}.distinctBy { it.pattern }
 
 /** The first grammar example that uses the word. */
 private fun exampleOf(content: Content, id: String) =
