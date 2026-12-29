@@ -30,6 +30,7 @@ import java.time.ZoneId
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -136,5 +137,11 @@ class AppContainer(context: Context) {
     init {
         // A restore that was cut off is finished or forgotten before any screen reads what is saved.
         if (backup.interrupted) runBlocking { backup.recover() }
+    }
+
+    init {
+        // Settings that no screen reads for itself (UC14).
+        (study as RoomProgressRepository).sessionLimit = { settings.settings.first().cardsPerSession }
+        scope.launch { settings.settings.collect { speaker.preferredSpeed = it.speechSpeed } }
     }
 }

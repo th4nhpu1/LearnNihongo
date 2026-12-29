@@ -52,6 +52,9 @@ class RoomProgressRepository(
     private val scheduler = Scheduler(calendar)
     private val refreshes = MutableStateFlow(0)
 
+    /** Cards in a new review session (UC14); AppContainer points it at the setting. */
+    var sessionLimit: suspend () -> Int = { Scheduler.SESSION_LIMIT }
+
     override val today: Flow<LocalDate> = refreshes.flatMapLatest {
         flow {
             while (true) {
@@ -148,11 +151,17 @@ class RoomProgressRepository(
         write { changeReview { scheduler.add(it, itemId, kind) } }
     }
 
-    override suspend fun resumeOrStartReview(): ReviewState = write {
-        changeReview { if (scheduler.resumableSession(it) != null) it else scheduler.startSession(it) }
+    override suspend fun resumeOrStartReview(): ReviewState {
+        val limit = sessionLimit()
+        return write {
+            changeReview { if (scheduler.resumableSession(it) != null) it else scheduler.startSession(it, limit) }
+        }
     }
 
-    override suspend fun startReview(): ReviewState = write { changeReview(scheduler::startSession) }
+    override suspend fun startReview(): ReviewState {
+        val limit = sessionLimit()
+        return write { changeReview { scheduler.startSession(it, limit) } }
+    }
 
     override suspend fun grade(grade: Grade, atLogSize: Int?): ReviewState = write {
         var graded = false

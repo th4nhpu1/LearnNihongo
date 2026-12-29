@@ -34,6 +34,9 @@ interface Speaker {
 
     fun refreshVolume()
 
+    /** The learner's speed (UC14), for buttons that do not name one. The exam does not use it. */
+    var preferredSpeed: Speed
+
     fun speak(text: String, speed: Speed = Speed.NORMAL)
 
     /**

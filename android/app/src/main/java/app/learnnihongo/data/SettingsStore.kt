@@ -84,6 +84,12 @@ class SettingsStore(private val store: DataStore<Preferences>) {
 
     suspend fun setCardsPerSession(value: Int) = edit { it[CARDS_PER_SESSION] = value.coerceIn(Settings.CARDS) }
 
+    /** Adds in the same write as it reads, so that two quick taps both count. */
+    suspend fun addCardsPerSession(by: Int) = edit {
+        val cards = it[CARDS_PER_SESSION] ?: Settings.DEFAULT_CARDS
+        it[CARDS_PER_SESSION] = (cards + by).coerceIn(Settings.CARDS)
+    }
+
     suspend fun setLastBackup(day: LocalDate) = edit { it[LAST_BACKUP] = day.toEpochDay() }
 
     /** A restore: all of them in one write, and a failure is passed on to the caller. */

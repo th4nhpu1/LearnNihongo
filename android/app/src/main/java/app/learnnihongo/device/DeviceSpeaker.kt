@@ -10,6 +10,8 @@ class DeviceSpeaker(
     private val audio: AudioSession,
     private val main: MainThread,
 ) : Speaker {
+    override var preferredSpeed = Speed.NORMAL
+
     private val voiceState = MutableStateFlow(VoiceState.CHECKING)
     private val playbackState = MutableStateFlow(Playback())
     private val volume = MutableStateFlow(false)
