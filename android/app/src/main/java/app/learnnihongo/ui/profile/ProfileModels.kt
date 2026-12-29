@@ -151,18 +151,20 @@ fun progressUi(content: Content, data: BackupData, exams: Set<String>, today: Lo
         it.mode == WritingMode.MEMORY && it.mistakes == 0 && it.hintsUsed == 0 && it.skippedStrokes == 0
     }.map { it.character }.toSet()
 
-    val known = data.cards.count { it.lastReviewed != null && IntervalLadder.DAYS[it.step] >= WELL_KNOWN_DAYS }
-    val fresh = data.cards.count { it.lastReviewed == null }
+    // As in the review: a card of a removed lesson is kept but not shown.
+    val cards = data.cards.filter { it.itemId in content.vocabById || it.itemId in content.kanjiById }
+    val known = cards.count { it.lastReviewed != null && IntervalLadder.DAYS[it.step] >= WELL_KNOWN_DAYS }
+    val fresh = cards.count { it.lastReviewed == null }
 
     return ProgressUi(
         empty = data.isEmpty,
-        due = data.cards.count { it.due <= today },
+        due = cards.count { it.due <= today },
         days = data.studyDays(zone).size,
-        cards = data.cards.size,
+        cards = cards.size,
         lessonsCompleted = data.lessons.count { it.completed && it.lessonId in ids },
         lessons = lessons.size,
         fresh = fresh,
-        learning = data.cards.size - fresh - known,
+        learning = cards.size - fresh - known,
         known = known,
         skills = listOf(
             SkillStat(Skill.GRAMMAR, "Ngữ pháp", "$understood/$points", "mẫu câu"),

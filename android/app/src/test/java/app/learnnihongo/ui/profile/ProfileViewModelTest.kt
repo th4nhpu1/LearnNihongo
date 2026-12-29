@@ -1,7 +1,10 @@
 package app.learnnihongo.ui.profile
 
 import android.net.Uri
+import app.learnnihongo.core.srs.Direction
+import app.learnnihongo.core.srs.ItemKind
 import app.learnnihongo.data.Settings
+import app.learnnihongo.data.db.CardRow
 import app.learnnihongo.data.backup.BackupFormat
 import app.learnnihongo.data.backup.BackupWorld
 import app.learnnihongo.data.backup.TODAY
@@ -76,6 +79,16 @@ class ProfileViewModelTest {
         assertEquals("chữ, 1 viết sạch", skills.getValue(Skill.WRITING).note)
         assertEquals(1, progress.history.size)
         assertTrue(progress.history.single().opens)
+    }
+
+    @Test
+    fun cardsOfALessonNoLongerThereAreNotCounted() {
+        world.study()
+        runBlocking { world.db.dao().putCards(listOf(CardRow("v-removed", Direction.RECOGNITION, ItemKind.WORD, 0, TODAY, null))) }
+        val progress = model().state.await().progress
+        assertEquals(1, progress.due)
+        assertEquals(3, progress.cards)
+        assertEquals(1, progress.fresh)
     }
 
     @Test
