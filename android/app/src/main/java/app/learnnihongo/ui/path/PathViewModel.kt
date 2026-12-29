@@ -32,7 +32,7 @@ fun lessonGlyph(content: Content, lesson: Lesson): LessonGlyph? {
     UpcomingLessons.firstOrNull { it.number == lesson.number && it.title == lesson.title }
         ?.let { return LessonGlyph(it.glyph, it.hanViet) }
     lesson.kanji.firstNotNullOfOrNull { content.kanjiById[it] }
-        ?.let { return LessonGlyph(it.char, it.hv.firstOrNull()) }
+        ?.let { return LessonGlyph(it.char, it.hv.firstOrNull()?.uppercase()) }
     return lesson.vocab.firstNotNullOfOrNull { content.vocabById[it] }?.let { LessonGlyph(it.kana.take(2)) }
 }
 
