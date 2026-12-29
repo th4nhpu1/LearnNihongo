@@ -23,7 +23,7 @@ STORY: The learner opens the app, sees which card is next, grabs it, and sees th
 
 FIRST VIEWPORT: "Hôm nay" and the due count top left on yellow; fanned pile of three large cards filling the middle, 学生 on top, reading hidden behind a fold; the cat bottom right reaching for the top card; full-width "Ôn 18 thẻ" below; green lesson panel with "Học tiếp"; five-tab navigation on white.
 
-SIGNATURE INTERACTION: a card flips in 3D on its vertical axis when tapped, and lands with a short settle. A correct answer makes the chosen card tilt and land; finishing a part adds its card to the lesson's fan. Motion: exponential ease-out, 150-300ms for state, up to 700ms for the flip; still under reduced motion.
+SIGNATURE INTERACTION: a card flips in 3D on its vertical axis when tapped, and lands with a short settle. A correct answer makes the chosen card tilt and land. Finishing a part does not add a card to a fan: that was not built, and the user approved Lesson1 without it. Motion: exponential ease-out, 150-300ms for state, up to 700ms for the flip; still under reduced motion.
 
 QUIET ZONES: S17 (exam question) has no cat, no card tilt and no motion. Error, permission and data-loss moments have no cat jokes.
 

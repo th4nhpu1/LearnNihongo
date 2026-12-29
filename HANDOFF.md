@@ -1,13 +1,14 @@
 # Handoff: LearnNihongo
 
-Cập nhật: 29/12/2026, buổi tối. App Android học tiếng Nhật cho một người dùng nói tiếng Việt.
+Cập nhật: 30/12/2026. App Android học tiếng Nhật cho một người dùng nói tiếng Việt.
 
 ## Tóm tắt
 
 - **Đã chốt:** yêu cầu, use case và phong cách hình ảnh mới (bài karuta và chú mèo).
-- **Đang làm:** vẽ lại 18 màn hình theo phong cách mới. 3 màn đã duyệt; 15 màn đã có bản nháp nhưng chưa duyệt.
-- **Chưa có:** code Android, nội dung bài học, đề thi.
-- **Canvas vẫn là bản cũ** (nền trắng, xanh navy). Bản mới chưa được đăng.
+- **Xong:** 18/18 màn hình theo phong cách mới, đã soát. 108 trạng thái, `build.py` báo 0 lỗi. Người soát độc lập kết luận "ship" cho canvas thiết kế, không phải cho một bản Android.
+- **Canvas đã là thiết kế mới.** Thiết kế cũ nằm trong [design/ban-cu/](design/ban-cu/).
+- **Nhánh:** `design/karuta-hanviet-spacing`. `main` và GitHub chưa có; chỉ merge khi người dùng đồng ý.
+- **Chưa có:** code Android, nội dung bài học, đề thi đầy đủ.
 
 ## Đọc trước
 
@@ -15,10 +16,11 @@ Cập nhật: 29/12/2026, buổi tối. App Android học tiếng Nhật cho m�
 |---|---|
 | [PRODUCT.md](PRODUCT.md) | Người dùng, mục tiêu, ràng buộc, giọng văn |
 | [docs/use-case-model.md](docs/use-case-model.md) | 19 use case, 18 màn hình, 7 câu hỏi mở. Người dùng đã duyệt |
+| [DESIGN.md](DESIGN.md) | Hệ thống thiết kế |
 | [.impeccable/surfaces/app-screens.md](.impeccable/surfaces/app-screens.md) | Quy tắc của phong cách mới: màu, chữ, thẻ, mèo, chuyển động |
 | [design/karuta/kit/README.md](design/karuta/kit/README.md) | Cách dùng bộ thành phần và thêm màn hình |
 | [design/karuta/kit/COPY.md](design/karuta/kit/COPY.md) | Bảng câu chữ bắt buộc (bước clarify) |
-| [Canvas](https://claude.ai/artifact/K6aLqfZCMCJJrxZDNG4bNX) | Thiết kế cũ, riêng tư, phiên bản `1798526764-1185` |
+| [Canvas](https://claude.ai/artifact/K6aLqfZCMCJJrxZDNG4bNX) | Thiết kế mới, riêng tư |
 
 ## Quyết định của người dùng
 
@@ -40,87 +42,60 @@ Các mục ghi "(proposed)" trong use case là đề xuất của Claude. Ngư�
 |---|---|
 | Init: PRODUCT.md, chọn phong cách | Xong |
 | Bộ thành phần, 8 dáng mèo | Xong, đã duyệt qua ảnh |
-| Clarify: bảng câu chữ | Đã viết, đang áp dụng vào từng màn |
-| Vẽ lại màn hình | 18/18 có file, 3/18 đã duyệt |
-| Polish | Chưa bắt đầu |
-| Đăng canvas, viết DESIGN.md | Chưa bắt đầu |
+| Clarify: bảng câu chữ | Xong |
+| Vẽ lại màn hình | 18/18 xong |
+| Polish và soát độc lập | Xong, kết luận "ship" (cho canvas) |
+| Đăng canvas, viết DESIGN.md | Xong |
+| Người dùng dùng thử canvas | Chưa |
 
-**Màn hình** (tên file trong `screens/`):
+**Màn hình** (tên file trong `screens/`): Main (S02), Lesson1 (S04), Review (S10), WordList (S15), Grammar (S05), Detail (S06), Write (S07), Exercise (S09), Artboard-m7k4 (S01), Speak (S08), Reading (S13), Listening (S14), HanViet (S11), Path (S03), Profile (S12), ExamRoom (S16), ExamQuestion (S17), ExamResult (S18). Người dùng đã duyệt riêng Main, Lesson1 và Review; các màn còn lại chờ họ dùng thử.
 
-- **Đã duyệt:** Main (S02), Lesson1 (S04), Review (S10).
-- **Nhóm A, bản nháp:** WordList (S15), Grammar (S05), Detail (S06), Write (S07), Exercise (S09).
-- **Nhóm B, bản nháp:** Artboard-m7k4 (S01), Speak (S08), Reading (S13), Listening (S14), HanViet (S11).
-- **Nhóm C, bản nháp:** Path (S03), Profile (S12), ExamRoom (S16), ExamQuestion (S17), ExamResult (S18).
+## Đã kiểm trên canvas
 
-Ba subagent bị dừng trước khi gửi báo cáo. Phiên chính mới xem trạng thái mặc định của 15 màn này, chưa xem các trạng thái khác và chưa bấm thử.
+- **Đã bấm thử trên canvas thật:** lật thẻ, chấm thẻ, hoàn tác, chuyển tab, cuộn, cuộn đến đáp án ở màn Đọc, đánh dấu kanji đã học, mở hộp thoại khôi phục, chấm một câu bài tập, xem thứ tự nét, nói thử, phát hội thoại, chọn đáp án thi.
+- **Chưa bấm trên canvas:** Phòng thi, Kết quả thi, Hán Việt, Chuẩn bị, Ngữ pháp, Chi tiết từ, công tắc Hiện cách đọc và chế độ giảm chuyển động. Những phần này mới chạy trong bản xem thử trên máy.
 
-**Lỗi còn thấy trên ảnh** (trước phiên tối 29/12; tình trạng mới xem mục phiên đó):
-
-- Reading, Listening: khoảng trống lớn ở nửa dưới. Ở Listening, nút "Kiểm tra" nằm quá xa câu hỏi.
-- Reading, Speak: các âm Hán Việt đứng sát nhau bị dính ("ĐẠIHỌCSINH", "HỌCSINH").
-- WordList, Profile: còn khoảng trống ở cuối trang.
+**Được mô phỏng trong bản mẫu:** phát âm thanh, ghi âm, nhận dạng giọng nói (kết quả cố định 4/5), mở cài đặt Android, xuất và khôi phục bản sao lưu (số liệu cố định).
 
 ## Mã nguồn thiết kế
 
 - **`design/karuta/`** là bản mới nhất và là nơi làm tiếp. `screens/` là nguồn, `project/` là file sinh ra để đăng lên canvas.
-- **Ảnh tổng hợp:** `design/karuta/preview/giao-dien-1-hoc.png` và `giao-dien-2-luyen-va-thi.png`.
-- **`design/ban-cu/`** là thiết kế cũ, dùng để đối chiếu nội dung và liên kết.
+- **Ảnh tổng hợp:** [giao-dien-1-hoc.png](design/karuta/preview/giao-dien-1-hoc.png) và [giao-dien-2-luyen-va-thi.png](design/karuta/preview/giao-dien-2-luyen-va-thi.png).
+- **[design/ban-cu/](design/ban-cu/)** là thiết kế cũ, dùng để đối chiếu nội dung và liên kết.
 
-Cần Python 3 và Microsoft Edge (đường dẫn Edge nằm trong `kit/kit.py`). Chạy từ `design/karuta/`; lệnh tạo màn hình, chụp ảnh bằng Edge và kiểm tra lỗi:
+Cần Python 3 và Microsoft Edge (đường dẫn Edge nằm trong `kit/kit.py`, đổi bằng `KARUTA_BROWSER`). Có Playwright thì dựng và chụp đủ 108 trạng thái mất khoảng 30 giây; không có thì chậm hơn nhiều. Chạy từ `design/karuta/`:
 
 ```powershell
-python build.py Main
+python build.py            # tất cả màn hình
+python build.py Main       # một màn
+python build.py --canvas   # cập nhật canvas.json sau khi đổi chiều cao
 ```
 
-## Phiên 29/12/2026, tối (nhánh `design/karuta-hanviet-spacing`)
+Đăng lại bằng `publish_files`, mode patch, lên canvas có sẵn (slug `928bc333-2f25-4827-916a-4c1314c3c430`). Lấy lại phiên bản ngay trước khi đăng, vì người dùng có thể đã sửa.
 
-Phiên này chạy trên máy không có Edge hay Chrome nên chưa chụp được ảnh nào. Đã làm:
+## Cần nhớ khi làm app Android
 
-- Âm Hán Việt dính nhau: cột của mỗi chữ Hán giờ rộng theo bề ngang thật của nhãn (đo từ font Be Vietnam Pro 700, bảng trong `kit/hvwidth.py`), cách nhãn bên cạnh ít nhất 2px (thử 4px thì câu 田中さんは先生です ở Grammar xuống dòng, nút chính bị cắt 33px). Áp dụng cho Detail, Grammar, Exercise, Speak, Listening, Reading. Mỗi màn khai `kit.Ja(hv_size=..., hv_ls=...)` khớp với CSS của nhãn.
-- `build.py` chạy song song (`KARUTA_JOBS`, mặc định 4), tự tìm Edge hoặc Chrome (`KARUTA_BROWSER` để chọn), thêm `--static` (kiểm tra không cần trình duyệt) và `--fit` (đặt lại `height=` vừa trạng thái cao nhất).
-- `preview.js` thêm hai kiểm tra: `HV TOUCH` (nhãn Hán Việt chạm nhau) và đo chiều cao cần cho từng trạng thái.
-- `project/` của Artboard-m7k4, Listening, Speak trước đó cũ hơn nguồn; đã sinh lại. Nguồn Listening đã bỏ `class="push"` ở nút "Kiểm tra" từ trước.
-
-Sau đó, trên máy có Edge:
-
-- Đã chụp đủ 87 trạng thái của bản vá (khi khoảng cách còn là 4px).
-- Ở Nghe, nút "Kiểm tra" đã nằm ngay cạnh câu hỏi.
-- `HV_GAP` giờ là 2px vì 4px làm hỏng Grammar. Đã chụp lại 32 trạng thái của 6 màn dùng nhãn này: không còn nhãn nào dính, không phát sinh lỗi mới.
-- `--fit` không xoá được khoảng trống ở WordList và Profile, chỉ cắt bớt một chút ở Reading.
-
-Lỗi còn mở, đều có từ trước bản vá:
-
-- Listening, trạng thái "wrong": bị cắt 19px.
-- ExamResult, trạng thái "added": bị cắt 6px.
-- Path: bị cắt 6px.
-- Profile: số 18 chạm vòng kana.
-
-Phần làm thêm cùng phiên (bạn muốn làm tiếp hết rồi duyệt một lượt):
-
-- Soát câu chữ 18 màn theo COPY.md bằng script: chỉ Cá nhân lệch, "Tốc độ đọc" giờ là "Bình thường" / "Nghe chậm" như ở màn Nghe (nút rộng 220px cho vừa chữ).
-- Polish phần kiểm được qua mã: màu chữ trên nền đều đạt 4.5:1, riêng chữ phụ #3F4C6B trên nền Hán Việt #FFA08A chỉ 4.33:1 (màn Hán Việt hiện không dùng chữ phụ trên nền này). Vòng kana của Nghe đã dùng #C76A00. S17 không mèo, không chuyển động. Giảm chuyển động tắt mọi animation.
-- `--canvas` giờ xếp lại các bảng 4 cột, hàng sau nằm dưới bảng cao nhất của hàng trước; trước đó Path đè Write, Detail đè Review, Listening đè ExamResult.
-- Viết `DESIGN.md` (bản nháp, ghi rõ phần chưa kiểm chứng).
-- Canvas: chưa đăng. Bản trên canvas vẫn là phiên bản `1798526764-1185` (chưa ai sửa). Sau `--canvas`, đăng `design/karuta/project/` (18 file .dc.html và canvas.json) bằng `publish_files`, mode patch.
-- Android bài 1: chưa làm được. Máy này không tải được Android SDK và Google Maven, và bước này cần bạn duyệt thiết kế cùng điện thoại thật để thử chữ viết, giọng đọc, nhận dạng.
+- Chừa chỗ cho thanh trạng thái và thanh cử chỉ. Màn Main không còn chiều cao dư.
+- Đóng gói font vào app (chạy offline). Với Google Fonts, chữ "sẽ" trông đậm hơn các chữ bên cạnh, chưa rõ nguyên nhân.
+- Hộp thoại phải giữ focus bên trong.
+- Thẻ Từ vựng ở Bài 1 phải mở tab từ vựng; bản mẫu luôn mở tab Kanji.
+- Chữ mẫu 山 ở màn Viết không thuộc tám kanji của bài 1.
+- Thanh tiến độ: màn Viết tô các nét đã xong, màn bài tập tô đến câu hiện tại. Cần chọn một quy tắc.
+- Mới viết 5 câu hỏi thi. Chưa có thiết kế cho kết quả thi không đạt.
+- Con số 42 thẻ ở Cá nhân là dữ liệu mẫu.
+- Chưa thử cỡ chữ hệ thống lớn hơn, giao diện tối và các bề ngang khác.
 
 ## Việc tiếp theo
 
-1. Sửa các lỗi còn thấy ở trên. `build.py` đã chạy song song (`KARUTA_JOBS`).
-2. Chạy `python build.py --canvas`, rồi `python build.py`. Kiểm tra các hàng trên canvas không đè nhau.
-3. Xem ảnh từng màn và từng trạng thái, so với use case, quy tắc phong cách và COPY.md.
-4. Polish theo `reference/polish.md` của skill, rồi chạy bước finish review trong `reference/new-work.md`, mục 7.
-5. Đăng bằng `publish_files` lên canvas có sẵn (slug `928bc333-2f25-4827-916a-4c1314c3c430`). Lấy lại phiên bản ngay trước khi đăng, vì người dùng có thể đã sửa.
-6. Bấm thử trên canvas thật: lật thẻ, chấm thẻ, hoàn tác, chuyển động và chế độ giảm chuyển động.
-7. Viết `DESIGN.md`.
-8. Sau khi người dùng duyệt thiết kế, dựng bài 1 đầy đủ tính năng và thử chữ viết, giọng đọc, nhận dạng tiếng Nhật trên điện thoại. Phòng thi làm sau.
+1. Người dùng dùng thử canvas.
+2. Người dùng đồng ý thì merge và push.
+3. Dựng bài 1 trên điện thoại (Kotlin, Jetpack Compose), thử chữ viết, giọng đọc, nhận dạng tiếng Nhật.
+4. Phòng thi làm sau đó.
 
 ## Chưa kiểm chứng
 
-- Tương tác mới chỉ chạy trong bản xem thử, chưa chạy trên canvas. Ở màn Ôn tập, cần xem thẻ kế tiếp có bị lộ mặt sau không.
-- Chuyển động mới được xem qua ảnh tĩnh.
 - Sơ đồ Mermaid trong use case chưa được render.
-- Giờ thi và điểm đạt lấy từ jlpt.jp, nhưng vài trang đang bảo trì nên chưa loại trừ thay đổi gần đây.
+- Giờ thi và điểm đạt lấy từ jlpt.jp, nhưng vài trang đang bảo trì nên chưa loại trừ thay đổi gần đây của JLPT.
 - Tag chương Genki và Minna của bài 2-5 chưa đối chiếu với sách.
 - Âm Hán Việt cần được kiểm tra khi soạn nội dung. Nguồn dự kiến là KANJIDIC2; dữ liệu nét chữ là KanjiVG.
 - Số liệu trên màn hình là dữ liệu mẫu.

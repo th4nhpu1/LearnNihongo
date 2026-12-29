@@ -1,0 +1,1006 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T00:14:01+07:00",
+  "title": "Design System: LearnNihongo",
+  "extensions": {
+    "colorMeta": {
+      "cta": {
+        "role": "primary",
+        "displayName": "Card Red",
+        "canonical": "#C4311C",
+        "tonalRamp": [
+          "oklch(15% 0.084 31)",
+          "oklch(27% 0.131 31)",
+          "oklch(38% 0.168 31)",
+          "oklch(50% 0.187 31)",
+          "oklch(61% 0.187 31)",
+          "oklch(73% 0.149 31)",
+          "oklch(84% 0.093 31)",
+          "oklch(95% 0.037 31)"
+        ]
+      },
+      "deep-green": {
+        "role": "primary",
+        "displayName": "Deep Green",
+        "canonical": "#12663F",
+        "tonalRamp": [
+          "oklch(15% 0.045 157)",
+          "oklch(27% 0.070 157)",
+          "oklch(38% 0.090 157)",
+          "oklch(50% 0.100 157)",
+          "oklch(61% 0.100 157)",
+          "oklch(73% 0.080 157)",
+          "oklch(84% 0.050 157)",
+          "oklch(95% 0.020 157)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#23304D",
+        "tonalRamp": [
+          "oklch(15% 0.025 265)",
+          "oklch(27% 0.039 265)",
+          "oklch(38% 0.050 265)",
+          "oklch(50% 0.055 265)",
+          "oklch(61% 0.055 265)",
+          "oklch(73% 0.044 265)",
+          "oklch(84% 0.028 265)",
+          "oklch(95% 0.011 265)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#3F4C6B",
+        "tonalRamp": [
+          "oklch(15% 0.025 267)",
+          "oklch(27% 0.038 267)",
+          "oklch(38% 0.049 267)",
+          "oklch(50% 0.055 267)",
+          "oklch(61% 0.055 267)",
+          "oklch(73% 0.044 267)",
+          "oklch(84% 0.027 267)",
+          "oklch(95% 0.011 267)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(27% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(50% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(73% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "ground-today": {
+        "role": "tertiary",
+        "displayName": "Hôm nay Yellow",
+        "canonical": "#FFC93C",
+        "tonalRamp": [
+          "oklch(15% 0.072 86)",
+          "oklch(27% 0.111 86)",
+          "oklch(38% 0.143 86)",
+          "oklch(50% 0.159 86)",
+          "oklch(61% 0.159 86)",
+          "oklch(73% 0.127 86)",
+          "oklch(84% 0.080 86)",
+          "oklch(95% 0.032 86)"
+        ]
+      },
+      "ground-path": {
+        "role": "tertiary",
+        "displayName": "Lộ trình Sky",
+        "canonical": "#9ADCF7",
+        "tonalRamp": [
+          "oklch(15% 0.034 226)",
+          "oklch(27% 0.053 226)",
+          "oklch(38% 0.069 226)",
+          "oklch(50% 0.076 226)",
+          "oklch(61% 0.076 226)",
+          "oklch(73% 0.061 226)",
+          "oklch(84% 0.038 226)",
+          "oklch(95% 0.015 226)"
+        ]
+      },
+      "ground-exam": {
+        "role": "tertiary",
+        "displayName": "Phòng thi Indigo",
+        "canonical": "#2E3A8C",
+        "tonalRamp": [
+          "oklch(15% 0.061 272)",
+          "oklch(27% 0.095 272)",
+          "oklch(38% 0.122 272)",
+          "oklch(50% 0.136 272)",
+          "oklch(61% 0.136 272)",
+          "oklch(73% 0.109 272)",
+          "oklch(84% 0.068 272)",
+          "oklch(95% 0.027 272)"
+        ]
+      },
+      "ground-hanviet": {
+        "role": "tertiary",
+        "displayName": "Hán Việt Coral",
+        "canonical": "#FFA08A",
+        "tonalRamp": [
+          "oklch(15% 0.053 34)",
+          "oklch(27% 0.083 34)",
+          "oklch(38% 0.106 34)",
+          "oklch(50% 0.118 34)",
+          "oklch(61% 0.118 34)",
+          "oklch(73% 0.095 34)",
+          "oklch(84% 0.059 34)",
+          "oklch(95% 0.024 34)"
+        ]
+      },
+      "ground-me": {
+        "role": "tertiary",
+        "displayName": "Cá nhân Mint",
+        "canonical": "#BDEBD3",
+        "tonalRamp": [
+          "oklch(15% 0.026 162)",
+          "oklch(27% 0.040 162)",
+          "oklch(38% 0.052 162)",
+          "oklch(50% 0.058 162)",
+          "oklch(61% 0.058 162)",
+          "oklch(73% 0.046 162)",
+          "oklch(84% 0.029 162)",
+          "oklch(95% 0.012 162)"
+        ]
+      },
+      "vocab": {
+        "role": "secondary",
+        "displayName": "Từ vựng ご border",
+        "canonical": "#1FA36B",
+        "tonalRamp": [
+          "oklch(15% 0.062 159)",
+          "oklch(27% 0.096 159)",
+          "oklch(38% 0.124 159)",
+          "oklch(50% 0.138 159)",
+          "oklch(61% 0.138 159)",
+          "oklch(73% 0.110 159)",
+          "oklch(84% 0.069 159)",
+          "oklch(95% 0.028 159)"
+        ]
+      },
+      "vocab-tint": {
+        "role": "secondary",
+        "displayName": "Từ vựng ご tint",
+        "canonical": "#E2F6EC",
+        "tonalRamp": [
+          "oklch(15% 0.011 165)",
+          "oklch(27% 0.017 165)",
+          "oklch(38% 0.022 165)",
+          "oklch(50% 0.025 165)",
+          "oklch(61% 0.025 165)",
+          "oklch(73% 0.020 165)",
+          "oklch(84% 0.012 165)",
+          "oklch(95% 0.005 165)"
+        ]
+      },
+      "vocab-text": {
+        "role": "secondary",
+        "displayName": "Từ vựng ご text",
+        "canonical": "#12663F",
+        "tonalRamp": [
+          "oklch(15% 0.045 157)",
+          "oklch(27% 0.070 157)",
+          "oklch(38% 0.090 157)",
+          "oklch(50% 0.100 157)",
+          "oklch(61% 0.100 157)",
+          "oklch(73% 0.080 157)",
+          "oklch(84% 0.050 157)",
+          "oklch(95% 0.020 157)"
+        ]
+      },
+      "grammar": {
+        "role": "secondary",
+        "displayName": "Ngữ pháp ぶ border",
+        "canonical": "#2B6FE0",
+        "tonalRamp": [
+          "oklch(15% 0.084 260)",
+          "oklch(27% 0.130 260)",
+          "oklch(38% 0.167 260)",
+          "oklch(50% 0.186 260)",
+          "oklch(61% 0.186 260)",
+          "oklch(73% 0.149 260)",
+          "oklch(84% 0.093 260)",
+          "oklch(95% 0.037 260)"
+        ]
+      },
+      "grammar-tint": {
+        "role": "secondary",
+        "displayName": "Ngữ pháp ぶ tint",
+        "canonical": "#E4EEFD",
+        "tonalRamp": [
+          "oklch(15% 0.010 258)",
+          "oklch(27% 0.016 258)",
+          "oklch(38% 0.021 258)",
+          "oklch(50% 0.023 258)",
+          "oklch(61% 0.023 258)",
+          "oklch(73% 0.018 258)",
+          "oklch(84% 0.012 258)",
+          "oklch(95% 0.005 258)"
+        ]
+      },
+      "grammar-text": {
+        "role": "secondary",
+        "displayName": "Ngữ pháp ぶ text",
+        "canonical": "#1B4FA8",
+        "tonalRamp": [
+          "oklch(15% 0.069 261)",
+          "oklch(27% 0.108 261)",
+          "oklch(38% 0.138 261)",
+          "oklch(50% 0.154 261)",
+          "oklch(61% 0.154 261)",
+          "oklch(73% 0.123 261)",
+          "oklch(84% 0.077 261)",
+          "oklch(95% 0.031 261)"
+        ]
+      },
+      "kanji": {
+        "role": "secondary",
+        "displayName": "Kanji じ border",
+        "canonical": "#E8452F",
+        "tonalRamp": [
+          "oklch(15% 0.091 31)",
+          "oklch(27% 0.142 31)",
+          "oklch(38% 0.183 31)",
+          "oklch(50% 0.203 31)",
+          "oklch(61% 0.203 31)",
+          "oklch(73% 0.162 31)",
+          "oklch(84% 0.102 31)",
+          "oklch(95% 0.041 31)"
+        ]
+      },
+      "kanji-tint": {
+        "role": "secondary",
+        "displayName": "Kanji じ tint",
+        "canonical": "#FDE7E3",
+        "tonalRamp": [
+          "oklch(15% 0.011 30)",
+          "oklch(27% 0.017 30)",
+          "oklch(38% 0.022 30)",
+          "oklch(50% 0.025 30)",
+          "oklch(61% 0.025 30)",
+          "oklch(73% 0.020 30)",
+          "oklch(84% 0.012 30)",
+          "oklch(95% 0.005 30)"
+        ]
+      },
+      "kanji-text": {
+        "role": "secondary",
+        "displayName": "Kanji じ text",
+        "canonical": "#AE2D19",
+        "tonalRamp": [
+          "oklch(15% 0.076 32)",
+          "oklch(27% 0.118 32)",
+          "oklch(38% 0.152 32)",
+          "oklch(50% 0.169 32)",
+          "oklch(61% 0.169 32)",
+          "oklch(73% 0.135 32)",
+          "oklch(84% 0.084 32)",
+          "oklch(95% 0.034 32)"
+        ]
+      },
+      "exercise": {
+        "role": "secondary",
+        "displayName": "Bài tập ngữ pháp れ border",
+        "canonical": "#4B4FC4",
+        "tonalRamp": [
+          "oklch(15% 0.081 276)",
+          "oklch(27% 0.125 276)",
+          "oklch(38% 0.161 276)",
+          "oklch(50% 0.179 276)",
+          "oklch(61% 0.179 276)",
+          "oklch(73% 0.143 276)",
+          "oklch(84% 0.089 276)",
+          "oklch(95% 0.036 276)"
+        ]
+      },
+      "exercise-tint": {
+        "role": "secondary",
+        "displayName": "Bài tập ngữ pháp れ tint",
+        "canonical": "#E8E9FA",
+        "tonalRamp": [
+          "oklch(15% 0.010 283)",
+          "oklch(27% 0.016 283)",
+          "oklch(38% 0.021 283)",
+          "oklch(50% 0.023 283)",
+          "oklch(61% 0.023 283)",
+          "oklch(73% 0.018 283)",
+          "oklch(84% 0.012 283)",
+          "oklch(95% 0.005 283)"
+        ]
+      },
+      "exercise-text": {
+        "role": "secondary",
+        "displayName": "Bài tập ngữ pháp れ text",
+        "canonical": "#3A3DA3",
+        "tonalRamp": [
+          "oklch(15% 0.073 276)",
+          "oklch(27% 0.113 276)",
+          "oklch(38% 0.145 276)",
+          "oklch(50% 0.161 276)",
+          "oklch(61% 0.161 276)",
+          "oklch(73% 0.129 276)",
+          "oklch(84% 0.081 276)",
+          "oklch(95% 0.032 276)"
+        ]
+      },
+      "reading": {
+        "role": "secondary",
+        "displayName": "Đọc よ border",
+        "canonical": "#8A4FD0",
+        "tonalRamp": [
+          "oklch(15% 0.086 301)",
+          "oklch(27% 0.134 301)",
+          "oklch(38% 0.173 301)",
+          "oklch(50% 0.192 301)",
+          "oklch(61% 0.192 301)",
+          "oklch(73% 0.154 301)",
+          "oklch(84% 0.096 301)",
+          "oklch(95% 0.038 301)"
+        ]
+      },
+      "reading-tint": {
+        "role": "secondary",
+        "displayName": "Đọc よ tint",
+        "canonical": "#F1E8FC",
+        "tonalRamp": [
+          "oklch(15% 0.013 306)",
+          "oklch(27% 0.020 306)",
+          "oklch(38% 0.026 306)",
+          "oklch(50% 0.028 306)",
+          "oklch(61% 0.028 306)",
+          "oklch(73% 0.023 306)",
+          "oklch(84% 0.014 306)",
+          "oklch(95% 0.006 306)"
+        ]
+      },
+      "reading-text": {
+        "role": "secondary",
+        "displayName": "Đọc よ text",
+        "canonical": "#6A34AD",
+        "tonalRamp": [
+          "oklch(15% 0.082 300)",
+          "oklch(27% 0.128 300)",
+          "oklch(38% 0.164 300)",
+          "oklch(50% 0.183 300)",
+          "oklch(61% 0.183 300)",
+          "oklch(73% 0.146 300)",
+          "oklch(84% 0.091 300)",
+          "oklch(95% 0.037 300)"
+        ]
+      },
+      "listening": {
+        "role": "secondary",
+        "displayName": "Nghe き border",
+        "canonical": "#E57A00",
+        "tonalRamp": [
+          "oklch(15% 0.075 57)",
+          "oklch(27% 0.117 57)",
+          "oklch(38% 0.150 57)",
+          "oklch(50% 0.167 57)",
+          "oklch(61% 0.167 57)",
+          "oklch(73% 0.133 57)",
+          "oklch(84% 0.083 57)",
+          "oklch(95% 0.033 57)"
+        ]
+      },
+      "listening-kana": {
+        "role": "secondary",
+        "displayName": "Nghe kana circle",
+        "canonical": "#C76A00",
+        "tonalRamp": [
+          "oklch(15% 0.067 57)",
+          "oklch(27% 0.105 57)",
+          "oklch(38% 0.135 57)",
+          "oklch(50% 0.150 57)",
+          "oklch(61% 0.150 57)",
+          "oklch(73% 0.120 57)",
+          "oklch(84% 0.075 57)",
+          "oklch(95% 0.030 57)"
+        ]
+      },
+      "listening-tint": {
+        "role": "secondary",
+        "displayName": "Nghe き tint",
+        "canonical": "#FFEFD6",
+        "tonalRamp": [
+          "oklch(15% 0.017 79)",
+          "oklch(27% 0.026 79)",
+          "oklch(38% 0.033 79)",
+          "oklch(50% 0.037 79)",
+          "oklch(61% 0.037 79)",
+          "oklch(73% 0.030 79)",
+          "oklch(84% 0.018 79)",
+          "oklch(95% 0.007 79)"
+        ]
+      },
+      "listening-text": {
+        "role": "secondary",
+        "displayName": "Nghe き text",
+        "canonical": "#8A4700",
+        "tonalRamp": [
+          "oklch(15% 0.052 57)",
+          "oklch(27% 0.080 57)",
+          "oklch(38% 0.103 57)",
+          "oklch(50% 0.115 57)",
+          "oklch(61% 0.115 57)",
+          "oklch(73% 0.092 57)",
+          "oklch(84% 0.057 57)",
+          "oklch(95% 0.023 57)"
+        ]
+      },
+      "speaking": {
+        "role": "secondary",
+        "displayName": "Nói は border",
+        "canonical": "#D93A7C",
+        "tonalRamp": [
+          "oklch(15% 0.090 0)",
+          "oklch(27% 0.141 0)",
+          "oklch(38% 0.181 0)",
+          "oklch(50% 0.201 0)",
+          "oklch(61% 0.201 0)",
+          "oklch(73% 0.161 0)",
+          "oklch(84% 0.100 0)",
+          "oklch(95% 0.040 0)"
+        ]
+      },
+      "speaking-tint": {
+        "role": "secondary",
+        "displayName": "Nói は tint",
+        "canonical": "#FCE6F0",
+        "tonalRamp": [
+          "oklch(15% 0.012 348)",
+          "oklch(27% 0.019 348)",
+          "oklch(38% 0.025 348)",
+          "oklch(50% 0.027 348)",
+          "oklch(61% 0.027 348)",
+          "oklch(73% 0.022 348)",
+          "oklch(84% 0.014 348)",
+          "oklch(95% 0.005 348)"
+        ]
+      },
+      "speaking-text": {
+        "role": "secondary",
+        "displayName": "Nói は text",
+        "canonical": "#A81F5D",
+        "tonalRamp": [
+          "oklch(15% 0.080 359)",
+          "oklch(27% 0.124 359)",
+          "oklch(38% 0.159 359)",
+          "oklch(50% 0.177 359)",
+          "oklch(61% 0.177 359)",
+          "oklch(73% 0.142 359)",
+          "oklch(84% 0.088 359)",
+          "oklch(95% 0.035 359)"
+        ]
+      },
+      "writing": {
+        "role": "secondary",
+        "displayName": "Viết か border",
+        "canonical": "#0B8C93",
+        "tonalRamp": [
+          "oklch(15% 0.044 201)",
+          "oklch(27% 0.068 201)",
+          "oklch(38% 0.088 201)",
+          "oklch(50% 0.097 201)",
+          "oklch(61% 0.097 201)",
+          "oklch(73% 0.078 201)",
+          "oklch(84% 0.049 201)",
+          "oklch(95% 0.019 201)"
+        ]
+      },
+      "writing-tint": {
+        "role": "secondary",
+        "displayName": "Viết か tint",
+        "canonical": "#DFF4F5",
+        "tonalRamp": [
+          "oklch(15% 0.010 201)",
+          "oklch(27% 0.016 201)",
+          "oklch(38% 0.020 201)",
+          "oklch(50% 0.022 201)",
+          "oklch(61% 0.022 201)",
+          "oklch(73% 0.018 201)",
+          "oklch(84% 0.011 201)",
+          "oklch(95% 0.004 201)"
+        ]
+      },
+      "writing-text": {
+        "role": "secondary",
+        "displayName": "Viết か text",
+        "canonical": "#06666B",
+        "tonalRamp": [
+          "oklch(15% 0.035 201)",
+          "oklch(27% 0.054 201)",
+          "oklch(38% 0.070 201)",
+          "oklch(50% 0.078 201)",
+          "oklch(61% 0.078 201)",
+          "oklch(73% 0.062 201)",
+          "oklch(84% 0.039 201)",
+          "oklch(95% 0.016 201)"
+        ]
+      },
+      "correct": {
+        "role": "neutral",
+        "displayName": "Correct",
+        "canonical": "#12663F",
+        "tonalRamp": [
+          "oklch(15% 0.045 157)",
+          "oklch(27% 0.070 157)",
+          "oklch(38% 0.090 157)",
+          "oklch(50% 0.100 157)",
+          "oklch(61% 0.100 157)",
+          "oklch(73% 0.080 157)",
+          "oklch(84% 0.050 157)",
+          "oklch(95% 0.020 157)"
+        ]
+      },
+      "correct-ground": {
+        "role": "neutral",
+        "displayName": "Correct ground",
+        "canonical": "#DDF4E8",
+        "tonalRamp": [
+          "oklch(15% 0.013 164)",
+          "oklch(27% 0.020 164)",
+          "oklch(38% 0.026 164)",
+          "oklch(50% 0.029 164)",
+          "oklch(61% 0.029 164)",
+          "oklch(73% 0.023 164)",
+          "oklch(84% 0.014 164)",
+          "oklch(95% 0.006 164)"
+        ]
+      },
+      "wrong": {
+        "role": "neutral",
+        "displayName": "Wrong",
+        "canonical": "#AE2D19",
+        "tonalRamp": [
+          "oklch(15% 0.076 32)",
+          "oklch(27% 0.118 32)",
+          "oklch(38% 0.152 32)",
+          "oklch(50% 0.169 32)",
+          "oklch(61% 0.169 32)",
+          "oklch(73% 0.135 32)",
+          "oklch(84% 0.084 32)",
+          "oklch(95% 0.034 32)"
+        ]
+      },
+      "wrong-ground": {
+        "role": "neutral",
+        "displayName": "Wrong ground",
+        "canonical": "#FDE7E3",
+        "tonalRamp": [
+          "oklch(15% 0.011 30)",
+          "oklch(27% 0.017 30)",
+          "oklch(38% 0.022 30)",
+          "oklch(50% 0.025 30)",
+          "oklch(61% 0.025 30)",
+          "oklch(73% 0.020 30)",
+          "oklch(84% 0.012 30)",
+          "oklch(95% 0.005 30)"
+        ]
+      },
+      "warning": {
+        "role": "neutral",
+        "displayName": "Warning",
+        "canonical": "#FFC93C",
+        "tonalRamp": [
+          "oklch(15% 0.072 86)",
+          "oklch(27% 0.111 86)",
+          "oklch(38% 0.143 86)",
+          "oklch(50% 0.159 86)",
+          "oklch(61% 0.159 86)",
+          "oklch(73% 0.127 86)",
+          "oklch(84% 0.080 86)",
+          "oklch(95% 0.032 86)"
+        ]
+      },
+      "selected-ground": {
+        "role": "neutral",
+        "displayName": "Selected ground",
+        "canonical": "#EEF1F8",
+        "tonalRamp": [
+          "oklch(15% 0.005 267)",
+          "oklch(27% 0.007 267)",
+          "oklch(38% 0.009 267)",
+          "oklch(50% 0.010 267)",
+          "oklch(61% 0.010 267)",
+          "oklch(73% 0.008 267)",
+          "oklch(84% 0.005 267)",
+          "oklch(95% 0.002 267)"
+        ]
+      },
+      "disabled": {
+        "role": "neutral",
+        "displayName": "Disabled",
+        "canonical": "#D9DEE8",
+        "tonalRamp": [
+          "oklch(15% 0.007 265)",
+          "oklch(27% 0.010 265)",
+          "oklch(38% 0.013 265)",
+          "oklch(50% 0.015 265)",
+          "oklch(61% 0.015 265)",
+          "oklch(73% 0.012 265)",
+          "oklch(84% 0.007 265)",
+          "oklch(95% 0.003 265)"
+        ]
+      },
+      "outline-idle": {
+        "role": "neutral",
+        "displayName": "Outline Grey",
+        "canonical": "#C3CADB",
+        "tonalRamp": [
+          "oklch(15% 0.011 268)",
+          "oklch(27% 0.018 268)",
+          "oklch(38% 0.023 268)",
+          "oklch(50% 0.025 268)",
+          "oklch(61% 0.025 268)",
+          "oklch(73% 0.020 268)",
+          "oklch(84% 0.013 268)",
+          "oklch(95% 0.005 268)"
+        ]
+      },
+      "outline-strong": {
+        "role": "neutral",
+        "displayName": "Strong Outline",
+        "canonical": "#6B7690",
+        "tonalRamp": [
+          "oklch(15% 0.019 267)",
+          "oklch(27% 0.030 267)",
+          "oklch(38% 0.038 267)",
+          "oklch(50% 0.043 267)",
+          "oklch(61% 0.043 267)",
+          "oklch(73% 0.034 267)",
+          "oklch(84% 0.021 267)",
+          "oklch(95% 0.009 267)"
+        ]
+      },
+      "mint-fold": {
+        "role": "neutral",
+        "displayName": "Fold Mint",
+        "canonical": "#C9F0DD",
+        "tonalRamp": [
+          "oklch(15% 0.022 165)",
+          "oklch(27% 0.034 165)",
+          "oklch(38% 0.043 165)",
+          "oklch(50% 0.048 165)",
+          "oklch(61% 0.048 165)",
+          "oklch(73% 0.038 165)",
+          "oklch(84% 0.024 165)",
+          "oklch(95% 0.010 165)"
+        ]
+      },
+      "exam-panel": {
+        "role": "neutral",
+        "displayName": "Exam panel",
+        "canonical": "#EEF0FB",
+        "tonalRamp": [
+          "oklch(15% 0.007 278)",
+          "oklch(27% 0.011 278)",
+          "oklch(38% 0.014 278)",
+          "oklch(50% 0.015 278)",
+          "oklch(61% 0.015 278)",
+          "oklch(73% 0.012 278)",
+          "oklch(84% 0.008 278)",
+          "oklch(95% 0.003 278)"
+        ]
+      },
+      "path-edge": {
+        "role": "neutral",
+        "displayName": "Path Blue",
+        "canonical": "#2D6F8E",
+        "tonalRamp": [
+          "oklch(15% 0.037 232)",
+          "oklch(27% 0.058 232)",
+          "oklch(38% 0.074 232)",
+          "oklch(50% 0.082 232)",
+          "oklch(61% 0.082 232)",
+          "oklch(73% 0.066 232)",
+          "oklch(84% 0.041 232)",
+          "oklch(95% 0.016 232)"
+        ]
+      },
+      "cat-orange": {
+        "role": "neutral",
+        "displayName": "Cat Orange",
+        "canonical": "#F28C28",
+        "tonalRamp": [
+          "oklch(15% 0.073 59)",
+          "oklch(27% 0.113 59)",
+          "oklch(38% 0.145 59)",
+          "oklch(50% 0.161 59)",
+          "oklch(61% 0.161 59)",
+          "oklch(73% 0.129 59)",
+          "oklch(84% 0.081 59)",
+          "oklch(95% 0.032 59)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Tab headings."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Base size of a screen heading."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Main action labels."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "choice": {
+        "displayName": "Choice",
+        "purpose": "Answer choices."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Notes and secondary lines."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Tab labels."
+      },
+      "hanviet": {
+        "displayName": "Hanviet",
+        "purpose": "Upper-case Hán Việt under kanji in sentences and on cards."
+      },
+      "hanviet-hero": {
+        "displayName": "Hanviet hero",
+        "purpose": "Hán Việt on hero cards."
+      },
+      "japanese-sentence": {
+        "displayName": "Japanese sentence",
+        "purpose": "Base size of Japanese sentences."
+      },
+      "japanese-hero": {
+        "displayName": "Japanese hero",
+        "purpose": "The word on a hero card."
+      },
+      "furigana": {
+        "displayName": "Furigana",
+        "purpose": "Reading above a tapped word."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 8px 18px -8px rgba(35,48,77,.45)",
+        "purpose": "Karuta cards and large white panels."
+      },
+      {
+        "name": "icon-button",
+        "value": "0 4px 10px -6px rgba(35,48,77,.5)",
+        "purpose": "Round white buttons on a ground."
+      },
+      {
+        "name": "pinned-edge",
+        "value": "0 -10px 14px -10px rgba(35,48,77,.45)",
+        "purpose": "Top edge of the pinned action bar or tab bar."
+      },
+      {
+        "name": "pinned-edge-dark",
+        "value": "0 -10px 14px -10px rgba(8,12,32,.8)",
+        "purpose": "The same edge on indigo."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Main easing."
+      },
+      {
+        "name": "flip",
+        "value": "700ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Card turns on its vertical axis; perspective 1200px, faces swap at 200ms."
+      },
+      {
+        "name": "land",
+        "value": "300ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Correct choice, panel, dialog."
+      },
+      {
+        "name": "deal",
+        "value": "300ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Next review card, exercise panel."
+      },
+      {
+        "name": "fly",
+        "value": "260ms ease-in",
+        "purpose": "Graded card leaves: Quên left, Khó down, Được up, Dễ right."
+      },
+      {
+        "name": "slam",
+        "value": "550ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Correct particle lands in the blank."
+      },
+      {
+        "name": "select",
+        "value": "250ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Selected card tilts, arrow turns."
+      },
+      {
+        "name": "press",
+        "value": "150ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Pressed button scales to 0.97."
+      },
+      {
+        "name": "hop",
+        "value": "450ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Words marked as learned; 40ms stagger."
+      },
+      {
+        "name": "reduced",
+        "value": "0ms",
+        "purpose": "Reduced motion: all animations and transitions are off."
+      },
+      {
+        "name": "exam",
+        "value": "0ms",
+        "purpose": "S17 has no motion, whatever the system setting."
+      }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action of a screen state.",
+      "html": "<button class=\"ds-btn-primary\">Ôn 18 thẻ</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 22px;border:3px solid transparent;border-radius:28px;font:800 19px/1.2 'Baloo 2',sans-serif;cursor:pointer;transition:transform .15s cubic-bezier(.16,1,.3,1),filter .15s;background:#C4311C;color:#fff;} .ds-btn-primary:hover{filter:brightness(1.06)} .ds-btn-primary:active{transform:scale(.97)} .ds-btn-primary:focus-visible{outline:3px solid #23304D;outline-offset:3px} .ds-btn-primary:disabled{background:#D9DEE8;color:#3F4C6B;border-color:#D9DEE8;cursor:default;transform:none;filter:none} @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A second choice next to the main action.",
+      "html": "<button class=\"ds-btn-secondary\">Viết lại chữ</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 22px;border:3px solid transparent;border-radius:28px;font:800 19px/1.2 'Baloo 2',sans-serif;cursor:pointer;transition:transform .15s cubic-bezier(.16,1,.3,1),filter .15s;background:#fff;color:#23304D;border-color:#23304D;} .ds-btn-secondary:hover{filter:brightness(1.06)} .ds-btn-secondary:active{transform:scale(.97)} .ds-btn-secondary:focus-visible{outline:3px solid #23304D;outline-offset:3px} .ds-btn-secondary:disabled{background:#D9DEE8;color:#3F4C6B;border-color:#D9DEE8;cursor:default;transform:none;filter:none} @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "Round close, back and sound buttons.",
+      "html": "<button class=\"ds-icbtn\" aria-label=\"Nghe\"><svg width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex: none\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12\"/></svg></button>",
+      "css": ".ds-icbtn{width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:24px;background:#fff;color:#23304D;padding:0;cursor:pointer;box-shadow:0 4px 10px -6px rgba(35,48,77,.5)} .ds-icbtn:hover{filter:brightness(.97)} .ds-icbtn:active{transform:scale(.95)} .ds-icbtn:focus-visible{outline:3px solid #23304D;outline-offset:3px}"
+    },
+    {
+      "name": "Karuta Card",
+      "kind": "card",
+      "refersTo": "card-hero",
+      "description": "Hero card: tap to flip. Skill border, kana circle, Hán Việt under its own kanji.",
+      "html": "<button class=\"ds-karuta\" aria-label=\"Lật thẻ 学生\" onclick=\"this.classList.toggle('on')\"><span class=\"ds-karuta-in\"><span class=\"ds-face\"><i class=\"ds-kana\">ご</i><span class=\"ds-word\"><span><b lang=\"ja\">学</b></span><span><b lang=\"ja\">生</b></span></span><span class=\"ds-fold\"></span></span><span class=\"ds-face ds-back\"><i class=\"ds-kana\">ご</i><span class=\"ds-read\" lang=\"ja\">がくせい</span><span class=\"ds-word\"><span><b lang=\"ja\">学</b><em>HỌC</em></span><span><b lang=\"ja\">生</b><em>SINH</em></span></span><strong>sinh viên</strong></span></span></button>",
+      "css": ".ds-karuta{position:relative;width:280px;height:320px;padding:0;border:0;background:none;perspective:1200px;cursor:pointer;border-radius:22px} .ds-karuta-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.16,1,.3,1)} .ds-karuta.on .ds-karuta-in{transform:rotateY(180deg)} .ds-face{position:relative;background:#fff;color:#23304D;box-shadow:0 8px 18px -8px rgba(35,48,77,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;position:absolute;inset:0;border:12px solid #1FA36B;border-radius:22px;backface-visibility:hidden;overflow:hidden} .ds-back{transform:rotateY(180deg)} .ds-kana{position:absolute;top:8px;right:8px;width:54px;height:54px;border-radius:50%;background:#1FA36B;color:#fff;display:grid;place-items:center;font:600 30px/1 'Klee One',serif} .ds-word{display:flex;font-size:88px} .ds-word>span{display:flex;flex-direction:column;align-items:center;padding:0 2px} .ds-word b{font:600 1em/1.2 'Klee One',serif} .ds-word em{font:800 19px/1.4 'Baloo 2',sans-serif;letter-spacing:.02em} .ds-read{font:600 24px/1.4 'Klee One',serif} .ds-face strong{font:800 30px/1.3 'Baloo 2',sans-serif} .ds-fold{position:absolute;left:0;right:0;bottom:0;height:76px;background:#C9F0DD;border-top:4px solid #1FA36B;border-radius:50% 50% 0 0/18px 18px 0 0} .ds-karuta:focus-visible{outline:3px solid #23304D;outline-offset:3px} @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}"
+    },
+    {
+      "name": "Answer Choices",
+      "kind": "custom",
+      "refersTo": "choice-idle",
+      "description": "Correct, wrong and idle after checking. Each state has a mark and a word.",
+      "html": "<div class=\"ds-choices\"><button class=\"ds-choice ds-ok\"><i><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7\"/></svg></i><span>Sinh viên<small>Đáp án đúng</small></span></button><button class=\"ds-choice ds-no\"><i><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7l10 10M17 7L7 17\"/></svg></i><span>Giáo viên<small>Bạn chọn</small></span></button><button class=\"ds-choice\"><i></i><span>Nhân viên công ty</span></button></div>",
+      "css": ".ds-choices{display:flex;flex-direction:column;gap:8px;width:320px} .ds-choice{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 14px;background:#fff;border:3px solid #C3CADB;border-radius:18px;color:#23304D;font:600 16px/1.4 'Be Vietnam Pro',sans-serif;text-align:left;cursor:pointer} .ds-choice i{width:30px;height:30px;box-sizing:border-box;border-radius:15px;border:3px solid #6B7690;display:grid;place-items:center;color:#fff} .ds-choice small{display:block;font:800 13px 'Baloo 2',sans-serif} .ds-ok{background:#DDF4E8;border-color:#12663F} .ds-ok i{background:#12663F;border:0} .ds-ok small{color:#12663F} .ds-no{background:#FDE7E3;border-color:#AE2D19} .ds-no i{background:#AE2D19;border:0} .ds-no small{color:#AE2D19} .ds-choice:hover{filter:brightness(.98)} .ds-choice:focus-visible{outline:3px solid #23304D;outline-offset:3px}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "input",
+      "description": "Two or more exclusive modes.",
+      "html": "<div class=\"ds-seg\" role=\"group\" aria-label=\"Tốc độ\"><button aria-pressed=\"true\">Bình thường</button><button aria-pressed=\"false\">Nghe chậm</button></div>",
+      "css": ".ds-seg{display:flex;gap:4px;width:300px;padding:4px;background:#fff;border-radius:28px} .ds-seg button{flex:1;min-height:48px;border:0;border-radius:24px;background:transparent;color:#23304D;font:700 16px 'Baloo 2',sans-serif;cursor:pointer} .ds-seg button[aria-pressed=true]{background:#23304D;color:#fff} .ds-seg button:focus-visible{outline:3px solid #23304D;outline-offset:3px}"
+    },
+    {
+      "name": "Warning Notice",
+      "kind": "custom",
+      "refersTo": "notice-warning",
+      "description": "Limits, missing voice, estimates.",
+      "html": "<p class=\"ds-notice\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex: none\"><path d=\"M12 4l9 16H3z\"/><path d=\"M12 10v4M12 17v.5\"/></svg><span>Bài học hiện chỉ đến N5. Đề N4 có nội dung chưa học.</span></p>",
+      "css": ".ds-notice{display:flex;gap:10px;max-width:320px;margin:0;background:#FFC93C;color:#23304D;border-radius:16px;padding:12px 14px;font:600 15px/1.45 'Be Vietnam Pro',sans-serif}"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Five tabs, pinned at the bottom.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=page><span><svg width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex: none\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"15\" rx=\"3\"/><path d=\"M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4\"/></svg></span>Hôm nay</a><a href=\"#\"><span><svg width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex: none\"><circle cx=\"6\" cy=\"18\" r=\"2.5\"/><circle cx=\"18\" cy=\"6\" r=\"2.5\"/><path d=\"M8.5 18H15a3 3 0 000-6H9a3 3 0 010-6h6.5\"/></svg></span>Lộ trình</a><a href=\"#\"><span><svg width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex: none\"><path d=\"M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5\"/></svg></span>Phòng thi</a><a href=\"#\"><span><svg width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex: none\"><path d=\"M12 6C9.5 4 6 4 3 5v14c3-1 6.5-1 9 1 2.5-2 6-2 9-1V5c-3-1-6.5-1-9 1zM12 6v14\"/></svg></span>Hán Việt</a><a href=\"#\"><span><svg width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex: none\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1-9 15-9 16 0\"/></svg></span>Cá nhân</a></nav>",
+      "css": ".ds-nav{width:390px;height:74px;background:#fff;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));box-shadow:0 -10px 14px -10px rgba(35,48,77,.45)} .ds-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:500 11.5px 'Be Vietnam Pro',sans-serif;color:#23304D;text-decoration:none;white-space:nowrap} .ds-nav a span{width:56px;height:30px;border-radius:15px;display:grid;place-items:center} .ds-nav a:hover span{background:#E2F6EC} .ds-nav a[aria-current=page]{font-weight:700} .ds-nav a[aria-current=page] span{background:#C9F0DD} .ds-nav a:focus-visible{outline:3px solid #23304D;outline-offset:-3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Karuta and the cat",
+    "overview": "Anything to remember is a karuta card that you flip and grab. Saturated flat grounds own the whole screen, and white cards with thick coloured borders lie on them. This is a deliberate refusal of the white list-of-rows study app.\n\nA white cat with one dark ear patch and an orange flank belongs to the app. It reaches for the next card, sleeps when nothing is due and celebrates finished work. Personality comes from colour, picture and motion. The words stay concise and neutral, and follow `design/karuta/kit/COPY.md`.\n\nThe energy supports the task. A review shows one card and one row of grades, and the exam question screen drops the cat, the tilt and all motion.",
+    "keyCharacteristics": [
+      "One saturated ground per tab, and a light skill tint per practice screen.",
+      "White cards with 12, 8 or 5px borders and a kana circle in the top right corner.",
+      "Eight skill colours, each with its own kana and name.",
+      "Hán Việt under its own kanji; furigana hidden until tapped.",
+      "One 844px frame: content scrolls, the bar with the main action stays.",
+      "No state is shown by colour alone."
+    ],
+    "rules": [
+      {
+        "name": "The Skill Trio Rule",
+        "body": "A skill colour never works alone: border, kana and name appear together.",
+        "section": "colors"
+      },
+      {
+        "name": "The Word Beside Colour Rule",
+        "body": "Correct, wrong, missing and flagged always carry a word and an icon. Selected has at least a filled mark.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Ground Rule",
+        "body": "Grounds are one flat colour. No gradients.",
+        "section": "colors"
+      },
+      {
+        "name": "The Own Kanji Rule",
+        "body": "A Hán Việt label sits under its own kanji and never drifts to a neighbour.",
+        "section": "typography"
+      },
+      {
+        "name": "The 2px Rule",
+        "body": "Labels stay at least 2px from other labels, other text and card borders. Keep more where there is room.",
+        "section": "typography"
+      },
+      {
+        "name": "The Pinned Action Rule",
+        "body": "In a lesson, practice or exam screen the next step is always visible at the bottom, whatever the scroll position.",
+        "section": "layout"
+      },
+      {
+        "name": "The One Primary Rule",
+        "body": "One filled main action per screen state. An open dialog has its own, over the dimmed screen.",
+        "section": "layout"
+      },
+      {
+        "name": "The Soft Shadow Rule",
+        "body": "Shadows are blurred and tucked under the card. No hard offset shadows.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Quiet Exam Rule",
+        "body": "S17 has no cat, tilt or motion whatever the system setting, and no furigana, Hán Việt, translation, hint or feedback.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do give each tab its own ground and each practice screen its skill's tint.",
+      "Do show border colour, kana and name together whenever a card stands for a skill.",
+      "Do use the skill's text colour for words; the border colour is too light for small text.",
+      "Do keep the next step pinned at the bottom of lesson, practice and exam screens.",
+      "Do reserve room for furigana, Hán Việt and answer panels before they appear.",
+      "Do put \"ước tính\" next to every exam result.",
+      "Do say what still works when a voice or recognition pack is missing."
+    ],
+    "donts": [
+      "Don't build plain white screens of list rows; S17 is the only white ground.",
+      "Don't use gradients, borders on one side only, hard offset shadows, emoji or font glyphs as icons.",
+      "Don't put a small label above a heading.",
+      "Don't show meaning by colour alone.",
+      "Don't place the cat in S17, in dialogs, in warnings or beside a wrong answer.",
+      "Don't let text run under the kana circle or Hán Việt labels touch.",
+      "Don't use ink 2 on the Hán Việt ground or on indigo.",
+      "Don't copy the canvas's missing system bars or its different pip rules into the app."
+    ]
+  }
+}

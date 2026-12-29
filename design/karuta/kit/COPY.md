@@ -12,7 +12,7 @@ No text such as "Bản xem thử không thu âm", "Mô phỏng" or "Kết quả 
 | Lesson part | phần | mục, chặng |
 | Exam section | phần thi | phần này |
 | Practice exam | bài thi thử | đề, bài kiểm tra |
-| On'yomi / kun'yomi | âm On / âm Kun | âm on, âm kun |
+| On'yomi / kun'yomi | âm On / âm Kun (tight tiles may shorten to On / Kun) | âm on, âm kun |
 | Listen to audio | Nghe | Phát |
 | Slow audio | Nghe chậm | Chậm |
 | Submit an answer | Kiểm tra | Trả lời, Gửi |
@@ -32,7 +32,7 @@ No text such as "Bản xem thử không thu âm", "Mô phỏng" or "Kết quả 
 - S13: "Xem bản dịch" / "Ẩn bản dịch". S14: "Lời thoại hiện sau khi kiểm tra."
 - S11: "Đoán âm On từ âm Hán Việt. Đây là xu hướng, có ngoại lệ." Buttons: "Thử đoán" / "Hiện âm On"; hidden reading: "Chạm để xem".
 - S12 restore: "Khôi phục sẽ thay toàn bộ tiến độ hiện tại." Buttons: "Xuất bản sao lưu", "Khôi phục".
-- S15: "Các thẻ này vào lịch ôn từ ngày mai."
+- S15: "Các thẻ này vào lịch ôn từ ngày mai." Only next to the mark button and right after marking; a part finished earlier says only that it is learned.
 - S16 N4 notice: "Bài học hiện chỉ đến N5. Đề N4 có nội dung chưa học." Note: "Câu hỏi tự soạn theo kiểu JLPT. Kết quả là ước tính."
 - S17 leave dialog: title "Rời bài thi?", text "Đồng hồ vẫn chạy khi bạn rời đi. Bỏ bài thi thì không lưu kết quả." Actions in order: "Làm tiếp" (primary), "Nộp phần thi", "Bỏ bài thi". Submit dialog: title "Nộp phần thi?", text states the number of blank questions ("Còn 16 câu trống, tính là sai. Nộp rồi không mở lại được."), actions "Nộp phần thi", "Làm tiếp".
 - S18: "Ước tính: đạt". Note: "Điểm JLPT thật có thể chênh lệch đáng kể." Filters: "Tất cả", "Sai", "Bỏ trống", "Đánh dấu".

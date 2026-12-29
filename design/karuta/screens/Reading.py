@@ -27,6 +27,9 @@ CSS = """
 .keytag{display:none;align-items:center;gap:4px;font:700 12px/1.6 'Be Vietnam Pro',sans-serif;color:#12663F;padding:17px 4px 0}
 .sent.key .keytag{display:flex}
 .jp .k.sel{background:#E4D3FA}
+/* a selected word with Hán Việt: the highlight also covers the label under it */
+.passage .jp.hv .k.sel:has(.h){z-index:0;border-radius:6px 6px 0 0}
+.passage .jp.hv .k.sel:has(.h)::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:#E4D3FA;border-radius:0 0 6px 6px;z-index:-1}
 .gloss{min-height:92px;margin-top:6px;padding:8px 12px;border-radius:14px;background:#F1E8FC;display:flex;flex-direction:column;justify-content:center}
 .gloss .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .gloss .top b{font:600 24px/1.4 'Klee One',serif}

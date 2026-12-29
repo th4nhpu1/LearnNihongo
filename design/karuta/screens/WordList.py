@@ -158,14 +158,14 @@ def build():
     kanji = '<div class="grid kanjigrid">' + "".join(_tile(i, "kanji", c, m, extra="{{ hop }}") for i, (c, m) in enumerate(KANJI)) + "</div>"
     vocab = '<div class="grid">' + "".join(_tile(len(KANJI) + i, "vocab", c, m, w) for i, (c, m, w) in enumerate(VOCAB)) + "</div>"
     mark = '<p class="note">Các thẻ này vào lịch ôn từ ngày mai.</p>' + kit.btn("Đánh dấu đã học", on="mark")
-    done = lambda name: ('<div class="donebox land" role="status">' + kit.cat("happy", 56, label="") +
-                         f'<div><h2>{kit.icon("check", 22, 3.2)}{name} đã học</h2><p>Các thẻ này vào lịch ôn từ ngày mai.</p></div></div>' +
+    done = lambda name, note="": ('<div class="donebox land" role="status">' + kit.cat("happy", 56, label="") +
+                         f'<div><h2>{kit.icon("check", 22, 3.2)}{name} đã học</h2>{note}</div></div>' +
                          kit.btn("Về bài học", "secondary", href="Lesson1.dc.html"))
     body = ('<div class="wash {{ skcls }}" aria-hidden="true"></div>' +
             kit.topbar(kit.pips_live(), "{{ count }}", close="Lesson1.dc.html") +
             '<main class="main scroll"><div><h1>Danh sách từ</h1><p>Bài 1: Giới thiệu bản thân</p></div>' + seg + kit.switch("Hiện cách đọc", "readings", "togRead") +
             kit.sc_if("isKan", kanji) + kit.sc_if("isVoc", vocab, False) +
             "</main>" +
-            kit.footer(kit.sc_if("open", mark) + kit.sc_if("justKan", done("Kanji"), False) +
+            kit.footer(kit.sc_if("open", mark) + kit.sc_if("justKan", done("Kanji", "<p>Các thẻ này vào lịch ôn từ ngày mai.</p>"), False) +
                        kit.sc_if("isVoc", done("Từ vựng"), False)))
     return kit.page("S15 Danh sách từ", body, ground=kit.SKILLS["kanji"][3], height=844, css=CSS, script=SCRIPT.replace("%SAY%", json.dumps(_says(), ensure_ascii=False)), cls="wl")
