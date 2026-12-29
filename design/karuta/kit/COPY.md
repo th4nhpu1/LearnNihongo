@@ -2,6 +2,9 @@
 
 Voice: gọn, trung tính. No jokes, exclamation marks, praise inflation or "nhé". Address the learner as "bạn" only when a sentence needs a subject. Each idea is said once. Sentence case everywhere. The picture carries the fun.
 
+## Màn hình không chứa ghi chú về bản xem thử
+No text such as "Bản xem thử không thu âm", "Mô phỏng" or "Kết quả mẫu" in the UI: the design shows the finished app. What is simulated is documented in HANDOFF.md. `build.py` reports these phrases as `PROTOTYPE NOTE`.
+
 ## One word per concept
 | Concept | Use | Do not use |
 |---|---|---|

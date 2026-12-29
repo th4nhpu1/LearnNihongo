@@ -1,15 +1,21 @@
 """python build.py [Name ...]     build, render and check screens (all of screens/*.py if none given)
    python build.py --static [Name ...]   build and run the static checks only, no browser
    python build.py --fit [Name ...]      render, then set height= in screens/<Name>.py to fit the tallest state
+   python build.py --full [Name ...]     also write preview/<Name>[-state]-full.png, the page expanded past 844px
    python build.py --canvas        copy each screen's height into project/canvas.json (run once, alone; also lays the boards out again so rows never overlap)
-   Renders run in parallel: KARUTA_JOBS (default 4) browser runs at a time."""
-import sys, os, io, re, json, glob, html, subprocess, importlib
+   Renders run in parallel, KARUTA_JOBS (default 6) pages at a time in one headless Edge through Playwright.
+   Without Playwright each state starts its own browser (slow), 4 at a time."""
+import sys, os, io, re, json, glob, html, importlib, asyncio, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(BASE, "kit"), os.path.join(BASE, "screens")]
 import kit
+try:
+    from playwright.async_api import async_playwright
+except ImportError:
+    async_playwright = None
 sys.stdout.reconfigure(encoding="utf-8")
 
 KNOWN = ["Artboard-m7k4", "Main", "Path", "Lesson1", "Grammar", "Detail", "Write", "Speak", "Exercise", "Review",
@@ -43,6 +49,10 @@ def static_check(name, s):
     for h in re.findall(r"\{\{(.*?)\}\}", tpl):
         if not re.fullmatch(r"\s*[\w$.]+\s*", h): out.append(f"BAD HOLE {{{{{h}}}}}")
     if re.search("[\U0001F000-\U0001FAFF\u2600-\u27BF]", s): out.append("EMOJI or symbol glyph")
+    h = re.search(r'class="app [^"]*" style="height: (\d+)px', s)
+    if h and h.group(1) != "844": out.append(f'FRAME board is {h.group(1)}px, must be 844px (<main class="main scroll">)')
+    for note in sorted(set(re.findall(r"bản xem thử|mô phỏng|kết quả (?:là )?mẫu", unicodedata.normalize("NFC", s), re.I))):
+        out.append(f'PROTOTYPE NOTE "{note}"')
     return out
 
 
@@ -60,38 +70,91 @@ def preview_page(name, s, state):
             f"<script>window.__preview={cfg}</script><script>{js}</script></body></html>")
 
 
-JOBS = max(1, int(os.environ.get("KARUTA_JOBS", "4")))
-POOL = ThreadPoolExecutor(JOBS)
+JOBS = max(1, int(os.environ.get("KARUTA_JOBS") or (6 if async_playwright else 4)))
+NO_REPORT = ["NO REPORT (script error?)"]
 
 
-def render(name, s, state_name, state, height):
-    """Screenshot and check one state; returns (key, findings)."""
-    key = name + ("-" + state_name if state_name else "")
-    path = os.path.join(kit.PREVIEW, key + ".html")
-    io.open(path, "w", encoding="utf-8").write(preview_page(name, s, state))
-    kit.shot(path, os.path.join(kit.PREVIEW, key + ".png"), 390, height)
-    url = "file:///" + path.replace(os.sep, "/") + "?check"
-    dom = kit.edge(url, 390, height, "--dump-dom").decode("utf-8", "replace")
-    m = re.search(r'<pre id="report">(.*?)</pre>', dom, re.S)
-    return key, (json.loads(html.unescape(m.group(1))) if m else ["NO REPORT (script error?)"])
+def url_of(path, query=""):
+    return "file:///" + path.replace(os.sep, "/") + query
+
+
+def png_of(key, suffix=""):
+    return os.path.join(kit.PREVIEW, key + suffix + ".png")
+
+
+def render_old(key, path, height, full):
+    """Without Playwright: a browser per screenshot and per report. Returns the findings."""
+    kit.shot(path, png_of(key), 390, height)
+    dom = kit.edge(url_of(path, "?check"), 390, height, "--dump-dom").decode("utf-8", "replace")
+    m = re.search(r'<pre id="report"[^>]*?data-full="(\d+)"[^>]*>(.*?)</pre>', dom, re.S)
+    if not m:
+        return NO_REPORT
+    if full:
+        kit.edge(url_of(path, "?full"), 390, int(m.group(1)), f"--screenshot={png_of(key, '-full')}")
+    return json.loads(html.unescape(m.group(2)))
+
+
+async def render_fast(todo, full):
+    """todo: [(key, html path, height)]. One browser, one page load per state. Returns {key: findings}."""
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(executable_path=kit.EDGE)
+        context = await browser.new_context(viewport={"width": 390, "height": 844})
+        gate = asyncio.Semaphore(JOBS)
+
+        async def one(key, path, height):
+            async with gate:
+                page = await context.new_page()
+                try:
+                    await page.set_viewport_size({"width": 390, "height": height})
+                    await page.goto(url_of(path, "?check"))
+                    report = await page.wait_for_selector("#report", state="attached", timeout=20000)
+                    found = json.loads(await report.text_content())
+                    await page.screenshot(path=png_of(key))
+                    if full:
+                        tall = await page.evaluate("window.__expand(true)")
+                        await page.set_viewport_size({"width": 390, "height": tall})
+                        await page.screenshot(path=png_of(key, "-full"))
+                except Exception as e:  # one broken state must not stop the others
+                    found = [f"NO REPORT ({str(e).splitlines()[0]})"]
+                    await page.screenshot(path=png_of(key))
+                finally:
+                    await page.close()
+                return key, found
+
+        results = dict(await asyncio.gather(*(one(*t) for t in todo)))
+        await browser.close()
+        return results
+
+
+def render(todo, full=False):
+    if async_playwright:
+        return asyncio.run(render_fast(todo, full))
+    print("Playwright is not installed: using one browser per state (slow)")
+    with ThreadPoolExecutor(JOBS) as pool:
+        return dict(zip((t[0] for t in todo), pool.map(lambda t: render_old(*t, full), todo)))
 
 
 def build(name, static=False):
-    """Write project/<name>.dc.html and start its renders. Returns a function that waits, prints and
-    returns (shots, height, fit, problems): fit is the height that holds every state, or None if unknown
-    (nothing rendered, or a state gave NO REPORT)."""
+    """Write project/<name>.dc.html and the preview page of each state. Returns (todo, finish): todo is what
+    render() takes, finish(results) prints and returns (shots, height, fit, problems): fit is the height that
+    holds every state, or None if unknown (nothing rendered, or a state gave NO REPORT)."""
     mod = importlib.import_module(name)
     s = mod.build()
     kit.write(name, s)
     height = int(re.search(r'class="app [^"]*" style="height: (\d+)px', s).group(1))
     problems = static_check(name, s)
-    states = getattr(mod, "STATES", {"": {}})
-    jobs = [] if static else [(st, POOL.submit(render, name, s, st, cfg, height)) for st, cfg in states.items()]
+    states = {} if static else getattr(mod, "STATES", {"": {}})
+    todo = []
+    for st, cfg in states.items():
+        key = name + ("-" + st if st else "")
+        path = os.path.join(kit.PREVIEW, key + ".html")
+        io.open(path, "w", encoding="utf-8").write(preview_page(name, s, cfg))
+        todo.append((key, path, height))
 
-    def finish():
+    def finish(results):
         shots, need, unknown = [], [], []
-        for st, job in jobs:
-            key, found = job.result()
+        for st, (key, _, _) in zip(states, todo):
+            found = results[key]
             fits = height  # no CLIPPED or SLACK finding: this state fits the current height
             clipped = False
             for x in found:
@@ -106,13 +169,13 @@ def build(name, static=False):
             problems.extend(f"[{st or 'default'}] {x}" for x in found if not x.startswith("SLACK"))
             shots.append((key, height))
         fit = max(need) if need and not unknown else None
-        print(f"{name}: {len(jobs)} state(s) rendered, {len(problems)} problem(s)"
+        print(f"{name}: {len(todo)} state(s) rendered, {len(problems)} problem(s)"
               + (f", fits in {fit}px (now {height}px)" if fit and fit != height else ""))
         for x in problems: print("   ", x)
         if "--fit" in sys.argv and unknown:
             print(f"{name}: --fit skipped, height unknown because of NO REPORT in: {', '.join(unknown)}")
         return shots, height, fit, problems
-    return finish
+    return todo, finish
 
 
 def set_height(name, fit):
@@ -165,18 +228,18 @@ if __name__ == "__main__":
     if "--canvas" in flags:
         canvas()
     elif "--static" in flags:
-        bad = sum(len(build(n, static=True)()[3]) for n in names)
+        bad = sum(len(build(n, static=True)[1]({})[3]) for n in names)
         sys.exit(1 if bad else 0)
     else:
         os.makedirs(kit.PREVIEW, exist_ok=True)
-        waits = [(n, build(n)) for n in names]  # all renders queue at once, JOBS at a time
+        built = [(n, build(n)) for n in names]
+        results = render([t for _, (todo, _) in built for t in todo], "--full" in flags)
         shots = []
-        for n, wait in waits:
-            got, height, fit, _ = wait()
+        for n, (_, finish) in built:
+            got, height, fit, _ = finish(results)
             shots += got
             if "--fit" in flags and fit and fit != height:
                 set_height(n, fit)
-        POOL.shutdown()
         sheet("sheet-" + (names[0] if len(names) == 1 else "screens"), shots)
         if "--fit" in flags:
             print("heights changed: run python build.py again for fresh pictures, then --canvas")

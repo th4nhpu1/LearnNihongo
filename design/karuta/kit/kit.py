@@ -68,6 +68,14 @@ CSS = """body{margin:0}
 a{color:#23304D;text-decoration:none}a:hover{color:#23304D}
 .app{width:390px;position:relative;display:flex;flex-direction:column;overflow:hidden;color:#23304D;font:500 15px/1.45 'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums}
 .main{flex:1;min-height:0;display:flex;flex-direction:column;padding:16px 20px 20px;gap:16px}
+/* one phone frame: the board is 844px, main scrolls, what follows it stays pinned */
+.main.scroll{overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.main.scroll::-webkit-scrollbar{display:none}
+.main.scroll>*{flex-shrink:0}
+.foot-bar{flex:none;position:relative;z-index:2;display:flex;flex-direction:column;gap:8px;padding:12px 20px 20px;background:inherit;box-shadow:0 -10px 14px -10px rgba(35,48,77,.45)}
+.dark .foot-bar{box-shadow:0 -10px 14px -10px rgba(8,12,32,.8)}
+.foot-bar+.nav{box-shadow:none}
+.main.scroll+.nav{position:relative;z-index:2;box-shadow:0 -10px 14px -10px rgba(35,48,77,.45)}
 h1,h2,h3,p{margin:0}
 h1{font:800 30px/1.25 'Baloo 2',sans-serif;text-wrap:balance}
 h1.display{font-size:38px;line-height:1.15}
@@ -155,6 +163,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2330
 .jp .k .rt{position:absolute;left:50%;top:-3px;transform:translateX(-50%);font-size:12px;line-height:14px;white-space:nowrap;color:#1B4FA8;pointer-events:none}
 .jp .k .rt.off{visibility:hidden}
 .jp.hv{line-height:2.7}
+/* room for the furigana above the first line and the Hán Việt under the last one; see README "Label spacing" */
+.jp.hv:has(.k){padding-top:var(--hv-above,max(8px,calc(1em - 19px)))}
+.jp.hv:has(.h){padding-bottom:var(--hv-below,8px)}
 .jp .ch{position:relative;display:inline-block;text-align:center;line-height:48px}
 .jp .h{position:absolute;left:50%;top:35px;transform:translateX(-50%);font:700 10px/12px 'Be Vietnam Pro',sans-serif;text-transform:uppercase;white-space:nowrap;color:#23304D}
 .jp.hv .k .base{border-bottom:0}.jp.hv .k .ch>span:first-child{text-decoration:underline dotted #6B7690;text-underline-offset:5px;text-decoration-thickness:2px}
@@ -316,6 +327,11 @@ def nav(active):
         cur = ' aria-current="page"' if f == active else ""
         out += f'<a href="{f}.dc.html"{cur}><span class="pill">{icon(ic)}</span>{label}</a>'
     return out + "</nav>"
+
+
+def footer(html):
+    """Pinned bar under <main class="main scroll">, above kit.nav if there is one: the screen's primary action."""
+    return f'<div class="foot-bar">{html}</div>'
 
 
 def dialog(title, text, actions):

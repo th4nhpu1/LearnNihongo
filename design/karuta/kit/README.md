@@ -4,13 +4,15 @@
 1. Create `screens/<Name>.py`. Name is one of the 18 file names (Path, Grammar, Detail, ...). One file per screen; do not edit `kit/`, `preview.js`, `build.py` or another screen.
 2. Run from the `karuta` folder:
        python build.py <Name>
-   It writes `project/<Name>.dc.html`, renders every state to `preview/<Name>[-state].png` (+ `preview/sheet-<Name>.png`) and prints problems (tags, holes, links, overflow, clipping, 48px targets, contrast, text under a kana circle). Look at the PNGs.
+   It writes `project/<Name>.dc.html`, renders every state to `preview/<Name>[-state].png` (+ `preview/sheet-<Name>.png`) and prints problems (tags, holes, links, overflow, clipping, 48px targets, contrast, text under a kana circle, labels, phone frame). Look at the PNGs.
 3. After everyone is done, one person runs `python build.py --canvas` and `python build.py`.
 
 Other modes:
-- `python build.py --static [Name ...]` writes `project/` and runs only the checks that need no browser (tags, holes, links, emoji). Works on any machine.
-- `python build.py --fit [Name ...]` renders every state, then rewrites `height=` in `screens/<Name>.py` to the smallest height (at least 844px) that holds the tallest state. Run `python build.py` again afterwards for fresh pictures, then `--canvas`. Main and Review use the default height and are left alone.
-- Renders run `KARUTA_JOBS` browsers at a time (default 4). The browser is Edge, or Chrome/Chromium if Edge is missing; set `KARUTA_BROWSER` to a path to choose one.
+- `python build.py --static [Name ...]` writes `project/` and runs only the checks that need no browser (tags, holes, links, emoji, board height, prototype notes). Works on any machine.
+- `python build.py --fit [Name ...]` renders every state, then rewrites `height=` in `screens/<Name>.py` to the smallest height (at least 844px) that holds the tallest state. Run `python build.py` again afterwards for fresh pictures, then `--canvas`. It only concerns screens not yet moved to the scrolling frame below.
+- `python build.py --full [Name ...]` also writes `preview/<Name>[-state]-full.png`: the page expanded to its natural height, to see everything below the fold.
+- A state can start scrolled: `{"state": {"__scrollEnd": True}}` or `{"state": {"__scroll": 300}}`.
+- Rendering uses Python Playwright: one headless browser, `KARUTA_JOBS` pages at a time (default 6), about a minute for all screens. Each page waits for fonts and finishes entrance animations first (endless ones are held at frame 0). Without Playwright it falls back to one browser per state (default 4 at a time, many minutes). The browser is Edge, or Chrome/Chromium if Edge is missing; set `KARUTA_BROWSER` to a path to choose one.
 - Besides the checks above, a render reports `HV TOUCH` when two Hán Việt labels on one line touch, and prints `fits in Npx` when the board is taller or shorter than its tallest state needs.
 
 Clickable prototype: open `preview/<Name>.html` in a browser (links between built screens work).
@@ -25,7 +27,40 @@ def build():
                     script="state = {picked: -1}; renderVals() { return {}; }")
 ```
 
-`.app` is a 390px flex column of fixed height: top bar, `<main class="main">` (flex 1), then `kit.nav(...)` on tab screens. Raise `height` if the check says CLIPPED, or keep 844 and give `.main` the class `scroll` (with `overflow-y:auto` and `.main>*{flex:none}`; see screens/Lesson1.py). `class="push"` pins an element to the bottom.
+## One phone frame
+Every board is exactly 844px tall. Content scrolls inside `<main class="main scroll">`; the primary action (`kit.footer`) and/or the tab nav (`kit.nav`) stay pinned below it. The kit supplies all of the CSS: hidden scrollbar, overscroll containment, children that do not shrink, the footer's ground colour and soft top edge. Do not repeat it per screen. `class="push"` still pins an element to the bottom of a short screen.
+
+Scrolling screen with a footer:
+
+```python
+def build():
+    body = (kit.topbar(kit.pips(2, 8), "2/8", close="Lesson1.dc.html")
+            + '<main class="main scroll"><h1>Tiêu đề</h1>...</main>'
+            + kit.footer(kit.btn("Tiếp tục", href="Lesson1.dc.html")))
+    return kit.page("S09 Bài tập", body, ground=kit.SKILLS["exercise"][3], height=844, css=CSS)
+```
+
+Tab screen with nav (add `kit.footer(...)` between `</main>` and the nav if it has a primary action):
+
+```python
+def build():
+    body = '<main class="main scroll"><h1>Lộ trình</h1>...</main>' + kit.nav("Path")
+    return kit.page("S03 Lộ trình", body, ground=kit.GROUND["path"], height=844, css=CSS)
+```
+
+For these screens the checks run twice, in the 844 frame and with the page expanded, so content below the fold is checked too. Extra findings:
+- `FRAME` the board is not 844px.
+- `NO SCROLL` content is taller than the frame but main does not scroll.
+- `FOOT OUTSIDE` the footer or nav is not fully inside the frame.
+- `COVERED` the last content cannot be scrolled above the footer.
+
+## Label spacing
+`.jp.hv` paragraphs reserve their own room, so do not add margins for labels: padding above the first line when the paragraph has furigana, and below the last line when it has Hán Việt. Lines without labels get nothing. Defaults: `--hv-above: max(8px, 1em - 19px)` (grows with the sentence size) and `--hv-below: 8px`. They suit labels placed as the current screens place them. If a screen moves labels further out (larger `.h` `top`, taller `.k`), raise the variable, e.g. `.say .jp.hv{--hv-below:12px}`. Do not set `padding` on `.jp.hv`. The room between two lines of one paragraph comes from `line-height`.
+
+`HV OVERLAP` reports a Hán Việt or furigana label within 2px of another sentence's text, another label or a card border.
+
+## Text
+UI copy follows `COPY.md`. No notes about the preview: `PROTOTYPE NOTE` reports "Bản xem thử", "Mô phỏng", "Kết quả mẫu" and "kết quả là mẫu". Document simulated behaviour in HANDOFF.md instead.
 
 ## Rules (from the direction contract)
 - Grounds: tab screens `kit.GROUND[today|path|exam|hanviet|me]` (exam is dark: add class `dark`, and keep text inside white cards ink-coloured). Focused practice: `kit.SKILLS[key][3]`.
