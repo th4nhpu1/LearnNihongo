@@ -43,17 +43,17 @@ CHỮ HÁN
 NGỮ PHÁP
 
 * N を V | làm V với N
-mẫu: N(đồ_vật) を(đọc “o”) V ます(lịch sự)
+mẫu: N(đồ vật) を(đọc “o”) V ます(lịch sự)
 giải thích: を đánh dấu vật chịu tác động của động từ: ăn gì, uống gì, mua gì.
 朝ごはんを食べます。 | Tôi ăn sáng.
 きのうてがみを書きました。 | Hôm qua tôi đã viết thư.
 ばんはしんぶんを読みます。 | Buổi tối tôi đọc báo.
 điền: 水(を)飲みます。 | に の へ | Tôi uống nước. | vì: Vật được uống đi với を.
 chọn: Tôi xem ti vi. | *テレビを見ます。 | テレビを聞きます。 | テレビを読みます。 | テレビを買います。 | vì: “Xem” là 見る.
-xếp: 私は毎朝コーヒーを飲みます。 | Mỗi sáng tôi uống cà phê. | cũng: 毎朝私はコーヒーを飲みます。 | vì: Vật được uống cùng を đứng trước động từ.
+xếp: 私は毎朝コーヒーを飲みます。 | Mỗi sáng tôi uống cà phê. | cũng: 毎朝私はコーヒーを飲みます。 | cũng: 私はコーヒーを毎朝飲みます。 | vì: Vật được uống cùng を đứng trước động từ.
 
 * 何を V ますか | làm V cái gì
-mẫu: [何:なに:cái_gì] を(đọc “o”) V ます(lịch sự) か(câu hỏi)
+mẫu: 何(cái gì, đọc なに) を(đọc “o”) V ます(lịch sự) か(câu hỏi)
 giải thích: Trước を, 何 đọc là なに. Câu trả lời đặt tên vật vào đúng chỗ của 何.
 [何:なに:cái gì]を食べますか。 | Bạn ăn gì?
 きのう[何:なに:cái gì]を見ましたか。えいがを見ました。 | Hôm qua bạn đã xem gì? Tôi đã xem phim.
@@ -81,7 +81,7 @@ giải thích: Dùng để mời hoặc rủ, lịch sự vì để người ngh
 chọn: Rủ bạn cùng xem phim. | *いっしょにえいがを見ませんか。 | いっしょにえいがを見ましたか。 | いっしょにえいがを見ません。 | いっしょにえいがを見ます。 | vì: Lời rủ là ませんか.
 
 * V ましょう | cùng làm V nào
-mẫu: V ましょう(cùng_làm)
+mẫu: V ましょう(cùng làm)
 giải thích: ましょう là lời đề nghị cùng làm, cũng dùng để nhận lời rủ.
 あのレストランで食べましょう。 | Ăn ở nhà hàng đằng kia đi.
 はい、見ましょう。 | Vâng, mình cùng xem.
@@ -109,11 +109,11 @@ cảnh: Mai rủ Linh đi ăn trưa.
 リン: はい。マイさんは[何:なに:cái gì]を食べますか。 | Ừ. Mai ăn gì?
 マイ: 私はにくとごはんを食べます。 | Mình ăn thịt và cơm.
 リン: 午後、いっしょにえいがを見ませんか。 | Chiều nay cùng xem phim không?
-マイ: すみません、午後はちょっと…。アルバイトです。 | Xin lỗi, chiều thì hơi khó. Mình phải làm thêm.
+マイ: すみません、午後はちょっと…。しごとです。 | Xin lỗi, chiều thì hơi khó. Mình phải làm việc.
 リン: じゃあ、しゅうまつに見ましょう。 | Vậy cuối tuần mình xem nhé.
 hỏi: Hai người định ăn trưa ở đâu? | *Ở nhà hàng đằng kia | Ở nhà Mai | Ở công viên | câu 3 | vì: あのレストランで食べませんか, và Linh đồng ý.
 hỏi: Mai định ăn gì? | Cá và cơm | *Thịt và cơm | Bánh mì và trứng | câu 5 | vì: にくとごはんを食べます.
-hỏi: Vì sao chiều nay Mai không xem phim được? | Phải đi học | *Phải làm thêm | Phải đi siêu thị | câu 7 | vì: アルバイトです: Mai có việc làm thêm.
+hỏi: Vì sao chiều nay Mai không xem phim được? | Phải đi học | *Phải làm việc | Phải đi siêu thị | câu 7 | vì: しごとです: Mai phải làm việc.
 
 NÓI
 いっしょにおちゃを飲みませんか。 | Mình cùng uống trà không?

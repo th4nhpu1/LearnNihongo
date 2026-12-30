@@ -24,8 +24,8 @@ TỪ
 はこ | cái hộp | viết: 箱
 ねこ | con mèo | viết: 猫
 いぬ | con chó | viết: 犬
-き | cây | viết: 木
-はな | hoa | viết: 花
+木 | き | cây
+花 | はな | hoa
 コンビニ | cửa hàng tiện lợi
 たくさん | nhiều
 など | vân vân, và những thứ khác
@@ -38,31 +38,33 @@ CHỮ HÁN
 男 | nam | đàn ông
 女 | nữ | phụ nữ
 子 | tử | con, đứa trẻ
+木 | mộc | cây
+花 | hoa | hoa, bông hoa
 
 NGỮ PHÁP
 
 * N が あります・います | có N
-mẫu: N(vật,người) が(chủ_ngữ) あります/います(có)
+mẫu: N(vật, người) が(chủ ngữ) あります/います(có)
 giải thích: Người và động vật dùng います (từ いる). Đồ vật, cây cối và nơi chốn dùng あります (từ ある). が đánh dấu cái được nói là có. Phủ định: ありません, いません.
 ねこがいます。 | Có một con mèo.
-はながあります。 | Có hoa.
+花があります。 | Có hoa.
 [何:なに:cái gì]がいますか。いぬがいます。 | Có con gì? Có con chó.
 điền: 子どもが(います)。 | あります ありません ありました | Có đứa trẻ. | vì: 子ども là người nên dùng います.
 chọn: Có một cái hộp. | *はこがあります。 | はこがいます。 | はこをあります。 | はこがありません。 | vì: Cái hộp là đồ vật nên dùng が あります.
 xếp: いぬとねこがいます。 | Có chó và mèo. | cũng: ねこといぬがいます。 | vì: が đứng sau cả cụm hai danh từ nối bằng と.
 
 * N(nơi) に N が あります | ở nơi nào có gì
-mẫu: N(nơi) に(ở) N(vật,người) が(chủ_ngữ) あります/います(có)
+mẫu: N(nơi) に(ở) N(vật, người) が(chủ ngữ) あります/います(có)
 giải thích: Nơi có người hoặc vật đi với に, không dùng で. たくさん đứng trước động từ, nghĩa là “nhiều”.
 へやにつくえといすがあります。 | Trong phòng có bàn và ghế.
-こうえんにきがたくさんあります。 | Trong công viên có nhiều cây.
+こうえんに木がたくさんあります。 | Trong công viên có nhiều cây.
 あそこに女の人がいます。 | Đằng kia có một người phụ nữ.
 điền: へや(に)ねこがいます。 | で へ を | Trong phòng có con mèo. | vì: Nơi tồn tại đi với に.
 chọn: Trong công viên có một con chó. | *こうえんにいぬがいます。 | こうえんでいぬがいます。 | こうえんにいぬがあります。 | いぬにこうえんがあります。 | vì: Nơi đi với に, con chó là động vật nên dùng います.
 xếp: あそこに男の人がいます。 | Đằng kia có một người đàn ông. | cũng: 男の人があそこにいます。 | vì: に đi sau nơi chốn, が đi sau người.
 
 * N は N(nơi) に あります | N ở đâu đó
-mẫu: N(vật,người) は(đọc “wa”) N(nơi) に(ở) あります/います(có)
+mẫu: N(vật, người) は(đọc “wa”) N(nơi) に(ở) あります/います(có)
 giải thích: Khi người nghe đã biết đang nói về ai hoặc vật gì, đưa nó lên đầu với は rồi nói nơi ở. Hỏi bằng どこに.
 ねこはへやにいます。 | Con mèo ở trong phòng.
 コンビニはあそこにあります。 | Cửa hàng tiện lợi ở đằng kia.
@@ -71,7 +73,7 @@ giải thích: Khi người nghe đã biết đang nói về ai hoặc vật gì
 chọn: Con mèo ở trong phòng. | *ねこはへやにいます。 | へやはねこにいます。 | ねこはへやにあります。 | ねこはへやでいます。 | vì: Con mèo là chủ đề đi với は, nơi ở đi với に, động vật dùng います.
 
 * N の 上 | phía trên N
-mẫu: N(vật_mốc) の(của) 上(trên) に(ở)
+mẫu: N(vật mốc) の(của) 上(trên) に(ở)
 giải thích: Vị trí được nói bằng “vật mốc + の + từ chỉ vị trí”: 上 trên, 下 dưới, 中 trong, 外 ngoài, 前 trước, うしろ sau, となり bên cạnh, ちかく gần. Thứ tự ngược với tiếng Việt: つくえの上 là “trên bàn”.
 つくえの上に本があります。 | Trên bàn có quyển sách.
 ぎんこうのとなりにコンビニがあります。 | Cạnh ngân hàng có cửa hàng tiện lợi.
@@ -81,25 +83,25 @@ chọn: Trong tủ lạnh có trứng. | *れいぞうこの中にたまごが�
 xếp: コンビニは駅の前にあります。 | Cửa hàng tiện lợi ở trước nhà ga. | cũng: 駅の前にコンビニはあります。 | vì: 駅の前 là “trước nhà ga”, theo sau là に.
 
 * N1 や N2 など | N1, N2 và những thứ khác
-mẫu: N1(thứ_nhất) や(và) N2(thứ_hai) など(vân_vân)
+mẫu: N1(thứ nhất) や(và) N2(thứ hai) など(vân vân)
 giải thích: や nối danh từ khi chỉ kể vài thứ tiêu biểu, ngoài ra còn thứ khác. と thì kể đủ. など đặt sau danh từ cuối, có thể lược đi.
 はこの中に本やてがみなどがあります。 | Trong hộp có sách, thư và những thứ khác.
 れいぞうこの中にたまごやぎゅうにゅうがあります。 | Trong tủ lạnh có trứng, sữa và những thứ khác.
 へやにつくえやいすなどがあります。 | Trong phòng có bàn, ghế và những thứ khác.
 điền: つくえの上に本(や)しんぶんなどがあります。 | を に で | Trên bàn có sách, báo và những thứ khác. | vì: Liệt kê chưa hết dùng や.
-chọn: Trong hộp có hoa, thư và những thứ khác. | *はこの中にはなやてがみなどがあります。 | はこの中にはなとてがみがあります。 | はこの中にはなのてがみがあります。 | はこの中にはなやてがみなどがいます。 | vì: Kể chưa hết dùng や và など; đồ vật dùng あります.
+chọn: Trong hộp có hoa, thư và những thứ khác. | *はこの中に花やてがみなどがあります。 | はこの中に花とてがみがあります。 | はこの中に花のてがみがあります。 | はこの中に花やてがみなどがいます。 | vì: Kể chưa hết dùng や và など; đồ vật dùng あります.
 
 ĐỌC: Phòng của Linh
 これは私のへやです。 | Đây là phòng của tôi.
 へやにつくえといすがあります。 | Trong phòng có bàn và ghế.
 つくえの上に本や辞書などがあります。 | Trên bàn có sách, từ điển và những thứ khác.
 いすの下にねこがいます。 | Dưới ghế có con mèo.
-まどの外にきがあります。 | Ngoài cửa sổ có cây.
-きの下にはながたくさんあります。 | Dưới gốc cây có nhiều hoa.
+まどの外に木があります。 | Ngoài cửa sổ có cây.
+木の下に花がたくさんあります。 | Dưới gốc cây có nhiều hoa.
 うちのちかくにコンビニがあります。 | Gần nhà tôi có cửa hàng tiện lợi.
 コンビニのとなりはぎんこうです。 | Bên cạnh cửa hàng tiện lợi là ngân hàng.
 hỏi: Con mèo ở đâu? | Trên bàn | *Dưới ghế | Ngoài cửa sổ | câu 4 | vì: いすの下にねこがいます: mèo ở dưới ghế.
-hỏi: Ngoài cửa sổ có gì? | *Cây | Con chó | Cửa hàng tiện lợi | câu 5 | vì: まどの外にきがあります: ngoài cửa sổ có cây.
+hỏi: Ngoài cửa sổ có gì? | *Cây | Con chó | Cửa hàng tiện lợi | câu 5 | vì: まどの外に木があります: ngoài cửa sổ có cây.
 hỏi: Bên cạnh cửa hàng tiện lợi là gì? | Nhà ga | Công viên | *Ngân hàng | câu 8 | vì: コンビニのとなりはぎんこうです.
 
 NGHE: Trong công viên
@@ -109,11 +111,11 @@ cảnh: Mai và Linh nhìn những người trong công viên.
 マイ: となりに女の人もいますね。 | Bên cạnh còn có một người phụ nữ nữa nhỉ.
 リン: 田中先生のともだちです。 | Là bạn của thầy Tanaka.
 マイ: 子どももいますか。 | Có cả trẻ em không?
-リン: はい、きのうしろにいます。 | Có, ở phía sau cái cây.
+リン: はい、木のうしろにいます。 | Có, ở phía sau cái cây.
 マイ: いぬはどこにいますか。 | Con chó ở đâu?
 リン: 子どもの前にいます。 | Ở phía trước đứa trẻ.
 hỏi: Người đàn ông là ai? | *Thầy Tanaka | Bạn của Linh | Bạn của Mai | câu 2 | vì: Linh trả lời đó là thầy Tanaka.
-hỏi: Đứa trẻ ở đâu? | *Phía sau cái cây | Phía trước cái cây | Cạnh người phụ nữ | câu 6 | vì: きのうしろにいます: ở sau cái cây.
+hỏi: Đứa trẻ ở đâu? | *Phía sau cái cây | Phía trước cái cây | Cạnh người phụ nữ | câu 6 | vì: 木のうしろにいます: ở sau cái cây.
 hỏi: Con chó ở đâu? | Cạnh thầy Tanaka | Sau đứa trẻ | *Trước đứa trẻ | câu 8 | vì: 子どもの前にいます: ở trước đứa trẻ.
 
 NÓI

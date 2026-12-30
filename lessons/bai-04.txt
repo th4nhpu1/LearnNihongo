@@ -67,7 +67,7 @@ chọn: Bây giờ là 7 giờ rưỡi. | *今、七時半です。 | 今、九�
 xếp: 今、八時半です。 | Bây giờ là 8 giờ rưỡi. | vì: 半 đứng ngay sau 時, trước です.
 
 * N は 〜時から 〜時までです | N từ … giờ đến … giờ
-mẫu: N(việc,nơi) は(đọc “wa”) 九時(9giờ) から(từ) 五時(5giờ) まで(đến) です(lịch sự)
+mẫu: N(việc, nơi) は(đọc “wa”) 九時(9 giờ) から(từ) 五時(5 giờ) まで(đến) です(lịch sự)
 giải thích: から là “từ”, まで là “đến”, cả hai đặt sau mốc giờ. Dùng để nói giờ mở cửa, giờ học, giờ họp. Có thể chỉ dùng một trong hai.
 ぎんこうは九時から三時までです。 | Ngân hàng mở từ 9 giờ đến 3 giờ.
 じゅぎょうは九時から十二時までです。 | Giờ học từ 9 giờ đến 12 giờ.

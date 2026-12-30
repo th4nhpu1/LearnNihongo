@@ -50,7 +50,7 @@ chọn: Tôi về nhà. | *うちへ帰ります。 | うちへ行きます。 |
 xếp: 田中さんはびょういんへ行きます。 | Anh Tanaka đi bệnh viện. | vì: Nơi đến cùng へ đứng trước động từ.
 
 * N で 行きます | đi bằng N
-mẫu: N(phương_tiện) で(bằng) 行きます(đi)
+mẫu: N(phương tiện) で(bằng) 行きます(đi)
 giải thích: Phương tiện đi lại đi với で. Đi bộ thì nói あるいて, không thêm で.
 ちかてつで学校へ行きます。 | Tôi đi đến trường bằng tàu điện ngầm.
 じてんしゃでスーパーへ行きます。 | Tôi đi siêu thị bằng xe đạp.
@@ -69,17 +69,17 @@ giải thích: と sau từ chỉ người nghĩa là “cùng với”. Đi m�
 chọn: Tôi về nhà một mình. | *ひとりでうちへ帰ります。 | ひとりでうちと帰ります。 | かぞくとうちへ帰ります。 | ひとりでうちへ行きます。 | vì: “Một mình” là ひとりで, “về” là 帰ります.
 
 * V ました・V ませんでした | đã làm, đã không làm
-mẫu: V ました(đã_làm) V ませんでした(đã_không_làm)
+mẫu: V ました(đã làm) V ませんでした(đã không làm)
 giải thích: Việc đã qua: ます đổi thành ました, ません đổi thành ませんでした. Ví dụ: 行きます → 行きました, 行きません → 行きませんでした.
 きのうスーパーへ行きました。 | Hôm qua tôi đã đi siêu thị.
 先週は学校へ行きませんでした。 | Tuần trước tôi đã không đi học.
 きのうは九時にねました。 | Hôm qua tôi đi ngủ lúc 9 giờ.
 điền: きのう、びょういんへ(行きました)。 | 行きます 行きません 帰ります | Hôm qua tôi đã đi bệnh viện. | vì: きのう là việc đã qua nên dùng ました.
 chọn: Hôm qua tôi đã không học. | *きのうはべんきょうしませんでした。 | きのうはべんきょうしません。 | きのうはべんきょうしました。 | あしたはべんきょうしません。 | vì: Phủ định của việc đã qua là ませんでした.
-xếp: マイさんは先週学校へ来ませんでした。 | Tuần trước Mai đã không đến trường. | cũng: 先週マイさんは学校へ来ませんでした。 | vì: 先週 không đi với に; ませんでした đứng cuối câu.
+xếp: リンさんは先週学校へ来ませんでした。 | Tuần trước Linh đã không đến trường. | cũng: 先週リンさんは学校へ来ませんでした。 | vì: 先週 không đi với に; ませんでした đứng cuối câu.
 
 * いつ V ますか | khi nào làm V
-mẫu: いつ(khi_nào) V ます(lịch sự) か(câu hỏi)
+mẫu: いつ(khi nào) V ます(lịch sự) か(câu hỏi)
 giải thích: いつ hỏi thời điểm và không đi với に. Câu trả lời có thể là ngày, tuần, kỳ nghỉ.
 いつ日本へ来ましたか。先週来ました。 | Bạn đến Nhật khi nào? Tôi đến tuần trước.
 いつうちへ帰りますか。しゅうまつに帰ります。 | Khi nào bạn về nhà? Cuối tuần tôi về.
@@ -97,7 +97,7 @@ chọn: Khi nào bạn về nhà? | *いつうちへ帰りますか。 | いつ�
 なつやすみに私もベトナムへ帰ります。 | Kỳ nghỉ hè tôi cũng sẽ về Việt Nam.
 hỏi: Hằng ngày người viết đi học bằng gì? | *Tàu điện ngầm | Xe taxi | Đi bộ | câu 1 | vì: ちかてつで学校へ行きます: đi bằng tàu điện ngầm.
 hỏi: Gia đình người viết đến Nhật bằng gì? | Tàu điện | *Máy bay | Xe buýt | câu 3 | vì: ひこうきで日本へ来ました: đến bằng máy bay.
-hỏi: Khi nào người viết về Việt Nam? | Tuần này | Cuối tuần | *Kỳ nghỉ hè | câu 7 | vì: なつやすみにベトナムへ帰ります: về vào kỳ nghỉ hè.
+hỏi: Khi nào người viết về Việt Nam? | Tuần này | Cuối tuần | *Kỳ nghỉ hè | câu 7 | vì: なつやすみに私もベトナムへ帰ります: về vào kỳ nghỉ hè.
 
 NGHE: Cuối tuần
 cảnh: Tanaka hỏi Linh về cuối tuần vừa rồi.
