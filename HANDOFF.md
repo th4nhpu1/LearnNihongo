@@ -5,7 +5,7 @@ Cập nhật: 30/12/2026. App Android học tiếng Nhật cho một người d�
 ## Tóm tắt
 
 - **App Android đã chạy được trên máy ảo, chưa thử trên điện thoại thật.** Mọi màn trong thiết kế đều có code.
-- **Nội dung:** bài 1 đến 13 trong lộ trình 28 bài ([docs/lo-trinh-n5.md](docs/lo-trinh-n5.md)), 320 từ, 96 chữ Hán, một bộ đề N5 và một bộ đề N4 (152 câu).
+- **Nội dung:** đủ 28 bài của lộ trình N5 ([docs/lo-trinh-n5.md](docs/lo-trinh-n5.md)), 602 từ, 156 chữ Hán, sáu đề N5 (67 câu mỗi đề) và sáu đề N4 (85 câu mỗi đề), tổng 912 câu. Bài 14 đến 28 và các đề 2 đến 6 của mỗi cấp soạn ngày 30/12/2026, chưa học thử.
 - **Nhánh:** `main` trên GitHub (repo công khai) có đủ thiết kế và code app.
 - **Việc cần nhất:** cài lên Galaxy M34 để thử giọng đọc, nhận dạng giọng nói và viết tay.
 
@@ -77,6 +77,9 @@ Bản sao lưu không chứa bài nạp trên điện thoại, nên cần giữ 
 
 - Trên máy tính, ngày 30/12/2026: `:core` 167 test, `:app` 245 test, 0 lỗi. Lint 0 lỗi, 10 cảnh báo. `validate.py` và `validate_exams.py` đạt (`validate_exams.py` trên Windows cần đặt `PYTHONIOENCODING=utf-8`).
 - Bài 4 đến 13: đã đọc lại từng câu, từng đáp án, cách tách từ và cách đọc, xem ảnh các màn chính ở hai cỡ chữ. Chưa học thử trên máy ảo.
+- Bài 14 đến 28 (30/12/2026, trong môi trường không có Android SDK): đã đọc lại từng câu, đáp án và cách tách từ, `check` không còn lưu ý nào ngoài お兄さん, `:core:test` 167 test đạt, `validate.py` và `validate_exams.py` đạt với dữ liệu chữ Hán dựng lại từ `jouyou.tsv` (không tải được KANJIDIC2). Chưa chạy `:app:testDebugUnitTest`, lint, chưa xem ảnh màn hình, chưa học thử.
+- Đề N5 số 2 đến 6 và đề N4 số 2 đến 6 (30/12/2026, cùng môi trường): nội dung tự soạn, đã đọc lại từng câu và đáp án, chữ Hán trong đề nằm trong danh sách cấp độ của `validate_exams.py`. `validate_exams.py` đạt, `align_exam_ids.py` không có gì để đổi, `:core:test` 168 test đạt (thêm `everyBundledExamLoads`). Chưa có người bản ngữ soát, chưa làm thử trên app.
+- Dữ liệu `jouyou.tsv`: thêm âm trú cho 住 và đổi âm của 着 thành trước, trứ (KANJIDIC2 ghi khán, là âm của 看). Ba âm này nằm trong `HAND_CHECKED` của `validate.py`.
 - Học thử trên máy ảo: cả bài 1 đến khi hoàn thành, ôn ngày hôm sau, tắt app giữa chừng, nạp và gỡ bài, thi N5, Hán Việt, ôn kana, sao lưu, khôi phục, hoàn tác, nhắc học kể cả sau khi khởi động lại. Không có lần nào app bị dừng đột ngột.
 - Bài 2 và 3: mở mọi phần, chỉ làm thử vài câu. Đề N4: chỉ mở thử.
 
@@ -95,6 +98,8 @@ Bản sao lưu không chứa bài nạp trên điện thoại, nên cần giữ 
 - Bảng so sánh khi khôi phục đếm cả thẻ của bài đã gỡ, còn Cá nhân thì không, nên hai số có thể khác nhau.
 - Khi còn câu sai phải làm lại, màn Bài tập ghi "Đang làm dở, 12/12 câu đã trả lời", dễ gây khó hiểu.
 - Chưa thử ngắt app đúng lúc đang ghi dữ liệu khôi phục.
+- Trong bài điền, đáp án là một trợ từ thì giữ lời giải thích mặc định của trợ từ đó, ví dụ で sau tính từ な ở bài 17 vẫn hiện “nơi hành động”. Trong câu thường thì đã ghi lời giải thích riêng.
+- います trong ています trỏ tới từ いる nên hiện nghĩa “có, ở”; ý “đang” chỉ có trong phần ngữ pháp.
 
 ## Thiết kế trên canvas
 
@@ -126,7 +131,7 @@ python build.py --canvas   # cập nhật canvas.json sau khi đổi chiều cao
 ## Việc tiếp theo
 
 1. Cài lên Galaxy M34, chạy Kiểm tra máy, rồi thử Nghe, Nói và Viết.
-2. Soạn bài 14 đến 28 theo [docs/lo-trinh-n5.md](docs/lo-trinh-n5.md), sau khi người dùng học thử và góp ý độ dài.
+2. Học thử bài 14 đến 28 trên máy ảo hoặc điện thoại, chạy `:app:testDebugUnitTest` và lint, rồi sửa theo góp ý.
 3. Sửa hai điểm dễ gây khó hiểu ở mục Giới hạn đã biết.
 
 Chưa được trả lời: ẩn email trong commit, chọn giấy phép cho repo.

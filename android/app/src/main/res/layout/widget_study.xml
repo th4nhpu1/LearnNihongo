@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The 2x2 widget: one drawn picture (WidgetPainter) with three tap areas laid over it, top to bottom in the
+     picture's proportions: streak (to Hôm nay), review card (to Ôn tập), lesson line (to the lesson). StudyWidgets
+     pads widget_areas so that they cover the centred square the picture takes, also in a cell that is not square. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/widget_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="LearnNihongo"
+        android:scaleType="fitCenter"
+        android:src="@drawable/widget_placeholder" />
+
+    <LinearLayout
+        android:id="@+id/widget_areas"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/widget_top"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="58" />
+
+        <FrameLayout
+            android:id="@+id/widget_card"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="82" />
+
+        <FrameLayout
+            android:id="@+id/widget_lesson"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="30" />
+    </LinearLayout>
+</FrameLayout>

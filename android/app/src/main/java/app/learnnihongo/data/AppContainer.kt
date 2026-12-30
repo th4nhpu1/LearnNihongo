@@ -7,6 +7,7 @@ import android.os.Bundle
 import app.learnnihongo.core.content.ContentLoader
 import app.learnnihongo.core.lessonpack.KanjiDataFile
 import app.learnnihongo.core.srs.StudyCalendar
+import app.learnnihongo.core.srs.StudyStreak
 import app.learnnihongo.data.backup.AndroidBackupFiles
 import app.learnnihongo.data.backup.BackupStore
 import app.learnnihongo.data.db.ProgressDatabase
@@ -26,21 +27,32 @@ import app.learnnihongo.device.Recognizer
 import app.learnnihongo.device.Recorder
 import app.learnnihongo.device.Speaker
 import app.learnnihongo.reminder.Reminders
+import app.learnnihongo.ui.today.todayState
+import app.learnnihongo.widget.StudyWidgets
+import app.learnnihongo.widget.WidgetState
+import app.learnnihongo.widget.widgetState
 import java.io.File
 import java.io.FileNotFoundException
 import java.time.Clock
 import java.time.ZoneId
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 
 /** The app's few shared objects, created by hand. One per process. */
+@OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
 class AppContainer(context: Context) {
     private val app = context.applicationContext as Application
     private val assets = app.assets
@@ -170,11 +182,40 @@ class AppContainer(context: Context) {
     /** The daily reminder (UC15). */
     val reminders = Reminders(app, settings, study, calendar)
 
+    /** The home screen widget, drawn from the same state as Hôm nay. */
+    val widgets = StudyWidgets(app, load = { widgetData() })
+
+    private suspend fun widgetData(): WidgetState? {
+        val loaded = content.content().getOrNull() ?: return null
+        val today = calendar.today()
+        val state = todayState(
+            loaded, study.lessons.first(), study.review.first(), today,
+            availability.unavailable.first(), study.lastOpened.first(),
+        )
+        // The days Cá nhân counts as "Ngày đã học" are the days that keep the streak.
+        val days = backup.snapshot().studyDays(ZoneId.systemDefault())
+        return widgetState(state, StudyStreak.of(days, today))
+    }
+
+    init {
+        // While a widget is placed: drawn again after any saved change, a new study day or other content.
+        scope.launch {
+            widgets.placed.flatMapLatest { placed ->
+                if (!placed) emptyFlow() else combine(content.changes, backup.data, study.today, availability.unavailable) { _, _, _, _ -> }
+            }.debounce(WIDGET_DELAY_MILLIS).collect { widgets.update() }
+        }
+    }
+
     init {
         // Follows the switch and the time, also after a restore; setting it again on each start is harmless.
         scope.launch {
             settings.settings.map { it.reminderOn to it.reminderMinutes }.distinctUntilChanged()
                 .collect { (on, minutes) -> reminders.apply(on, minutes) }
         }
+    }
+
+    private companion object {
+        /** Quick changes, such as grading several cards, draw the widget once. */
+        const val WIDGET_DELAY_MILLIS = 1_000L
     }
 }

@@ -12,7 +12,13 @@ from common import CONTENT, kanjidic, load
 from extract_strokes import strokes as source_strokes
 
 # Hán Việt readings that KANJIDIC2 does not list: (kanji, reading): reason. None needed for lesson 1.
-HAND_CHECKED = {}
+HAND_CHECKED = {
+    # KANJIDIC2 gives 住 only trụ; trú is the reading in cư trú, trú sở.
+    ("住", "trú"): "cư trú",
+    # KANJIDIC2 gives 着 khán, the reading of 看; 着 is a form of 著: trước, trứ.
+    ("着", "trước"): "trước (mặc, đến nơi)",
+    ("着", "trứ"): "trứ",
+}
 
 HAN = re.compile(r"[㐀-䶿一-鿿々]")
 errors = []

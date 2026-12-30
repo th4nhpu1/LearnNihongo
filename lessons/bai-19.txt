@@ -1,0 +1,105 @@
+Bài 19: Sở thích
+Genki: 8
+Minna: 18
+
+TỪ
+しゅみ | sở thích | viết: 趣味
+こと | việc, điều | viết: 事
+できる | có thể, làm được | viết: 出来る | loại: động 2
+走る | はしる | chạy | loại: động 1
+泳ぐ | およぐ | bơi | loại: động 1
+うんてんする | lái (xe) | viết: 運転する | loại: động 3
+ひく | chơi (đàn) | viết: 弾く | loại: động 1
+字 | じ | chữ | ghi chú: 字がきれい là chữ đẹp.
+ひらがな | chữ hiragana | viết: 平仮名
+カタカナ | chữ katakana
+読書 | どくしょ | việc đọc sách | hv: độc thư
+つり | việc câu cá | viết: 釣り
+ギター | đàn ghi-ta
+カラオケ | karaoke
+プール | bể bơi
+メートル | mét
+キロ | ki-lô-mét
+毎週 | まいしゅう | mỗi tuần | hv: mỗi chu
+歌手 | かしゅ | ca sĩ
+
+CHỮ HÁN
+字 | tự | chữ | on: じ
+走 | tẩu | chạy | on: そう | kun: はしる
+泳 | vịnh | bơi | on: えい | kun: およぐ
+歌 | ca | bài hát
+
+NGỮ PHÁP
+
+* しゅみは V ことです | sở thích là V
+mẫu: しゅみ(sở thích) は(đọc “wa”) V(thể từ điển) こと(việc) です(lịch sự)
+giải thích: Thể từ điển là dạng ghi trong từ điển. Nhóm 1: âm trước ます đổi sang hàng う: 書きます thành 書く, 飲みます thành 飲む, 買います thành 買う. Nhóm 2: ます thành る: 食べます thành 食べる. Nhóm 3: します thành する, 来ます thành 来る (くる). Thêm こと để biến động từ thành danh từ: 聞くこと là việc nghe.
+私のしゅみはおんがくを聞くことです。 | Sở thích của tôi là nghe nhạc.
+マイさんのしゅみはりょうりをつくることです。 | Sở thích của Mai là nấu ăn.
+父のしゅみはつりです。 | Sở thích của bố tôi là câu cá.
+điền: 私のしゅみはしゃしんを(とる)ことです。 | とります とって とり | Sở thích của tôi là chụp ảnh. | vì: Trước こと dùng thể từ điển.
+chọn: Sở thích của tôi là bơi. | *私のしゅみは泳ぐことです。 | 私のしゅみは泳ぎますことです。 | 私のしゅみは泳いでことです。 | 私のしゅみは走ることです。 | vì: Thể từ điển của 泳ぎます là 泳ぐ.
+xếp: 田中さんのしゅみはギターをひくことです。 | Sở thích của anh Tanaka là chơi ghi-ta. | vì: しゅみは đứng đầu, ことです ở cuối câu.
+
+* V ことができます | có thể làm V
+mẫu: V(thể từ điển) こと(việc) が(chủ ngữ) できます(có thể)
+giải thích: Nói khả năng hoặc điều được phép: thể từ điển + ことができます. Phủ định là ことができません. Với danh từ chỉ kỹ năng chỉ cần N ができます: にほんごができます.
+リンさんは百メートル泳ぐことができます。 | Linh có thể bơi 100 mét.
+私は車をうんてんすることができません。 | Tôi không biết lái ô tô.
+マイさんはピアノができます。 | Mai biết chơi piano.
+điền: リンさんはカタカナを(書く)ことができます。 | 書きます 書いて 書か | Linh có thể viết katakana. | vì: Trước ことができます dùng thể từ điển.
+chọn: Tôi không chạy nhanh được. | *私ははやく走ることができません。 | 私ははやく走りますことができません。 | 私ははやく走ることをできません。 | 私ははやく泳ぐことができません。 | vì: ことができません đi với が; “chạy” là 走る.
+xếp: 私はひらがなを書くことができます。 | Tôi có thể viết hiragana. | vì: Thể từ điển + ことができます ở cuối câu.
+
+* V 前に | trước khi làm V
+mẫu: V(thể từ điển) 前に(trước khi) 、 V
+giải thích: Trước 前に luôn dùng thể từ điển, kể cả khi cả câu ở quá khứ. Với danh từ: N の前に.
+ねる前に、本を読みます。 | Trước khi ngủ tôi đọc sách.
+ごはんを食べる前に、手をあらいます。 | Trước khi ăn cơm tôi rửa tay.
+しごとの前に、コーヒーを飲みます。 | Trước giờ làm tôi uống cà phê.
+điền: 日本へ(来る)前に、にほんごをべんきょうしました。 | 来ます 来て 来た | Trước khi đến Nhật, tôi đã học tiếng Nhật. | vì: Trước 前に dùng thể từ điển, dù câu ở quá khứ.
+chọn: Trước khi ngủ tôi tắm. | *ねる前に、シャワーをあびます。 | ねて前に、シャワーをあびます。 | ねます前に、シャワーをあびます。 | シャワーをあびる前に、ねます。 | vì: Việc làm sau đứng trước 前に, ở thể từ điển.
+xếp: しけんの前に、よくべんきょうします。 | Trước kỳ thi tôi học kỹ. | vì: Danh từ + の前に đứng đầu câu.
+
+* V のが すきです | thích làm V
+mẫu: V(thể từ điển) の(biến thành danh từ) が(chủ ngữ) すき(thích) です(lịch sự)
+giải thích: Thêm の sau thể từ điển để động từ đứng được trước が, giống một danh từ. Dùng với すき, きらい, じょうず, へた.
+私は泳ぐ[の::biến động từ thành danh từ]がすきです。 | Tôi thích bơi.
+マイさんは字を書く[の::biến động từ thành danh từ]がじょうずです。 | Mai viết chữ đẹp.
+父は朝はやくおきる[の::biến động từ thành danh từ]がきらいです。 | Bố tôi ghét dậy sớm.
+điền: 私はりょうりをつくる(の)がすきです。 | を に で | Tôi thích nấu ăn. | vì: Động từ thêm の để đi với が.
+chọn: Tôi không thích dậy sớm. | *朝はやくおきる[の::biến động từ thành danh từ]がすきじゃありません。 | 朝はやく[おきます:おきる][の::biến động từ thành danh từ]がすきじゃありません。 | 朝はやくおきるがすきじゃありません。 | 朝はやくねる[の::biến động từ thành danh từ]がすきじゃありません。 | vì: Thể từ điển + の + が.
+xếp: 私はえいがを見る[の::biến động từ thành danh từ]がすきです。 | Tôi thích xem phim. | vì: Thể từ điển + の, rồi が すきです.
+
+ĐỌC: Sở thích của Mai
+マイさんのしゅみはスポーツです。 | Sở thích của Mai là thể thao.
+毎朝、会社へ行く前に、こうえんで三キロ走ります。 | Mỗi sáng trước khi đi làm, Mai chạy 3 km ở công viên.
+泳ぐ[の::biến động từ thành danh từ]もすきです。 | Mai cũng thích bơi.
+毎週土曜日にプールへ行きます。 | Thứ Bảy hằng tuần Mai đến bể bơi.
+マイさんは千メートル泳ぐことができます。 | Mai có thể bơi 1.000 mét.
+ピアノをひくことはできません。 | Mai không biết chơi piano.
+来年、ピアノをならいたいです。 | Năm sau Mai muốn học piano.
+hỏi: Mỗi sáng trước khi đi làm Mai làm gì? | *Chạy ở công viên | Bơi ở bể bơi | Chơi piano | câu 2 | vì: 会社へ行く前に、こうえんで三キロ走ります.
+hỏi: Mai bơi được bao xa? | 100 mét | *1.000 mét | 3 km | câu 5 | vì: 千メートル泳ぐことができます.
+hỏi: Năm sau Mai muốn làm gì? | Học bơi | Chạy 3 km | *Học piano | câu 7 | vì: 来年、ピアノをならいたいです.
+
+NGHE: Bạn có sở thích gì
+cảnh: Anh Tanaka và Linh nói chuyện về sở thích.
+Tanaka: リンさんのしゅみは何ですか。 | Sở thích của em là gì?
+Linh: 読書です。ねる前に、毎日、本を読みます。 | Đọc sách ạ. Ngày nào em cũng đọc sách trước khi ngủ.
+Tanaka: どんな本がすきですか。 | Em thích sách gì?
+Linh: 日本の古い本がすきです。田中さんのしゅみは何ですか。 | Em thích sách cũ của Nhật. Sở thích của anh là gì ạ?
+Tanaka: 私はつりがすきです。毎週日曜日に川へ行きます。 | Anh thích câu cá. Chủ nhật hằng tuần anh ra sông.
+Linh: いいですね。私もつりをしたいです。 | Hay quá. Em cũng muốn câu cá.
+Tanaka: じゃあ、来週いっしょに行きましょう。 | Vậy tuần sau mình cùng đi nhé.
+Linh: はい、行きたいです。 | Vâng, em muốn đi ạ.
+hỏi: Sở thích của Linh là gì? | *Đọc sách | Câu cá | Nghe nhạc | câu 2 | vì: 読書です.
+hỏi: Linh đọc sách khi nào? | *Trước khi ngủ | Trước khi đi học | Chủ nhật | câu 2 | vì: ねる前に、毎日、本を読みます.
+hỏi: Anh Tanaka đi câu cá khi nào? | Thứ Bảy hằng tuần | *Chủ nhật hằng tuần | Mỗi ngày | câu 5 | vì: 毎週日曜日に川へ行きます.
+
+NÓI
+私のしゅみはおんがくを聞くことです。 | Sở thích của tôi là nghe nhạc.
+私は車をうんてんすることができません。 | Tôi không biết lái ô tô.
+ねる前に、シャワーをあびます。 | Trước khi ngủ tôi tắm.
+すきな歌手はだれですか。 | Ca sĩ bạn thích là ai?
+カラオケに行きませんか。 | Đi hát karaoke không?

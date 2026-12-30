@@ -1,0 +1,102 @@
+Bài 24: Người đang đứng kia
+Genki: 9
+Minna: 22
+
+TỪ
+服 | ふく | quần áo
+着る | きる | mặc (áo) | loại: động 2
+はく | mặc (quần, váy), đi (giày, tất) | viết: 履く | loại: động 1
+かぶる | đội (mũ) | viết: 被る | loại: động 1
+かける | đeo (kính) | viết: 掛ける | loại: động 2
+めがね | kính mắt | viết: 眼鏡
+着物 | きもの | áo kimono
+セーター | áo len
+コート | áo khoác
+スカート | váy
+ネクタイ | cà vạt | ghi chú: Thắt cà vạt nói ネクタイをする.
+社長 | しゃちょう | giám đốc | hv: xã trưởng
+受付 | うけつけ | quầy lễ tân
+パーティー | bữa tiệc
+やくそく | lời hẹn, cuộc hẹn | viết: 約束
+さっき | lúc nãy
+どの | nào (đứng trước danh từ)
+
+CHỮ HÁN
+服 | phục | quần áo | on: ふく
+着 | trước | mặc; đến nơi | on: ちゃく | kun: きる つく
+受 | thụ | nhận
+付 | phó | gắn, kèm theo
+
+NGỮ PHÁP
+
+* V(thể thường) + N | N mà … làm
+mẫu: V(thể thường) N(danh từ được bổ nghĩa)
+giải thích: Đặt cả một câu ở thể thường ngay trước danh từ để nói rõ đó là cái gì, người nào. Tiếng Việt đặt phần này sau danh từ, tiếng Nhật đặt trước: きのう買った本 là cuốn sách đã mua hôm qua.
+これは私がきのう買った本です。 | Đây là cuốn sách tôi mua hôm qua.
+マイさんがつくったケーキはおいしいです。 | Bánh Mai làm thì ngon.
+あそこに立っている人は社長です。 | Người đang đứng đằng kia là giám đốc.
+điền: これは母が(つくった)りょうりです。 | つくりました つくって つくります | Đây là món mẹ tôi nấu. | vì: Trước danh từ dùng thể thường.
+chọn: Đây là bức ảnh tôi đã chụp ở Okinawa. | *これはおきなわでとったしゃしんです。 | これはおきなわでとりましたしゃしんです。 | これはおきなわでとってしゃしんです。 | これはおきなわでとるしゃしんです。 | vì: Việc đã xảy ra: thể た đứng ngay trước danh từ.
+xếp: 田中さんにもらった本を読みました。 | Tôi đã đọc cuốn sách anh Tanaka tặng. | vì: Phần bổ nghĩa đứng ngay trước 本.
+
+* 着ている人・かけている人 | tả người qua trang phục
+mẫu: N を(đọc “o”) 着ている(đang mặc) 人(người)
+giải thích: Áo, áo khoác, kimono: 着る. Quần, váy, giày, tất: はく. Kính: かける. Mũ: かぶる. Đang mặc thì dùng ています, và V ている + 人 để chỉ người.
+めがねをかけている人が田中さんです。 | Người đeo kính là anh Tanaka.
+リンさんは白い服を着ています。 | Linh đang mặc đồ trắng.
+赤いスカートをはいている女の人はだれですか。 | Người phụ nữ mặc váy đỏ là ai?
+điền: マイさんはくろいくつを(はいて)います。 | 着て かけて かぶって | Mai đang đi giày đen. | vì: Giày dùng はく.
+điền: 田中さんはぼうしを(かぶって)います。 | 着て はいて かけて | Anh Tanaka đang đội mũ. | vì: Mũ dùng かぶる.
+chọn: Người mặc kimono là mẹ tôi. | *着物を着ている人は母です。 | 着物をはいている人は母です。 | 着物を着ている人は父です。 | 着物を着ています人は母です。 | vì: Kimono dùng 着る; trước 人 dùng thể thường 着ている.
+xếp: めがねをかけている人は兄です。 | Người đeo kính là anh trai tôi. | vì: めがねをかけている đứng trước 人.
+
+* Mệnh đề dùng が | chủ ngữ trong phần bổ nghĩa
+mẫu: N が(chủ ngữ) V(thể thường) N
+giải thích: Trong phần đứng trước danh từ, người làm việc đó đi với が, không dùng は.
+これは私が書いたてがみです。 | Đây là lá thư tôi viết.
+リンさんが住んでいるアパートは駅のちかくにあります。 | Căn hộ Linh đang sống ở gần ga.
+先生が言ったことを忘れました。 | Tôi đã quên điều thầy giáo nói.
+điền: 父(が)買った車は白いです。 | は を で | Chiếc ô tô bố tôi mua màu trắng. | vì: Trong phần bổ nghĩa, người làm việc đi với が.
+chọn: Đây là cái bánh Mai làm. | *これはマイさんがつくったケーキです。 | これはマイさんはつくったケーキです。 | これはマイさんをつくったケーキです。 | これはマイさんがつくりましたケーキです。 | vì: Người làm đi với が; trước danh từ dùng thể thường.
+xếp: これは兄がとったしゃしんです。 | Đây là bức ảnh anh tôi chụp. | vì: 兄がとった đứng ngay trước しゃしん.
+
+* V る 時間・やくそく | thời gian để làm V, hẹn làm V
+mẫu: V(thể từ điển) 時間(thời gian) が(chủ ngữ) あります
+giải thích: Thể từ điển đứng trước 時間 hoặc やくそく: 食べる時間 là thời gian để ăn, 会うやくそく là cuộc hẹn gặp.
+今日はひるごはんを食べる時間がありません。 | Hôm nay tôi không có thời gian ăn trưa.
+土曜日にマイさんと会うやくそくがあります。 | Thứ Bảy tôi có hẹn gặp Mai.
+本を読む時間がほしいです。 | Tôi muốn có thời gian để đọc sách.
+điền: 朝はしんぶんを(読む)時間がありません。 | 読みます 読んで 読み | Buổi sáng tôi không có thời gian đọc báo. | vì: Thể từ điển đứng trước 時間.
+chọn: Tôi có hẹn đi xem phim với bạn. | *ともだちとえいがを見るやくそくがあります。 | ともだちとえいがを見ますやくそくがあります。 | ともだちとえいがを見てやくそくがあります。 | ともだちとえいがを見るやくそくがありません。 | vì: Thể từ điển đứng trước やくそく.
+
+ĐỌC: Bữa tiệc của công ty
+きのう、会社のパーティーがありました。 | Hôm qua có tiệc của công ty.
+マイさんはきれいな着物を着ていました。 | Mai mặc một bộ kimono đẹp.
+白いシャツを着て、ネクタイをしている人は社長です。 | Người mặc áo sơ mi trắng, thắt cà vạt là giám đốc.
+社長のとなりにいる女の人は社長のおくさんです。 | Người phụ nữ ở bên cạnh giám đốc là vợ giám đốc.
+めがねをかけている男の人は田中さんです。 | Người đàn ông đeo kính là anh Tanaka.
+マイさんがつくったケーキはとてもおいしかったです。 | Bánh Mai làm rất ngon.
+パーティーはとてもたのしかったです。 | Bữa tiệc rất vui.
+hỏi: Mai mặc gì? | *Kimono | Áo sơ mi trắng | Váy đỏ | câu 2 | vì: きれいな着物を着ていました.
+hỏi: Người đeo kính là ai? | Giám đốc | *Anh Tanaka | Vợ giám đốc | câu 5 | vì: めがねをかけている男の人は…です.
+hỏi: Bánh ai làm rất ngon? | *Mai | Vợ giám đốc | Linh | câu 6 | vì: マイさんがつくったケーキはとてもおいしかったです.
+
+NGHE: Người đội mũ
+cảnh: Linh và Mai nói chuyện ở bữa tiệc.
+Linh: マイさん、あそこに立っている人はだれですか。 | Mai ơi, người đang đứng đằng kia là ai vậy?
+Mai: どの人ですか。 | Người nào?
+Linh: くろいコートを着て、ぼうしをかぶっている人です。 | Người mặc áo khoác đen, đội mũ.
+Mai: あの人は社長のお兄さんです。 | Người đó là anh trai của giám đốc.
+Linh: じゃあ、そのとなりのスカートをはいている人は？ | Vậy người mặc váy bên cạnh thì sao?
+Mai: さっき受付にいた人です。 | Là người lúc nãy ở quầy lễ tân.
+Linh: そうですか。 | Vậy à.
+hỏi: Người đội mũ mặc gì? | *Áo khoác đen | Áo len trắng | Kimono | câu 3 | vì: くろいコートを着て、ぼうしをかぶっている人です.
+hỏi: Người đội mũ là ai? | Giám đốc | *Anh trai của giám đốc | Anh Tanaka | câu 4 | vì: あの人は社長のお兄さんです.
+hỏi: Người mặc váy là ai? | Vợ giám đốc | Mai | *Người lúc nãy ở quầy lễ tân | câu 6 | vì: さっき受付にいた人です.
+
+NÓI
+あそこに立っている人はだれですか。 | Người đang đứng đằng kia là ai?
+これは私がきのう買った本です。 | Đây là cuốn sách tôi mua hôm qua.
+白いセーターを着ている人がリンさんです。 | Người mặc áo len trắng là Linh.
+めがねをかけている人が田中さんです。 | Người đeo kính là anh Tanaka.
+今日は本を読む時間がありません。 | Hôm nay tôi không có thời gian đọc sách.

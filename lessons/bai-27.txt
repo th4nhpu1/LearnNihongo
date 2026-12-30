@@ -1,0 +1,101 @@
+Bài 27: Giúp nhau
+Minna: 24
+
+TỪ
+くれる | cho (mình) | loại: động 2
+送る | おくる | gửi; tiễn, đưa (ai đó đi) | loại: động 1
+引っこす | ひっこす | chuyển nhà | loại: động 1
+引っこし | ひっこし | việc chuyển nhà
+運ぶ | はこぶ | chở, mang đi | loại: động 1
+直す | なおす | sửa | loại: động 1
+しょうかいする | giới thiệu | viết: 紹介する | loại: động 3
+あんないする | dẫn đường, dẫn đi tham quan | viết: 案内する | loại: động 3
+にもつ | đồ đạc, hành lý | viết: 荷物
+くうこう | sân bay | viết: 空港
+おれい | lời cảm ơn, quà cảm ơn | viết: お礼
+おばあさん | bà, bà cụ
+おじいさん | ông, ông cụ
+ありがとう | cảm ơn (thân mật)
+
+CHỮ HÁN
+送 | tống | gửi, tiễn | on: そう | kun: おくる
+引 | dẫn | kéo | on: いん | kun: ひく
+運 | vận | chở, vận chuyển
+直 | trực | thẳng, sửa
+
+NGỮ PHÁP
+
+* N が N を くれます | ai đó cho mình
+mẫu: N(người cho) が(chủ ngữ) 私に(cho tôi) N を(đọc “o”) くれます(cho)
+giải thích: あげます là mình cho người khác, hoặc người khác cho nhau. くれます là người khác cho mình hoặc cho người nhà mình. 私に thường được bỏ.
+マイさんは私にチョコレートをくれました。 | Mai đã cho tôi sô cô la.
+たんじょうびに父がカメラをくれました。 | Sinh nhật tôi, bố đã cho tôi máy ảnh.
+田中さんは弟に本をくれました。 | Anh Tanaka đã cho em trai tôi sách.
+điền: リンさんが私にカードを(くれました)。 | あげました もらいました くれて | Linh đã tặng tôi tấm thiệp. | vì: Người khác cho mình dùng くれます.
+chọn: Mẹ đã cho tôi tiền. | *母がお金をくれました。 | 母がお金をあげました。 | 母にお金をくれました。 | 母がお金をもらいました。 | vì: Người cho đi với が, cho mình dùng くれました.
+xếp: ともだちが私にプレゼントをくれました。 | Bạn đã tặng quà cho tôi. | vì: Người cho + が, người nhận + に, quà + を.
+
+* V てあげます | làm giúp người khác
+mở rộng
+mẫu: V(thể て) あげます(làm cho)
+giải thích: Mình làm một việc cho người khác: thể て + あげます. Người được giúp đi với に hoặc の. Nói thẳng với người trên てあげます nghe như kể ơn; khi đề nghị giúp thì dùng ましょうか.
+私はリンさんにしゃしんをとってあげました。 | Tôi đã chụp ảnh giúp Linh.
+弟ににほんごをおしえてあげました。 | Tôi đã dạy tiếng Nhật cho em trai.
+おばあさんのにもつを持ってあげました。 | Tôi đã xách đồ giúp bà cụ.
+điền: マイさんに道をあんないして(あげました)。 | くれました もらいました あげて | Tôi đã dẫn đường cho Mai. | vì: Mình làm cho người khác: てあげます.
+chọn: Tôi đã sửa xe đạp cho em trai. | *弟のじてんしゃを直してあげました。 | 弟のじてんしゃを直してくれました。 | 弟のじてんしゃを直してもらいました。 | 弟のじてんしゃを[直しまして:なおしまして:dạng chia sai]あげました。 | vì: Mình làm giúp người khác: thể て + あげます.
+xếp: 私はおじいさんに道をおしえてあげました。 | Tôi đã chỉ đường cho ông cụ. | cũng: 私は道をおじいさんにおしえてあげました。 | vì: Người được giúp + に, てあげました ở cuối câu.
+
+* V てもらいます | được ai đó làm cho
+mở rộng
+mẫu: N(người giúp) に(từ) V(thể て) もらいます(nhận)
+giải thích: Mình được người khác làm giúp: người giúp + に, rồi thể て + もらいます. Người nhận việc giúp (thường là mình) đi với は.
+私はマイさんにケーキをつくってもらいました。 | Tôi được Mai làm bánh cho.
+田中さんに駅まで車で送ってもらいました。 | Tôi được anh Tanaka chở bằng ô tô đến ga.
+先生にレポートを見てもらいました。 | Tôi được thầy giáo xem giúp bài báo cáo.
+điền: ともだち(に)引っこしをてつだってもらいました。 | を が で | Tôi được bạn giúp chuyển nhà. | vì: Người giúp đi với に trước てもらいます.
+chọn: Tôi được Mai giới thiệu một nhà hàng ngon. | *マイさんにおいしいレストランをしょうかいしてもらいました。 | マイさんがおいしいレストランをしょうかいしてもらいました。 | マイさんにおいしいレストランをしょうかいしてあげました。 | マイさんをおいしいレストランをしょうかいしてもらいました。 | vì: Người giúp + に, rồi てもらいました.
+xếp: 母にりょうりをつくってもらいました。 | Tôi được mẹ nấu cho ăn. | cũng: りょうりを母につくってもらいました。 | vì: Người giúp + に, てもらいました ở cuối câu.
+
+* V てくれます | ai đó làm cho mình
+mở rộng
+mẫu: N(người giúp) が(chủ ngữ) V(thể て) くれます(cho mình)
+giải thích: Người khác làm giúp mình: người giúp + が, rồi thể て + くれます. Câu này thường mang ý biết ơn.
+田中さんがにもつを運んでくれました。 | Anh Tanaka đã chở đồ giúp tôi.
+マイさんはかさをかしてくれました。 | Mai đã cho tôi mượn ô.
+父がじてんしゃを直してくれました。 | Bố đã sửa xe đạp cho tôi.
+điền: リンさんが東京を(あんないして)くれました。 | あんないする あんないした あんないし | Linh đã dẫn tôi đi tham quan Tokyo. | vì: くれます đi sau thể て.
+chọn: Bạn đã đưa tôi ra sân bay. | *ともだちがくうこうまで送ってくれました。 | ともだちがくうこうまで送ってあげました。 | ともだちにくうこうまで送ってくれました。 | ともだちがくうこうまで送ってもらいました。 | vì: Người giúp + が, làm cho mình dùng てくれました.
+xếp: 田中さんがにもつを送ってくれました。 | Anh Tanaka đã gửi đồ cho tôi. | vì: Người giúp + が, てくれました ở cuối câu.
+
+ĐỌC: Ngày chuyển nhà
+先週の土曜日、私は引っこしをしました。 | Thứ Bảy tuần trước, tôi chuyển nhà.
+にもつが多かったです[から::vì]、ともだちにてつだってもらいました。 | Vì đồ đạc nhiều nên tôi nhờ bạn bè giúp.
+田中さんは車でにもつを運んでくれました。 | Anh Tanaka chở đồ bằng ô tô giúp tôi.
+マイさんはひるごはんをつくってくれました。 | Mai nấu bữa trưa cho tôi.
+新しい家は駅からちかくて、べんりです。 | Nhà mới gần ga, rất tiện.
+となりのおばあさんがりんごをくれました。 | Bà cụ nhà bên cạnh cho tôi táo.
+今度、みんなにおれいをしたいです。 | Lần tới tôi muốn cảm ơn mọi người.
+hỏi: Ai đã chở đồ giúp người viết? | *Anh Tanaka | Mai | Bà cụ nhà bên | câu 3 | vì: 車でにもつを運んでくれました.
+hỏi: Mai đã làm gì? | Chở đồ | *Nấu bữa trưa | Cho táo | câu 4 | vì: マイさんはひるごはんをつくってくれました.
+hỏi: Bà cụ nhà bên đã cho gì? | Bánh ngọt | *Táo | Hoa | câu 6 | vì: となりのおばあさんがりんごをくれました.
+
+NGHE: Người anh tốt bụng
+cảnh: Linh và Mai nói chuyện ở trường.
+Linh: マイさん、そのかばん、きれいですね。 | Mai ơi, cái cặp đó đẹp nhỉ.
+Mai: ありがとう。母が送ってくれました。 | Cảm ơn. Mẹ mình gửi cho đấy.
+Linh: いいですね。私はきのう、兄にパソコンを直してもらいました。 | Hay quá. Hôm qua mình được anh trai sửa máy tính cho.
+Mai: お兄さんはエンジニアですか。 | Anh của Linh là kỹ sư à?
+Linh: はい。いつも私のパソコンを直してくれます。 | Ừ. Lúc nào anh ấy cũng sửa máy tính cho mình.
+Mai: しんせつなお兄さんですね。 | Anh trai tốt bụng nhỉ.
+Linh: 今度、おれいにケーキをつくってあげたいです。 | Lần tới mình muốn làm bánh để cảm ơn anh ấy.
+hỏi: Ai đã gửi cái cặp cho Mai? | *Mẹ của Mai | Bố của Mai | Linh | câu 2 | vì: 母が送ってくれました.
+hỏi: Hôm qua Linh được anh trai làm gì cho? | *Sửa máy tính | Làm bánh | Đưa ra ga | câu 3 | vì: 兄にパソコンを直してもらいました.
+hỏi: Linh muốn làm gì để cảm ơn anh trai? | Mua máy tính | *Làm bánh | Gửi thư | câu 7 | vì: おれいにケーキをつくってあげたいです.
+
+NÓI
+ともだちがプレゼントをくれました。 | Bạn đã tặng quà cho tôi.
+マイさんにケーキをつくってもらいました。 | Tôi được Mai làm bánh cho.
+田中さんが駅まで送ってくれました。 | Anh Tanaka đã đưa tôi đến ga.
+てつだってくれて、ありがとう。 | Cảm ơn bạn đã giúp mình.
+来週、引っこします。 | Tuần sau tôi chuyển nhà.

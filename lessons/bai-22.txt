@@ -1,0 +1,104 @@
+Bài 22: Nói với bạn bè
+Genki: 8, 9
+Minna: 20
+
+TỪ
+兄 | あに | anh trai (của mình)
+弟 | おとうと | em trai
+お兄さん | おにいさん | anh trai (của người khác)
+姉 | あね | chị gái (của mình)
+妹 | いもうと | em gái
+兄弟 | きょうだい | anh chị em | hv: huynh đệ
+うん | ừ
+ううん | không (thân mật)
+ごめん | xin lỗi (thân mật)
+ひさしぶり | lâu ngày | viết: 久しぶり | ghi chú: Gặp lại sau một thời gian dài thì chào ひさしぶり.
+今度 | こんど | lần tới | hv: kim độ
+すごい | giỏi quá, ghê | viết: 凄い | loại: tính い | ghi chú: すごく đứng trước tính từ nghĩa là rất, cực kỳ.
+つまらない | chán | loại: tính い
+マンガ | truyện tranh
+アニメ | phim hoạt hình
+コンサート | buổi hòa nhạc
+チケット | vé
+
+CHỮ HÁN
+兄 | huynh | anh trai | on: きょう けい | kun: あに
+弟 | đệ | em trai | on: だい てい | kun: おとうと
+姉 | tỷ | chị gái | kun: あね
+妹 | muội | em gái
+
+NGỮ PHÁP
+
+* Thể thường của động từ | nói với bạn bè
+mẫu: V(thể từ điển・ない・た) ？(lên giọng khi hỏi)
+giải thích: Với bạn bè và gia đình, dùng thể thường thay cho thể ます: 行きます thành 行く, 行きません thành 行かない, 行きました thành 行った, 行きませんでした thành 行かなかった. Câu hỏi thường bỏ か và lên giọng ở cuối câu. Trợ từ を và は hay bị lược bỏ.
+あした、学校へ行く？ | Mai cậu đi học không?
+うん、行く。 | Ừ, có đi.
+お兄さんはどこに住んでいる？ | Anh trai cậu sống ở đâu?
+điền: きのう、えいがを(見た)？ | 見る 見て 見ない | Hôm qua cậu xem phim à? | vì: Chuyện hôm qua: thể た 見た.
+chọn: (Nói với bạn) Hôm qua mình chẳng làm gì cả. | *きのうは何もしなかった。 | きのうは何もしない。 | きのうは何もした。 | きのうは何も[しなくた]。 | vì: Phủ định quá khứ thể thường là なかった; 何も đi với phủ định.
+xếp: あしたはアルバイトに行かない。 | Mai mình không đi làm thêm. | vì: Thể thường 行かない ở cuối câu, không có です hay ます.
+
+* Thể thường của tính từ và danh từ | だ・じゃない・だった
+mẫu: A(tính từ い) / N [だ::thể thường của です]
+giải thích: Tính từ い chỉ bỏ です: 高いです thành 高い, 高くないです thành 高くない, 高かったです thành 高かった. Tính từ な và danh từ: です thành だ, じゃありません thành じゃない, でした thành だった, じゃありませんでした thành じゃなかった. Câu hỏi thường bỏ luôn だ: ひま？
+このマンガ、おもしろい？ | Truyện tranh này có hay không?
+うん、すごくおもしろい。 | Ừ, hay lắm.
+きのうのしけん、かんたん[だった::thể thường của でした]？ | Bài thi hôm qua dễ không?
+điền: 妹は[まだ::vẫn còn]高校生(だ)よ。 | な に く | Em gái mình vẫn còn là học sinh cấp ba đấy. | vì: Danh từ ở thể thường dùng だ thay cho です.
+chọn: (Nói với bạn) Hôm qua trời không lạnh. | *きのうはさむくなかった。 | きのうはさむくない。 | きのうはさむい[じゃなかった::thể thường của じゃありませんでした]。 | きのうはさむかった。 | vì: Tính từ い: phủ định quá khứ là くなかった.
+xếp: このへやはしずか[じゃない::thể thường của じゃありません]。 | Phòng này không yên tĩnh. | vì: Tính từ な ở thể thường: phủ định là じゃない.
+
+* V ない？ | … không? (rủ bạn)
+mẫu: V(thể ない) ？(lên giọng)
+giải thích: Rủ bạn làm gì: thể ない và lên giọng, giống V ませんか. Đồng ý: うん、いいね. Từ chối: ごめん、….
+今度、いっしょにえいがを見ない？ | Lần tới cùng xem phim không?
+うん、いいね。 | Ừ, hay đấy.
+ごめん、その[日:ひ:ngày]はアルバイトがある。 | Xin lỗi, hôm đó mình có việc làm thêm.
+điền: しゅうまつ、いっしょにカラオケに(行かない)？ | 行かなかった 行った 行って | Cuối tuần cùng đi karaoke không? | vì: Rủ bạn: thể ない và lên giọng.
+chọn: (Nói với bạn) Cùng ăn trưa không? | *いっしょにひるごはん食べない？ | いっしょにひるごはん食べなかった？ | いっしょにひるごはん食べた？ | いっしょにひるごはん食べないで？ | vì: Rủ bạn dùng thể ない ở hiện tại.
+xếp: 今度、いっしょにアニメを見ない？ | Lần tới cùng xem phim hoạt hình không? | vì: Thể ない đứng cuối, lên giọng.
+
+* Thể ます hay thể thường | chọn cách nói
+mẫu: 先生 → V ます / ともだち → V(thể thường)
+giải thích: Với người trên, người lạ, người mới gặp: dùng thể ます và です. Với bạn bè, gia đình, người nhỏ tuổi hơn: dùng thể thường. Trong một câu chuyện không trộn hai cách nói.
+先生、あしたも学校へ来ますか。 | Thưa thầy, ngày mai thầy cũng đến trường ạ?
+マイ、あしたも学校へ来る？ | Mai ơi, mai cậu cũng đến trường à?
+うん、来る。 | Ừ, mình có đến.
+điền: きのう、どこへ(行った)？ | 行きました 行く 行かない | (Nói với bạn) Hôm qua cậu đi đâu? | vì: Nói với bạn và hỏi chuyện đã qua: 行った.
+chọn: (Nói với thầy giáo) Em hiểu rồi ạ. | *わかりました。 | わかった。 | わかる。 | わからなかった。 | vì: Với thầy giáo dùng thể ます.
+chọn: (Nói với bạn) Hôm nay mình bận lắm. | *今日はすごくいそがしい。 | 今日はすごくいそがしかったです。 | 今日はすごくいそがしい[だ::thể thường của です]。 | 今日はすごくひま[だ::thể thường của です]。 | vì: Tính từ い ở thể thường không thêm だ.
+
+ĐỌC: Tin nhắn của Linh
+マイ、ひさしぶり。 | Mai ơi, lâu rồi không gặp.
+げんき？ | Cậu khỏe không?
+私は毎日いそがしいよ。 | Mình ngày nào cũng bận.
+先週、兄が日本へ来た。 | Tuần trước anh trai mình sang Nhật.
+いっしょに東京を見物した。 | Mình đã cùng anh ấy tham quan Tokyo.
+兄はすしをたくさん食べた。 | Anh mình ăn rất nhiều sushi.
+今度の土曜日、ひま？いっしょにコンサートに行かない？ | Thứ Bảy tới cậu rảnh không? Cùng đi xem hòa nhạc không?
+チケットは二まいあるよ。 | Mình có hai vé.
+hỏi: Tuần trước ai đã sang Nhật? | *Anh trai của Linh | Em trai của Linh | Mai | câu 4 | vì: 先週、兄が日本へ来た.
+hỏi: Anh trai Linh đã ăn nhiều món gì? | Natto | *Sushi | Cá | câu 6 | vì: 兄はすしをたくさん食べた.
+hỏi: Linh rủ Mai làm gì? | Đi ăn sushi | Đi Tokyo | *Đi xem hòa nhạc | câu 7 | vì: いっしょにコンサートに行かない？
+
+NGHE: Hai người bạn
+cảnh: Mai và Linh nói chuyện ở trường.
+Mai: リン、きのう[何:なに:cái gì]した？ | Linh, hôm qua cậu làm gì?
+Linh: 弟とアニメを見た。 | Mình xem phim hoạt hình với em trai.
+Mai: 弟さん、日本にいる？ | Em trai cậu đang ở Nhật à?
+Linh: うん、今週日本へ来た。[まだ::vẫn còn]高校生[だ::thể thường của です]よ。 | Ừ, tuần này nó sang Nhật. Nó vẫn là học sinh cấp ba.
+Mai: そう。アニメ、おもしろかった？ | Vậy à. Phim hoạt hình có hay không?
+Linh: ううん、ちょっとつまらなかった。 | Không, hơi chán.
+Mai: じゃあ、今度三人でカラオケに行かない？ | Vậy lần tới ba đứa mình đi karaoke không?
+Linh: うん、いいね。 | Ừ, hay đấy.
+hỏi: Hôm qua Linh làm gì? | *Xem phim hoạt hình với em trai | Đi làm thêm | Đọc truyện tranh | câu 2 | vì: 弟とアニメを見た.
+hỏi: Linh thấy phim hoạt hình thế nào? | Hay lắm | *Hơi chán | Chưa xem | câu 6 | vì: ちょっとつまらなかった.
+hỏi: Mai rủ đi đâu? | *Đi karaoke | Đi xem phim | Đi xem hòa nhạc | câu 7 | vì: 今度三人でカラオケに行かない？
+
+NÓI
+あした、ひま？ | Mai cậu rảnh không?
+いっしょにえいがを見ない？ | Cùng xem phim không?
+兄弟は何人？ | Cậu có mấy anh chị em?
+姉はかんごし[だ::thể thường của です]よ。 | Chị mình là y tá đấy.
+このマンガ、すごくおもしろいよ。 | Truyện tranh này hay lắm.

@@ -1,0 +1,105 @@
+Bài 25: Khi đi đường
+Minna: 23
+
+TỪ
+とき | khi, lúc | viết: 時
+右 | みぎ | bên phải
+左 | ひだり | bên trái
+道 | みち | con đường
+まがる | rẽ | viết: 曲がる | loại: động 1
+わたる | băng qua | viết: 渡る | loại: động 1
+まっすぐ | thẳng
+かど | góc đường | viết: 角
+しんごう | đèn giao thông | viết: 信号
+こうさてん | ngã tư | viết: 交差点
+出口 | でぐち | cửa ra | bẫy: xuất khẩu (bán hàng ra nước ngoài) -> cửa ra
+ちず | bản đồ | viết: 地図
+まよう | lạc (đường) | viết: 迷う | loại: động 1 | ghi chú: 道にまよう là lạc đường.
+着く | つく | đến nơi | loại: động 1
+こまる | gặp khó khăn, khó xử | viết: 困る | loại: động 1
+さびしい | buồn, cô đơn | viết: 寂しい | loại: tính い
+おす | ấn, đẩy | viết: 押す | loại: động 1
+ボタン | cái nút
+きっぷ | vé tàu xe | viết: 切符
+おつり | tiền thừa | viết: お釣り
+
+CHỮ HÁN
+右 | hữu | bên phải | on: う ゆう | kun: みぎ
+左 | tả | bên trái | on: さ | kun: ひだり
+道 | đạo | con đường | on: どう | kun: みち
+口 | khẩu | miệng, cửa
+
+NGỮ PHÁP
+
+* 〜とき | khi, lúc
+mẫu: A(thể thường) とき(khi) 、 B
+giải thích: Trước とき dùng thể thường. Tính từ な thêm な: ひまなとき. Danh từ thêm の: 子どものとき. Tính từ い giữ nguyên: さむいとき.
+道がわからないとき、ちずを見ます。 | Khi không biết đường, tôi xem bản đồ.
+ひまなとき、マンガを読みます。 | Lúc rảnh tôi đọc truyện tranh.
+子どものとき、海のちかくに住んでいました。 | Hồi nhỏ tôi sống gần biển.
+điền: ひま(な)とき、えいがを見ます。 | の に で | Lúc rảnh tôi xem phim. | vì: Tính từ な thêm な trước とき.
+chọn: Hồi học cấp ba, tôi đã chơi bóng đá. | *高校生のとき、サッカーをしました。 | 高校生とき、サッカーをしました。 | 高校生[な]とき、サッカーをしました。 | 高校生のとき、サッカーをします。 | vì: Danh từ thêm の trước とき; chuyện đã qua dùng しました.
+xếp: さびしいとき、母に電話します。 | Khi buồn tôi gọi điện cho mẹ. | vì: Tính từ い đứng thẳng trước とき.
+
+* V る とき・V た とき | lúc sắp làm, lúc đã làm
+mẫu: V(thể từ điển) とき / V(thể た) とき
+giải thích: Thể từ điển + とき: việc ở vế sau xảy ra trước hoặc trong lúc làm V. Thể た + とき: việc ở vế sau xảy ra sau khi V đã xong. 日本へ来るとき là trên đường sang Nhật, 日本へ来たとき là khi đã đến Nhật.
+うちを出るとき、[行ってきます:いってきます:con đi đây][と::nội dung nói, nghĩ]言います。 | Lúc ra khỏi nhà, tôi nói “Con đi đây”.
+日本へ来るとき、ひこうきの中でにほんごをべんきょうしました。 | Trên đường sang Nhật, tôi học tiếng Nhật trên máy bay.
+日本へ来たとき、駅で道にまよいました。 | Khi mới đến Nhật, tôi bị lạc đường ở ga.
+điền: 道をわたる(とき)、右と左を見てください。 | まで より ほど | Khi băng qua đường, hãy nhìn bên phải và bên trái. | vì: Lúc đang làm việc gì dùng thể từ điển + とき.
+chọn: Đến ga rồi thì hãy gọi điện cho tôi. | *駅に着いたとき、電話してください。 | 駅に着くとき、電話してください。 | 駅に着いてとき、電話してください。 | 駅に着いたとき、電話しました。 | vì: Gọi sau khi đã đến nơi: thể た + とき.
+xếp: 日本へ来たとき、道にまよいました。 | Khi mới đến Nhật, tôi bị lạc đường. | vì: Thể た + とき đứng đầu câu.
+
+* N を 右へ まがってください | chỉ đường
+mẫu: N(góc, ngã tư) を(chỗ rẽ) 右へ(sang phải) まがって ください
+giải thích: Chỉ đường dùng thể て nối các bước. Chỗ rẽ và chỗ băng qua đi với を: かどを右へまがります, 道をわたります.
+この道をまっすぐ行ってください。 | Hãy đi thẳng đường này.
+つぎのかどを左へまがってください。 | Hãy rẽ trái ở góc đường tiếp theo.
+しんごうをわたって、右へ行ってください。 | Hãy băng qua chỗ đèn giao thông rồi đi sang phải.
+điền: こうさてん(を)右へまがってください。 | が の も | Hãy rẽ phải ở ngã tư. | vì: Chỗ rẽ đi với を.
+chọn: Hãy băng qua đường. | *道をわたってください。 | 道にわたってください。 | 道をまがってください。 | 道をわたらないでください。 | vì: Chỗ băng qua đi với を; “băng qua” là わたる.
+xếp: つぎのしんごうを右へまがってください。 | Hãy rẽ phải ở đèn giao thông tiếp theo. | vì: Chỗ rẽ + を, hướng + へ, rồi まがってください.
+
+* V と | hễ … thì
+mở rộng
+mẫu: V(thể từ điển) と(hễ … thì) 、 B
+giải thích: Sau thể từ điển, と nói một kết quả luôn xảy ra hoặc điều sẽ thấy khi chỉ đường: このボタンをおすと、きっぷが出ます. Vế sau không dùng để nhờ, rủ hay nói mong muốn.
+このボタンをおす[と::hễ … thì]、きっぷが出ます。 | Ấn nút này thì vé sẽ ra.
+右へまがる[と::hễ … thì]、駅があります。 | Rẽ phải thì có nhà ga.
+はるになる[と::hễ … thì]、あたたかくなります。 | Sang xuân thì trời ấm lên.
+điền: この道をまっすぐ行く(と)、ゆうびんきょくがあります。 | まで へ を | Đi thẳng đường này thì có bưu điện. | vì: Chỉ đường: thể từ điển + と.
+chọn: Ấn nút này thì tiền thừa sẽ ra. | *このボタンをおす[と::hễ … thì]、おつりが出ます。 | このボタンをおした[と::hễ … thì]、おつりが出ます。 | このボタンをおして[と::hễ … thì]、おつりが出ます。 | このボタンをおす[と::hễ … thì]、きっぷが出ます。 | vì: Thể từ điển + と; “tiền thừa” là おつり.
+xếp: 左へまがる[と::hễ … thì]、こうえんがあります。 | Rẽ trái thì có công viên. | vì: Thể từ điển + と đứng trước kết quả.
+
+ĐỌC: Đường đến nhà Mai
+駅の出口を出て、右へ行ってください。 | Ra khỏi cửa ra của ga, hãy đi sang phải.
+まっすぐ行く[と::hễ … thì]、大きいこうさてんがあります。 | Đi thẳng thì có một ngã tư lớn.
+こうさてんをわたって、二つ[目::thứ (đếm thứ tự)]のかどを左へまがってください。 | Băng qua ngã tư rồi rẽ trái ở góc đường thứ hai.
+左にコンビニがあります。 | Bên trái có cửa hàng tiện lợi.
+コンビニのとなりの白いアパートが私のうちです。 | Căn hộ màu trắng bên cạnh cửa hàng tiện lợi là nhà tôi.
+駅からあるいて十分ぐらいです。 | Từ ga đi bộ khoảng 10 phút.
+道がわからないとき、電話してください。 | Khi không biết đường thì hãy gọi điện cho tôi.
+hỏi: Ra khỏi ga thì đi hướng nào? | *Bên phải | Bên trái | Đi thẳng | câu 1 | vì: 駅の出口を出て、右へ行ってください.
+hỏi: Đến góc đường thứ hai thì làm gì? | Rẽ phải | *Rẽ trái | Đi thẳng | câu 3 | vì: 二つ目のかどを左へまがってください.
+hỏi: Nhà Mai ở đâu? | *Căn hộ trắng cạnh cửa hàng tiện lợi | Căn hộ trước ga | Gần ngã tư | câu 5 | vì: コンビニのとなりの白いアパートが私のうちです.
+
+NGHE: Hỏi đường
+cảnh: Linh hỏi đường một người đàn ông.
+Linh: すみません、びじゅつかんはどこですか。 | Xin lỗi, bảo tàng mỹ thuật ở đâu ạ?
+Người đàn ông: この道をまっすぐ行ってください。 | Hãy đi thẳng đường này.
+Người đàn ông: しんごうをわたる[と::hễ … thì]、右にぎんこうがあります。 | Băng qua chỗ đèn giao thông thì bên phải có ngân hàng.
+Người đàn ông: ぎんこうのかどを右へまがってください。 | Hãy rẽ phải ở góc ngân hàng.
+Linh: ぎんこうのかどを右ですね。 | Rẽ phải ở góc ngân hàng nhỉ.
+Người đàn ông: はい。まがる[と::hễ … thì]、すぐ左にあります。 | Vâng. Rẽ xong thì ở ngay bên trái.
+Linh: ありがとうございます。 | Cảm ơn anh.
+hỏi: Băng qua đèn giao thông thì bên phải có gì? | *Ngân hàng | Bảo tàng | Bưu điện | câu 3 | vì: 右にぎんこうがあります.
+hỏi: Rẽ ở đâu? | *Góc ngân hàng, rẽ phải | Góc ngân hàng, rẽ trái | Ngã tư, rẽ phải | câu 4 | vì: ぎんこうのかどを右へまがってください.
+hỏi: Rẽ xong thì bảo tàng ở đâu? | *Ngay bên trái | Ngay bên phải | Đi thẳng thêm 10 phút | câu 6 | vì: まがると、すぐ左にあります.
+
+NÓI
+この道をまっすぐ行ってください。 | Hãy đi thẳng đường này.
+つぎのかどを右へまがってください。 | Hãy rẽ phải ở góc đường tiếp theo.
+こまったとき、先生に聞きます。 | Khi gặp khó khăn, tôi hỏi thầy giáo.
+道にまよいました。 | Tôi bị lạc đường.
+このボタンをおす[と::hễ … thì]、きっぷが出ます。 | Ấn nút này thì vé sẽ ra.

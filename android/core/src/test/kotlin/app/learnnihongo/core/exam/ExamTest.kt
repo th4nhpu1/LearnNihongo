@@ -47,6 +47,20 @@ class ExamTest {
         assertNull(n5.words.first().falseFriend)
     }
 
+    @Test
+    fun everyBundledExamLoads() {
+        val files = File("../app/src/main/assets/exams").listFiles { f -> f.name.endsWith(".json") }!!.sortedBy { it.name }
+        val exams = files.map { ExamLoader.parse(it.readText()) }
+        assertEquals(files.map { it.name.removeSuffix(".json") }, exams.map { it.id })
+        for (exam in exams) {
+            assertEquals(SectionKind.entries, exam.sections.map { it.kind })
+            val total = SectionKind.entries.sumOf { exam.questions(it).size }
+            assertEquals(exam.id, if (exam.level == ExamLevel.N5) 67 else 85, total)
+        }
+        assertEquals(6, exams.count { it.level == ExamLevel.N5 })
+        assertEquals(6, exams.count { it.level == ExamLevel.N4 })
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun brokenTextIsRefused() {
         ExamLoader.parse("{}")

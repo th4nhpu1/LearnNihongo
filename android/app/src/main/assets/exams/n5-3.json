@@ -1,0 +1,2008 @@
+{
+  "id": "n5-3",
+  "level": "N5",
+  "title": "Đề 3",
+  "sections": [
+    {
+      "id": "n5-3-s1",
+      "kind": "vocab",
+      "minutes": 20,
+      "groups": [
+        {
+          "id": "n5-3-s1-g01",
+          "type": "kanji-reading",
+          "instruction": "Chọn cách đọc đúng của phần trong 【】.",
+          "questions": [
+            {
+              "id": "n5-3-s1-q01",
+              "prompt": "【毎日】　日本語を　べんきょうします。",
+              "options": [
+                "まいひ",
+                "まいにつ",
+                "めいにち",
+                "まいにち"
+              ],
+              "answer": 3,
+              "explanation": "毎日 đọc là まいにち (mỗi ngày).",
+              "words": [
+                "v-毎日-まいにち"
+              ]
+            },
+            {
+              "id": "n5-3-s1-q02",
+              "prompt": "この　【川】で　およぎました。",
+              "options": [
+                "やま",
+                "かわ",
+                "うみ",
+                "いけ"
+              ],
+              "answer": 1,
+              "explanation": "川 đọc là かわ (sông). うみ là biển, いけ là ao.",
+              "words": [
+                "v-川-かわ"
+              ]
+            },
+            {
+              "id": "n5-3-s1-q03",
+              "prompt": "【白い】　シャツを　かいました。",
+              "options": [
+                "しろい",
+                "くろい",
+                "あおい",
+                "あかい"
+              ],
+              "answer": 0,
+              "explanation": "白い đọc là しろい (màu trắng).",
+              "words": [
+                "v-白い-しろい"
+              ]
+            },
+            {
+              "id": "n5-3-s1-q04",
+              "prompt": "【東】の　そらが　あかるく　なりました。",
+              "options": [
+                "にし",
+                "きた",
+                "ひがし",
+                "みなみ"
+              ],
+              "answer": 2,
+              "explanation": "東 đọc là ひがし (phía đông).",
+              "words": [
+                "v-東-ひがし"
+              ]
+            },
+            {
+              "id": "n5-3-s1-q05",
+              "prompt": "【先月】　日本へ　来ました。",
+              "options": [
+                "せんがつ",
+                "さきげつ",
+                "せいげつ",
+                "せんげつ"
+              ],
+              "answer": 3,
+              "explanation": "先月 đọc là せんげつ (tháng trước). 月 ở đây đọc げつ.",
+              "words": []
+            },
+            {
+              "id": "n5-3-s1-q06",
+              "prompt": "こうえんに　【小さい】　子どもが　います。",
+              "options": [
+                "ちさい",
+                "ちいさい",
+                "しょうさい",
+                "ちいざい"
+              ],
+              "answer": 1,
+              "explanation": "小さい đọc là ちいさい (nhỏ).",
+              "words": [
+                "v-小さい-ちいさい"
+              ]
+            },
+            {
+              "id": "n5-3-s1-q07",
+              "prompt": "まどの　【外】は　雨です。",
+              "options": [
+                "そと",
+                "なか",
+                "うえ",
+                "した"
+              ],
+              "answer": 0,
+              "explanation": "外 đọc là そと (bên ngoài). なか là bên trong.",
+              "words": [
+                "v-外-そと"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5-3-s1-g02",
+          "type": "orthography",
+          "instruction": "Chọn cách viết đúng của phần trong 【】.",
+          "questions": [
+            {
+              "id": "n5-3-s1-q08",
+              "prompt": "にわに　【はな】が　さいて　います。",
+              "options": [
+                "化",
+                "苦",
+                "花",
+                "芸"
+              ],
+              "answer": 2,
+              "explanation": "はな (hoa) viết là 花. Các chữ còn lại chỉ có hình gần giống.",
+              "words": [
+                "v-花-はな"
+              ]
+            },
+            {
+              "id": "n5-3-s1-q09",
+              "prompt": "【らいねん】　日本へ　行きます。",
+              "options": [
+                "来午",
+                "未年",
+                "米年",
+                "来年"
+              ],
+              "answer": 3,
+              "explanation": "らいねん (năm sau) viết là 来年. Các chữ còn lại chỉ có hình gần giống.",
+              "words": [
+                "v-来年-らいねん"
+              ]
+            },
+            {
+              "id": "n5-3-s1-q10",
+              "prompt": "【やすみ】の　日に　テニスを　します。",
+              "options": [
+                "体み",
+                "休み",
+                "木み",
+                "伏み"
+              ],
+              "answer": 1,
+              "explanation": "やすみ (ngày nghỉ) viết là 休み: bộ nhân đứng cạnh chữ 木.",
+              "words": []
+            },
+            {
+              "id": "n5-3-s1-q11",
+              "prompt": "先生の　話を　よく　【きいて】　ください。",
+              "options": [
+                "聞いて",
+                "間いて",
+                "問いて",
+                "閉いて"
+              ],
+              "answer": 0,
+              "explanation": "きく (nghe) viết là 聞く. Các chữ còn lại chỉ có hình gần giống.",
+              "words": [
+                "v-聞く-きく"
+              ]
+            },
+            {
+              "id": "n5-3-s1-q12",
+              "prompt": "【みぎ】の　手を　あげて　ください。",
+              "options": [
+                "石",
+                "左",
+                "右",
+                "古"
+              ],
+              "answer": 2,
+              "explanation": "みぎ (bên phải) viết là 右. 左 đọc là ひだり (bên trái).",
+              "words": [
+                "v-右-みぎ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5-3-s1-g03",
+          "type": "context",
+          "instruction": "Chọn từ thích hợp để điền vào chỗ trống.",
+          "questions": [
+            {
+              "id": "n5-3-s1-q13",
+              "prompt": "すみません、その　しおを　＿＿　ください。",
+              "options": [
+                "きって",
+                "おして",
+                "あらって",
+                "とって"
+              ],
+              "answer": 3,
+              "explanation": "Nhờ đưa giúp lọ muối: しおをとってください.",
+              "words": [
+                "v-とる"
+              ]
+            },
+            {
+              "id": "n5-3-s1-q14",
+              "prompt": "ごはんの　まえに、＿＿で　手を　あらいます。",
+              "options": [
+                "はさみ",
+                "せっけん",
+                "ふうとう",
+                "きって"
+              ],
+              "answer": 1,
+              "explanation": "Rửa tay bằng xà phòng: せっけん.",
+              "words": []
+            },
+            {
+              "id": "n5-3-s1-q15",
+              "prompt": "この　へやは　＿＿ですね。まどを　あけましょう。",
+              "options": [
+                "あつい",
+                "さむい",
+                "ひろい",
+                "あかるい"
+              ],
+              "answer": 0,
+              "explanation": "Phòng nóng nên mở cửa sổ: あつい.",
+              "words": [
+                "v-あつい"
+              ]
+            },
+            {
+              "id": "n5-3-s1-q16",
+              "prompt": "あの　女の　人は　＿＿が　ながいです。",
+              "options": [
+                "め",
+                "くち",
+                "かみ",
+                "みみ"
+              ],
+              "answer": 2,
+              "explanation": "Tóc dài: かみがながい.",
+              "words": [
+                "v-かみ"
+              ]
+            },
+            {
+              "id": "n5-3-s1-q17",
+              "prompt": "くつを　＿＿から、うちに　入ります。",
+              "options": [
+                "はいて",
+                "きて",
+                "かぶって",
+                "ぬいで"
+              ],
+              "answer": 3,
+              "explanation": "Ở Nhật cởi giày rồi mới vào nhà: くつをぬいで.",
+              "words": [
+                "v-ぬぐ"
+              ]
+            },
+            {
+              "id": "n5-3-s1-q18",
+              "prompt": "あたまが　いたいですから、＿＿を　のみました。",
+              "options": [
+                "パン",
+                "くすり",
+                "くつした",
+                "でんわ"
+              ],
+              "answer": 1,
+              "explanation": "Đau đầu thì uống thuốc: くすりをのみます.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "id": "n5-3-s1-g04",
+          "type": "paraphrase",
+          "instruction": "Chọn câu có nghĩa gần nhất với câu đã cho.",
+          "questions": [
+            {
+              "id": "n5-3-s1-q19",
+              "prompt": "わたしの　父の　父は　八十さいです。",
+              "options": [
+                "わたしの　そふは　八十さいです。",
+                "わたしの　おじは　八十さいです。",
+                "わたしの　ちちは　八十さいです。",
+                "わたしの　あには　八十さいです。"
+              ],
+              "answer": 0,
+              "explanation": "Bố của bố là ông: そふ.",
+              "words": []
+            },
+            {
+              "id": "n5-3-s1-q20",
+              "prompt": "この　しごとは　かんたんです。",
+              "options": [
+                "この　しごとは　むずかしいです。",
+                "この　しごとは　いそがしいです。",
+                "この　しごとは　やさしいです。",
+                "この　しごとは　たのしいです。"
+              ],
+              "answer": 2,
+              "explanation": "かんたん (đơn giản) gần nghĩa với やさしい (dễ).",
+              "words": [
+                "v-かんたん",
+                "v-やさしい"
+              ]
+            },
+            {
+              "id": "n5-3-s1-q21",
+              "prompt": "きょうは　休みです。",
+              "options": [
+                "きょうは　しごとが　たくさん　あります。",
+                "きょうは　学校へ　行きます。",
+                "きょうは　はやく　おきます。",
+                "きょうは　しごとが　ありません。"
+              ],
+              "answer": 3,
+              "explanation": "休み (ngày nghỉ) là ngày không có việc.",
+              "words": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5-3-s2",
+      "kind": "grammar",
+      "minutes": 40,
+      "groups": [
+        {
+          "id": "n5-3-s2-g01",
+          "type": "grammar-form",
+          "instruction": "Chọn từ hoặc dạng ngữ pháp thích hợp cho chỗ trống.",
+          "questions": [
+            {
+              "id": "n5-3-s2-q01",
+              "prompt": "わたしは　毎日　電車＿＿　会社へ　行きます。",
+              "options": [
+                "を",
+                "が",
+                "に",
+                "で"
+              ],
+              "answer": 3,
+              "explanation": "Phương tiện đi lại dùng で: 電車で.",
+              "words": [
+                "v-電車-でんしゃ"
+              ]
+            },
+            {
+              "id": "n5-3-s2-q02",
+              "prompt": "つくえの　上＿＿　ねこが　います。",
+              "options": [
+                "で",
+                "に",
+                "を",
+                "へ"
+              ],
+              "answer": 1,
+              "explanation": "Nơi tồn tại của người, vật dùng に: 上にいます.",
+              "words": [
+                "v-つくえ"
+              ]
+            },
+            {
+              "id": "n5-3-s2-q03",
+              "prompt": "きのうは　あまり　さむく　＿＿。",
+              "options": [
+                "ありませんでした",
+                "ありません",
+                "でした",
+                "です"
+              ],
+              "answer": 0,
+              "explanation": "Hôm qua là quá khứ, あまり đi với phủ định: さむくありませんでした.",
+              "words": [
+                "v-さむい"
+              ]
+            },
+            {
+              "id": "n5-3-s2-q04",
+              "prompt": "この　へやは　しずか＿＿　ひろいです。",
+              "options": [
+                "くて",
+                "に",
+                "で",
+                "な"
+              ],
+              "answer": 2,
+              "explanation": "Nối tính từ đuôi な dùng で: しずかで ひろい.",
+              "words": [
+                "v-しずか"
+              ]
+            },
+            {
+              "id": "n5-3-s2-q05",
+              "prompt": "ここで　たばこを　すわないで　＿＿。",
+              "options": [
+                "ほしい",
+                "ません",
+                "でした",
+                "ください"
+              ],
+              "answer": 3,
+              "explanation": "Nhờ đừng làm: Vないでください.",
+              "words": [
+                "v-たばこ"
+              ]
+            },
+            {
+              "id": "n5-3-s2-q06",
+              "prompt": "日本語は　＿＿　むずかしく　ないです。",
+              "options": [
+                "とても",
+                "あまり",
+                "たくさん",
+                "よく"
+              ],
+              "answer": 1,
+              "explanation": "あまり đi với phủ định: không khó lắm.",
+              "words": [
+                "v-あまり"
+              ]
+            },
+            {
+              "id": "n5-3-s2-q07",
+              "prompt": "わたしは　まだ　日本へ　行った　＿＿が　ありません。",
+              "options": [
+                "こと",
+                "の",
+                "もの",
+                "とき"
+              ],
+              "answer": 0,
+              "explanation": "Kinh nghiệm: Vたことがあります / ありません.",
+              "words": [
+                "v-まだ"
+              ]
+            },
+            {
+              "id": "n5-3-s2-q08",
+              "prompt": "ともだちに　本を　＿＿　もらいました。",
+              "options": [
+                "かした",
+                "かす",
+                "かして",
+                "かさない"
+              ],
+              "answer": 2,
+              "explanation": "Vて + もらいます: được ai làm cho việc gì.",
+              "words": [
+                "v-かす"
+              ]
+            },
+            {
+              "id": "n5-3-s2-q09",
+              "prompt": "「あした、いっしょに　えいがを　見に　行き＿＿。」「ええ、行きましょう。」",
+              "options": [
+                "ましたか",
+                "たいです",
+                "ません",
+                "ませんか"
+              ],
+              "answer": 3,
+              "explanation": "Rủ người khác: Vませんか. Câu đáp ええ、行きましょう là nhận lời.",
+              "words": [
+                "v-いっしょに"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5-3-s2-g02",
+          "type": "composition",
+          "instruction": "Sắp xếp các từ và chọn từ đứng ở vị trí ★.",
+          "questions": [
+            {
+              "id": "n5-3-s2-q10",
+              "prompt": "わたしは　＿＿　＿＿　★　＿＿　行きました。",
+              "options": [
+                "見に",
+                "えいがを",
+                "きのう",
+                "ともだちと"
+              ],
+              "answer": 1,
+              "explanation": "Câu đúng: わたしは きのう ともだちと えいがを 見に 行きました (Hôm qua tôi đi xem phim với bạn).",
+              "words": [
+                "v-えいが"
+              ]
+            },
+            {
+              "id": "n5-3-s2-q11",
+              "prompt": "この　＿＿　★　＿＿　＿＿です。",
+              "options": [
+                "先生に",
+                "本",
+                "本は",
+                "かりた"
+              ],
+              "answer": 0,
+              "explanation": "Câu đúng: この 本は 先生に かりた 本です (Quyển sách này là sách mượn của thầy).",
+              "words": [
+                "v-かりる"
+              ]
+            },
+            {
+              "id": "n5-3-s2-q12",
+              "prompt": "テーブルの　＿＿　＿＿　★　＿＿　あります。",
+              "options": [
+                "三つ",
+                "上に",
+                "りんごが",
+                "あかい"
+              ],
+              "answer": 2,
+              "explanation": "Câu đúng: テーブルの 上に あかい りんごが 三つ あります (Trên bàn có ba quả táo đỏ).",
+              "words": [
+                "v-りんご"
+              ]
+            },
+            {
+              "id": "n5-3-s2-q13",
+              "prompt": "＿＿　＿＿　★　＿＿に　行きます。",
+              "options": [
+                "さんぽ",
+                "あした",
+                "ともだちと",
+                "こうえんへ"
+              ],
+              "answer": 3,
+              "explanation": "Câu đúng: あした ともだちと こうえんへ さんぽに 行きます (Mai tôi đi dạo công viên với bạn).",
+              "words": [
+                "v-さんぽ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5-3-s2-g03",
+          "type": "text-grammar",
+          "instruction": "Đọc bài và chọn từ thích hợp cho từng chỗ trống.",
+          "passage": [
+            "わたしは　毎週　土曜日に　日本語の　クラスへ　行きます。クラスには　学生が　十人　［1］。",
+            "先生は　日本人で、とても　やさしいです。じゅぎょうは　午前十時から　十二時　［2］です。",
+            "じゅぎょうの　あとで、みんなで　ひるごはんを　食べに　行きます。きのうは　ラーメンを　食べました。［3］　おいしかったです。",
+            "来週は　テストが　あります。よく　べんきょう　［4］。"
+          ],
+          "questions": [
+            {
+              "id": "n5-3-s2-q14",
+              "prompt": "［1］",
+              "options": [
+                "あります",
+                "います",
+                "です",
+                "します"
+              ],
+              "answer": 1,
+              "explanation": "Người thì dùng います: 学生が十人います.",
+              "words": [
+                "v-いる"
+              ]
+            },
+            {
+              "id": "n5-3-s2-q15",
+              "prompt": "［2］",
+              "options": [
+                "まで",
+                "から",
+                "に",
+                "で"
+              ],
+              "answer": 0,
+              "explanation": "Từ … đến …: 十時から十二時まで.",
+              "words": []
+            },
+            {
+              "id": "n5-3-s2-q16",
+              "prompt": "［3］",
+              "options": [
+                "あまり",
+                "ぜんぜん",
+                "とても",
+                "たくさん"
+              ],
+              "answer": 2,
+              "explanation": "Câu khẳng định おいしかったです nên dùng とても. あまり và ぜんぜん đi với phủ định.",
+              "words": [
+                "v-とても"
+              ]
+            },
+            {
+              "id": "n5-3-s2-q17",
+              "prompt": "［4］",
+              "options": [
+                "しませんでした",
+                "した　ことが　あります",
+                "しないで　ください",
+                "しなければ　なりません"
+              ],
+              "answer": 3,
+              "explanation": "Tuần sau có bài kiểm tra nên phải học: しなければなりません.",
+              "words": [
+                "v-べんきょう"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5-3-s2-g04",
+          "type": "reading-short",
+          "instruction": "Đọc đoạn văn và trả lời câu hỏi.",
+          "passage": [
+            "学生の　みなさんへ",
+            "あしたの　日本語の　じゅぎょうは、二かいの　きょうしつでは　ありません。四かいの　きょうしつです。じしょを　もって　来て　ください。"
+          ],
+          "questions": [
+            {
+              "id": "n5-3-s2-q18",
+              "prompt": "あした、学生は　何を　しますか。",
+              "options": [
+                "二かいの　きょうしつへ　じしょを　もって　行きます。",
+                "四かいの　きょうしつへ　じしょを　もって　行きます。",
+                "四かいの　きょうしつで　じしょを　かいます。",
+                "二かいの　きょうしつで　先生を　まちます。"
+              ],
+              "answer": 1,
+              "explanation": "Mai học ở phòng tầng bốn, không phải tầng hai, và phải mang từ điển.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "id": "n5-3-s2-g05",
+          "type": "reading-short",
+          "instruction": "Đọc đoạn văn và trả lời câu hỏi.",
+          "passage": [
+            "きょうは　ともだちの　たんじょうびでした。わたしは　デパートで　花を　かいました。ケーキは　ともだちの　お母さんが　つくりました。みんなで　うたを　うたって、ケーキを　食べました。"
+          ],
+          "questions": [
+            {
+              "id": "n5-3-s2-q19",
+              "prompt": "この　人は　何を　かいましたか。",
+              "options": [
+                "花です。",
+                "ケーキです。",
+                "本です。",
+                "くつです。"
+              ],
+              "answer": 0,
+              "explanation": "Người viết mua hoa ở cửa hàng bách hóa; bánh do mẹ của bạn làm.",
+              "words": [
+                "v-花-はな",
+                "v-デパート"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5-3-s2-g06",
+          "type": "reading-mid",
+          "instruction": "Đọc bài và trả lời các câu hỏi.",
+          "passage": [
+            "わたしは　先月　あたらしい　アパートに　ひっこしました。前の　アパートは　駅から　とおかったですが、いまの　アパートは　駅から　五分です。へやは　前の　アパートより　少し　せまいです。でも、まどから　山が　見えますから、わたしは　この　へやが　すきです。",
+            "となりの　へやには　大学生の　女の人が　います。きのう、その　人が　おかしを　もって　来て　くれました。こんど　いっしょに　山へ　行く　やくそくを　しました。"
+          ],
+          "questions": [
+            {
+              "id": "n5-3-s2-q20",
+              "prompt": "いまの　アパートは　どうですか。",
+              "options": [
+                "駅から　とおくて、へやも　せまいです。",
+                "駅から　ちかくて、へやも　ひろいです。",
+                "駅から　ちかいですが、へやは　少し　せまいです。",
+                "駅から　とおいですが、へやは　ひろいです。"
+              ],
+              "answer": 2,
+              "explanation": "Căn mới cách ga năm phút nhưng phòng hơi hẹp hơn căn cũ.",
+              "words": [
+                "v-アパート",
+                "v-せまい"
+              ]
+            },
+            {
+              "id": "n5-3-s2-q21",
+              "prompt": "この　人は　となりの　人と　何を　しますか。",
+              "options": [
+                "おかしを　つくります。",
+                "いっしょに　大学へ　行きます。",
+                "へやを　そうじします。",
+                "いっしょに　山へ　行きます。"
+              ],
+              "answer": 3,
+              "explanation": "Hai người hẹn lần tới cùng đi núi. Bánh kẹo là quà người hàng xóm mang sang.",
+              "words": [
+                "v-やくそく",
+                "v-山-やま"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5-3-s2-g07",
+          "type": "info-search",
+          "instruction": "Đọc bảng thông báo và trả lời câu hỏi.",
+          "passage": [
+            "山田駅　→　こうえん　バスの　時間",
+            "月曜日〜金曜日　七時十分　七時四十分　八時十分　八時四十分",
+            "土曜日・日曜日　八時十分　九時十分　十時十分",
+            "山田駅から　こうえんまで　二十分　かかります。"
+          ],
+          "questions": [
+            {
+              "id": "n5-3-s2-q22",
+              "prompt": "リーさんは　土曜日に　山田駅から　バスに　のります。九時より　前に　こうえんに　つきたいです。何時の　バスに　のりますか。",
+              "options": [
+                "七時四十分",
+                "八時十分",
+                "九時十分",
+                "八時四十分"
+              ],
+              "answer": 1,
+              "explanation": "Thứ Bảy chỉ có chuyến 8:10, 9:10, 10:10. Đi 20 phút, chuyến 8:10 đến lúc 8:30; 7:40 và 8:40 chỉ chạy ngày thường.",
+              "words": [
+                "v-バス"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5-3-s3",
+      "kind": "listening",
+      "minutes": 30,
+      "groups": [
+        {
+          "id": "n5-3-s3-g01",
+          "type": "task",
+          "instruction": "Nghe và chọn việc hoặc đồ vật đúng theo yêu cầu.",
+          "questions": [
+            {
+              "id": "n5-3-s3-q01",
+              "prompt": "",
+              "options": [
+                "コーヒー二つと　ケーキ一つ",
+                "コーヒー一つと　ケーキ二つ",
+                "コーヒー一つと　ケーキ一つ",
+                "コーヒー二つと　ケーキ二つ"
+              ],
+              "answer": 3,
+              "explanation": "Lúc đầu gọi một bánh, sau đổi thành hai bánh; cà phê vẫn hai ly.",
+              "words": [
+                "v-コーヒー",
+                "v-ケーキ"
+              ],
+              "script": [
+                {
+                  "speaker": 0,
+                  "ja": "店で男の人と店の人が話しています。",
+                  "vi": "Người đàn ông đang gọi món ở quán."
+                },
+                {
+                  "speaker": 2,
+                  "ja": "コーヒーを二つと、ケーキを一つください。",
+                  "vi": "Cho tôi hai cà phê và một bánh ngọt."
+                },
+                {
+                  "speaker": 1,
+                  "ja": "はい。",
+                  "vi": "Vâng."
+                },
+                {
+                  "speaker": 2,
+                  "ja": "あ、ケーキも二つおねがいします。",
+                  "vi": "À, bánh cũng lấy hai cái nhé."
+                }
+              ],
+              "ask": "男の人は何をたのみますか。"
+            },
+            {
+              "id": "n5-3-s3-q02",
+              "prompt": "",
+              "options": [
+                "かいものに　行きます。",
+                "ごみを　出します。",
+                "そうじを　します。",
+                "りょうりを　します。"
+              ],
+              "answer": 1,
+              "explanation": "Cô ấy nhờ anh ấy sáng mai đem rác ra trước 8 giờ.",
+              "words": [],
+              "script": [
+                {
+                  "speaker": 0,
+                  "ja": "うちで女の人と男の人が話しています。",
+                  "vi": "Người phụ nữ và người đàn ông nói chuyện ở nhà."
+                },
+                {
+                  "speaker": 1,
+                  "ja": "あしたのあさ、ごみを出してくれますか。",
+                  "vi": "Sáng mai anh đem rác ra giúp em nhé?"
+                },
+                {
+                  "speaker": 2,
+                  "ja": "いいですよ。何時までですか。",
+                  "vi": "Được. Hạn đến mấy giờ?"
+                },
+                {
+                  "speaker": 1,
+                  "ja": "八時までです。",
+                  "vi": "Đến 8 giờ."
+                }
+              ],
+              "ask": "男の人はあした何をしますか。"
+            },
+            {
+              "id": "n5-3-s3-q03",
+              "prompt": "",
+              "options": [
+                "九時に　学校の　前",
+                "九時に　山",
+                "八時に　学校の　前",
+                "九時に　駅"
+              ],
+              "answer": 0,
+              "explanation": "Thầy dặn 9 giờ tập trung trước trường rồi đi xe buýt lên núi.",
+              "words": [
+                "v-学校-がっこう"
+              ],
+              "script": [
+                {
+                  "speaker": 0,
+                  "ja": "学校で先生が話しています。",
+                  "vi": "Thầy giáo đang nói ở trường."
+                },
+                {
+                  "speaker": 2,
+                  "ja": "あしたは九時に、学校の前に来てください。バスで山へ行きます。",
+                  "vi": "Mai 9 giờ các em đến trước cổng trường. Chúng ta đi núi bằng xe buýt."
+                },
+                {
+                  "speaker": 2,
+                  "ja": "おべんとうと水をもってきてください。",
+                  "vi": "Các em mang theo cơm hộp và nước."
+                }
+              ],
+              "ask": "学生はあした何時にどこへ行きますか。"
+            },
+            {
+              "id": "n5-3-s3-q04",
+              "prompt": "",
+              "options": [
+                "えいごの　本と　じしょ",
+                "日本語の　本と　えいごの　本",
+                "日本語の　本と　じしょ",
+                "じしょだけ"
+              ],
+              "answer": 2,
+              "explanation": "Sách tiếng Anh đã có ở nhà nên anh ấy mua sách tiếng Nhật và từ điển.",
+              "words": [],
+              "script": [
+                {
+                  "speaker": 0,
+                  "ja": "本やで男の人と女の人が話しています。",
+                  "vi": "Người đàn ông và người phụ nữ nói chuyện ở hiệu sách."
+                },
+                {
+                  "speaker": 2,
+                  "ja": "この日本語の本と、えいごの本をかいます。",
+                  "vi": "Tôi mua quyển tiếng Nhật này và quyển tiếng Anh."
+                },
+                {
+                  "speaker": 1,
+                  "ja": "えいごの本は、うちにありませんでしたか。",
+                  "vi": "Sách tiếng Anh không phải ở nhà có rồi à?"
+                },
+                {
+                  "speaker": 2,
+                  "ja": "あ、ありました。じゃ、日本語の本とじしょにします。",
+                  "vi": "À, có rồi. Vậy tôi lấy sách tiếng Nhật và từ điển."
+                }
+              ],
+              "ask": "男の人は何をかいますか。"
+            },
+            {
+              "id": "n5-3-s3-q05",
+              "prompt": "",
+              "options": [
+                "十まい",
+                "九まい",
+                "十二まい",
+                "十一まい"
+              ],
+              "answer": 3,
+              "explanation": "Lúc đầu mười bản, có thêm anh Tanaka nên thành mười một.",
+              "words": [],
+              "script": [
+                {
+                  "speaker": 0,
+                  "ja": "会社で男の人と女の人が話しています。",
+                  "vi": "Hai người nói chuyện ở công ty."
+                },
+                {
+                  "speaker": 2,
+                  "ja": "コピーは何まいですか。",
+                  "vi": "Photo mấy bản?"
+                },
+                {
+                  "speaker": 1,
+                  "ja": "十まいおねがいします。あ、田中さんも来ますから、十一まいです。",
+                  "vi": "Mười bản nhé. À, anh Tanaka cũng đến, vậy mười một bản."
+                }
+              ],
+              "ask": "男の人はコピーを何まいしますか。"
+            },
+            {
+              "id": "n5-3-s3-q06",
+              "prompt": "",
+              "options": [
+                "三時十五分",
+                "三時二十五分",
+                "三時五分",
+                "三時十分"
+              ],
+              "answer": 1,
+              "explanation": "Tàu 3:15 nhưng trời mưa nên trễ mười phút: 3:25.",
+              "words": [
+                "v-電車-でんしゃ"
+              ],
+              "script": [
+                {
+                  "speaker": 0,
+                  "ja": "駅で女の人と男の人が話しています。",
+                  "vi": "Người phụ nữ và người đàn ông nói chuyện ở ga."
+                },
+                {
+                  "speaker": 1,
+                  "ja": "電車は何時ですか。",
+                  "vi": "Tàu mấy giờ?"
+                },
+                {
+                  "speaker": 2,
+                  "ja": "三時十五分です。でも、きょうは雨ですから、十分おくれます。",
+                  "vi": "3 giờ 15. Nhưng hôm nay mưa nên trễ mười phút."
+                }
+              ],
+              "ask": "電車は何時に来ますか。"
+            },
+            {
+              "id": "n5-3-s3-q07",
+              "prompt": "",
+              "options": [
+                "セーターと　コート",
+                "セーターだけ",
+                "コートだけ",
+                "シャツと　コート"
+              ],
+              "answer": 0,
+              "explanation": "Mai lạnh nên cô ấy mặc áo len và cả áo khoác.",
+              "words": [
+                "v-セーター",
+                "v-コート"
+              ],
+              "script": [
+                {
+                  "speaker": 0,
+                  "ja": "男の人と女の人が話しています。",
+                  "vi": "Người đàn ông và người phụ nữ đang nói chuyện."
+                },
+                {
+                  "speaker": 2,
+                  "ja": "あした、何をきて行きますか。",
+                  "vi": "Mai chị mặc gì đi?"
+                },
+                {
+                  "speaker": 1,
+                  "ja": "あしたはさむいですから、セーターをきて行きます。コートもきます。",
+                  "vi": "Mai lạnh nên tôi mặc áo len. Mặc thêm áo khoác nữa."
+                }
+              ],
+              "ask": "女の人はあした何をきますか。"
+            }
+          ]
+        },
+        {
+          "id": "n5-3-s3-g02",
+          "type": "point",
+          "instruction": "Nghe và chọn câu trả lời đúng.",
+          "questions": [
+            {
+              "id": "n5-3-s3-q08",
+              "prompt": "",
+              "options": [
+                "りょうり",
+                "さんぽ",
+                "つり",
+                "えいが"
+              ],
+              "answer": 2,
+              "explanation": "Sở thích là nấu ăn, nhưng thích nhất là câu cá.",
+              "words": [
+                "v-しゅみ"
+              ],
+              "script": [
+                {
+                  "speaker": 0,
+                  "ja": "女の人と男の人が話しています。",
+                  "vi": "Người phụ nữ và người đàn ông đang nói chuyện."
+                },
+                {
+                  "speaker": 1,
+                  "ja": "しゅみは何ですか。",
+                  "vi": "Sở thích của anh là gì?"
+                },
+                {
+                  "speaker": 2,
+                  "ja": "りょうりです。でも、いちばんすきなのはつりです。日曜日はいつも川へ行きます。",
+                  "vi": "Nấu ăn. Nhưng thích nhất là câu cá. Chủ nhật nào tôi cũng ra sông."
+                }
+              ],
+              "ask": "男の人がいちばんすきなことは何ですか。"
+            },
+            {
+              "id": "n5-3-s3-q09",
+              "prompt": "",
+              "options": [
+                "ほっかいどうへ　行きました。",
+                "りょこうを　しました。",
+                "はたらきました。",
+                "うちに　いました。"
+              ],
+              "answer": 3,
+              "explanation": "Cô ấy muốn đi Hokkaido nhưng không có tiền nên ở nhà.",
+              "words": [
+                "v-なつやすみ"
+              ],
+              "script": [
+                {
+                  "speaker": 0,
+                  "ja": "男の人と女の人が話しています。",
+                  "vi": "Người đàn ông và người phụ nữ đang nói chuyện."
+                },
+                {
+                  "speaker": 2,
+                  "ja": "なつやすみはどこへ行きましたか。",
+                  "vi": "Nghỉ hè chị đi đâu?"
+                },
+                {
+                  "speaker": 1,
+                  "ja": "ほっかいどうへ行きたかったですが、お金がありませんでしたから、うちにいました。",
+                  "vi": "Tôi muốn đi Hokkaido nhưng không có tiền nên ở nhà."
+                }
+              ],
+              "ask": "女の人はなつやすみに何をしましたか。"
+            },
+            {
+              "id": "n5-3-s3-q10",
+              "prompt": "",
+              "options": [
+                "かんじ",
+                "さくぶん",
+                "ききとり",
+                "ぜんぶ"
+              ],
+              "answer": 1,
+              "explanation": "Phần chữ Hán dễ, phần viết văn mới khó.",
+              "words": [
+                "v-むずかしい"
+              ],
+              "script": [
+                {
+                  "speaker": 0,
+                  "ja": "学校で女の学生と男の学生が話しています。",
+                  "vi": "Nữ sinh và nam sinh nói chuyện ở trường."
+                },
+                {
+                  "speaker": 1,
+                  "ja": "テストはどうでしたか。",
+                  "vi": "Bài kiểm tra thế nào?"
+                },
+                {
+                  "speaker": 2,
+                  "ja": "かんじはやさしかったですが、さくぶんがむずかしかったです。",
+                  "vi": "Chữ Hán thì dễ, nhưng viết văn khó."
+                }
+              ],
+              "ask": "男の学生は何がむずかしかったと言っていますか。"
+            },
+            {
+              "id": "n5-3-s3-q11",
+              "prompt": "",
+              "options": [
+                "一人",
+                "二人",
+                "三人",
+                "四人"
+              ],
+              "answer": 0,
+              "explanation": "Nhà bốn người: bố, mẹ, em gái và anh ấy, nên có một em gái.",
+              "words": [
+                "v-かぞく"
+              ],
+              "script": [
+                {
+                  "speaker": 0,
+                  "ja": "女の人と男の人が話しています。",
+                  "vi": "Người phụ nữ và người đàn ông đang nói chuyện."
+                },
+                {
+                  "speaker": 1,
+                  "ja": "ごかぞくは何人ですか。",
+                  "vi": "Nhà anh có mấy người?"
+                },
+                {
+                  "speaker": 2,
+                  "ja": "四人です。父と母と、いもうとがいます。",
+                  "vi": "Bốn người. Có bố, mẹ và em gái."
+                }
+              ],
+              "ask": "男の人にいもうとは何人いますか。"
+            },
+            {
+              "id": "n5-3-s3-q12",
+              "prompt": "",
+              "options": [
+                "七百五十円",
+                "百五十円",
+                "六百円",
+                "五百円"
+              ],
+              "answer": 2,
+              "explanation": "Một quả 150 yên nhưng năm quả chỉ 600 yên.",
+              "words": [
+                "v-りんご"
+              ],
+              "script": [
+                {
+                  "speaker": 0,
+                  "ja": "店で女の人と店の人が話しています。",
+                  "vi": "Người phụ nữ đang mua táo."
+                },
+                {
+                  "speaker": 1,
+                  "ja": "このりんご、一ついくらですか。",
+                  "vi": "Táo này một quả bao nhiêu?"
+                },
+                {
+                  "speaker": 2,
+                  "ja": "百五十円です。五つで六百円です。",
+                  "vi": "150 yên. Năm quả thì 600 yên."
+                },
+                {
+                  "speaker": 1,
+                  "ja": "じゃ、五つください。",
+                  "vi": "Vậy cho tôi năm quả."
+                }
+              ],
+              "ask": "女の人はいくらはらいますか。"
+            },
+            {
+              "id": "n5-3-s3-q13",
+              "prompt": "",
+              "options": [
+                "十一時",
+                "十時",
+                "十二時",
+                "一時"
+              ],
+              "answer": 3,
+              "explanation": "Thường ngủ lúc 11 giờ, nhưng hôm qua nhiều bài tập nên 1 giờ mới ngủ.",
+              "words": [
+                "v-ねる"
+              ],
+              "script": [
+                {
+                  "speaker": 0,
+                  "ja": "男の人と女の人が話しています。",
+                  "vi": "Người đàn ông và người phụ nữ đang nói chuyện."
+                },
+                {
+                  "speaker": 2,
+                  "ja": "まいばん何時にねますか。",
+                  "vi": "Tối nào chị cũng ngủ lúc mấy giờ?"
+                },
+                {
+                  "speaker": 1,
+                  "ja": "十一時ごろです。でも、きのうはしゅくだいがたくさんありましたから、一時にねました。",
+                  "vi": "Khoảng 11 giờ. Nhưng hôm qua nhiều bài tập nên 1 giờ mới ngủ."
+                }
+              ],
+              "ask": "女の人はきのう何時にねましたか。"
+            }
+          ]
+        },
+        {
+          "id": "n5-3-s3-g03",
+          "type": "utterance",
+          "instruction": "Đọc tình huống, nghe và chọn câu nói phù hợp.",
+          "questions": [
+            {
+              "id": "n5-3-s3-q14",
+              "prompt": "あさ、うちを　出ます。",
+              "options": [
+                "いってきます。",
+                "ただいま。",
+                "おやすみなさい。"
+              ],
+              "answer": 0,
+              "explanation": "Ra khỏi nhà thì nói いってきます. ただいま là lúc về đến nhà.",
+              "words": [],
+              "script": [
+                {
+                  "speaker": 0,
+                  "ja": "あさ、うちを出ます。",
+                  "vi": "Buổi sáng, bạn ra khỏi nhà."
+                }
+              ],
+              "ask": "何と言いますか。"
+            },
+            {
+              "id": "n5-3-s3-q15",
+              "prompt": "ともだちに　プレゼントを　もらいました。",
+              "options": [
+                "どういたしまして。",
+                "いってらっしゃい。",
+                "ありがとう。"
+              ],
+              "answer": 2,
+              "explanation": "Được tặng quà thì cảm ơn.",
+              "words": [
+                "v-プレゼント"
+              ],
+              "script": [
+                {
+                  "speaker": 0,
+                  "ja": "ともだちにプレゼントをもらいました。",
+                  "vi": "Bạn được bạn bè tặng quà."
+                }
+              ],
+              "ask": "何と言いますか。"
+            },
+            {
+              "id": "n5-3-s3-q16",
+              "prompt": "よる、ねる　前に　かぞくに　言います。",
+              "options": [
+                "こんばんは。",
+                "おやすみなさい。",
+                "おはよう。"
+              ],
+              "answer": 1,
+              "explanation": "Trước khi đi ngủ chào người nhà: おやすみなさい.",
+              "words": [],
+              "script": [
+                {
+                  "speaker": 0,
+                  "ja": "よる、ねる前にかぞくに言います。",
+                  "vi": "Buổi tối, trước khi ngủ bạn chào người nhà."
+                }
+              ],
+              "ask": "何と言いますか。"
+            },
+            {
+              "id": "n5-3-s3-q17",
+              "prompt": "あなたは　店の　人です。おきゃくさんが　来ました。",
+              "options": [
+                "いらっしゃいませ。",
+                "いただきます。",
+                "ごちそうさま。"
+              ],
+              "answer": 0,
+              "explanation": "Nhân viên cửa hàng chào khách: いらっしゃいませ.",
+              "words": [],
+              "script": [
+                {
+                  "speaker": 0,
+                  "ja": "あなたは店の人です。おきゃくさんが来ました。",
+                  "vi": "Bạn là nhân viên cửa hàng. Có khách bước vào."
+                }
+              ],
+              "ask": "何と言いますか。"
+            },
+            {
+              "id": "n5-3-s3-q18",
+              "prompt": "先生の　話が　わかりませんでした。",
+              "options": [
+                "はい、わかりました。",
+                "では、また。",
+                "すみません、もう　一ど　おねがいします。"
+              ],
+              "answer": 2,
+              "explanation": "Không nghe hiểu thì nhờ nói lại: もう一ど おねがいします.",
+              "words": [
+                "v-わかる"
+              ],
+              "script": [
+                {
+                  "speaker": 0,
+                  "ja": "先生の話がわかりませんでした。",
+                  "vi": "Bạn không hiểu lời thầy giáo nói."
+                }
+              ],
+              "ask": "何と言いますか。"
+            }
+          ]
+        },
+        {
+          "id": "n5-3-s3-g04",
+          "type": "response",
+          "instruction": "Nghe câu nói và chọn câu đáp phù hợp.",
+          "questions": [
+            {
+              "id": "n5-3-s3-q19",
+              "prompt": "",
+              "options": [
+                "いいえ、たなかです。",
+                "はじめまして。リンです。どうぞ　よろしく。",
+                "はい、げんきです。"
+              ],
+              "answer": 1,
+              "explanation": "Lần đầu gặp thì chào lại và giới thiệu tên mình.",
+              "words": [
+                "v-hajimemashite"
+              ],
+              "script": [
+                {
+                  "speaker": 2,
+                  "ja": "はじめまして。たなかです。",
+                  "vi": "Rất vui được gặp. Tôi là Tanaka."
+                }
+              ],
+              "ask": ""
+            },
+            {
+              "id": "n5-3-s3-q20",
+              "prompt": "",
+              "options": [
+                "これは　日本の　おかしです。",
+                "あれは　日本の　おかしです。",
+                "はい、そうです。"
+              ],
+              "answer": 0,
+              "explanation": "Hỏi それ (vật ở gần người nghe) thì người đáp dùng これ.",
+              "words": [],
+              "script": [
+                {
+                  "speaker": 1,
+                  "ja": "それは何ですか。",
+                  "vi": "Cái đó là gì vậy?"
+                }
+              ],
+              "ask": ""
+            },
+            {
+              "id": "n5-3-s3-q21",
+              "prompt": "",
+              "options": [
+                "はい、げんきでした。",
+                "いいえ、どういたしまして。",
+                "はい、おかげさまで。"
+              ],
+              "answer": 2,
+              "explanation": "Đáp lời hỏi thăm sức khỏe: はい、おかげさまで.",
+              "words": [
+                "v-げんき"
+              ],
+              "script": [
+                {
+                  "speaker": 2,
+                  "ja": "おげんきですか。",
+                  "vi": "Chị có khỏe không?"
+                }
+              ],
+              "ask": ""
+            },
+            {
+              "id": "n5-3-s3-q22",
+              "prompt": "",
+              "options": [
+                "三時です。",
+                "あそこです。",
+                "百円です。"
+              ],
+              "answer": 1,
+              "explanation": "Hỏi どこ (ở đâu) thì trả lời nơi chốn.",
+              "words": [
+                "v-トイレ"
+              ],
+              "script": [
+                {
+                  "speaker": 1,
+                  "ja": "トイレはどこですか。",
+                  "vi": "Nhà vệ sinh ở đâu ạ?"
+                }
+              ],
+              "ask": ""
+            },
+            {
+              "id": "n5-3-s3-q23",
+              "prompt": "",
+              "options": [
+                "ええ、でも　おもしろいです。",
+                "はい、日本語です。",
+                "いいえ、むずかしいです。"
+              ],
+              "answer": 0,
+              "explanation": "Hỏi có khó không: vâng, nhưng thú vị. いいえ đi với むずかしいです là mâu thuẫn.",
+              "words": [
+                "v-おもしろい"
+              ],
+              "script": [
+                {
+                  "speaker": 2,
+                  "ja": "日本語はむずかしいですか。",
+                  "vi": "Tiếng Nhật có khó không?"
+                }
+              ],
+              "ask": ""
+            },
+            {
+              "id": "n5-3-s3-q24",
+              "prompt": "",
+              "options": [
+                "はい、かえりました。",
+                "いいえ、どういたしまして。",
+                "すみません、ちょっと　ようじが　あります。"
+              ],
+              "answer": 2,
+              "explanation": "Từ chối lời rủ về cùng bằng lý do có việc bận.",
+              "words": [
+                "v-ようじ"
+              ],
+              "script": [
+                {
+                  "speaker": 1,
+                  "ja": "いっしょにかえりましょう。",
+                  "vi": "Mình cùng về đi."
+                }
+              ],
+              "ask": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "id": "v-毎日-まいにち",
+      "ja": "毎日",
+      "kana": "まいにち",
+      "vi": "mỗi ngày",
+      "hanviet": "mỗi nhật",
+      "kanji": [
+        {
+          "char": "毎",
+          "kana": "まい",
+          "hv": "mỗi"
+        },
+        {
+          "char": "日",
+          "kana": "にち",
+          "hv": "nhật"
+        }
+      ]
+    },
+    {
+      "id": "v-川-かわ",
+      "ja": "川",
+      "kana": "かわ",
+      "vi": "sông",
+      "hanviet": null,
+      "kanji": [
+        {
+          "char": "川",
+          "kana": "かわ",
+          "hv": "xuyên"
+        }
+      ]
+    },
+    {
+      "id": "v-白い-しろい",
+      "ja": "白い",
+      "kana": "しろい",
+      "vi": "trắng",
+      "hanviet": null,
+      "kanji": [
+        {
+          "char": "白",
+          "kana": "しろ",
+          "hv": "bạch"
+        }
+      ]
+    },
+    {
+      "id": "v-東-ひがし",
+      "ja": "東",
+      "kana": "ひがし",
+      "vi": "phía đông",
+      "hanviet": null,
+      "kanji": [
+        {
+          "char": "東",
+          "kana": "ひがし",
+          "hv": "đông"
+        }
+      ]
+    },
+    {
+      "id": "v-小さい-ちいさい",
+      "ja": "小さい",
+      "kana": "ちいさい",
+      "vi": "nhỏ, bé",
+      "hanviet": null,
+      "kanji": [
+        {
+          "char": "小",
+          "kana": "ちい",
+          "hv": "tiểu"
+        }
+      ]
+    },
+    {
+      "id": "v-外-そと",
+      "ja": "外",
+      "kana": "そと",
+      "vi": "ngoài",
+      "hanviet": null,
+      "kanji": [
+        {
+          "char": "外",
+          "kana": "そと",
+          "hv": "ngoại"
+        }
+      ]
+    },
+    {
+      "id": "v-花-はな",
+      "ja": "花",
+      "kana": "はな",
+      "vi": "hoa",
+      "hanviet": null,
+      "kanji": [
+        {
+          "char": "花",
+          "kana": "はな",
+          "hv": "hoa"
+        }
+      ]
+    },
+    {
+      "id": "v-来年-らいねん",
+      "ja": "来年",
+      "kana": "らいねん",
+      "vi": "năm sau",
+      "hanviet": "lai niên",
+      "kanji": [
+        {
+          "char": "来",
+          "kana": "らい",
+          "hv": "lai"
+        },
+        {
+          "char": "年",
+          "kana": "ねん",
+          "hv": "niên"
+        }
+      ]
+    },
+    {
+      "id": "v-聞く-きく",
+      "ja": "聞く",
+      "kana": "きく",
+      "vi": "nghe, hỏi",
+      "hanviet": null,
+      "kanji": [
+        {
+          "char": "聞",
+          "kana": "き",
+          "hv": "văn"
+        }
+      ]
+    },
+    {
+      "id": "v-右-みぎ",
+      "ja": "右",
+      "kana": "みぎ",
+      "vi": "bên phải",
+      "hanviet": null,
+      "kanji": [
+        {
+          "char": "右",
+          "kana": "みぎ",
+          "hv": "hữu"
+        }
+      ]
+    },
+    {
+      "id": "v-とる",
+      "ja": "とる",
+      "kana": "とる",
+      "vi": "lấy, chụp (ảnh)",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-あつい",
+      "ja": "あつい",
+      "kana": "あつい",
+      "vi": "nóng",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-かみ",
+      "ja": "かみ",
+      "kana": "かみ",
+      "vi": "tóc",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-ぬぐ",
+      "ja": "ぬぐ",
+      "kana": "ぬぐ",
+      "vi": "cởi (giày, áo)",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-かんたん",
+      "ja": "かんたん",
+      "kana": "かんたん",
+      "vi": "đơn giản, dễ",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-やさしい",
+      "ja": "やさしい",
+      "kana": "やさしい",
+      "vi": "dễ",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-電車-でんしゃ",
+      "ja": "電車",
+      "kana": "でんしゃ",
+      "vi": "tàu điện",
+      "hanviet": "điện xa",
+      "kanji": [
+        {
+          "char": "電",
+          "kana": "でん",
+          "hv": "điện"
+        },
+        {
+          "char": "車",
+          "kana": "しゃ",
+          "hv": "xa"
+        }
+      ]
+    },
+    {
+      "id": "v-つくえ",
+      "ja": "つくえ",
+      "kana": "つくえ",
+      "vi": "cái bàn học, bàn làm việc",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-さむい",
+      "ja": "さむい",
+      "kana": "さむい",
+      "vi": "lạnh (thời tiết)",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-しずか",
+      "ja": "しずか",
+      "kana": "しずか",
+      "vi": "yên tĩnh",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-たばこ",
+      "ja": "たばこ",
+      "kana": "たばこ",
+      "vi": "thuốc lá",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-あまり",
+      "ja": "あまり",
+      "kana": "あまり",
+      "vi": "không … lắm (đi với phủ định)",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-まだ",
+      "ja": "まだ",
+      "kana": "まだ",
+      "vi": "vẫn chưa",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-かす",
+      "ja": "かす",
+      "kana": "かす",
+      "vi": "cho mượn",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-いっしょに",
+      "ja": "いっしょに",
+      "kana": "いっしょに",
+      "vi": "cùng nhau",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-えいが",
+      "ja": "えいが",
+      "kana": "えいが",
+      "vi": "phim",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-かりる",
+      "ja": "かりる",
+      "kana": "かりる",
+      "vi": "mượn",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-りんご",
+      "ja": "りんご",
+      "kana": "りんご",
+      "vi": "quả táo",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-さんぽ",
+      "ja": "さんぽ",
+      "kana": "さんぽ",
+      "vi": "việc đi dạo",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-いる",
+      "ja": "いる",
+      "kana": "いる",
+      "vi": "có, ở (người, động vật)",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-とても",
+      "ja": "とても",
+      "kana": "とても",
+      "vi": "rất",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-べんきょう",
+      "ja": "べんきょう",
+      "kana": "べんきょう",
+      "vi": "việc học",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-デパート",
+      "ja": "デパート",
+      "kana": "デパート",
+      "vi": "cửa hàng bách hóa",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-アパート",
+      "ja": "アパート",
+      "kana": "アパート",
+      "vi": "căn hộ cho thuê",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-せまい",
+      "ja": "せまい",
+      "kana": "せまい",
+      "vi": "hẹp",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-やくそく",
+      "ja": "やくそく",
+      "kana": "やくそく",
+      "vi": "lời hẹn, cuộc hẹn",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-山-やま",
+      "ja": "山",
+      "kana": "やま",
+      "vi": "núi",
+      "hanviet": null,
+      "kanji": [
+        {
+          "char": "山",
+          "kana": "やま",
+          "hv": "sơn"
+        }
+      ]
+    },
+    {
+      "id": "v-バス",
+      "ja": "バス",
+      "kana": "バス",
+      "vi": "xe buýt",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-コーヒー",
+      "ja": "コーヒー",
+      "kana": "コーヒー",
+      "vi": "cà phê",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-ケーキ",
+      "ja": "ケーキ",
+      "kana": "ケーキ",
+      "vi": "bánh ngọt",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-学校-がっこう",
+      "ja": "学校",
+      "kana": "がっこう",
+      "vi": "trường học",
+      "hanviet": "học hiệu",
+      "kanji": [
+        {
+          "char": "学",
+          "kana": "がっ",
+          "hv": "học"
+        },
+        {
+          "char": "校",
+          "kana": "こう",
+          "hv": "hiệu"
+        }
+      ]
+    },
+    {
+      "id": "v-セーター",
+      "ja": "セーター",
+      "kana": "セーター",
+      "vi": "áo len",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-コート",
+      "ja": "コート",
+      "kana": "コート",
+      "vi": "áo khoác",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-しゅみ",
+      "ja": "しゅみ",
+      "kana": "しゅみ",
+      "vi": "sở thích",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-なつやすみ",
+      "ja": "なつやすみ",
+      "kana": "なつやすみ",
+      "vi": "kỳ nghỉ hè",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-むずかしい",
+      "ja": "むずかしい",
+      "kana": "むずかしい",
+      "vi": "khó",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-かぞく",
+      "ja": "かぞく",
+      "kana": "かぞく",
+      "vi": "gia đình",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-ねる",
+      "ja": "ねる",
+      "kana": "ねる",
+      "vi": "ngủ, đi ngủ",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-プレゼント",
+      "ja": "プレゼント",
+      "kana": "プレゼント",
+      "vi": "quà tặng",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-わかる",
+      "ja": "わかる",
+      "kana": "わかる",
+      "vi": "hiểu",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-hajimemashite",
+      "ja": "はじめまして",
+      "kana": "はじめまして",
+      "vi": "rất vui được gặp bạn",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-げんき",
+      "ja": "げんき",
+      "kana": "げんき",
+      "vi": "khỏe mạnh",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-トイレ",
+      "ja": "トイレ",
+      "kana": "トイレ",
+      "vi": "nhà vệ sinh",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-おもしろい",
+      "ja": "おもしろい",
+      "kana": "おもしろい",
+      "vi": "thú vị, hay",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-ようじ",
+      "ja": "ようじ",
+      "kana": "ようじ",
+      "vi": "việc riêng, việc bận",
+      "hanviet": null,
+      "kanji": []
+    }
+  ]
+}

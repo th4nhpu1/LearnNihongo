@@ -1,0 +1,121 @@
+Bài 14: Muốn gì
+Genki: 7, 11
+Minna: 13
+
+TỪ
+ほしい | muốn có | viết: 欲しい | loại: tính い
+買い物 | かいもの | việc mua sắm
+食べ物 | たべもの | đồ ăn
+飲み物 | のみもの | đồ uống
+白い | しろい | trắng | loại: tính い
+くろい | đen | viết: 黒い | loại: tính い
+赤い | あかい | đỏ | loại: tính い
+青い | あおい | xanh da trời | loại: tính い
+あそぶ | chơi | viết: 遊ぶ | loại: động 1
+でかける | ra ngoài, đi đâu đó | viết: 出かける | loại: động 2
+さんぽ | việc đi dạo | viết: 散歩
+しょくじ | bữa ăn, việc đi ăn | viết: 食事
+シャツ | áo sơ mi
+ぼうし | cái mũ | viết: 帽子
+パソコン | máy tính
+カメラ | máy ảnh
+ケーキ | bánh ngọt
+ジュース | nước trái cây
+びじゅつかん | bảo tàng mỹ thuật | viết: 美術館
+どうぶつえん | sở thú | viết: 動物園
+何か | なにか | cái gì đó
+何も | なにも | không … gì cả (đi với phủ định)
+どこか | nơi nào đó
+とくに | đặc biệt là | viết: 特に
+ひま | rảnh rỗi | viết: 暇 | loại: tính な
+来年 | らいねん | năm sau | hv: lai niên
+
+CHỮ HÁN
+物 | vật | đồ vật | on: ぶつ もつ | kun: もの
+白 | bạch | trắng | on: はく | kun: しろい
+赤 | xích | đỏ
+青 | thanh | xanh
+
+NGỮ PHÁP
+
+* N が ほしいです | muốn có N
+mẫu: 私は(đọc “wa”) N が(chủ ngữ) ほしい(muốn có) です(lịch sự)
+giải thích: ほしい là tính từ い, thứ muốn có đi với が. Phủ định là ほしくないです. Dùng để nói mong muốn của mình hoặc hỏi người nghe, không dùng để nói mong muốn của người khác.
+私は新しいパソコンがほしいです。 | Tôi muốn có một cái máy tính mới.
+たんじょうびに[何:なに:cái gì]がほしいですか。 | Sinh nhật bạn muốn có gì?
+くろいかばんはほしくないです。青いかばんがほしいです。 | Tôi không muốn có cặp màu đen. Tôi muốn có cặp màu xanh.
+điền: 私は白いシャツ(が)ほしいです。 | で に へ | Tôi muốn có một chiếc áo sơ mi trắng. | vì: Thứ muốn có đi với が.
+chọn: Tôi không muốn có máy ảnh. | *カメラはほしくないです。 | カメラはほしいです。 | カメラはほしいじゃありません。 | カメラはほしかったです。 | vì: ほしい là tính từ い, phủ định là ほしくないです.
+xếp: 私は赤いかばんがほしいです。 | Tôi muốn có một cái cặp màu đỏ. | vì: Thứ muốn có đứng trước が, ほしいです ở cuối câu.
+
+* V たいです | muốn làm V
+mẫu: V(bỏ ます) たい(muốn) です(lịch sự)
+giải thích: Bỏ ます rồi thêm たい: 食べます thành 食べたい. たい chia như tính từ い: たくないです là không muốn, たかったです là đã muốn. Thứ muốn làm thường đi với を, cũng có thể đổi thành が.
+なつやすみに日本へ行きたいです。 | Kỳ nghỉ hè tôi muốn đi Nhật.
+今日は何も食べたくないです。 | Hôm nay tôi không muốn ăn gì cả.
+日曜日にびじゅつかんへ行きたいです。 | Chủ nhật tôi muốn đi bảo tàng mỹ thuật.
+điền: ケーキを(食べたい)です。 | 食べます 食べる 食べたく | Tôi muốn ăn bánh ngọt. | vì: Bỏ ます, thêm たい, rồi đến です.
+chọn: Tôi không muốn xem phim. | *えいがを見たくないです。 | えいがを見たいです。 | えいがを見たくです。 | えいがを見たいじゃありません。 | vì: Phủ định của たい là たくない.
+xếp: 私はりょうりをならいたいです。 | Tôi muốn học nấu ăn. | vì: を đứng trước động từ, たい gắn ngay sau động từ bỏ ます.
+
+* 何か・どこか・何も | cái gì đó, nơi nào đó, không gì cả
+mẫu: 何か(cái gì đó) V ますか(câu hỏi)
+giải thích: 何か và どこか dùng trong câu hỏi hoặc câu khẳng định, thường bỏ を phía sau, へ có thể giữ hoặc bỏ: 何か飲みますか. 何も luôn đi với phủ định: 何も飲みません. Trả lời câu hỏi có 何か thì bắt đầu bằng はい hoặc いいえ.
+何か飲みますか。 | Bạn uống gì không?
+日曜日、どこかへでかけますか。 | Chủ nhật bạn có đi đâu không?
+きのうは何もしませんでした。 | Hôm qua tôi không làm gì cả.
+điền: きのうは(何も)買いませんでした。 | 何か 何 どこか | Hôm qua tôi không mua gì cả. | vì: “Không … gì cả” dùng 何も với phủ định.
+chọn: Bạn có uống gì không? | *何か飲みますか。 | 何も飲みますか。 | どこか飲みますか。 | 何か飲みましたか。 | vì: Hỏi “có … gì không” dùng 何か; 何も chỉ đi với phủ định.
+xếp: デパートで何か買いたいです。 | Tôi muốn mua cái gì đó ở cửa hàng bách hóa. | cũng: 何かデパートで買いたいです。 | vì: 何か đứng trước động từ, không cần を.
+
+* V に 行きます | đi để làm V
+mẫu: N(nơi) へ(đọc “e”) V(bỏ ます) に(để) 行きます(đi)
+giải thích: Bỏ ます rồi thêm に để nói mục đích: 見ます thành 見に行きます. Cách này dùng được với 行きます, 来ます và 帰ります.
+コンビニへジュースを買いに行きます。 | Tôi đi cửa hàng tiện lợi để mua nước trái cây.
+日曜日にともだちがあそびに来ます。 | Chủ nhật bạn tôi đến chơi.
+ひるやすみにうちへごはんを食べに帰ります。 | Giờ nghỉ trưa tôi về nhà để ăn cơm.
+điền: としょかんへ本を(読みに)行きます。 | 読みます 読む 読みたい | Tôi đến thư viện để đọc sách. | vì: Mục đích: bỏ ます, thêm に.
+chọn: Tôi về nước để gặp gia đình. | *国へかぞくに会いに帰ります。 | 国へかぞくを会いに帰ります。 | 国へかぞくに会いますに帰ります。 | 国へかぞくに会いに来ます。 | vì: Gặp ai dùng に 会います; mục đích là 会いに; “về” là 帰ります.
+xếp: スーパーへやさいを買いに行きます。 | Tôi đi siêu thị để mua rau. | cũng: やさいを買いにスーパーへ行きます。 | vì: Mục đích 買いに đứng ngay trước 行きます.
+
+* N に 行きます | đi làm việc gì
+mẫu: N(việc làm) に(để) 行きます(đi)
+giải thích: Danh từ chỉ một việc làm như 買い物, さんぽ, しょくじ, りょこう đi thẳng với に, không cần động từ: 買い物に行きます.
+土曜日に母と買い物に行きます。 | Thứ Bảy tôi đi mua sắm với mẹ.
+毎朝こうえんへさんぽに行きます。 | Mỗi sáng tôi ra công viên đi dạo.
+金曜日のばん、ひまですか。いっしょにしょくじに行きませんか。 | Tối thứ Sáu bạn rảnh không? Cùng đi ăn nhé?
+điền: しゅうまつ、かぞくと買い物(に)行きます。 | を で が | Cuối tuần tôi đi mua sắm với gia đình. | vì: Danh từ chỉ việc làm đi với に trước 行きます.
+chọn: Tôi đi dạo với con chó. | *いぬとさんぽに行きます。 | いぬとさんぽを行きます。 | いぬにさんぽに行きます。 | いぬとさんぽに帰ります。 | vì: Đi cùng ai dùng と; mục đích dùng に.
+
+ĐỌC: Điều Linh muốn
+リンさんは大学生です。毎日とてもいそがしいです。 | Linh là sinh viên đại học. Ngày nào Linh cũng rất bận.
+今、新しいパソコンがほしいです。 | Bây giờ Linh muốn có một cái máy tính mới.
+古いパソコンはとてもおそいです。 | Cái máy tính cũ rất chậm.
+しゅうまつ、マイさんとデパートへパソコンを見に行きます。 | Cuối tuần, Linh đi cửa hàng bách hóa với Mai để xem máy tính.
+なつやすみには国へ帰りたいです。 | Kỳ nghỉ hè thì Linh muốn về nước.
+とくに母のりょうりが食べたいです。 | Linh đặc biệt muốn ăn món mẹ nấu.
+来年はともだちと東京へあそびに行きたいです。 | Năm sau Linh muốn đi Tokyo chơi với bạn.
+hỏi: Linh muốn có gì? | *Máy tính mới | Máy ảnh mới | Ô tô mới | câu 2 | vì: 新しいパソコンがほしいです.
+hỏi: Cuối tuần Linh đi cửa hàng bách hóa để làm gì? | Mua mũ | *Xem máy tính | Ăn cơm | câu 4 | vì: パソコンを見に行きます.
+hỏi: Kỳ nghỉ hè Linh muốn làm gì? | Đi Tokyo | Làm thêm | *Về nước | câu 5 | vì: なつやすみには国へ帰りたいです.
+
+NGHE: Quà sinh nhật
+cảnh: Mai hỏi Linh về sinh nhật.
+Mai: リンさんのたんじょうびは来週ですね。 | Sinh nhật Linh là tuần sau nhỉ.
+Linh: はい、来週の土曜日です。 | Ừ, thứ Bảy tuần sau.
+Mai: [何:なに:cái gì]がほしいですか。 | Linh muốn có gì?
+Linh: 白いぼうしがほしいです。 | Mình muốn có một cái mũ trắng.
+Mai: たんじょうびに[何:なに:cái gì]をしたいですか。 | Sinh nhật Linh muốn làm gì?
+Linh: どうぶつえんへ行きたいです。 | Mình muốn đi sở thú.
+Mai: いいですね。いっしょに行きましょう。 | Hay đấy. Mình cùng đi nhé.
+Linh: ひるごはんはレストランで食べたいです。 | Bữa trưa thì mình muốn ăn ở nhà hàng.
+hỏi: Sinh nhật Linh là khi nào? | *Thứ Bảy tuần sau | Thứ Bảy tuần này | Chủ nhật tuần sau | câu 2 | vì: 来週の土曜日です.
+hỏi: Linh muốn có gì? | Áo sơ mi trắng | *Mũ trắng | Cặp đỏ | câu 4 | vì: 白いぼうしがほしいです.
+hỏi: Sinh nhật Linh muốn đi đâu? | Bảo tàng mỹ thuật | Công viên | *Sở thú | câu 6 | vì: どうぶつえんへ行きたいです.
+
+NÓI
+何か飲み物がほしいです。 | Tôi muốn có gì đó để uống.
+何か飲みますか。 | Bạn uống gì không?
+日本の食べ物が食べたいです。 | Tôi muốn ăn đồ ăn Nhật.
+しゅうまつ、買い物に行きませんか。 | Cuối tuần đi mua sắm không?
+デパートへシャツを買いに行きます。 | Tôi đi cửa hàng bách hóa để mua áo sơ mi.

@@ -1,0 +1,115 @@
+Bài 16: Được và không được
+Genki: 6, 7
+Minna: 15
+
+TỪ
+住む | すむ | sống, cư trú | loại: động 1
+知る | しる | biết | loại: động 1 | ghi chú: “Biết” nói 知っています, “không biết” nói 知りません.
+持つ | もつ | cầm, mang theo | loại: động 1
+使う | つかう | dùng, sử dụng | loại: động 1
+おく | đặt, để | viết: 置く | loại: động 1
+すう | hút (thuốc) | viết: 吸う | loại: động 1
+ぬぐ | cởi (giày, áo) | viết: 脱ぐ | loại: động 1
+けっこんする | kết hôn | viết: 結婚する | loại: động 3
+つとめる | làm việc (cho một nơi) | viết: 勤める | loại: động 2
+いけません | không được
+だめ | không được (cách nói thân mật) | viết: 駄目 | loại: tính な
+うるさい | ồn ào | loại: tính い
+たばこ | thuốc lá
+じゅうしょ | địa chỉ | viết: 住所
+しけん | bài thi, kỳ thi | viết: 試験
+えんぴつ | bút chì | viết: 鉛筆
+せき | chỗ ngồi | viết: 席
+ペット | thú cưng
+ほんや | hiệu sách | viết: 本屋
+アパート | căn hộ cho thuê
+おくさん | vợ (của người khác) | viết: 奥さん
+ええ | vâng (thân mật hơn はい)
+もちろん | tất nhiên
+
+CHỮ HÁN
+住 | trú | sống, cư trú | on: じゅう | kun: すむ
+知 | tri | biết | on: ち | kun: しる
+持 | trì | cầm, giữ | on: じ | kun: もつ
+使 | sử | dùng
+
+NGỮ PHÁP
+
+* V てもいいです | được phép làm V
+mẫu: V(thể て) も(cũng) いい(được) です(lịch sự)
+giải thích: Xin phép thì hỏi V てもいいですか. Đồng ý: ええ、いいですよ hoặc はい、どうぞ. Từ chối nhẹ nhàng: すみません、ちょっと….
+このえんぴつを使ってもいいですか。 | Tôi dùng cái bút chì này được không?
+ええ、もちろんいいですよ。 | Vâng, tất nhiên là được.
+ここでしゃしんをとってもいいですか。 | Tôi chụp ảnh ở đây được không?
+điền: まどを開けて(も)いいですか。 | が を に | Tôi mở cửa sổ được không? | vì: Xin phép: thể て + も + いいですか.
+chọn: Tôi về nhà được không? | *うちへ帰ってもいいですか。 | うちへ帰ってはいいですか。 | うちへ帰るもいいですか。 | うちへ[帰りて:かえりて:dạng chia sai]もいいですか。 | vì: Thể て của 帰る là 帰って, rồi đến もいいですか.
+xếp: このせきにすわってもいいですか。 | Tôi ngồi chỗ này được không? | vì: Nơi ngồi đi với に, てもいいですか ở cuối câu.
+
+* V てはいけません | không được làm V
+mẫu: V(thể て) は(đọc “wa”) いけません(không được)
+giải thích: Nói điều bị cấm, thường là quy định. Câu hỏi てもいいですか có thể trả lời いいえ、いけません, nhưng câu này mạnh; với người trên nên dùng すみません、ちょっと….
+ここでたばこをすって[は::đọc “wa”, đi với いけません]いけません。 | Không được hút thuốc ở đây.
+びじゅつかんでしゃしんをとって[は::đọc “wa”, đi với いけません]いけません。 | Không được chụp ảnh trong bảo tàng mỹ thuật.
+しけんで辞書を使って[は::đọc “wa”, đi với いけません]いけません。 | Không được dùng từ điển trong giờ thi.
+điền: ここに車をおいて(は)いけません。 | が を に | Không được để ô tô ở đây. | vì: Cấm: thể て + は + いけません.
+chọn: Không được vào phòng này. | *このへやに入って[は::đọc “wa”, đi với いけません]いけません。 | このへやに入ってもいいです。 | このへやに入って[は::đọc “wa”, đi với いけません]いいです。 | このへやを入って[は::đọc “wa”, đi với いけません]いけません。 | vì: Cấm dùng てはいけません; vào đâu dùng に.
+xếp: 子どもはたばこをすって[は::đọc “wa”, đi với いけません]いけません。 | Trẻ em không được hút thuốc. | vì: を đứng trước すって, てはいけません ở cuối câu.
+
+* N に 住んでいます | sống ở N
+mẫu: N(nơi) に(ở) 住んで(sống) います(trạng thái)
+giải thích: ています còn chỉ một trạng thái kéo dài sau khi việc đã xảy ra: 住んでいます (đang sống ở), けっこんしています (đã kết hôn), N につとめています (đang làm việc ở). Nói nơi mình đang sống thì không dùng 住みます.
+私は東京に住んでいます。 | Tôi sống ở Tokyo.
+田中さんはけっこんしています。 | Anh Tanaka đã kết hôn.
+マイさんは日本の会社につとめています。 | Mai làm việc ở một công ty Nhật.
+điền: リンさんは大学のちかくに(住んで)います。 | 住み 住む 住みます | Linh sống gần trường đại học. | vì: Trạng thái: thể て + います.
+chọn: Người đó đã kết hôn. | *あの人はけっこんしています。 | あの人はけっこんします。 | あの人はけっこんしたいです。 | あの人にけっこんしています。 | vì: Đã kết hôn và vẫn đang như vậy: けっこんしています.
+xếp: 父はぎんこうにつとめています。 | Bố tôi làm việc ở ngân hàng. | vì: Nơi làm việc đi với に trước つとめています.
+
+* 知っています・知りません | biết, không biết
+mẫu: N を(đọc “o”) 知っています(biết)
+giải thích: “Biết” luôn nói 知っています. Nhưng “không biết” là 知りません, không nói 知っていません.
+マイさんのじゅうしょを知っていますか。 | Bạn có biết địa chỉ của Mai không?
+いいえ、知りません。 | Không, tôi không biết.
+あの人を知っていますか。 | Bạn có biết người kia không?
+điền: 田中さんのでんわばんごうを知っていますか。いいえ、(知りません)。 | 知っていません 知ります 知っています | Bạn có biết số điện thoại của anh Tanaka không? Không, tôi không biết. | vì: “Không biết” là 知りません.
+chọn: Tôi biết hiệu sách đó. | *そのほんやを知っています。 | そのほんやを知ります。 | そのほんやを知りません。 | そのほんやに知っています。 | vì: “Biết” là 知っています, thứ được biết đi với を.
+
+* N を 持っています | có, đang mang theo N
+mẫu: N を(đọc “o”) 持っています(đang có)
+giải thích: 持つ là cầm. 持っています là đang mang theo hoặc đang sở hữu. Hỏi ai đó có mang theo đồ gì không: N を持っていますか.
+かさを持っていますか。 | Bạn có mang ô không?
+田中さんは古い車を持っています。 | Anh Tanaka có một chiếc ô tô cũ.
+今、お金を持っていません。 | Bây giờ tôi không mang theo tiền.
+điền: ペンを(持って)いますか。 | 持ち 持つ 持た | Bạn có mang bút không? | vì: 持つ tận cùng つ nên thể て là 持って.
+
+ĐỌC: Căn hộ của tôi
+私は東京のちかくのアパートに住んでいます。 | Tôi sống ở một căn hộ gần Tokyo.
+駅からあるいて五分です。 | Từ ga đi bộ 5 phút.
+へやでたばこをすって[は::đọc “wa”, đi với いけません]いけません。 | Không được hút thuốc trong phòng.
+ペットもだめです。 | Thú cưng cũng không được.
+ばんはうるさくして[は::đọc “wa”, đi với いけません]いけません。 | Buổi tối không được làm ồn.
+となりのへやに田中さんが住んでいます。 | Anh Tanaka sống ở phòng bên cạnh.
+田中さんはけっこんしています。おくさんはとてもしんせつです。 | Anh Tanaka đã kết hôn. Vợ anh ấy rất tốt bụng.
+hỏi: Từ ga đến căn hộ mất bao lâu? | *Đi bộ 5 phút | Đi bộ 10 phút | Đi xe buýt 5 phút | câu 2 | vì: 駅からあるいて五分です.
+hỏi: Ở căn hộ không được làm gì? | Nấu ăn | *Hút thuốc trong phòng | Mở cửa sổ | câu 3 | vì: へやでたばこをすってはいけません.
+hỏi: Ai sống ở phòng bên cạnh? | Mai | *Anh Tanaka | Một sinh viên | câu 6 | vì: となりのへやに…住んでいます.
+
+NGHE: Ở bảo tàng mỹ thuật
+cảnh: Linh hỏi nhân viên bảo tàng.
+Linh: すみません、ここでしゃしんをとってもいいですか。 | Xin lỗi, tôi chụp ảnh ở đây được không?
+Nhân viên: すみません、しゃしんはちょっと…。 | Xin lỗi, chụp ảnh thì không được ạ.
+Linh: そうですか。中でジュースを飲んでもいいですか。 | Vậy à. Ở trong có được uống nước trái cây không?
+Nhân viên: いいえ、中で飲み物を飲んで[は::đọc “wa”, đi với いけません]いけません。 | Không, không được uống đồ uống ở trong.
+Linh: わかりました。大きいかばんを持っています。ここにおいてもいいですか。 | Tôi hiểu rồi. Tôi có cái cặp to. Để ở đây được không?
+Nhân viên: はい、どうぞ。 | Vâng, xin mời.
+Linh: ありがとうございます。 | Cảm ơn anh.
+hỏi: Ở bảo tàng có được chụp ảnh không? | Được | *Không được | Được, nếu trả tiền | câu 2 | vì: しゃしんはちょっと… là cách từ chối.
+hỏi: Ở trong có được uống gì không? | Được uống trà | Được uống nước trái cây | *Không được uống | câu 4 | vì: 中で飲み物を飲んではいけません.
+hỏi: Linh xin để gì ở đó? | *Cái cặp to | Chiếc ô | Máy ảnh | câu 5 | vì: 大きいかばんを持っています。ここにおいてもいいですか.
+
+NÓI
+このペンを使ってもいいですか。 | Tôi dùng cái bút này được không?
+ここでたばこをすって[は::đọc “wa”, đi với いけません]いけません。 | Không được hút thuốc ở đây.
+大学のちかくに住んでいます。 | Tôi sống gần trường đại học.
+田中さんを知っていますか。 | Bạn có biết anh Tanaka không?
+ここでくつをぬいでください。 | Xin hãy cởi giày ở đây.

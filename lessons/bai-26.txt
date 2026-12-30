@@ -1,0 +1,101 @@
+Bài 26: Vì sao
+Genki: 9, 10
+Minna: 9
+
+TỪ
+どうして | tại sao
+つもり | dự định
+家 | いえ | ngôi nhà
+急ぐ | いそぐ | vội, gấp | loại: động 1
+遅れる | おくれる | trễ, muộn | loại: động 2
+こむ | đông đúc | viết: 込む | loại: động 1 | ghi chú: Đang đông nói こんでいます.
+決める | きめる | quyết định | loại: động 2
+やめる | thôi, bỏ | viết: 辞める | loại: động 2
+つづける | tiếp tục | viết: 続ける | loại: động 2
+りゅうがくする | du học | viết: 留学する | loại: động 3
+そつぎょうする | tốt nghiệp | viết: 卒業する | loại: động 3
+しゅうしょくする | vào làm (sau khi ra trường) | viết: 就職する | loại: động 3
+じこ | tai nạn | viết: 事故
+ようじ | việc riêng, việc bận | viết: 用事
+ざんねん | đáng tiếc | viết: 残念 | loại: tính な
+
+CHỮ HÁN
+急 | cấp | gấp | on: きゅう | kun: いそぐ
+家 | gia | nhà | on: か け | kun: いえ
+決 | quyết | quyết định
+遅 | trì | muộn, chậm
+
+NGỮ PHÁP
+
+* 〜から | vì
+mẫu: A(lý do) から(vì) 、 B(kết quả)
+giải thích: から đứng sau lý do, trước kết quả: 雨ですから、行きません. Trước から dùng được thể ます hoặc thể thường. Hỏi lý do: どうして…か. Trả lời bằng …からです.
+時間がありません[から::vì]、急ぎましょう。 | Vì không có thời gian, mình nhanh lên nào.
+どうしてきのう休みましたか。 | Tại sao hôm qua bạn nghỉ?
+ねつがあった[から::vì]です。 | Vì tôi bị sốt.
+điền: 今日はようじがあります(から)、パーティーに行きません。 | まで より ほど | Vì hôm nay có việc bận nên tôi không đi tiệc. | vì: Lý do đi với から.
+chọn: Vì đường đông nên tôi đến muộn. | *道がこんでいました[から::vì]、遅れました。 | 道がこんでいました[から::vì]、遅れませんでした。 | 遅れました[から::vì]、道がこんでいました。 | 道がこんでいました[が::nhưng]、遅れました。 | vì: Lý do + から đứng trước kết quả.
+xếp: あついです[から::vì]、まどを開けてください。 | Vì trời nóng, hãy mở cửa sổ. | vì: Lý do + から đứng trước lời nhờ.
+
+* 〜が | … nhưng …
+mẫu: A が(nhưng) 、 B
+giải thích: が nối hai ý trái ngược nhau: おいしいですが、高いです. Đầu câu thì dùng でも. すみませんが ở đầu lời nhờ làm câu nhẹ nhàng hơn.
+このレストランはおいしいです[が::nhưng]、高いです。 | Nhà hàng này ngon nhưng đắt.
+にほんごはむずかしいです[が::nhưng]、おもしろいです。 | Tiếng Nhật khó nhưng thú vị.
+すみません[が::nhưng]、ちょっと待ってください。 | Xin lỗi, phiền bạn chờ một chút.
+điền: 私の家は古いです(が)、ひろいです。 | を と に | Nhà tôi cũ nhưng rộng. | vì: Hai ý trái ngược nối bằng が.
+chọn: Tôi muốn đi nhưng không có thời gian. | *行きたいです[が::nhưng]、時間がありません。 | 行きたいです[から::vì]、時間がありません。 | 行きたくないです[が::nhưng]、時間がありません。 | 行きたいです[が::nhưng]、時間があります。 | vì: “Nhưng” là が.
+xếp: このへやはせまいです[が::nhưng]、明るいです。 | Phòng này hẹp nhưng sáng sủa. | vì: が đứng giữa hai ý trái ngược.
+
+* もう〜ません・まだ〜ています | không … nữa, vẫn còn
+mẫu: もう(không … nữa) V ません / まだ(vẫn còn) V ています
+giải thích: もう đi với phủ định là không còn nữa: もうたばこをすいません. まだ đi với khẳng định là vẫn còn: まだ会社にいます. Nhớ lại: もう V ました là đã … rồi, まだです là vẫn chưa.
+父は[もう::không … nữa, đi với phủ định]たばこをすいません。 | Bố tôi không hút thuốc nữa.
+田中さんは[まだ::vẫn còn]会社にいます。 | Anh Tanaka vẫn còn ở công ty.
+[もう::không … nữa, đi với phủ định]時間がありません。 | Không còn thời gian nữa.
+điền: 兄は(もう)その会社につとめていません。 | まだ ずっと とても | Anh tôi không còn làm ở công ty đó nữa. | vì: Không còn nữa: もう + phủ định.
+chọn: Mai vẫn đang ngủ. | *マイさんは[まだ::vẫn còn]ねています。 | マイさんはもうねています。 | マイさんはまだねていません。 | マイさんは[まだ::vẫn còn]ねました。 | vì: Vẫn còn đang làm: まだ + ています.
+xếp: 田中さんは[まだ::vẫn còn]会社にいます。 | Anh Tanaka vẫn còn ở công ty. | vì: まだ đứng trước phần nói về nơi chốn.
+
+* V つもりです | định làm V
+mẫu: V(thể từ điển) つもり(dự định) です(lịch sự)
+giải thích: Nói kế hoạch đã quyết: thể từ điển + つもりです. Định không làm: thể ない + つもりです.
+来年、日本へりゅうがくするつもりです。 | Năm sau tôi định đi du học Nhật.
+大学をそつぎょうして[から::sau khi]、日本の会社にしゅうしょくするつもりです。 | Tốt nghiệp xong, tôi định vào làm ở một công ty Nhật.
+なつやすみは国へ帰らないつもりです。 | Kỳ nghỉ hè tôi định không về nước.
+điền: しゅうまつはうちで(休む)つもりです。 | 休みます 休んで 休みに | Cuối tuần tôi định nghỉ ở nhà. | vì: Thể từ điển đứng trước つもり.
+chọn: Tôi định tiếp tục học tiếng Nhật. | *にほんごのべんきょうをつづけるつもりです。 | にほんごのべんきょうをつづけますつもりです。 | にほんごのべんきょうをやめるつもりです。 | にほんごのべんきょうをつづけてつもりです。 | vì: Thể từ điển + つもりです; “tiếp tục” là つづける.
+xếp: 来年、家を買うつもりです。 | Năm sau tôi định mua nhà. | vì: Thể từ điển + つもりです ở cuối câu.
+
+ĐỌC: Kế hoạch của Linh
+リンさんは来年の[三月:さんがつ:tháng Ba]に大学をそつぎょうします。 | Tháng Ba năm sau Linh sẽ tốt nghiệp đại học.
+そつぎょうして[から::sau khi]、日本の会社にしゅうしょくするつもりです。 | Tốt nghiệp xong, Linh định vào làm ở một công ty Nhật.
+日本のしごとはいそがしいです[が::nhưng]、たのしい[と::nội dung nói, nghĩ]思います。 | Công việc ở Nhật bận nhưng Linh nghĩ sẽ vui.
+リンさんのお母さんはさびしい[と::nội dung nói, nghĩ]言っています。 | Mẹ Linh nói là bà thấy buồn.
+[でも::nhưng]、リンさんはもう決めました。 | Nhưng Linh đã quyết định rồi.
+一年に一回国へ帰るつもりです。 | Linh định mỗi năm về nước một lần.
+それから、毎週お母さんに電話するつもりです。 | Ngoài ra, Linh định tuần nào cũng gọi điện cho mẹ.
+hỏi: Tốt nghiệp xong, Linh định làm gì? | *Vào làm ở công ty Nhật | Về nước | Học tiếp đại học | câu 2 | vì: 日本の会社にしゅうしょくするつもりです.
+hỏi: Mẹ Linh nói gì? | *Bà thấy buồn | Bà thấy vui | Bà rất bận | câu 4 | vì: お母さんはさびしいと言っています.
+hỏi: Linh định về nước thường xuyên thế nào? | *Mỗi năm một lần | Mỗi năm hai lần | Không về | câu 6 | vì: 一年に一回国へ帰るつもりです.
+
+NGHE: Đến muộn
+cảnh: Mai chờ Linh trước rạp chiếu phim.
+Mai: リンさん、どうして遅れましたか。 | Linh, sao cậu đến muộn vậy?
+Linh: すみません。電車が遅れた[から::vì]です。 | Xin lỗi. Vì tàu điện bị trễ.
+Mai: じこですか。 | Có tai nạn à?
+Linh: ええ、駅でじこがありました。電車はとてもこんでいました。 | Ừ, ở ga có tai nạn. Tàu điện rất đông.
+Mai: そうですか。じゃあ、急ぎましょう。えいがは三時からです[から::vì]。 | Vậy à. Vậy mình nhanh lên, vì phim bắt đầu từ 3 giờ.
+Linh: 今、何時ですか。 | Bây giờ mấy giờ rồi?
+Mai: 二時五十分です。 | 2 giờ 50 phút.
+Linh: [もう::không … nữa, đi với phủ định]時間がありませんね。 | Không còn thời gian nữa nhỉ.
+hỏi: Vì sao Linh đến muộn? | *Vì tàu điện bị trễ | Vì ngủ quên | Vì lạc đường | câu 2 | vì: 電車が遅れたからです.
+hỏi: Ở ga đã có chuyện gì? | *Tai nạn | Lễ hội | Mưa to | câu 4 | vì: 駅でじこがありました.
+hỏi: Phim bắt đầu lúc mấy giờ? | 2 giờ 50 | *3 giờ | 3 giờ rưỡi | câu 5 | vì: えいがは三時からですから.
+
+NÓI
+どうしてですか。 | Tại sao vậy?
+時間がありません[から::vì]、急ぎましょう。 | Vì không có thời gian, mình nhanh lên nào.
+このレストランはおいしいです[が::nhưng]、高いです。 | Nhà hàng này ngon nhưng đắt.
+来年、日本へりゅうがくするつもりです。 | Năm sau tôi định đi du học Nhật.
+ざんねんです[が::nhưng]、今日はようじがあります。 | Tiếc quá, nhưng hôm nay tôi có việc bận.
