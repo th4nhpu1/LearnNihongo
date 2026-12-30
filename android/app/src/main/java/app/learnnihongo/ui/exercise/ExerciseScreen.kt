@@ -252,7 +252,8 @@ private fun Blank(text: String?, checked: Boolean, correct: Boolean) {
             .padding(horizontal = 6.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(japaneseText(text.orEmpty()), style = Type.japaneseSentence.copy(fontSize = 28.sp))
+        val size = if (text.orEmpty().length > 6) 22.sp else 28.sp
+        Text(japaneseText(text.orEmpty()), style = Type.japaneseSentence.copy(fontSize = size))
     }
 }
 
@@ -270,8 +271,15 @@ private fun look(index: Int, picked: Boolean, checked: Boolean, answer: Boolean,
 
 @Composable
 private fun Particles(state: ExerciseState.Question, exercise: ParticleExercise, onPick: (Int) -> Unit) {
-    // Two to a row once the words under the particle would no longer fit in a narrow card.
-    val columns = if (LocalDensity.current.fontScale > 1.15f) 2 else 4
+    // Two to a row once the words under the particle would no longer fit in a narrow card. Options
+    // that are whole words, such as verb forms, get half a row, or a row each in smaller letters.
+    val scale = LocalDensity.current.fontScale
+    val longest = exercise.options.maxOf { it.length }
+    val columns = when {
+        longest == 1 -> if (scale > 1.15f) 2 else 4
+        longest * scale <= 3.2f -> 2
+        else -> 1
+    }
     Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         exercise.options.indices.chunked(columns).forEach { row ->
             Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -279,12 +287,19 @@ private fun Particles(state: ExerciseState.Question, exercise: ParticleExercise,
                     val picked = i in state.answer.picked
                     val look = look(i, picked, state.answer.checked, exercise.options[i] in exercise.answers, Skill.EXERCISE.edge)
                     val tilt = if (state.answer.picked.contains(i) || state.answer.checked || columns == 2) 0f
+                    else if (columns == 1) 0f
                     else if (i % 2 == 0) -1.8f else 1.8f
                     Column(
                         Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .heightIn(min = if (columns == 4) 148.dp else 112.dp)
+                            .heightIn(
+                                min = when (columns) {
+                                    4 -> 148.dp
+                                    2 -> 112.dp
+                                    else -> 64.dp
+                                },
+                            )
                             .rotate(tilt)
                             .cardShadow(Shapes.small, 6.dp)
                             .clip(Shapes.small)
@@ -300,7 +315,11 @@ private fun Particles(state: ExerciseState.Question, exercise: ParticleExercise,
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
-                        Text(japaneseText(exercise.options[i]), style = Type.japaneseSentence.copy(fontSize = 44.sp))
+                        Text(
+                            japaneseText(exercise.options[i]),
+                            style = Type.japaneseSentence.copy(fontSize = if (columns == 1) 24.sp else 44.sp),
+                            textAlign = TextAlign.Center,
+                        )
                         look.icon?.let { Icon(it, size = 20.dp, tint = look.edge, width = 3.4f) }
                         look.word?.let { Text(it, style = Type.smallStrong.copy(fontSize = 12.sp), textAlign = TextAlign.Center) }
                     }
