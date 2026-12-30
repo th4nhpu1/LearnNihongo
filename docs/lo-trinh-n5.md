@@ -1,6 +1,6 @@
 # Lộ trình N5: danh sách bài
 
-28 bài, gộp Genki I và Minna no Nihongo Shokyuu I. Bài 1-3 đã có. Từ bài 4, mỗi bài có khoảng 25 từ. Cả lộ trình được khoảng 700 từ và 110-130 chữ Hán.
+28 bài, gộp Genki I và Minna no Nihongo Shokyuu I. Bài 1-13 đã có trong app. Từ bài 4, mỗi bài có khoảng 25 từ. Cả lộ trình được khoảng 700 từ và 110-130 chữ Hán.
 
 - Số chương Genki và Minna là đối chiếu gần đúng theo chủ đề ngữ pháp, chưa so với sách.
 - "Mở rộng" là điểm thường xếp trên N5; học được nhưng không bắt buộc.

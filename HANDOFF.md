@@ -5,7 +5,7 @@ Cập nhật: 30/12/2026. App Android học tiếng Nhật cho một người d�
 ## Tóm tắt
 
 - **App Android đã chạy được trên máy ảo, chưa thử trên điện thoại thật.** Mọi màn trong thiết kế đều có code.
-- **Nội dung:** bài 1 đến 3, một bộ đề N5 và một bộ đề N4 (152 câu).
+- **Nội dung:** bài 1 đến 13 trong lộ trình 28 bài ([docs/lo-trinh-n5.md](docs/lo-trinh-n5.md)), 320 từ, 96 chữ Hán, một bộ đề N5 và một bộ đề N4 (152 câu).
 - **Nhánh:** code app nằm trên `feature/android-lesson1`, chỉ có trên máy, chưa push và chưa gộp vào `main`. `main` trên GitHub (repo công khai) mới có thiết kế.
 - **Việc cần nhất:** cài lên Galaxy M34 để thử giọng đọc, nhận dạng giọng nói và viết tay.
 
@@ -18,6 +18,7 @@ Cập nhật: 30/12/2026. App Android học tiếng Nhật cho một người d�
 | [docs/android-architecture.md](docs/android-architecture.md) | Cấu trúc app và định dạng nội dung |
 | [android/README.md](android/README.md) | Build, cài đặt, chạy test |
 | [docs/soan-bai-moi.md](docs/soan-bai-moi.md) | Cách soạn và nạp bài mới |
+| [docs/lo-trinh-n5.md](docs/lo-trinh-n5.md) | Danh sách 28 bài N5, từ và ngữ pháp từng bài |
 | [docs/exam-format.md](docs/exam-format.md) | Định dạng đề thi |
 | [DESIGN.md](DESIGN.md) | Hệ thống thiết kế |
 | [.impeccable/surfaces/app-screens.md](.impeccable/surfaces/app-screens.md) | Quy tắc của phong cách mới: màu, chữ, thẻ, mèo, chuyển động |
@@ -63,16 +64,19 @@ Bài mới là một file chữ theo mẫu trong [docs/soan-bai-moi.md](docs/soa
 - **Trên máy tính:** đặt file vào `lessons/` ở thư mục gốc, chạy từ `android/`:
 
 ```powershell
-.\gradlew.bat :core:lesson --args="prompt 4"
-.\gradlew.bat :core:lesson --args="check lessons/bai-04.txt"
-.\gradlew.bat :core:lesson --args="bundle lessons/bai-04.txt"
+.\gradlew.bat :core:lesson --args="prompt 14"
+.\gradlew.bat :core:lesson --args="check lessons/bai-14.txt"
+.\gradlew.bat :core:lesson --args="bundle lessons/bai-14.txt"
 ```
+
+Sau khi `bundle`, chạy `python tools/align_exam_ids.py` để từ trong đề thi trùng với từ của bài mới chỉ có một thẻ ôn. Không chạy `bundle` cho `bai-01.txt`: lệnh ghi đè dữ liệu gốc và làm hỏng mã từ của bài 2.
 
 Bản sao lưu không chứa bài nạp trên điện thoại, nên cần giữ file bài.
 
 ### Đã kiểm tra
 
-- Trên máy tính, ngày 30/12/2026: `:core` 146 test, `:app` 224 test, 0 lỗi. Lint 0 lỗi, 10 cảnh báo. `validate.py` và `validate_exams.py` đạt (trên Windows cần đặt `PYTHONIOENCODING=utf-8`).
+- Trên máy tính, ngày 30/12/2026: `:core` 167 test, `:app` 245 test, 0 lỗi. Lint 0 lỗi, 10 cảnh báo. `validate.py` và `validate_exams.py` đạt (`validate_exams.py` trên Windows cần đặt `PYTHONIOENCODING=utf-8`).
+- Bài 4 đến 13: đã đọc lại từng câu, từng đáp án, cách tách từ và cách đọc, xem ảnh các màn chính ở hai cỡ chữ. Chưa học thử trên máy ảo.
 - Học thử trên máy ảo: cả bài 1 đến khi hoàn thành, ôn ngày hôm sau, tắt app giữa chừng, nạp và gỡ bài, thi N5, Hán Việt, ôn kana, sao lưu, khôi phục, hoàn tác, nhắc học kể cả sau khi khởi động lại. Không có lần nào app bị dừng đột ngột.
 - Bài 2 và 3: mở mọi phần, chỉ làm thử vài câu. Đề N4: chỉ mở thử.
 
@@ -87,6 +91,7 @@ Bản sao lưu không chứa bài nạp trên điện thoại, nên cần giữ 
 
 - Nội dung do Claude soạn và tự soát, chưa có người bản ngữ hay giáo viên kiểm tra.
 - Dữ liệu Hán Việt đã sửa 11 chữ, ẩn âm của 23 chữ, có thể còn sót. Chỉ ảnh hưởng chữ ngoài bài học.
+- Trong bài điền từ, lựa chọn có chữ Hán (như 飲みません ở bài 7) không kèm cách đọc, chỉ hiện sau khi điền vào câu.
 - Bảng so sánh khi khôi phục đếm cả thẻ của bài đã gỡ, còn Cá nhân thì không, nên hai số có thể khác nhau.
 - Khi còn câu sai phải làm lại, màn Bài tập ghi "Đang làm dở, 12/12 câu đã trả lời", dễ gây khó hiểu.
 - Chưa thử ngắt app đúng lúc đang ghi dữ liệu khôi phục.
@@ -122,7 +127,7 @@ python build.py --canvas   # cập nhật canvas.json sau khi đổi chiều cao
 
 1. Hỏi người dùng có push nhánh app và gộp vào `main` không.
 2. Cài lên Galaxy M34, chạy Kiểm tra máy, rồi thử Nghe, Nói và Viết.
-3. Soạn bài 4 trở đi.
+3. Soạn bài 14 đến 28 theo [docs/lo-trinh-n5.md](docs/lo-trinh-n5.md), sau khi người dùng học thử và góp ý độ dài.
 4. Sửa hai điểm dễ gây khó hiểu ở mục Giới hạn đã biết.
 
 Chưa được trả lời: ẩn email trong commit, chọn giấy phép cho repo.
