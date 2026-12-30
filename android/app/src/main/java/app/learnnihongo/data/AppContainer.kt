@@ -183,7 +183,7 @@ class AppContainer(context: Context) {
     val reminders = Reminders(app, settings, study, calendar)
 
     /** The home screen widget, drawn from the same state as Hôm nay. */
-    val widgets = StudyWidgets(app) { widgetData() }
+    val widgets = StudyWidgets(app, load = { widgetData() })
 
     private suspend fun widgetData(): WidgetState? {
         val loaded = content.content().getOrNull() ?: return null

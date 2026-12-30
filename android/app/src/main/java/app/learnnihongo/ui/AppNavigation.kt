@@ -126,5 +126,6 @@ fun AppNavigation(
         kanaScreens(container, nav)
         profileScreens(container, nav, ::openTab)
     }
-    ExamResumeEffect(container, nav)
+    // A running exam comes first: what the widget asked for is dropped, not opened on a later visit to Hôm nay.
+    ExamResumeEffect(container, nav, onResume = { opened?.value = null })
 }

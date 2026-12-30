@@ -85,13 +85,15 @@ object WidgetPainter {
     }
 
     private fun DrawScope.empty(measurer: TextMeasurer) {
-        text(measurer, "LearnNihongo", 16f, 80f, style(Baloo, 22f), BOX - 32f)
+        text(measurer, "LearnNihongo", 16f, 80f, style(Baloo, 22f), BOX - 32f, minSize = 16f)
         text(measurer, "Chạm để mở", 16f, 102f, style(BeVietnam, 12f, FontWeight.Bold), BOX - 32f)
     }
 
     private fun DrawScope.widget(state: WidgetState, measurer: TextMeasurer) {
         flame(lit = state.studiedToday)
-        text(measurer, state.streak.toString(), 44f, 40f, style(Baloo, 34f), 110f)
+        // The streak stops short of the cat: the peeking one starts near x = 84, the sleeping one's ear near x = 74.
+        val streakWidth = if (state.card == WidgetCard.DUE) 38f else 28f
+        text(measurer, state.streak.toString(), 44f, 40f, style(Baloo, 34f), streakWidth, minSize = 12f)
 
         pile()
         when (state.card) {
@@ -100,7 +102,7 @@ object WidgetPainter {
                 card()
                 peek(head = false)
                 text(measurer, state.cardTitle, CARD_X + 12f, CARD_Y + 46f, style(Baloo, 44f), CARD_W - 24f, minSize = 24f)
-                text(measurer, state.cardLine, CARD_X + 14f, CARD_Y + 62f, style(BeVietnam, 11f, FontWeight.Bold), CARD_W - 26f)
+                text(measurer, state.cardLine, CARD_X + 14f, CARD_Y + 62f, style(BeVietnam, 11f, FontWeight.Bold), CARD_W - 26f, minSize = 8f)
             }
             WidgetCard.ALL_DONE, WidgetCard.NO_CARDS -> {
                 card()
@@ -108,10 +110,10 @@ object WidgetPainter {
                     scale(0.44f, 0.44f, pivot = Offset.Zero) { drawCatShapes(CatPose.SLEEP.shapes) }
                 }
                 text(measurer, state.cardTitle, CARD_X + 12f, CARD_Y + 38f, style(Baloo, 26f), CARD_W - 24f, minSize = 16f)
-                text(measurer, state.cardLine, CARD_X + 13f, CARD_Y + 57f, style(BeVietnam, 11f, FontWeight.Bold), CARD_W - 26f)
+                text(measurer, state.cardLine, CARD_X + 13f, CARD_Y + 57f, style(BeVietnam, 11f, FontWeight.Bold), CARD_W - 26f, minSize = 8f)
             }
         }
-        text(measurer, state.lessonLine, 16f, 161f, style(Baloo, 13f), BOX - 32f, minSize = 10f)
+        text(measurer, state.lessonLine, 16f, 161f, style(Baloo, 13f), BOX - 32f, minSize = 8f)
     }
 
     /** The head goes behind the card and the paws in front; the head's clip line y = 118 is the card's top edge. */

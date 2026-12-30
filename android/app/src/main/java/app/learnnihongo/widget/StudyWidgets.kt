@@ -7,6 +7,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.os.Bundle
 import android.widget.RemoteViews
 import app.learnnihongo.LearnNihongoApp
@@ -74,23 +75,42 @@ class StudyWidgets(
         val state = runCatching { load() }.getOrNull()
         val manager = manager()
         ids.forEach { id ->
-            val views = withContext(Dispatchers.Default) { views(state, sizePx(manager.getAppWidgetOptions(id))) }
+            val views = withContext(Dispatchers.Default) { views(state, manager.getAppWidgetOptions(id)) }
             manager.updateAppWidget(id, views)
         }
         scheduleDayAlarm()
     }
 
-    private fun sizePx(options: Bundle?): Int {
-        val width = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH) ?: 0
-        val height = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT) ?: 0
-        val dp = listOf(width, height).filter { it > 0 }.minOrNull() ?: WidgetPainter.BOX.toInt()
-        // A widget's bitmaps count against a memory limit; this size stays sharp on a 2x2 cell.
-        return (dp * context.resources.displayMetrics.density).roundToInt().coerceIn(MIN_PX, MAX_PX)
+    /**
+     * One view for each orientation, as the cell differs between them: portrait is minimum width by maximum height,
+     * landscape maximum width by minimum height. Both show the same bitmap.
+     */
+    private fun views(state: WidgetState?, options: Bundle?): RemoteViews {
+        fun dp(key: String) = options?.getInt(key) ?: 0
+        val portrait = centredSquare(
+            dp(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH),
+            dp(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT),
+            WidgetPainter.BOX,
+        )
+        val landscape = centredSquare(
+            dp(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH),
+            dp(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT),
+            WidgetPainter.BOX,
+        )
+        val density = context.resources.displayMetrics.density
+        // A widget's bitmaps count against a memory limit, so one is painted, for the larger square.
+        val sizePx = (maxOf(portrait.side, landscape.side) * density).roundToInt().coerceIn(MIN_PX, MAX_PX)
+        val bitmap = WidgetPainter.paint(context, state, sizePx)
+        return RemoteViews(views(state, bitmap, landscape, density), views(state, bitmap, portrait, density))
     }
 
-    private fun views(state: WidgetState?, sizePx: Int): RemoteViews =
+    private fun views(state: WidgetState?, bitmap: Bitmap, square: CentredSquare, density: Float): RemoteViews =
         RemoteViews(context.packageName, R.layout.widget_study).apply {
-            setImageViewBitmap(R.id.widget_image, WidgetPainter.paint(context, state, sizePx))
+            setImageViewBitmap(R.id.widget_image, bitmap)
+            // The tap areas cover the picture only, not the margins that fitCenter leaves beside it.
+            val x = (square.padX * density).roundToInt()
+            val y = (square.padY * density).roundToInt()
+            setViewPadding(R.id.widget_areas, x, y, x, y)
             setContentDescription(R.id.widget_image, state?.description ?: "LearnNihongo")
             val due = state?.card == WidgetCard.DUE
             setOnClickPendingIntent(R.id.widget_top, open(WidgetTarget.TODAY))
