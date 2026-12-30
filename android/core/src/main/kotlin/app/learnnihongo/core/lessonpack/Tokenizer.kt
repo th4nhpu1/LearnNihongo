@@ -6,6 +6,26 @@ import app.learnnihongo.core.content.Vocab
 import app.learnnihongo.core.content.hasKanji
 import app.learnnihongo.core.content.inflect
 
+/** The particles and what each does; a fill-in whose options are all among them asks for a particle. */
+val PARTICLES = linkedMapOf(
+    "は" to "chủ đề, đọc “wa”",
+    "が" to "chủ ngữ",
+    "を" to "tân ngữ, đọc “o”",
+    "に" to "nơi, thời điểm, đích đến",
+    "で" to "nơi hành động, phương tiện",
+    "へ" to "hướng, đọc “e”",
+    "と" to "và, cùng với",
+    "も" to "cũng",
+    "の" to "nối hai danh từ",
+    "か" to "câu hỏi",
+    "ね" to "xác nhận",
+    "よ" to "nhấn mạnh",
+    "や" to "và, liệt kê chưa hết",
+    "から" to "từ",
+    "まで" to "đến",
+    "より" to "hơn",
+)
+
 /**
  * Splits plain Japanese into tokens with the words taught so far and their forms, names, particles and the
  * forms of です.
@@ -179,24 +199,6 @@ internal class Tokenizer(words: List<Vocab>, names: List<Token>, glossed: List<T
 
     companion object {
         const val PUNCTUATION = "。、！？!?「」『』…・（）"
-        val PARTICLES = linkedMapOf(
-            "は" to "chủ đề, đọc “wa”",
-            "が" to "chủ ngữ",
-            "を" to "tân ngữ, đọc “o”",
-            "に" to "nơi, thời điểm, đích đến",
-            "で" to "nơi hành động, phương tiện",
-            "へ" to "hướng, đọc “e”",
-            "と" to "và, cùng với",
-            "も" to "cũng",
-            "の" to "nối hai danh từ",
-            "か" to "câu hỏi",
-            "ね" to "xác nhận",
-            "よ" to "nhấn mạnh",
-            "や" to "và, liệt kê chưa hết",
-            "から" to "từ",
-            "まで" to "đến",
-            "より" to "hơn",
-        )
         val COPULA = listOf(
             "です", "でした", "でしょう", "じゃありません", "ではありません", "じゃないです",
             "じゃありませんでした", "ではありませんでした",

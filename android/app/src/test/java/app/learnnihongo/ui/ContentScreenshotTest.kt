@@ -182,11 +182,13 @@ class ContentScreenshotTest(private val percent: Int) {
     fun exercises() {
         val content = fixture().content
         val all = content.lessons.flatMap { lesson -> lesson.exercises.map { lesson.id to it } }
+        val blanks = all.filter { it.second is ParticleExercise }
+        fun longest(exercise: Pair<String, Exercise>) = (exercise.second as ParticleExercise).options.maxOf { it.length }
         listOf(
-            "dien" to all.filter { it.second is ParticleExercise },
-            // The options that differ most in length: whole verb forms, and words of three kana.
-            "dien-dai" to all.filter { (it.second as? ParticleExercise)?.options?.any { o -> o.length == 10 } == true },
-            "dien-ba" to all.filter { (it.second as? ParticleExercise)?.options?.maxOf { o -> o.length } == 3 },
+            "dien" to blanks,
+            // The longest options there are, and the shortest that are whole words.
+            "dien-dai" to blanks.filter { longest(it) == blanks.maxOf(::longest) },
+            "dien-ngan" to blanks.filter { longest(it) == blanks.map(::longest).filter { n -> n > 1 }.minOrNull() },
             "xep" to all.filter { it.second is OrderExercise },
             "chon" to all.filter { it.second is ChoiceExercise },
         ).forEach { (name, some) ->

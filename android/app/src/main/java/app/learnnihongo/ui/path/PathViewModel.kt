@@ -6,8 +6,6 @@ import app.learnnihongo.core.lesson.LessonPart
 import app.learnnihongo.core.lesson.LessonProgress
 import app.learnnihongo.data.AppContainer
 import app.learnnihongo.data.LessonOverview
-import app.learnnihongo.data.UpcomingLesson
-import app.learnnihongo.data.UpcomingLessons
 import app.learnnihongo.data.currentLesson
 import app.learnnihongo.data.overview
 import app.learnnihongo.ui.StudyViewModel
@@ -18,19 +16,22 @@ data class LessonGlyph(val text: String, val hanViet: String? = null)
 data class PathState(
     val lessons: List<LessonOverview>,
     val currentId: String,
-    val upcoming: List<UpcomingLesson>,
     /** By lesson id; a lesson without kanji or words has none. */
     val glyphs: Map<String, LessonGlyph> = emptyMap(),
 )
 
-/**
- * The design's picture while the lesson is the one the design drew it for; else the lesson's first kanji,
- * else the start of its first word.
- */
+/** Lessons whose first kanji does not stand for them, by number and title, so an imported replacement gets its own. */
+private val chosenGlyphs = mapOf(
+    (1 to "Giới thiệu bản thân") to LessonGlyph("人", "NHÂN"),
+    (2 to "Cái này, cái đó") to LessonGlyph("これ"),
+    (3 to "Địa điểm và giá tiền") to LessonGlyph("円", "VIÊN"),
+    (4 to "Mấy giờ rồi") to LessonGlyph("時", "THỜI"),
+    (5 to "Một ngày của tôi") to LessonGlyph("朝", "TRIÊU"),
+)
+
+/** The chosen picture, else the lesson's first kanji, else the start of its first word. */
 fun lessonGlyph(content: Content, lesson: Lesson): LessonGlyph? {
-    if (lesson.number == 1 && lesson.title == "Giới thiệu bản thân") return LessonGlyph("人", "NHÂN")
-    UpcomingLessons.firstOrNull { it.number == lesson.number && it.title == lesson.title }
-        ?.let { return LessonGlyph(it.glyph, it.hanViet) }
+    chosenGlyphs[lesson.number to lesson.title]?.let { return it }
     lesson.kanji.firstNotNullOfOrNull { content.kanjiById[it] }
         ?.let { return LessonGlyph(it.char, it.hv.firstOrNull()?.uppercase()) }
     return lesson.vocab.firstNotNullOfOrNull { content.vocabById[it] }?.let { LessonGlyph(it.kana.take(2)) }
@@ -42,11 +43,9 @@ fun pathState(
     unavailable: Set<LessonPart> = emptySet(),
 ): PathState {
     val lessons = content.lessons.sortedBy { it.number }.map { overview(it, saved, unavailable) }
-    val numbers = lessons.map { it.lesson.number }.toSet()
     return PathState(
         lessons = lessons,
         currentId = currentLesson(content.lessons, saved, unavailable).lesson.id,
-        upcoming = UpcomingLessons.filterNot { it.number in numbers },
         glyphs = content.lessons.mapNotNull { l -> lessonGlyph(content, l)?.let { l.id to it } }.toMap(),
     )
 }

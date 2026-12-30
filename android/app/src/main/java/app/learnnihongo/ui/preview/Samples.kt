@@ -10,7 +10,6 @@ import app.learnnihongo.core.content.Reading
 import app.learnnihongo.core.content.RubyWord
 import app.learnnihongo.core.content.Token
 import app.learnnihongo.data.LessonOverview
-import app.learnnihongo.data.UpcomingLessons
 import app.learnnihongo.ui.lesson.LessonState
 import app.learnnihongo.ui.path.PathState
 import app.learnnihongo.ui.today.TodayState
@@ -60,15 +59,15 @@ val sampleTodayDue = TodayState(18, "ngày mai", "l01", "Bài 1: Giới thiệu 
 val sampleTodayRest = sampleTodayDue.copy(dueCount = 0)
 val sampleTodayEmpty = TodayState(0, null, "l01", "Bài 1: Giới thiệu bản thân", 0, 8, LessonPart.VOCABULARY)
 
-val samplePath = PathState(listOf(sampleOverview(2)), "l01", UpcomingLessons)
+val samplePath = PathState(listOf(sampleOverview(2)), "l01")
 
 fun sampleLessonState(done: Int = 2) = LessonState(
     sampleOverview(done),
     mapOf(
         LessonPart.VOCABULARY to "Người, nghề nghiệp, quốc tịch",
-        LessonPart.GRAMMAR to "Mẫu câu A は B です",
+        LessonPart.GRAMMAR to "Mẫu câu: A は B です",
         LessonPart.KANJI to "Âm đọc và Hán Việt",
-        LessonPart.EXERCISES to "Điền trợ từ",
+        LessonPart.EXERCISES to "12 câu",
         LessonPart.READING to "Đoạn tự giới thiệu ngắn",
         LessonPart.LISTENING to "Hội thoại chào hỏi",
         LessonPart.SPEAKING to "Chào và tự giới thiệu",
