@@ -31,12 +31,12 @@ TỪ
 アルバイト | việc làm thêm
 
 CHỮ HÁN
-分 | phân | phút, chia
-午 | ngọ | giữa trưa
-後 | hậu | sau
-毎 | mỗi | mỗi, hằng
-休 | hưu | nghỉ
-朝 | triêu | buổi sáng
+分 | phân | phút, chia | on: ふん ぶん | kun: わける わかる
+午 | ngọ | giữa trưa | on: ご | kun:
+後 | hậu | sau | on: ご こう | kun: あと うしろ
+毎 | mỗi | mỗi, hằng | on: まい | kun:
+休 | hưu | nghỉ | on: きゅう | kun: やすむ
+朝 | triêu | buổi sáng | on: ちょう | kun: あさ
 
 NGỮ PHÁP
 

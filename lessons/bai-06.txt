@@ -30,12 +30,12 @@ TỪ
 りょこう | du lịch | viết: 旅行 | ghi chú: りょこうする là “đi du lịch”.
 
 CHỮ HÁN
-行 | hành | đi
-来 | lai | đến
-帰 | quy | về
-電 | điện | điện
-校 | hiệu | trường học
-週 | chu | tuần
+行 | hành | đi | on: こう ぎょう | kun: いく おこなう
+来 | lai | đến | on: らい | kun: くる
+帰 | quy | về | on: き | kun: かえる かえす
+電 | điện | điện | on: でん | kun:
+校 | hiệu | trường học | on: こう | kun:
+週 | chu | tuần | on: しゅう | kun:
 
 NGỮ PHÁP
 

@@ -31,18 +31,18 @@ TỪ
 ひるやすみ | giờ nghỉ trưa | viết: 昼休み
 
 CHỮ HÁN
-二 | nhị | hai
-三 | tam | ba
-四 | tứ | bốn
-五 | ngũ | năm
-六 | lục | sáu
-七 | thất | bảy
-八 | bát | tám
-九 | cửu | chín
-十 | thập | mười
-時 | thời | giờ, lúc
-半 | bán | một nửa
-今 | kim | bây giờ
+二 | nhị | hai | on: に | kun: ふた
+三 | tam | ba | on: さん | kun: み みっつ
+四 | tứ | bốn | on: し | kun: よん よ
+五 | ngũ | năm | on: ご | kun: いつ いつつ
+六 | lục | sáu | on: ろく | kun: む むっつ
+七 | thất | bảy | on: しち | kun: なな ななつ
+八 | bát | tám | on: はち | kun: や やっつ
+九 | cửu | chín | on: きゅう く | kun: ここの ここのつ
+十 | thập | mười | on: じゅう じゅっ | kun: とお
+時 | thời | giờ, lúc | on: じ | kun: とき
+半 | bán | một nửa | on: はん | kun: なかば
+今 | kim | bây giờ | on: こん | kun: いま
 
 NGỮ PHÁP
 

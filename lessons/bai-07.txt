@@ -32,13 +32,13 @@ TỪ
 ちょっと | một chút | ghi chú: Nói “ちょっと…” là cách từ chối nhẹ nhàng.
 
 CHỮ HÁN
-食 | thực | ăn
-飲 | ẩm | uống
-見 | kiến | nhìn, xem
-聞 | văn | nghe
-読 | độc | đọc
-買 | mãi | mua
-水 | thủy | nước
+食 | thực | ăn | on: しょく | kun: たべる くう
+飲 | ẩm | uống | on: いん | kun: のむ
+見 | kiến | nhìn, xem | on: けん | kun: みる みえる
+聞 | văn | nghe | on: ぶん もん | kun: きく きこえる
+読 | độc | đọc | on: どく | kun: よむ
+買 | mãi | mua | on: ばい | kun: かう
+水 | thủy | nước | on: すい | kun: みず
 
 NGỮ PHÁP
 

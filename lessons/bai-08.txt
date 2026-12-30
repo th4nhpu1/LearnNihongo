@@ -31,15 +31,15 @@ TỪ
 など | vân vân, và những thứ khác
 
 CHỮ HÁN
-上 | thượng | trên
-下 | hạ | dưới
-中 | trung | giữa, trong
-外 | ngoại | ngoài
-男 | nam | đàn ông
-女 | nữ | phụ nữ
-子 | tử | con, đứa trẻ
-木 | mộc | cây
-花 | hoa | hoa, bông hoa
+上 | thượng | trên | on: じょう | kun: うえ あがる
+下 | hạ | dưới | on: か げ | kun: した くだる
+中 | trung | giữa, trong | on: ちゅう | kun: なか
+外 | ngoại | ngoài | on: がい げ | kun: そと ほか
+男 | nam | đàn ông | on: だん なん | kun: おとこ
+女 | nữ | phụ nữ | on: じょ | kun: おんな
+子 | tử | con, đứa trẻ | on: し | kun: こ
+木 | mộc | cây | on: もく ぼく | kun: き
+花 | hoa | hoa, bông hoa | on: か | kun: はな
 
 NGỮ PHÁP
 
