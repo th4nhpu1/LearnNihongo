@@ -54,6 +54,8 @@ class RoomProgressRepository(
      * lesson, is left out of everything and kept in the database for when the item comes back.
      */
     private val items: Flow<Set<String>?> = flowOf(null),
+    /** Ids the content gave up, to the id the same word has now (assets/exam-aliases.json). */
+    private val renamed: Map<String, String> = emptyMap(),
 ) : StudyRepository {
     private val dao = db.dao()
     private val scheduler = Scheduler(calendar)
@@ -215,6 +217,7 @@ class RoomProgressRepository(
 
     private suspend fun loadReview(known: Set<String>?): ReviewState {
         fun known(itemId: String) = known == null || itemId in known
+        if (known != null) rename(known)
         val cards = dao.cards().filter { known(it.itemId) }.associate {
             val key = CardKey(it.itemId, it.direction)
             key to ReviewCard(key, it.kind, it.step, it.due, it.lastReviewed)
@@ -236,6 +239,35 @@ class RoomProgressRepository(
                 },
             ),
         )
+    }
+
+    /**
+     * Only inside a transaction. Moves the cards saved under an id the content gave up to the word's id now;
+     * of two cards of one direction the one further up the ladder stays. A review session that holds such a
+     * card is dropped: the next one is built from the cards. Done on every read, so a restored backup is
+     * covered too.
+     */
+    private suspend fun rename(known: Set<String>) {
+        val moves = renamed.filter { (old, new) -> old !in known && new in known }
+        if (moves.isEmpty()) return
+        val cards = dao.cards()
+        val old = cards.filter { it.itemId in moves }
+        if (old.isEmpty()) return
+        if (dao.queue().any { it.itemId in moves } || dao.log().any { it.itemId in moves || it.startedRecallItemId in moves }) {
+            dao.deleteSession()
+            dao.deleteQueue()
+            dao.deleteLogFrom(0)
+        }
+        val kept = cards.associateByTo(HashMap()) { it.itemId to it.direction }
+        old.forEach { card ->
+            val moved = card.copy(itemId = moves.getValue(card.itemId))
+            dao.deleteCard(card.itemId, card.direction)
+            val there = kept[moved.itemId to moved.direction]
+            if (there == null || moved.step > there.step) {
+                kept[moved.itemId to moved.direction] = moved
+                dao.putCards(listOf(moved))
+            }
+        }
     }
 
     /** Only inside a transaction: loads, applies [change] and writes what differs. */

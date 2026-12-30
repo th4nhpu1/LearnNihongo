@@ -38,6 +38,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.Json
 
 /** The app's few shared objects, created by hand. One per process. */
 class AppContainer(context: Context) {
@@ -52,6 +53,14 @@ class AppContainer(context: Context) {
             assets.open("content/$name").bufferedReader().use { it.readText() }
         } catch (_: FileNotFoundException) {
             null
+        }
+
+    /** Old exam word ids to the lesson ids that replaced them; written by tools/align_exam_ids.py. */
+    private fun readAliases(): Map<String, String> =
+        try {
+            Json.decodeFromString(assets.open("exam-aliases.json").bufferedReader().use { it.readText() })
+        } catch (_: FileNotFoundException) {
+            emptyMap()
         }
 
     val content: ContentRepository =
@@ -89,6 +98,7 @@ class AppContainer(context: Context) {
         items = content.changes.map {
             content.content().getOrNull()?.let { loaded -> loaded.vocabById.keys + loaded.kanjiById.keys }
         },
+        renamed = readAliases(),
     )
 
     /** The running exam and the finished ones. */

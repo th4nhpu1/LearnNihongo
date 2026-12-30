@@ -100,12 +100,14 @@ def check_exam(path, source, vocab, seen_ids, words_everywhere):
         chars = [c for c in w["ja"] if HAN.match(c)]
         check([k["char"] for k in w["kanji"]] == chars, f"{where}: kanji list does not match {w['ja']}")
         check(all(c in allowed for c in chars), f"{where}: kanji above {level}: {w['ja']}")
+        # A lesson word with a special reading, such as 今日, has none per kanji; the exam copies that.
+        special = i in vocab and any(k.get("kana") is None for k in w["kanji"])
         parts = iter(w["kanji"])
-        joined = "".join(next(parts, {"kana": "?"})["kana"] if HAN.match(c) else c for c in w["ja"])
-        check(joined == w["kana"], f"{where}: {joined} is not {w['kana']}")
+        joined = "".join(next(parts, {"kana": "?"})["kana"] or "" if HAN.match(c) else c for c in w["ja"])
+        check(special or joined == w["kana"], f"{where}: {joined} is not {w['kana']}")
         for k in w["kanji"]:
             info = source.get(k["char"], {})
-            check(bool(KANA.fullmatch(k["kana"])), f"{where}: kanji kana {k['kana']}")
+            check(special or bool(KANA.fullmatch(k["kana"] or "")), f"{where}: kanji kana {k['kana']}")
             check(k["hv"] in info.get("hv", []), f"{where}: Hán Việt {k['hv']} of {k['char']} not in KANJIDIC2")
         if w["hanviet"] is not None:
             check(len(chars) == len(w["ja"]) >= 2 and w["hanviet"].lower() == " ".join(k["hv"] for k in w["kanji"]),

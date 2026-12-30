@@ -43,6 +43,10 @@ Behaviour: UC18 and UC19 in [use-case-model.md](use-case-model.md). One file per
 Ids are unique across all exams and stable, since saved attempts refer to them. A word already in
 `content/vocab.json` keeps its id and its `ja`, `kana`, `hanviet` and `kanji`.
 
+After a lesson is bundled, `python android/tools/align_exam_ids.py` gives the exam words it teaches the
+lesson ids (`--check` only reports). Replaced ids are recorded in `assets/exam-aliases.json`; the app moves
+review cards saved under them, so commit that file with the exams and do not remove its entries.
+
 Japanese strings are plain text, not tokens: exams have no tap-for-meaning help (UC18). Kanji stay
 within the level (the list is in `validate_exams.py`); anything above is written in kana. The wrong
 options of orthography questions are exempt, since they are deliberately wrong characters.
