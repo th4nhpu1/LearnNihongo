@@ -1,0 +1,128 @@
+Bài 4: Mấy giờ rồi
+Genki: 1
+Minna: 4
+
+TỪ
+一 | いち | một | ghi chú: Trong giờ, 一時 đọc là いちじ.
+二 | に | hai
+三 | さん | ba
+四 | よん | bốn | ghi chú: Còn đọc là し. Khi nói bốn giờ phải đọc là よ: 四時 (よじ).
+五 | ご | năm
+六 | ろく | sáu
+七 | なな | bảy | ghi chú: Còn đọc là しち. Bảy giờ đọc là しちじ.
+八 | はち | tám
+九 | きゅう | chín | ghi chú: Còn đọc là く. Chín giờ đọc là くじ.
+十 | じゅう | mười
+ゼロ | số không
+時 | じ | giờ
+四時 | よじ | bốn giờ | hv: tứ thời | bẫy: “tứ thời” là bốn mùa -> bốn giờ
+七時 | しちじ | bảy giờ | hv: thất thời
+九時 | くじ | chín giờ | hv: cửu thời
+何時 | なんじ | mấy giờ | hv: hà thời
+半 | はん | rưỡi, nửa
+今 | いま | bây giờ
+でんわばんごう | số điện thoại | viết: 電話番号
+何ばん | なんばん | số mấy | viết: 何番
+デパート | cửa hàng bách hóa
+としょかん | thư viện | viết: 図書館
+ゆうびんきょく | bưu điện | viết: 郵便局
+じゅぎょう | giờ học, tiết học | viết: 授業
+かいぎ | cuộc họp | viết: 会議
+ひるやすみ | giờ nghỉ trưa | viết: 昼休み
+
+CHỮ HÁN
+二 | nhị | hai
+三 | tam | ba
+四 | tứ | bốn
+五 | ngũ | năm
+六 | lục | sáu
+七 | thất | bảy
+八 | bát | tám
+九 | cửu | chín
+十 | thập | mười
+時 | thời | giờ, lúc
+半 | bán | một nửa
+今 | kim | bây giờ
+
+NGỮ PHÁP
+
+* Số từ 11 đến 99 | đếm đến 99
+mẫu: 二(hai) 十(mười) 五(năm)
+giải thích: Từ 11 đến 19 là 十 rồi thêm số hàng đơn vị: 十一 (じゅういち). Số chục là số đứng trước 十: 二十 (にじゅう) là 20, 二十五 là 25. Trong các số này, 4, 7, 9 thường đọc là よん, なな, きゅう.
+二十一、二十二、二十三。 | 21, 22, 23.
+このパンは九十円です。 | Cái bánh mì này giá 90 yên.
+あの店のパンは八十五円です。 | Bánh mì của tiệm đằng kia giá 85 yên.
+chọn: Số 47. | *四十七 | 七十四 | 四十一 | 十七 | vì: 47 là bốn chục và bảy đơn vị: 四十, rồi 七.
+điền: これは二(十)五円です。 | 百 千 万 | Cái này giá 25 yên. | vì: Số chục được tạo bằng 十: 二十五 là 25.
+xếp: このパンは七十円です。 | Cái bánh mì này giá 70 yên. | vì: このパン là chủ đề đứng trước は; số tiền đứng trước です.
+
+* 今、N 時です | bây giờ là N giờ
+mẫu: 今(bây giờ) N(số) 時(giờ) です(lịch sự)
+giải thích: Giờ là số rồi thêm 時 (じ). Ba giờ cần nhớ cách đọc: 四時 (よじ), 七時 (しちじ), 九時 (くじ). Thêm 半 sau 時 để nói giờ rưỡi. Hỏi giờ dùng 何時 (なんじ).
+今、何時ですか。 | Bây giờ là mấy giờ?
+今、九時です。 | Bây giờ là 9 giờ.
+今、四時半です。 | Bây giờ là 4 giờ rưỡi.
+điền: 今、(何時)ですか。 | だれ どこ いくら | Bây giờ là mấy giờ? | vì: Hỏi giờ dùng 何時.
+chọn: Bây giờ là 7 giờ rưỡi. | *今、七時半です。 | 今、九時半です。 | 今、七時です。 | 今、四時半です。 | vì: Bảy giờ là 七時 (しちじ), rưỡi là 半 đặt sau 時.
+xếp: 今、八時半です。 | Bây giờ là 8 giờ rưỡi. | vì: 半 đứng ngay sau 時, trước です.
+
+* N は 〜時から 〜時までです | N từ … giờ đến … giờ
+mẫu: N(việc,nơi) は(đọc “wa”) 九時(9giờ) から(từ) 五時(5giờ) まで(đến) です(lịch sự)
+giải thích: から là “từ”, まで là “đến”, cả hai đặt sau mốc giờ. Dùng để nói giờ mở cửa, giờ học, giờ họp. Có thể chỉ dùng một trong hai.
+ぎんこうは九時から三時までです。 | Ngân hàng mở từ 9 giờ đến 3 giờ.
+じゅぎょうは九時から十二時までです。 | Giờ học từ 9 giờ đến 12 giờ.
+ひるやすみは何時から何時までですか。 | Giờ nghỉ trưa từ mấy giờ đến mấy giờ?
+điền: かいぎは二時(から)四時までです。 | まで も を | Cuộc họp từ 2 giờ đến 4 giờ. | vì: Mốc bắt đầu đi với から, mốc kết thúc đi với まで.
+xếp: デパートは十時から八時までです。 | Cửa hàng bách hóa mở từ 10 giờ đến 8 giờ. | vì: Giờ bắt đầu cùng から đứng trước, giờ kết thúc cùng まで đứng sau.
+
+* N1 と N2 | N1 và N2
+mẫu: N1(thứ nhất) と(và) N2(thứ hai)
+giải thích: と nối hai danh từ, nghĩa là “và”, dùng khi kể đủ các thứ được nói đến. と chỉ nối danh từ, không dùng để nối hai câu.
+としょかんとゆうびんきょくはあそこです。 | Thư viện và bưu điện ở đằng kia.
+じゅぎょうとかいぎは一時からです。 | Giờ học và cuộc họp bắt đầu từ 1 giờ.
+パンとくつをください。 | Cho tôi bánh mì và giày.
+điền: デパート(と)ぎんこうはあそこです。 | を で まで | Cửa hàng bách hóa và ngân hàng ở đằng kia. | vì: Nối hai danh từ với nghĩa “và” dùng と.
+chọn: Cho tôi cái này và cái đó. | *これとそれをください。 | これのそれをください。 | これとあれをください。 | それをください。 | vì: “Cái này và cái đó” là これとそれ. あれ là cái ở xa cả hai người.
+
+* でんわばんごうは 何ばんですか | số điện thoại là số mấy
+mẫu: N(của ai) の(của) でんわばんごう(số điện thoại) は(đọc “wa”) 何ばん(số mấy) ですか(câu hỏi)
+giải thích: Số điện thoại được đọc từng chữ số; số 0 đọc là ゼロ. Dấu gạch giữa các nhóm số đọc là の.
+でんわばんごうは何ばんですか。 | Số điện thoại của bạn là số mấy?
+としょかんのでんわばんごうは何ばんですか。 | Số điện thoại của thư viện là số mấy?
+二三四の五六七八です。 | Là 234-5678.
+điền: でんわばんごうは(何ばん)ですか。 | 何時 いくら どこ | Số điện thoại là số mấy? | vì: Hỏi số điện thoại dùng 何ばん.
+xếp: 田中さんのでんわばんごうは何ばんですか。 | Số điện thoại của anh Tanaka là số mấy? | vì: Cụm chỉ người có số điện thoại đứng trước でんわばんごう; 何ばん đứng sau は.
+
+ĐỌC: Giờ mở cửa
+ここは日本のとしょかんです。 | Đây là một thư viện ở Nhật.
+としょかんは九時から八時半までです。 | Thư viện mở từ 9 giờ đến 8 giờ rưỡi.
+あそこはゆうびんきょくです。 | Đằng kia là bưu điện.
+ゆうびんきょくは九時から五時までです。 | Bưu điện mở từ 9 giờ đến 5 giờ.
+あのデパートは十時から七時半までです。 | Cửa hàng bách hóa đằng kia mở từ 10 giờ đến 7 giờ rưỡi.
+私のじゅぎょうは一時から四時までです。 | Giờ học của tôi từ 1 giờ đến 4 giờ.
+ひるやすみは十二時から一時までです。 | Giờ nghỉ trưa từ 12 giờ đến 1 giờ.
+としょかんのでんわばんごうはゼロ三の二四六八の一三五七です。 | Số điện thoại của thư viện là 03-2468-1357.
+hỏi: Thư viện đóng cửa lúc mấy giờ? | *8 giờ rưỡi | 7 giờ rưỡi | 5 giờ | câu 2 | vì: 九時から八時半までです: thư viện mở đến 8 giờ rưỡi.
+hỏi: Bưu điện mở cửa từ mấy giờ? | *9 giờ | 10 giờ | 1 giờ | câu 4 | vì: 九時から五時までです: bưu điện mở từ 9 giờ.
+hỏi: Giờ học của người viết kết thúc lúc mấy giờ? | 1 giờ | *4 giờ | 5 giờ | câu 6 | vì: 一時から四時までです: giờ học kéo dài đến 4 giờ.
+
+NGHE: Hỏi giờ
+cảnh: Linh hỏi Tanaka về giờ giấc ở trường.
+Linh: すみません、今、何時ですか。 | Xin lỗi, bây giờ là mấy giờ ạ?
+Tanaka: 十一時半です。 | 11 giờ rưỡi.
+Linh: かいぎは何時からですか。 | Cuộc họp bắt đầu từ mấy giờ ạ?
+Tanaka: 二時から三時半までです。 | Từ 2 giờ đến 3 giờ rưỡi.
+Linh: じゅぎょうも二時からですか。 | Giờ học cũng từ 2 giờ ạ?
+Tanaka: いいえ、じゅぎょうは一時からです。 | Không, giờ học bắt đầu từ 1 giờ.
+Linh: ひるやすみは何時までですか。 | Giờ nghỉ trưa đến mấy giờ ạ?
+Tanaka: 一時までです。 | Đến 1 giờ.
+hỏi: Lúc hai người nói chuyện là mấy giờ? | *11 giờ rưỡi | 12 giờ rưỡi | 1 giờ rưỡi | câu 2 | vì: 十一時半です: 11 giờ rưỡi.
+hỏi: Cuộc họp kết thúc lúc mấy giờ? | 2 giờ | *3 giờ rưỡi | 1 giờ | câu 4 | vì: 二時から三時半までです: họp đến 3 giờ rưỡi.
+hỏi: Giờ học bắt đầu từ mấy giờ? | *1 giờ | 2 giờ | 11 giờ | câu 6 | vì: じゅぎょうは一時からです: giờ học bắt đầu từ 1 giờ.
+
+NÓI
+今、何時ですか。 | Bây giờ là mấy giờ?
+今、四時半です。 | Bây giờ là 4 giờ rưỡi.
+ぎんこうは何時から何時までですか。 | Ngân hàng mở từ mấy giờ đến mấy giờ?
+としょかんとゆうびんきょくはどこですか。 | Thư viện và bưu điện ở đâu?
+でんわばんごうは何ばんですか。 | Số điện thoại của bạn là số mấy?
