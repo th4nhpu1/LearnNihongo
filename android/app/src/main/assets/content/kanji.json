@@ -129,7 +129,7 @@
   {"id": "k-変", "char": "変", "hv": ["biến", "bén", "biếng"], "vi": "thay đổi", "on": ["へん"], "kun": ["かわる", "かわり"], "strokes": 9, "words": ["v-変わる-かわる"]},
   {"id": "k-兄", "char": "兄", "hv": ["huynh"], "vi": "anh trai", "on": ["きょう", "けい"], "kun": ["あに"], "strokes": 5, "words": ["v-兄-あに", "v-お兄さん-おにいさん", "v-兄弟-きょうだい"]},
   {"id": "k-弟", "char": "弟", "hv": ["đệ", "đễ"], "vi": "em trai", "on": ["だい", "てい"], "kun": ["おとうと"], "strokes": 7, "words": ["v-弟-おとうと", "v-兄弟-きょうだい"]},
-  {"id": "k-姉", "char": "姉", "hv": ["tỷ", "tỉ", "chị"], "vi": "chị gái", "on": ["し"], "kun": ["あね", "はは"], "strokes": 8, "words": ["v-姉-あね"]},
+  {"id": "k-姉", "char": "姉", "hv": ["tỷ", "tỉ", "chị"], "vi": "chị gái", "on": ["し"], "kun": ["あね"], "strokes": 8, "words": ["v-姉-あね"]},
   {"id": "k-妹", "char": "妹", "hv": ["muội"], "vi": "em gái", "on": ["まい"], "kun": ["いもうと"], "strokes": 8, "words": ["v-妹-いもうと"]},
   {"id": "k-思", "char": "思", "hv": ["tư", "tứ", "tai"], "vi": "nghĩ", "on": ["し"], "kun": ["おもう"], "strokes": 9, "words": ["v-思う-おもう"]},
   {"id": "k-言", "char": "言", "hv": ["ngôn", "ngân"], "vi": "nói", "on": ["げん", "ごん"], "kun": ["いう"], "strokes": 7, "words": ["v-言う-いう"]},

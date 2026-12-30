@@ -44,7 +44,7 @@ giải thích: Mình làm một việc cho người khác: thể て + あげま
 おばあさんのにもつを持ってあげました。 | Tôi đã xách đồ giúp bà cụ.
 điền: マイさんに道をあんないして(あげました)。 | くれました もらいました あげて | Tôi đã dẫn đường cho Mai. | vì: Mình làm cho người khác: てあげます.
 chọn: Tôi đã sửa xe đạp cho em trai. | *弟のじてんしゃを直してあげました。 | 弟のじてんしゃを直してくれました。 | 弟のじてんしゃを直してもらいました。 | 弟のじてんしゃを[直しまして:なおしまして:dạng chia sai]あげました。 | vì: Mình làm giúp người khác: thể て + あげます.
-xếp: 私はおじいさんに道をおしえてあげました。 | Tôi đã chỉ đường cho ông cụ. | vì: Người được giúp + に, てあげました ở cuối câu.
+xếp: 私はおじいさんに道をおしえてあげました。 | Tôi đã chỉ đường cho ông cụ. | cũng: 私は道をおじいさんにおしえてあげました。 | vì: Người được giúp + に, てあげました ở cuối câu.
 
 * V てもらいます | được ai đó làm cho
 mở rộng
@@ -55,7 +55,7 @@ giải thích: Mình được người khác làm giúp: người giúp + に, r
 先生にレポートを見てもらいました。 | Tôi được thầy giáo xem giúp bài báo cáo.
 điền: ともだち(に)引っこしをてつだってもらいました。 | を が で | Tôi được bạn giúp chuyển nhà. | vì: Người giúp đi với に trước てもらいます.
 chọn: Tôi được Mai giới thiệu một nhà hàng ngon. | *マイさんにおいしいレストランをしょうかいしてもらいました。 | マイさんがおいしいレストランをしょうかいしてもらいました。 | マイさんにおいしいレストランをしょうかいしてあげました。 | マイさんをおいしいレストランをしょうかいしてもらいました。 | vì: Người giúp + に, rồi てもらいました.
-xếp: 母にりょうりをつくってもらいました。 | Tôi được mẹ nấu cho ăn. | vì: Người giúp + に, てもらいました ở cuối câu.
+xếp: 母にりょうりをつくってもらいました。 | Tôi được mẹ nấu cho ăn. | cũng: りょうりを母につくってもらいました。 | vì: Người giúp + に, てもらいました ở cuối câu.
 
 * V てくれます | ai đó làm cho mình
 mở rộng

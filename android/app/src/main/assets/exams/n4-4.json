@@ -648,15 +648,15 @@
             },
             {
               "id": "n4-4-s2-q15",
-              "prompt": "わたしは　＿＿　★　＿＿　＿＿ことがありません。",
+              "prompt": "わたしはまだ一度も　＿＿　＿＿　★　＿＿がありません。",
               "options": [
+                "こと",
                 "着た",
-                "一度も",
-                "まだ",
+                "日本の",
                 "着物を"
               ],
               "answer": 1,
-              "explanation": "Câu đúng: わたしはまだ一度も着物を着たことがありません (Tôi chưa từng mặc kimono lần nào).",
+              "explanation": "Câu đúng: わたしはまだ一度も日本の着物を着たことがありません (Tôi chưa từng mặc kimono Nhật lần nào).",
               "words": [
                 "v-一度-いちど"
               ]

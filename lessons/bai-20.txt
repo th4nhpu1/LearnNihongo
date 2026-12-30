@@ -51,7 +51,7 @@ giải thích: Hỏi số lần: 何度. Trả lời bằng 一度, 二回, 三�
 私は一度ふじさんにのぼったことがあります。 | Tôi đã leo núi Phú Sĩ một lần.
 điền: おんせんに(何度)入ったことがありますか。 | 何時 何人 いくつ | Bạn đã tắm suối nước nóng mấy lần rồi? | vì: Hỏi số lần dùng 何度.
 chọn: Tôi chưa lần nào xem phim Nhật. | *日本のえいがを一度も見たことがありません。 | 日本のえいがを一度も見たことがあります。 | 日本のえいがを一度も見てことがありません。 | 日本のえいがを一度も[見るた:みるた:dạng chia sai]ことがありません。 | vì: 一度も đi với ことがありません.
-xếp: 私は一度おきなわへ行ったことがあります。 | Tôi đã đi Okinawa một lần. | vì: Số lần đứng trước phần còn lại của câu.
+xếp: 私は一度おきなわへ行ったことがあります。 | Tôi đã đi Okinawa một lần. | cũng: 私はおきなわへ一度行ったことがあります。 | cũng: 私はおきなわへ行ったことが一度あります。 | vì: 一度 đứng trước địa điểm, trước 行った hoặc trước あります đều được.
 
 * V たり、V たりします | làm V, làm V (liệt kê)
 mẫu: V1(thể た) り 、 V2(thể た) り します(làm)
