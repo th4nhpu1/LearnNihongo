@@ -1,0 +1,126 @@
+Bài 8: Có gì, ở đâu
+Genki: 4
+Minna: 10
+
+TỪ
+ある | có (đồ vật, cây cối, nơi chốn) | loại: động 1
+いる | có, ở (người, động vật) | loại: động 2
+上 | うえ | trên
+下 | した | dưới
+中 | なか | trong
+外 | そと | ngoài
+前 | まえ | trước, phía trước
+うしろ | sau, phía sau | viết: 後ろ
+となり | bên cạnh | viết: 隣
+ちかく | gần, chỗ gần đó | viết: 近く
+男の人 | おとこのひと | người đàn ông
+女の人 | おんなのひと | người phụ nữ
+子ども | こども | trẻ em, con | viết: 子供
+つくえ | cái bàn học, bàn làm việc | viết: 机
+いす | cái ghế | viết: 椅子
+へや | căn phòng | viết: 部屋
+まど | cửa sổ | viết: 窓
+れいぞうこ | tủ lạnh | viết: 冷蔵庫
+はこ | cái hộp | viết: 箱
+ねこ | con mèo | viết: 猫
+いぬ | con chó | viết: 犬
+木 | き | cây
+花 | はな | hoa
+コンビニ | cửa hàng tiện lợi
+たくさん | nhiều
+など | vân vân, và những thứ khác
+
+CHỮ HÁN
+上 | thượng | trên | on: じょう | kun: うえ あがる
+下 | hạ | dưới | on: か げ | kun: した くだる
+中 | trung | giữa, trong | on: ちゅう | kun: なか
+外 | ngoại | ngoài | on: がい げ | kun: そと ほか
+男 | nam | đàn ông | on: だん なん | kun: おとこ
+女 | nữ | phụ nữ | on: じょ | kun: おんな
+子 | tử | con, đứa trẻ | on: し | kun: こ
+木 | mộc | cây | on: もく ぼく | kun: き
+花 | hoa | hoa, bông hoa | on: か | kun: はな
+
+NGỮ PHÁP
+
+* N が あります・います | có N
+mẫu: N(vật, người) が(chủ ngữ) あります/います(có)
+giải thích: Người và động vật dùng います (từ いる). Đồ vật, cây cối và nơi chốn dùng あります (từ ある). が đánh dấu cái được nói là có. Phủ định: ありません, いません.
+ねこがいます。 | Có một con mèo.
+花があります。 | Có hoa.
+[何:なに:cái gì]がいますか。いぬがいます。 | Có con gì? Có con chó.
+điền: 子どもが(います)。 | あります ありません ありました | Có đứa trẻ. | vì: 子ども là người nên dùng います.
+chọn: Có một cái hộp. | *はこがあります。 | はこがいます。 | はこをあります。 | はこがありません。 | vì: Cái hộp là đồ vật nên dùng が あります.
+xếp: いぬとねこがいます。 | Có chó và mèo. | cũng: ねこといぬがいます。 | vì: が đứng sau cả cụm hai danh từ nối bằng と.
+
+* N(nơi) に N が あります | ở nơi nào có gì
+mẫu: N(nơi) に(ở) N(vật, người) が(chủ ngữ) あります/います(có)
+giải thích: Nơi có người hoặc vật đi với に, không dùng で. たくさん đứng trước động từ, nghĩa là “nhiều”.
+へやにつくえといすがあります。 | Trong phòng có bàn và ghế.
+こうえんに木がたくさんあります。 | Trong công viên có nhiều cây.
+あそこに女の人がいます。 | Đằng kia có một người phụ nữ.
+điền: へや(に)ねこがいます。 | で へ を | Trong phòng có con mèo. | vì: Nơi tồn tại đi với に.
+chọn: Trong công viên có một con chó. | *こうえんにいぬがいます。 | こうえんでいぬがいます。 | こうえんにいぬがあります。 | いぬにこうえんがあります。 | vì: Nơi đi với に, con chó là động vật nên dùng います.
+xếp: あそこに男の人がいます。 | Đằng kia có một người đàn ông. | cũng: 男の人があそこにいます。 | vì: に đi sau nơi chốn, が đi sau người.
+
+* N は N(nơi) に あります | N ở đâu đó
+mẫu: N(vật, người) は(đọc “wa”) N(nơi) に(ở) あります/います(có)
+giải thích: Khi người nghe đã biết đang nói về ai hoặc vật gì, đưa nó lên đầu với は rồi nói nơi ở. Hỏi bằng どこに.
+ねこはへやにいます。 | Con mèo ở trong phòng.
+コンビニはあそこにあります。 | Cửa hàng tiện lợi ở đằng kia.
+田中先生はどこにいますか。 | Thầy Tanaka ở đâu?
+điền: 田中さんはどこに(います)か。 | あります ありません ありました | Anh Tanaka ở đâu? | vì: Câu hỏi về người nên dùng います.
+chọn: Con mèo ở trong phòng. | *ねこはへやにいます。 | へやはねこにいます。 | ねこはへやにあります。 | ねこはへやでいます。 | vì: Con mèo là chủ đề đi với は, nơi ở đi với に, động vật dùng います.
+
+* N の 上 | phía trên N
+mẫu: N(vật mốc) の(của) 上(trên) に(ở)
+giải thích: Vị trí được nói bằng “vật mốc + の + từ chỉ vị trí”: 上 trên, 下 dưới, 中 trong, 外 ngoài, 前 trước, うしろ sau, となり bên cạnh, ちかく gần. Thứ tự ngược với tiếng Việt: つくえの上 là “trên bàn”.
+つくえの上に本があります。 | Trên bàn có quyển sách.
+ぎんこうのとなりにコンビニがあります。 | Cạnh ngân hàng có cửa hàng tiện lợi.
+はこの中に[何:なに:cái gì]がありますか。 | Trong hộp có gì?
+điền: いすの(下)にねこがいます。 | 上 中 外 | Dưới ghế có con mèo. | vì: “Dưới” là 下.
+chọn: Trong tủ lạnh có trứng. | *れいぞうこの中にたまごがあります。 | れいぞうこの上にたまごがあります。 | たまごの中にれいぞうこがあります。 | れいぞうこの中にたまごがいます。 | vì: “Trong tủ lạnh” là れいぞうこの中; trứng dùng あります.
+xếp: コンビニは駅の前にあります。 | Cửa hàng tiện lợi ở trước nhà ga. | cũng: 駅の前にコンビニはあります。 | vì: 駅の前 là “trước nhà ga”, theo sau là に.
+
+* N1 や N2 など | N1, N2 và những thứ khác
+mẫu: N1(thứ nhất) や(và) N2(thứ hai) など(vân vân)
+giải thích: や nối danh từ khi chỉ kể vài thứ tiêu biểu, ngoài ra còn thứ khác. と thì kể đủ. など đặt sau danh từ cuối, có thể lược đi.
+はこの中に本やてがみなどがあります。 | Trong hộp có sách, thư và những thứ khác.
+れいぞうこの中にたまごやぎゅうにゅうがあります。 | Trong tủ lạnh có trứng, sữa và những thứ khác.
+へやにつくえやいすなどがあります。 | Trong phòng có bàn, ghế và những thứ khác.
+điền: つくえの上に本(や)しんぶんなどがあります。 | を に で | Trên bàn có sách, báo và những thứ khác. | vì: Liệt kê chưa hết dùng や.
+chọn: Trong hộp có hoa, thư và những thứ khác. | *はこの中に花やてがみなどがあります。 | はこの中に花とてがみがあります。 | はこの中に花のてがみがあります。 | はこの中に花やてがみなどがいます。 | vì: Kể chưa hết dùng や và など; đồ vật dùng あります.
+
+ĐỌC: Phòng của Linh
+これは私のへやです。 | Đây là phòng của tôi.
+へやにつくえといすがあります。 | Trong phòng có bàn và ghế.
+つくえの上に本や辞書などがあります。 | Trên bàn có sách, từ điển và những thứ khác.
+いすの下にねこがいます。 | Dưới ghế có con mèo.
+まどの外に木があります。 | Ngoài cửa sổ có cây.
+木の下に花がたくさんあります。 | Dưới gốc cây có nhiều hoa.
+うちのちかくにコンビニがあります。 | Gần nhà tôi có cửa hàng tiện lợi.
+コンビニのとなりはぎんこうです。 | Bên cạnh cửa hàng tiện lợi là ngân hàng.
+hỏi: Con mèo ở đâu? | Trên bàn | *Dưới ghế | Ngoài cửa sổ | câu 4 | vì: いすの下にねこがいます: mèo ở dưới ghế.
+hỏi: Ngoài cửa sổ có gì? | *Cây | Con chó | Cửa hàng tiện lợi | câu 5 | vì: まどの外に木があります: ngoài cửa sổ có cây.
+hỏi: Bên cạnh cửa hàng tiện lợi là gì? | Nhà ga | Công viên | *Ngân hàng | câu 8 | vì: コンビニのとなりはぎんこうです.
+
+NGHE: Trong công viên
+cảnh: Mai và Linh nhìn những người trong công viên.
+マイ: あそこに男の人がいますね。あの人はだれですか。 | Đằng kia có một người đàn ông nhỉ. Người đó là ai?
+リン: 田中先生です。 | Là thầy Tanaka.
+マイ: となりに女の人もいますね。 | Bên cạnh còn có một người phụ nữ nữa nhỉ.
+リン: 田中先生のともだちです。 | Là bạn của thầy Tanaka.
+マイ: 子どももいますか。 | Có cả trẻ em không?
+リン: はい、木のうしろにいます。 | Có, ở phía sau cái cây.
+マイ: いぬはどこにいますか。 | Con chó ở đâu?
+リン: 子どもの前にいます。 | Ở phía trước đứa trẻ.
+hỏi: Người đàn ông là ai? | *Thầy Tanaka | Bạn của Linh | Bạn của Mai | câu 2 | vì: Linh trả lời đó là thầy Tanaka.
+hỏi: Đứa trẻ ở đâu? | *Phía sau cái cây | Phía trước cái cây | Cạnh người phụ nữ | câu 6 | vì: 木のうしろにいます: ở sau cái cây.
+hỏi: Con chó ở đâu? | Cạnh thầy Tanaka | Sau đứa trẻ | *Trước đứa trẻ | câu 8 | vì: 子どもの前にいます: ở trước đứa trẻ.
+
+NÓI
+あそこに男の人がいます。 | Đằng kia có một người đàn ông.
+つくえの上に[何:なに:cái gì]がありますか。 | Trên bàn có gì?
+コンビニはどこにありますか。 | Cửa hàng tiện lợi ở đâu?
+駅の前にコンビニがあります。 | Trước nhà ga có cửa hàng tiện lợi.
+へやにねこはいません。 | Trong phòng không có mèo.

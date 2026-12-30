@@ -1,0 +1,125 @@
+Bài 12: Bao nhiêu cái, bao lâu
+Genki: 4, 5
+Minna: 11
+
+TỪ
+月曜日 | げつようび | thứ Hai | hv: nguyệt diệu nhật
+火曜日 | かようび | thứ Ba | hv: hỏa diệu nhật
+水曜日 | すいようび | thứ Tư | hv: thủy diệu nhật
+木曜日 | もくようび | thứ Năm | hv: mộc diệu nhật
+金曜日 | きんようび | thứ Sáu | hv: kim diệu nhật
+土曜日 | どようび | thứ Bảy | hv: thổ diệu nhật
+日曜日 | にちようび | Chủ nhật | hv: nhật diệu nhật
+一つ | ひとつ | một cái
+二つ | ふたつ | hai cái
+三つ | みっつ | ba cái
+四つ | よっつ | bốn cái
+五つ | いつつ | năm cái
+いくつ | mấy cái, bao nhiêu cái
+一人 | ひとり | một người | hv: nhất nhân
+二人 | ふたり | hai người | hv: nhị nhân
+三人 | さんにん | ba người | hv: tam nhân
+何人 | なんにん | mấy người | hv: hà nhân
+まい | tờ, tấm (đếm vật mỏng) | viết: 枚
+時間 | じかん | tiếng (đồng hồ), thời gian | hv: thời gian
+一週間 | いっしゅうかん | một tuần | hv: nhất chu gian
+一年 | いちねん | một năm | hv: nhất niên
+一回 | いっかい | một lần | hv: nhất hồi
+二回 | にかい | hai lần | hv: nhị hồi
+どのぐらい | bao lâu, bao nhiêu
+ぐらい | khoảng, chừng
+かかる | mất, tốn (thời gian, tiền) | loại: động 1
+りんご | quả táo
+きって | tem thư | viết: 切手
+
+CHỮ HÁN
+月 | nguyệt | trăng, tháng | on: げつ がつ | kun: つき
+火 | hỏa | lửa | on: か | kun: ひ
+土 | thổ | đất | on: ど と | kun: つち
+曜 | diệu | thứ trong tuần | on: よう | kun:
+年 | niên | năm | on: ねん | kun: とし
+間 | gian | khoảng giữa | on: かん けん | kun: あいだ ま
+回 | hồi | lần | on: かい | kun: まわる まわす
+
+NGỮ PHÁP
+
+* Thứ trong tuần + に | làm gì vào thứ mấy
+mẫu: N(thứ) に(vào) V
+giải thích: Thứ trong tuần đi với に. Bảy thứ: 月曜日, 火曜日, 水曜日, 木曜日, 金曜日, 土曜日, 日曜日.
+月曜日に大学へ行きます。 | Thứ Hai tôi đến trường đại học.
+火曜日と金曜日にアルバイトします。 | Tôi làm thêm vào thứ Ba và thứ Sáu.
+日曜日に[何:なに:cái gì]をしますか。 | Chủ nhật bạn làm gì?
+điền: 水曜日(に)サッカーをします。 | を で へ | Thứ Tư tôi chơi bóng đá. | vì: Thứ trong tuần đi với に.
+chọn: Thứ Năm tôi học tiếng Anh. | *木曜日に英語をべんきょうします。 | 火曜日に英語をべんきょうします。 | 木曜日で英語をべんきょうします。 | 金曜日に英語をべんきょうします。 | vì: Thứ Năm là 木曜日, đi với に.
+xếp: 私は土曜日にアルバイトします。 | Tôi làm thêm vào thứ Bảy. | cũng: 土曜日に私はアルバイトします。 | vì: に đi ngay sau thứ.
+
+* N を 一つ V | đếm đồ vật
+mẫu: N を(đọc “o”) 三つ(3 cái) V
+giải thích: Đếm đồ vật nói chung: 一つ, 二つ, 三つ, 四つ, 五つ; hỏi bằng いくつ. Số lượng đứng ngay trước động từ và không kèm trợ từ.
+りんごを三つ買いました。 | Tôi đã mua ba quả táo.
+へやにいすが四つあります。 | Trong phòng có bốn cái ghế.
+はこは いくつありますか。二つあります。 | Có mấy cái hộp? Có hai cái.
+điền: りんごを(三つ)買いました。 | 三人 三時 三分 | Tôi đã mua ba quả táo. | vì: Đếm đồ vật dùng 三つ.
+chọn: Trong phòng có bốn cái ghế. | *へやにいすが四つあります。 | へやにいすが四つがあります。 | へやにいすが四まいあります。 | へやにいすが五つあります。 | vì: Bốn cái là 四つ, không thêm が sau số lượng.
+xếp: りんごを二つください。 | Cho tôi hai quả táo. | vì: Số lượng đứng sau を, ngay trước ください.
+
+* 〜人・〜まい | đếm người và vật mỏng
+mẫu: N が(chủ ngữ) 三人(3 người) います(có)
+giải thích: Đếm người: 一人 (ひとり), 二人 (ふたり), 三人 (さんにん); hỏi bằng 何人. Vật mỏng như tem, ảnh, giấy đếm bằng まい.
+へやに学生が三人います。 | Trong phòng có ba sinh viên.
+きってを五まい買いました。 | Tôi đã mua năm con tem.
+かぞくは何人ですか。 | Gia đình bạn có mấy người?
+điền: こうえんに子どもが(二人)います。 | 二つ 二まい 二回 | Trong công viên có hai đứa trẻ. | vì: Đếm người dùng 二人.
+chọn: Tôi đã mua ba con tem. | *きってを三まい買いました。 | きってを三人買いました。 | きってを三まいを買いました。 | きってを三時買いました。 | vì: Tem đếm bằng まい, không thêm を sau số lượng.
+
+* どのぐらい かかりますか | mất bao lâu
+mẫu: N(khoảng thời gian) ぐらい(khoảng) かかります(mất)
+giải thích: どのぐらい hỏi độ dài thời gian hoặc số lượng. Khoảng thời gian đứng ngay trước động từ, không kèm に. かかります dùng cho cả thời gian và tiền. ぐらい nghĩa là “khoảng”.
+うちから大学までどのぐらいかかりますか。 | Từ nhà đến trường mất bao lâu?
+電車で三十分ぐらいかかります。 | Đi tàu điện mất khoảng 30 phút.
+毎日二時間べんきょうします。 | Mỗi ngày tôi học hai tiếng.
+điền: うちから駅まで(どのぐらい)かかりますか。 | いくつ 何人 何時 | Từ nhà đến ga mất bao lâu? | vì: Hỏi độ dài thời gian dùng どのぐらい.
+chọn: Tôi học hai tiếng. | *二時間べんきょうします。 | 二時にべんきょうします。 | 二時間にべんきょうします。 | 二時べんきょうします。 | vì: Hai tiếng là 二時間, không kèm に. 二時 là 2 giờ.
+xếp: うちから大学まで三十分かかります。 | Từ nhà đến trường mất 30 phút. | vì: Khoảng thời gian đứng ngay trước かかります.
+
+* Khoảng thời gian に N 回 | bao lâu mấy lần
+mẫu: N(khoảng thời gian) に(trong mỗi) N(số lần) V
+giải thích: Khoảng thời gian thêm に, rồi số lần: 一週間に二回 là “một tuần hai lần”. Một lần là 一回 (いっかい).
+一週間に二回アルバイトします。 | Một tuần tôi làm thêm hai lần.
+一年に一回国へ帰ります。 | Một năm tôi về nước một lần.
+一週間に一回母にメールを書きます。 | Một tuần một lần tôi viết thư cho mẹ.
+điền: 一週間(に)二回サッカーをします。 | を へ と | Một tuần tôi chơi bóng đá hai lần. | vì: Khoảng thời gian tính số lần đi với に.
+chọn: Một năm tôi về nước một lần. | *一年に一回国へ帰ります。 | 一回に一年国へ帰ります。 | 一年に二回国へ帰ります。 | 一年に一回国へ来ます。 | vì: 一年に đứng trước 一回; “về” là 帰ります.
+
+ĐỌC: Một tuần của Mai
+マイさんは月曜日から金曜日まで会社ではたらきます。 | Mai làm ở công ty từ thứ Hai đến thứ Sáu.
+うちから会社まで電車で三十分ぐらいかかります。 | Từ nhà đến công ty đi tàu điện mất khoảng 30 phút.
+水曜日に英語をならいます。 | Thứ Tư Mai học tiếng Anh.
+土曜日は休みます。 | Thứ Bảy thì Mai nghỉ.
+日曜日に二時間ぐらいサッカーをします。 | Chủ nhật Mai chơi bóng đá khoảng hai tiếng.
+一週間に二回りょうりをつくります。 | Một tuần Mai nấu ăn hai lần.
+一年に一回かぞくとりょこうします。 | Một năm Mai đi du lịch với gia đình một lần.
+hỏi: Mai đi từ nhà đến công ty mất bao lâu? | *Khoảng 30 phút | Khoảng 10 phút | Khoảng 2 tiếng | câu 2 | vì: 電車で三十分ぐらいかかります.
+hỏi: Mai học tiếng Anh vào thứ mấy? | Thứ Hai | *Thứ Tư | Thứ Bảy | câu 3 | vì: 水曜日に英語をならいます.
+hỏi: Mai đi du lịch với gia đình thường xuyên thế nào? | Một tuần một lần | Một năm hai lần | *Một năm một lần | câu 7 | vì: 一年に一回かぞくとりょこうします.
+
+NGHE: Ở cửa hàng tiện lợi
+cảnh: Linh mua táo và tem.
+Linh: すみません、このりんごは一ついくらですか。 | Cho hỏi, táo này một quả giá bao nhiêu?
+Người bán: 一つ百円です。 | Một quả 100 yên.
+Linh: じゃあ、五つください。 | Vậy cho tôi năm quả.
+Linh: きってもありますか。二まいください。 | Có tem không? Cho tôi hai con.
+Người bán: はい。 | Vâng.
+Linh: ベトナムまでてがみはどのぐらいかかりますか。 | Thư gửi đến Việt Nam mất bao lâu?
+Người bán: 一週間ぐらいかかります。 | Mất khoảng một tuần.
+Linh: はい、ありがとうございます。 | Vâng, cảm ơn.
+hỏi: Một quả táo giá bao nhiêu? | *100 yên | 200 yên | 500 yên | câu 2 | vì: 一つ百円です.
+hỏi: Linh mua mấy quả táo? | Hai quả | *Năm quả | Một quả | câu 3 | vì: 五つください.
+hỏi: Thư đến Việt Nam mất bao lâu? | Khoảng một ngày | Khoảng một tháng | *Khoảng một tuần | câu 7 | vì: 一週間ぐらいかかります.
+
+NÓI
+りんごを三つください。 | Cho tôi ba quả táo.
+かぞくは何人ですか。 | Gia đình bạn có mấy người?
+私は一人でべんきょうします。 | Tôi học một mình.
+どのぐらいかかりますか。 | Mất bao lâu?
+一週間に一回サッカーをします。 | Một tuần tôi chơi bóng đá một lần.

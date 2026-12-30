@@ -1,0 +1,124 @@
+Bài 9: Thành phố của tôi
+Genki: 5
+Minna: 8
+
+TỪ
+大きい | おおきい | to, lớn | loại: tính い
+小さい | ちいさい | nhỏ, bé | loại: tính い
+新しい | あたらしい | mới | loại: tính い
+古い | ふるい | cũ, cổ | loại: tính い | ghi chú: Dùng cho đồ vật, nhà cửa, không dùng cho tuổi người.
+高い | たかい | cao, đắt | loại: tính い | ghi chú: Vừa là “cao” (núi), vừa là “đắt” (giá).
+安い | やすい | rẻ | loại: tính い
+いい | tốt, hay | loại: tính い | ghi chú: Phủ định là よくないです, không chia theo いい.
+わるい | xấu, dở | viết: 悪い | loại: tính い
+あつい | nóng | viết: 暑い 熱い | loại: tính い
+さむい | lạnh (thời tiết) | viết: 寒い | loại: tính い
+おいしい | ngon | loại: tính い
+おもしろい | thú vị, hay | viết: 面白い | loại: tính い
+いそがしい | bận | viết: 忙しい | loại: tính い
+たのしい | vui | viết: 楽しい | loại: tính い
+きれい | đẹp, sạch | loại: tính な | ghi chú: Tận cùng là い nhưng là tính từ な.
+しずか | yên tĩnh | viết: 静か | loại: tính な
+にぎやか | nhộn nhịp | loại: tính な
+しんせつ | tốt bụng, tử tế | viết: 親切 | loại: tính な | bẫy: “thân thiết” là gần gũi -> tốt bụng, tử tế
+ゆうめい | nổi tiếng | viết: 有名 | loại: tính な | ghi chú: Tận cùng là い nhưng là tính từ な.
+べんり | tiện lợi | viết: 便利 | loại: tính な
+げんき | khỏe mạnh | viết: 元気 | loại: tính な | bẫy: “nguyên khí” -> khỏe mạnh
+まち | thành phố, thị trấn | viết: 町 街
+山 | やま | núi
+川 | かわ | sông
+とても | rất
+あまり | không … lắm (đi với phủ định)
+どんな | như thế nào (đứng trước danh từ)
+そして | và, hơn nữa
+
+CHỮ HÁN
+高 | cao | cao, đắt | on: こう | kun: たかい
+安 | an | rẻ, yên ổn | on: あん | kun: やすい
+小 | tiểu | nhỏ | on: しょう | kun: ちいさい こ
+新 | tân | mới | on: しん | kun: あたらしい
+古 | cổ | cũ, xưa | on: こ | kun: ふるい
+山 | sơn | núi | on: さん | kun: やま
+川 | xuyên | sông | on: せん | kun: かわ
+
+NGỮ PHÁP
+
+* Tính từ い + です | N thì … (tính từ い)
+mẫu: N は(đọc “wa”) A(tính từ い) です(lịch sự)
+giải thích: Tính từ い đứng trước です để tả sự vật. Phủ định: bỏ い cuối, thêm くないです: 高いです → 高くないです. Riêng いい đổi thành よくないです.
+あの山はとても高いです。 | Ngọn núi kia rất cao.
+この川は大きくないです。 | Con sông này không lớn.
+この辞書はよくないです。 | Quyển từ điển này không tốt.
+điền: この山は(高くないです)。 | 高いです 高いじゃありません 安くないです | Ngọn núi này không cao. | vì: Phủ định của 高いです là 高くないです.
+chọn: Cái đồng hồ này không tốt. | *このとけいはよくないです。 | このとけいはいいじゃありません。 | このとけいはわるくないです。 | このとけいはいいです。 | vì: Phủ định của いい là よくないです.
+xếp: 日本のくつは高いです。 | Giày Nhật đắt. | vì: Chủ đề đứng trước は, tính từ đứng trước です.
+
+* Tính từ な + です | N thì … (tính từ な)
+mẫu: N は(đọc “wa”) A(tính từ な) です(lịch sự)
+giải thích: Tính từ な đứng trước です mà không kèm な. Phủ định giống danh từ: じゃありません. きれい và ゆうめい tận cùng là い nhưng thuộc loại này.
+このまちはしずかです。 | Thành phố này yên tĩnh.
+マイさんはげんきです。 | Mai khỏe mạnh.
+あの川はあまりきれいじゃありません。 | Con sông kia không sạch lắm.
+điền: このまちはしずか(じゃありません)。 | くないです ないです ありません | Thành phố này không yên tĩnh. | vì: Tính từ な phủ định bằng じゃありません.
+chọn: Nhà hàng đó không nổi tiếng. | *そのレストランはゆうめいじゃありません。 | そのレストランはゆうめいです。 | そのレストランはしずかじゃありません。 | その人はゆうめいじゃありません。 | vì: “Nổi tiếng” là ゆうめい, “nhà hàng đó” là そのレストラン.
+
+* Tính từ + N | N có tính chất …
+mẫu: A(tính từ い, hoặc tính từ な thêm な) N(danh từ)
+giải thích: Tính từ い đứng ngay trước danh từ: 新しい車. Tính từ な thêm な: しずかなまち. Không dùng の giữa tính từ và danh từ.
+これは新しい車です。 | Đây là ô tô mới.
+しずかなまちですね。 | Thành phố yên tĩnh nhỉ.
+川のちかくに大きいデパートがあります。 | Gần sông có một cửa hàng bách hóa lớn.
+điền: ここはにぎやか(な)まちです。 | の い に | Đây là một thành phố nhộn nhịp. | vì: にぎやか là tính từ な nên thêm な trước danh từ.
+chọn: Đây là ô tô mới. | *これは新しい車です。 | これは新しいの車です。 | これは車の新しいです。 | これは古い車です。 | vì: Tính từ い đứng ngay trước danh từ, không thêm の.
+xếp: 田中先生はしんせつな先生です。 | Thầy Tanaka là một giáo viên tốt bụng. | vì: しんせつな đứng ngay trước 先生 thứ hai.
+
+* とても・あまり | rất, không … lắm
+mẫu: とても(rất) A(tính từ) あまり(không lắm) A(dạng phủ định)
+giải thích: とても đi với câu khẳng định. あまり đi với câu phủ định, nghĩa là “không … lắm”.
+このパンはとてもおいしいです。 | Cái bánh mì này rất ngon.
+今日はあまりあつくないです。 | Hôm nay không nóng lắm.
+私のまちはあまりべんりじゃありません。 | Thành phố của tôi không tiện lợi lắm.
+điền: この本は(とても)おもしろいです。 | あまり どんな 何 | Quyển sách này rất hay. | vì: Câu khẳng định dùng とても.
+chọn: Hôm nay không lạnh lắm. | *今日はあまりさむくないです。 | 今日はとてもさむいです。 | 今日はあまりさむいです。 | 今日はあまりあつくないです。 | vì: あまり đi với phủ định; “lạnh” là さむい.
+
+* どんな N ですか | N như thế nào
+mẫu: N は(đọc “wa”) どんな(như thế nào) N ですか(câu hỏi)
+giải thích: どんな đứng trước danh từ để hỏi tính chất. Trả lời bằng “tính từ + danh từ”. そして dùng để nói thêm ý ở câu sau.
+ベトナムはどんな国ですか。 | Việt Nam là đất nước như thế nào?
+あつい国です。そして、とてもにぎやかです。 | Là một nước nóng. Hơn nữa rất nhộn nhịp.
+田中先生はどんな人ですか。 | Thầy Tanaka là người thế nào?
+điền: 日本は(どんな)国ですか。 | どこ だれ いくら | Nhật Bản là đất nước như thế nào? | vì: Hỏi tính chất trước danh từ dùng どんな.
+chọn: Hỏi どんな人ですか về thầy giáo. Trả lời: Thầy ấy là người tốt bụng. | *しんせつな人です。 | しんせつ人です。 | しんせつの人です。 | げんきな人です。 | vì: “Tốt bụng” là しんせつ, thêm な trước 人.
+
+ĐỌC: Thành phố của Mai
+マイさんのまちは大きいまちじゃありません。 | Thành phố của Mai không phải là thành phố lớn.
+小さいまちです。そして、とてもしずかです。 | Đó là một thành phố nhỏ. Hơn nữa rất yên tĩnh.
+まちにきれいな川があります。 | Trong thành phố có một con sông đẹp.
+川のちかくに古い店がたくさんあります。 | Gần sông có nhiều cửa hàng cổ.
+店のパンは安いです。そして、おいしいです。 | Bánh mì ở cửa hàng rẻ. Hơn nữa còn ngon.
+まちの人はとてもしんせつです。 | Người trong thành phố rất tốt bụng.
+あまりべんりじゃありません。 | Thành phố không tiện lợi lắm.
+hỏi: Thành phố của Mai thế nào? | Lớn và nhộn nhịp | *Nhỏ và yên tĩnh | Lớn và yên tĩnh | câu 2 | vì: 小さいまちです。そして、とてもしずかです.
+hỏi: Gần sông có gì? | *Nhiều cửa hàng cổ | Nhiều cửa hàng mới | Một ngân hàng | câu 4 | vì: 川のちかくに古い店がたくさんあります.
+hỏi: Bánh mì ở đó thế nào? | Đắt và ngon | *Rẻ và ngon | Rẻ và dở | câu 5 | vì: 安いです。そして、おいしいです.
+
+NGHE: Ở đại học
+cảnh: Tanaka hỏi Linh về cuộc sống ở đại học.
+Tanaka: リンさん、げんきですか。 | Linh, em khỏe không?
+Linh: はい、げんきです。 | Vâng, em khỏe ạ.
+Tanaka: リンさんの大学はどんな大学ですか。 | Trường đại học của em là trường thế nào?
+Linh: 大きい大学です。そして、とてもたのしいです。 | Là một trường đại học lớn. Hơn nữa rất vui.
+Tanaka: じゅぎょうはおもしろいですか。 | Giờ học có thú vị không?
+Linh: はい、とてもおもしろいです。 | Có ạ, rất thú vị.
+Tanaka: アルバイトはいそがしいですか。 | Việc làm thêm có bận không?
+Linh: いいえ、あまりいそがしくないです。 | Không ạ, không bận lắm.
+hỏi: Trường đại học của Linh thế nào? | *Lớn và rất vui | Nhỏ và yên tĩnh | Mới và tiện lợi | câu 4 | vì: 大きい大学です。そして、とてもたのしいです.
+hỏi: Giờ học thế nào? | Không thú vị lắm | *Rất thú vị | Rất bận | câu 6 | vì: とてもおもしろいです: giờ học rất thú vị.
+hỏi: Việc làm thêm của Linh thế nào? | Rất bận | Rất vui | *Không bận lắm | câu 8 | vì: あまりいそがしくないです.
+
+NÓI
+私のまちはしずかです。 | Thành phố của tôi yên tĩnh.
+あの山はとても高いです。 | Ngọn núi kia rất cao.
+日本はどんな国ですか。 | Nhật Bản là đất nước như thế nào?
+このパンはあまり安くないです。 | Cái bánh mì này không rẻ lắm.
+とてもきれいなまちですね。 | Thành phố đẹp quá nhỉ.

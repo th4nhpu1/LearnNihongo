@@ -1,0 +1,121 @@
+Bài 5: Một ngày của tôi
+Genki: 3
+Minna: 4
+
+TỪ
+おきる | thức dậy | viết: 起きる | loại: động 2
+ねる | ngủ, đi ngủ | viết: 寝る | loại: động 2
+はたらく | làm việc | viết: 働く | loại: động 1
+休む | やすむ | nghỉ | loại: động 1
+する | làm | loại: động 3
+べんきょう | việc học | viết: 勉強 | ghi chú: べんきょうする là “học”. | bẫy: “miễn cưỡng” là gượng ép -> học tập
+はじまる | bắt đầu | viết: 始まる | loại: động 1
+おわる | kết thúc | viết: 終わる | loại: động 1
+朝 | あさ | buổi sáng
+ひる | buổi trưa | viết: 昼
+ばん | buổi tối | viết: 晩
+毎日 | まいにち | mỗi ngày | hv: mỗi nhật
+毎朝 | まいあさ | mỗi sáng | hv: mỗi triêu
+午前 | ごぜん | buổi sáng, trước 12 giờ trưa | hv: ngọ tiền
+午後 | ごご | buổi chiều, sau 12 giờ trưa | hv: ngọ hậu
+五分 | ごふん | năm phút | hv: ngũ phân
+十分 | じゅっぷん | mười phút | hv: thập phân
+何分 | なんぷん | mấy phút | hv: hà phân
+今日 | きょう | hôm nay | hv: kim nhật
+あした | ngày mai | viết: 明日
+しごと | công việc | viết: 仕事
+しゅくだい | bài tập về nhà | viết: 宿題
+いつも | luôn luôn
+たいてい | thường thường
+ごろ | khoảng (đặt sau mốc giờ)
+アルバイト | việc làm thêm
+
+CHỮ HÁN
+分 | phân | phút, chia | on: ふん ぶん | kun: わける わかる
+午 | ngọ | giữa trưa | on: ご | kun:
+後 | hậu | sau | on: ご こう | kun: あと うしろ
+毎 | mỗi | mỗi, hằng | on: まい | kun:
+休 | hưu | nghỉ | on: きゅう | kun: やすむ
+朝 | triêu | buổi sáng | on: ちょう | kun: あさ
+
+NGỮ PHÁP
+
+* V ます | làm V (lịch sự)
+mẫu: N(người) は(đọc “wa”) V ます(lịch sự)
+giải thích: Động từ đứng cuối câu; dạng ます là dạng lịch sự, nói về thói quen hoặc việc sắp làm. Từ điển ghi động từ ở dạng từ điển, chia làm ba nhóm. Nhóm 1: đổi âm cuối sang hàng “i” rồi thêm ます (はたらく → はたらきます, 休む → 休みます). Nhóm 2: bỏ る rồi thêm ます (おきる → おきます, ねる → ねます). Nhóm 3: bất quy tắc (する → します).
+田中さんは毎日はたらきます。 | Anh Tanaka làm việc mỗi ngày.
+リンさんは毎日べんきょうします。 | Linh học mỗi ngày.
+かいぎは午後はじまります。 | Cuộc họp bắt đầu vào buổi chiều.
+chọn: Mai học mỗi ngày. | *マイさんは毎日べんきょうします。 | マイさんは毎日はたらきます。 | マイさんは毎日アルバイトします。 | マイさんは毎日ねます。 | vì: “Học” là べんきょうします.
+điền: じゅぎょうは九時から(はじまります)。 | おきます ねます はたらきます | Giờ học bắt đầu từ 9 giờ. | vì: “Bắt đầu” là はじまる, dạng ます là はじまります.
+xếp: 田中さんは毎日はたらきます。 | Anh Tanaka làm việc mỗi ngày. | cũng: 毎日田中さんははたらきます。 | vì: Động từ luôn đứng cuối câu.
+
+* V ません | không làm V
+mẫu: N(người) は(đọc “wa”) V ません(phủ định)
+giải thích: Đổi ます thành ません để nói “không làm”: はたらきます → はたらきません, ねます → ねません, します → しません.
+今日はべんきょうしません。 | Hôm nay tôi không học.
+田中さんはあした、はたらきません。 | Ngày mai anh Tanaka không làm việc.
+ばんははたらきません。 | Buổi tối tôi không làm việc.
+điền: 私はあした(はたらきません)。 | はたらきます おきません ねません | Ngày mai tôi không làm việc. | vì: “Không làm việc” là はたらきません.
+chọn: Hôm nay tôi không học. | *今日はべんきょうしません。 | 今日はべんきょうします。 | 今日はアルバイトしません。 | 今日はねません。 | vì: Phủ định của べんきょうします là べんきょうしません.
+
+* V ますか | có làm V không
+mẫu: N(người) は(đọc “wa”) V ます(lịch sự) か(câu hỏi)
+giải thích: Thêm か sau ます để hỏi. Trả lời はい rồi nhắc lại động từ với ます, hoặc いいえ rồi dùng ません.
+マイさんは毎日べんきょうしますか。 | Mai có học mỗi ngày không?
+今日、アルバイトしますか。いいえ、しません。 | Hôm nay bạn có làm thêm không? Không, tôi không làm.
+田中さんはあした、はたらきますか。はい、はたらきます。 | Ngày mai anh Tanaka có làm việc không? Có, anh ấy làm.
+điền: あした、アルバイトします(か)。 | は も と | Ngày mai bạn có làm thêm không? | vì: Câu hỏi kết thúc bằng か.
+xếp: マイさんは毎日べんきょうしますか。 | Mai có học mỗi ngày không? | cũng: 毎日マイさんはべんきょうしますか。 | vì: か đặt sau ます ở cuối câu.
+chọn: Trả lời câu hỏi “毎日はたらきますか。” Không, tôi không làm việc mỗi ngày. | *いいえ、はたらきません。 | はい、はたらきません。 | いいえ、はたらきます。 | はい、はたらきます。 | vì: “Không” là いいえ, động từ ở dạng ません.
+
+* Thời điểm に V | làm V vào lúc …
+mẫu: N(giờ) に(vào lúc) V ます(lịch sự)
+giải thích: Mốc giờ cụ thể đi với に. 今日, あした, 毎日, 毎朝 không đi với に. ごろ nghĩa là “khoảng”, đặt sau mốc giờ; sau ごろ có thể có に hoặc không. Số phút: 五分 (ごふん), 十分 (じゅっぷん), hỏi bằng 何分 (なんぷん).
+今日は十一時にねます。 | Hôm nay tôi đi ngủ lúc 11 giờ.
+私はいつも十二時ごろねます。 | Tôi luôn đi ngủ khoảng 12 giờ.
+かいぎは何時何分にはじまりますか。三時五分にはじまります。 | Cuộc họp bắt đầu lúc mấy giờ mấy phút? Bắt đầu lúc 3 giờ 5 phút.
+điền: 私は七時(に)おきます。 | で と の | Tôi thức dậy lúc 7 giờ. | vì: Mốc giờ đi với に.
+chọn: Ngày mai tôi thức dậy lúc 6 giờ. | *あしたは六時におきます。 | あしたに六時おきます。 | あしたは六時でおきます。 | あしたは六時におきません。 | vì: に đi sau mốc giờ 六時, không đi sau あした.
+xếp: かいぎは午後三時半におわります。 | Cuộc họp kết thúc lúc 3 giờ rưỡi chiều. | cũng: 午後三時半にかいぎはおわります。 | cũng: 午後かいぎは三時半におわります。 | vì: 午後 đứng trước giờ, に đứng sau mốc giờ.
+
+* 〜から 〜まで V | làm V từ … đến …
+mẫu: N(giờ) から(từ) N(giờ) まで(đến) V ます(lịch sự)
+giải thích: から và まで đứng trước động từ để nói làm việc đó trong khoảng nào. Sau から và まで ở đây không thêm に.
+田中さんは午前九時から午後五時まではたらきます。 | Anh Tanaka làm việc từ 9 giờ sáng đến 5 giờ chiều.
+私は午後一時から三時までべんきょうします。 | Tôi học từ 1 giờ đến 3 giờ chiều.
+朝は六時半から八時までべんきょうします。 | Buổi sáng tôi học từ 6 giờ rưỡi đến 8 giờ.
+điền: 私は七時から九時(まで)べんきょうします。 | に から と | Tôi học từ 7 giờ đến 9 giờ. | vì: Mốc kết thúc đi với まで.
+xếp: リンさんは六時から十時までアルバイトします。 | Linh làm thêm từ 6 giờ đến 10 giờ. | cũng: 六時から十時までリンさんはアルバイトします。 | vì: Khoảng giờ đứng trước động từ; から sau giờ bắt đầu, まで sau giờ kết thúc.
+
+ĐỌC: Một ngày của Linh
+私は毎朝六時半におきます。 | Mỗi sáng tôi thức dậy lúc 6 giờ rưỡi.
+大学のじゅぎょうは午前九時にはじまります。 | Giờ học ở đại học bắt đầu lúc 9 giờ sáng.
+ひるは一時まで休みます。 | Buổi trưa tôi nghỉ đến 1 giờ.
+じゅぎょうは午後三時におわります。 | Giờ học kết thúc lúc 3 giờ chiều.
+午後五時から八時までアルバイトします。 | Tôi làm thêm từ 5 giờ chiều đến 8 giờ.
+しゅくだいはたいてい九時からします。 | Bài tập về nhà thì tôi thường làm từ 9 giờ.
+いつも十二時ごろねます。 | Tôi luôn đi ngủ khoảng 12 giờ.
+hỏi: Mỗi sáng Linh thức dậy lúc mấy giờ? | *6 giờ rưỡi | 7 giờ rưỡi | 9 giờ | câu 1 | vì: 毎朝六時半におきます: Linh dậy lúc 6 giờ rưỡi.
+hỏi: Linh làm thêm trong khoảng nào? | Từ 9 giờ sáng đến 3 giờ chiều | *Từ 5 giờ đến 8 giờ chiều tối | Từ 8 giờ đến 12 giờ đêm | câu 5 | vì: 午後五時から八時までアルバイトします.
+hỏi: Từ 9 giờ tối Linh thường làm gì? | Đi làm thêm | *Làm bài tập về nhà | Đi ngủ | câu 6 | vì: しゅくだいはたいてい九時からします: từ 9 giờ Linh thường làm bài tập.
+
+NGHE: Buổi sáng của hai người
+cảnh: Mai và Linh nói chuyện về giờ giấc hằng ngày.
+マイ: リンさんは毎朝何時におきますか。 | Mỗi sáng Linh thức dậy lúc mấy giờ?
+リン: たいてい六時半ごろおきます。マイさんは？ | Mình thường dậy khoảng 6 giờ rưỡi. Còn Mai?
+マイ: 私は七時十分におきます。 | Mình dậy lúc 7 giờ 10.
+リン: しごとは何時にはじまりますか。 | Công việc bắt đầu lúc mấy giờ?
+マイ: 九時にはじまります。午後六時ごろおわります。 | Bắt đầu lúc 9 giờ. Khoảng 6 giờ chiều thì xong.
+リン: あしたもはたらきますか。 | Ngày mai bạn cũng đi làm à?
+マイ: いいえ、あしたは休みます。 | Không, ngày mai mình nghỉ.
+hỏi: Linh thường thức dậy lúc nào? | *Khoảng 6 giờ rưỡi | 7 giờ 10 | 9 giờ | câu 2 | vì: たいてい六時半ごろおきます.
+hỏi: Công việc của Mai bắt đầu lúc mấy giờ? | 6 giờ | 7 giờ | *9 giờ | câu 5 | vì: 九時にはじまります: bắt đầu lúc 9 giờ.
+hỏi: Ngày mai Mai làm gì? | Đi làm | *Nghỉ | Đi học | câu 7 | vì: あしたは休みます: ngày mai Mai nghỉ.
+
+NÓI
+私は毎朝六時におきます。 | Mỗi sáng tôi thức dậy lúc 6 giờ.
+今日は休みます。 | Hôm nay tôi nghỉ.
+あしたはアルバイトしません。 | Ngày mai tôi không làm thêm.
+何時にねますか。 | Bạn đi ngủ lúc mấy giờ?
+九時から五時まではたらきます。 | Tôi làm việc từ 9 giờ đến 5 giờ.
