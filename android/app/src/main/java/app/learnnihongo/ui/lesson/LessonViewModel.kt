@@ -19,7 +19,7 @@ fun lessonState(
     val lesson = content.lesson(lessonId) ?: return null
     val descriptions = mapOf(
         LessonPart.VOCABULARY to ("${lesson.vocab.size} từ"),
-        LessonPart.GRAMMAR to "Mẫu câu " + (lesson.grammar.firstOrNull()?.title ?: ""),
+        LessonPart.GRAMMAR to "Mẫu câu: " + (lesson.grammar.firstOrNull()?.title ?: ""),
         LessonPart.KANJI to "Âm đọc và Hán Việt",
         LessonPart.EXERCISES to "${lesson.exercises.size} câu",
         LessonPart.READING to lesson.reading.title,

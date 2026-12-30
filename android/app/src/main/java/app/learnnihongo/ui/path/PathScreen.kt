@@ -28,14 +28,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
@@ -45,7 +42,6 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.learnnihongo.data.LessonOverview
-import app.learnnihongo.data.UpcomingLesson
 import app.learnnihongo.ui.MainTabs
 import app.learnnihongo.ui.components.AppButton
 import app.learnnihongo.ui.components.ButtonKind
@@ -111,7 +107,7 @@ fun PathScreen(
 @Composable
 private fun Road(state: PathState, onLesson: (String) -> Unit, onKana: () -> Unit, modifier: Modifier) {
     // The kana refresher is the first stop, before the lessons.
-    val count = 1 + state.lessons.size + state.upcoming.size
+    val count = 1 + state.lessons.size
     val centres = remember(count) { Array(count) { Offset.Zero } }
     val current = state.lessons.indexOfFirst { it.lesson.id == state.currentId }
     val catIndex = if (current < 0) -1 else current + 1
@@ -126,7 +122,6 @@ private fun Road(state: PathState, onLesson: (String) -> Unit, onKana: () -> Uni
                     OtherLesson(overview, state.glyphs[overview.lesson.id]) { onLesson(overview.lesson.id) }
                 }
             }
-            state.upcoming.forEach { Upcoming(it) }
             Cat(CatPose.REACH)
         },
     ) { measurables, constraints ->
@@ -335,39 +330,6 @@ private fun Glyph(glyph: LessonGlyph, color: androidx.compose.ui.graphics.Color,
         )
         glyph.hanViet?.let {
             Text(it, style = Type.hanVietHero.copy(fontSize = 13.sp), color = color, textAlign = TextAlign.Center)
-        }
-    }
-}
-
-/** Not available yet: a dashed outline, no white fill, secondary text. Not tappable. */
-@Composable
-private fun Upcoming(lesson: UpcomingLesson) {
-    Row(
-        Modifier
-            .graphicsLayer { rotationZ = if (lesson.number % 2 == 0) 1.5f else -1.5f }
-            .heightIn(min = 112.dp)
-            .clip(Shapes.medium)
-            .background(Palette.GroundPath)
-            .drawBehind {
-                val stroke = 3.dp.toPx()
-                drawRoundRect(
-                    Palette.OutlineStrong,
-                    topLeft = Offset(stroke / 2, stroke / 2),
-                    size = Size(size.width - stroke, size.height - stroke),
-                    cornerRadius = CornerRadius(18.dp.toPx()),
-                    style = Stroke(stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(9.dp.toPx(), 6.dp.toPx()))),
-                )
-            }
-            .semantics(mergeDescendants = true) {}
-            .padding(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Glyph(LessonGlyph(lesson.glyph, lesson.hanViet), Palette.Ink2)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("Bài ${lesson.number}: ${lesson.title}", style = Type.title.copy(fontSize = 16.sp), color = Palette.Ink2)
-            Tags(listOf(lesson.genki), listOf(lesson.minna))
-            Text("Sắp có", style = Type.smallStrong, color = Palette.Ink2)
         }
     }
 }

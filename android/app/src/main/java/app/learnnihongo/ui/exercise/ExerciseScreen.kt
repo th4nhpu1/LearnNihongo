@@ -51,9 +51,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.learnnihongo.core.content.ChoiceExercise
+import app.learnnihongo.core.content.Exercise
 import app.learnnihongo.core.content.OrderExercise
 import app.learnnihongo.core.content.ParticleExercise
 import app.learnnihongo.core.content.RubyWord
+import app.learnnihongo.core.lessonpack.PARTICLES
 import app.learnnihongo.core.lesson.Score
 import app.learnnihongo.ui.components.AppButton
 import app.learnnihongo.ui.components.AppIcon
@@ -130,8 +132,9 @@ private fun Resume(state: ExerciseState.Resume, actions: ExerciseActions) {
     }
 }
 
-private fun title(state: ExerciseState.Question) = when (state.exercise) {
-    is ParticleExercise -> "Điền trợ từ"
+internal fun title(exercise: Exercise) = when (exercise) {
+    // A blank may also take a verb, an adjective or a question word.
+    is ParticleExercise -> if (exercise.options.all { it in PARTICLES }) "Điền trợ từ" else "Điền từ"
     is OrderExercise -> "Sắp xếp câu"
     is ChoiceExercise -> "Chọn câu đúng"
 }
@@ -167,7 +170,7 @@ private fun Question(state: ExerciseState.Question, actions: ExerciseActions) {
             }
         },
     ) {
-        Heading(title(state), if (state.again) "Làm lại câu sai" else Skill.EXERCISE.label)
+        Heading(title(state.exercise), if (state.again) "Làm lại câu sai" else Skill.EXERCISE.label)
         Prompt(state, actions)
         when (state.exercise) {
             is ParticleExercise -> Particles(state, state.exercise, actions.onPick)

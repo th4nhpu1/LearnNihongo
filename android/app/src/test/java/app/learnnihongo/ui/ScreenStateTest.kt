@@ -3,15 +3,21 @@ package app.learnnihongo.ui
 import app.learnnihongo.core.content.Content
 import app.learnnihongo.core.content.Lesson
 import app.learnnihongo.core.content.Listening
+import app.learnnihongo.core.content.ParticleExercise
 import app.learnnihongo.core.content.Reading
+import app.learnnihongo.core.content.Token
 import app.learnnihongo.core.lesson.LessonPart
 import app.learnnihongo.core.lesson.LessonProgress
 import app.learnnihongo.core.lesson.LessonShape
 import app.learnnihongo.core.srs.ReviewOverview
 import app.learnnihongo.data.InMemoryProgressRepository
 import app.learnnihongo.data.overview
+import app.learnnihongo.ui.exercise.title
 import app.learnnihongo.ui.lesson.lessonState
+import app.learnnihongo.ui.path.LessonGlyph
+import app.learnnihongo.ui.path.lessonGlyph
 import app.learnnihongo.ui.path.pathState
+import app.learnnihongo.ui.study.bundled
 import app.learnnihongo.ui.today.todayState
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
@@ -54,10 +60,27 @@ class ScreenStateTest {
     }
 
     @Test
-    fun `the path lists lessons without content as upcoming`() {
-        val state = pathState(content, emptyMap())
-        assertEquals("l01", state.currentId)
-        assertEquals(listOf(2, 3, 4, 5), state.upcoming.map { it.number })
+    fun `a lesson has its chosen picture, else its first kanji`() {
+        assertEquals("l01", pathState(content, emptyMap()).currentId)
+        val glyphs = pathState(bundled, emptyMap()).glyphs
+        assertEquals(
+            listOf(LessonGlyph("人", "NHÂN"), LessonGlyph("これ"), LessonGlyph("円", "VIÊN"), LessonGlyph("時", "THỜI"), LessonGlyph("朝", "TRIÊU")),
+            (1..5).map { glyphs["l%02d".format(it)] },
+        )
+        val sixth = bundled.lesson("l06")!!
+        assertEquals(bundled.kanjiById.getValue(sixth.kanji.first()).char, glyphs.getValue("l06").text)
+        // A pack that replaces a number under another title does not take its picture.
+        val replaced = bundled.lesson("l04")!!.copy(title = "Bài tự nạp")
+        assertEquals(bundled.kanjiById.getValue(replaced.kanji.first()).char, lessonGlyph(bundled, replaced)?.text)
+    }
+
+    @Test
+    fun `only a blank between particles is titled as one`() {
+        fun blank(vararg options: String) =
+            ParticleExercise("e", "g", "", listOf(Token("x", blank = true)), options.toList(), listOf(options.first()), "")
+        assertEquals("Điền trợ từ", title(blank("は", "から", "まで", "より")))
+        assertEquals("Điền từ", title(blank("行きます", "行きました")))
+        assertEquals("Điền từ", title(blank("に", "な", "い", "の")))
     }
 
     @Test

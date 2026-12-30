@@ -9,7 +9,7 @@ Behaviour: [use-case-model.md](use-case-model.md). Look: [DESIGN.md](../DESIGN.m
 | S01 Chuẩn bị, S02 Hôm nay, S03 Lộ trình, S04 Bài 1, S05 Ngữ pháp, S06 Chi tiết từ, S07 Viết, S08 Nói, S09 Bài tập, S10 Ôn tập, S13 Đọc, S14 Nghe, S15 Danh sách từ | S11 Hán Việt, S12 Cá nhân and backup, S16-S18 exam room, reminders, kana refresher, lessons 2 and up |
 
 - The tab bar shows only tabs that work: Hôm nay and Lộ trình for now.
-- S03 lists lessons 2-5 as "Sắp có", not tappable. A link to a screen that does not exist is left out, never shown dead.
+- S03 lists only the lessons that have content. A link to a screen that does not exist is left out, never shown dead.
 
 ## Stack
 
