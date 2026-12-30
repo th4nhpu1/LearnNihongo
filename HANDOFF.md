@@ -6,7 +6,7 @@ Cập nhật: 30/12/2026. App Android học tiếng Nhật cho một người d�
 
 - **App Android đã chạy được trên máy ảo, chưa thử trên điện thoại thật.** Mọi màn trong thiết kế đều có code.
 - **Nội dung:** bài 1 đến 13 trong lộ trình 28 bài ([docs/lo-trinh-n5.md](docs/lo-trinh-n5.md)), 320 từ, 96 chữ Hán, một bộ đề N5 và một bộ đề N4 (152 câu).
-- **Nhánh:** code app nằm trên `feature/android-lesson1`, đã push lên GitHub, chưa gộp vào `main`. `main` trên GitHub (repo công khai) mới có thiết kế.
+- **Nhánh:** `main` trên GitHub (repo công khai) có đủ thiết kế và code app.
 - **Việc cần nhất:** cài lên Galaxy M34 để thử giọng đọc, nhận dạng giọng nói và viết tay.
 
 ## Đọc trước
@@ -125,10 +125,9 @@ python build.py --canvas   # cập nhật canvas.json sau khi đổi chiều cao
 
 ## Việc tiếp theo
 
-1. Hỏi người dùng có gộp nhánh app vào `main` không.
-2. Cài lên Galaxy M34, chạy Kiểm tra máy, rồi thử Nghe, Nói và Viết.
-3. Soạn bài 14 đến 28 theo [docs/lo-trinh-n5.md](docs/lo-trinh-n5.md), sau khi người dùng học thử và góp ý độ dài.
-4. Sửa hai điểm dễ gây khó hiểu ở mục Giới hạn đã biết.
+1. Cài lên Galaxy M34, chạy Kiểm tra máy, rồi thử Nghe, Nói và Viết.
+2. Soạn bài 14 đến 28 theo [docs/lo-trinh-n5.md](docs/lo-trinh-n5.md), sau khi người dùng học thử và góp ý độ dài.
+3. Sửa hai điểm dễ gây khó hiểu ở mục Giới hạn đã biết.
 
 Chưa được trả lời: ẩn email trong commit, chọn giấy phép cho repo.
 
