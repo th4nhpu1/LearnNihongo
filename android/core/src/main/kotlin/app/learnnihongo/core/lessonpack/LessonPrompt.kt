@@ -9,7 +9,10 @@ import app.learnnihongo.core.content.Content
 object LessonPrompt {
     fun build(content: Content, number: Int): String {
         val before = content.before(number)
-        val words = before.vocab.joinToString("\n") { "- ${it.ja}${if (it.ja == it.kana) "" else " (${it.kana})"}: ${it.vi}" }
+        val words = before.vocab.joinToString("\n") {
+            val kana = if (it.ja == it.kana) "" else " (${it.kana})"
+            "- ${it.ja}$kana: ${it.vi}${it.wordClass?.let { c -> " [${c.code}]" }.orEmpty()}"
+        }
         val kanji = before.kanji.joinToString(" ") { it.char }
         val names = before.lessons.flatMap { it.allTokens() }.filter { it.kind == "name" }.map { it.t }.distinct()
         val grammar = before.lessons.sortedBy { it.number }.joinToString("\n") { lesson ->
@@ -23,6 +26,7 @@ YÊU CẦU
 - Câu tự viết, không chép từ Genki hay Minna no Nihongo.
 - 14 đến 20 từ mới, 5 đến 8 chữ Hán mới, 4 đến 5 điểm ngữ pháp, 12 bài tập, bài đọc 5 đến 8 câu, bài nghe 6 đến 8 câu của hai người, mỗi bài 3 câu hỏi, 5 câu luyện nói.
 - Chỉ dùng từ, chữ Hán và ngữ pháp đã dạy (liệt kê bên dưới) cùng với những gì bài này dạy.
+- Động từ và tính từ ghi ở mục TỪ bằng dạng từ điển, kèm “loại:” (động 1, động 2, động 3, tính い, tính な). Trong câu chỉ dùng những dạng đã dạy hoặc bài này dạy.
 - Từ có chữ Hán chưa dạy và không dạy ở bài này thì viết bằng kana, chữ Hán ghi sau “viết:”.
 - Tiếng Việt ngắn gọn, trung tính, không đùa, không dấu chấm than. Phần tiếng Việt không dùng chữ Hán chưa dạy.
 - Mỗi bài tập chỉ có đúng các đáp án đã đánh dấu. Kiểm tra từng lựa chọn sai: nếu nó cũng tạo thành câu đúng ngữ pháp và hợp nghĩa tiếng Việt thì đổi lựa chọn khác.
@@ -38,6 +42,7 @@ TỪ
 chữ | cách đọc | nghĩa
 (từ toàn kana: chữ | nghĩa)
 (thêm khi cần: | ghi chú: … | bẫy: người Việt tưởng -> nghĩa thật | hv: âm Hán Việt cả từ | viết: cách viết chữ Hán | đọc: cách đọc từng chữ)
+(động từ, tính từ: thêm | loại: …, ví dụ: 行く | いく | đi | loại: động 1)
 
 CHỮ HÁN
 chữ | âm Hán Việt | nghĩa
@@ -67,14 +72,14 @@ hỏi: câu hỏi? | *đáp án đúng | đáp án sai | đáp án sai | câu 3 
 NÓI
 câu tiếng Nhật | nghĩa
 
-Câu tiếng Nhật viết bình thường, không cần tách từ. Dấu cách trong câu ép tách ở đó. Chữ chưa dạy chú giải ngay trong câu: [chữ:cách đọc:nghĩa].
+Câu tiếng Nhật viết bình thường, không cần tách từ; dạng chia của từ có “loại:” được tự nhận ra, です viết như thường. Dấu cách trong câu ép tách ở đó. Chữ chưa dạy chú giải ngay trong câu: [chữ:cách đọc:nghĩa].
 
 ĐÃ DẠY
 Ngữ pháp:
 ${grammar.ifEmpty { "- (chưa có)" }}
 Chữ Hán: ${kanji.ifEmpty { "(chưa có)" }}
 Tên đã dùng: ${names.joinToString(" ").ifEmpty { "(chưa có)" }}
-Từ:
+Từ (trong ngoặc vuông là loại):
 ${words.ifEmpty { "- (chưa có)" }}
 """.trimStart()
     }

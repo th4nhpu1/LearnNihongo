@@ -1,5 +1,6 @@
 package app.learnnihongo.core.content
 
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -146,6 +147,7 @@ data class WordKanji(val char: String, val kana: String? = null, val hv: String?
 @Serializable
 data class FalseFriend(val assumed: String, val actual: String)
 
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class Vocab(
     val id: String,
@@ -159,6 +161,9 @@ data class Vocab(
     val falseFriend: FalseFriend? = null,
     /** Further ways a speech recogniser may write the word, such as in kanji. Never shown. */
     val spellings: List<String> = emptyList(),
+    /** Set for verbs and adjectives. Left out of the files when null. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val wordClass: WordClass? = null,
 )
 
 @Serializable

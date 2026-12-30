@@ -1,5 +1,7 @@
 package app.learnnihongo.core.lessonpack
 
+import app.learnnihongo.core.content.WordClass
+
 /** A lesson file as written, before anything is looked up. Every item keeps its line for messages. */
 internal data class Source(
     var number: Int = 0,
@@ -33,6 +35,7 @@ internal data class WordLine(
     var spellings: List<String> = emptyList(),
     /** Reading of each kanji, in order, when the author states it. */
     var readings: List<String> = emptyList(),
+    var wordClass: WordClass? = null,
 )
 
 internal data class KanjiLine(

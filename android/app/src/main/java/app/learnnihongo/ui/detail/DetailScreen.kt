@@ -184,6 +184,7 @@ private fun Hero(detail: Detail, skill: Skill) {
         detail.hanViet?.let {
             Text("Hán Việt: ${it.lowercase(VietnameseLocale)}", style = Type.bodyStrong, textAlign = TextAlign.Center)
         }
+        detail.grammar?.let { Text(japaneseInline(it), style = Type.small, textAlign = TextAlign.Center) }
         detail.lessons.forEach { Text(it, style = Type.small, color = Palette.Ink2, textAlign = TextAlign.Center) }
     }
 }
