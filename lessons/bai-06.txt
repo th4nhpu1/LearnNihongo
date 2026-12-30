@@ -66,7 +66,7 @@ giải thích: と sau từ chỉ người nghĩa là “cùng với”. Đi m�
 かぞくとりょこうします。 | Tôi đi du lịch cùng gia đình.
 ひとりでびょういんへ行きます。 | Tôi đi bệnh viện một mình.
 điền: ともだち(と)こうえんへ行きます。 | で へ から | Tôi đi công viên cùng bạn. | vì: “Cùng với ai” dùng と.
-chọn: Tôi về nhà một mình. | *ひとりでうちへ帰ります。 | ひとりとうちへ帰ります。 | かぞくとうちへ帰ります。 | ひとりでうちへ行きます。 | vì: “Một mình” là ひとりで, “về” là 帰ります.
+chọn: Tôi về nhà một mình. | *ひとりでうちへ帰ります。 | ひとりでうちと帰ります。 | かぞくとうちへ帰ります。 | ひとりでうちへ行きます。 | vì: “Một mình” là ひとりで, “về” là 帰ります.
 
 * V ました・V ませんでした | đã làm, đã không làm
 mẫu: V ました(đã_làm) V ませんでした(đã_không_làm)
