@@ -2,15 +2,26 @@ package app.learnnihongo.core.lessonpack
 
 import app.learnnihongo.core.content.Token
 import app.learnnihongo.core.content.Vocab
+import app.learnnihongo.core.content.hasKanji
+import app.learnnihongo.core.content.inflect
 
 /**
- * Splits plain Japanese into tokens with the words taught so far, names, particles and the forms of です.
+ * Splits plain Japanese into tokens with the words taught so far and their forms, names, particles and the
+ * forms of です.
  * The split with the fewest unknown characters wins, then the fewest tokens, then the longest first one.
  * In a sentence, a space forces a split and [chữ:cách đọc:nghĩa] makes one token of what it holds.
  */
 internal class Tokenizer(words: List<Vocab>, names: List<Token>, glossed: List<Token>) {
-    class Result(val tokens: List<Token>, val unknown: List<String>, val problems: List<String>)
+    class Result(
+        val tokens: List<Token>,
+        val unknown: List<String>,
+        val problems: List<String>,
+        /** Forms in the sentence that more than one word has. */
+        val ambiguous: List<String>,
+    )
 
+    /** For each conjugated text, one token per word that has it; the last is the one used. */
+    private val forms = LinkedHashMap<String, MutableList<Pair<Vocab, Token>>>()
     private val lexicon = HashMap<String, Token>()
     private val wordsByText: Map<String, List<Vocab>> = words.groupBy { it.ja }
 
@@ -19,16 +30,49 @@ internal class Tokenizer(words: List<Vocab>, names: List<Token>, glossed: List<T
         COPULA.forEach { lexicon[it] = Token(it) }
         PARTICLES.forEach { (text, role) -> lexicon[text] = Token(text, kind = "particle", role = role) }
         glossed.forEach { lexicon[it.t] = it }
+        // A form beats an older gloss, never a word, a name, a particle or です.
+        words.distinctBy { it.id }.forEach(::addForms)
+        forms.forEach { (text, found) ->
+            if (text !in PARTICLES && text !in COPULA) lexicon[text] = found.last().second
+        }
         names.forEach { lexicon[it.t] = it }
         words.forEach { lexicon[it.ja] = Token(it.ja, vocab = it.id) }
     }
 
     private val longest = lexicon.keys.maxOfOrNull { it.length } ?: 1
 
+    private fun addForms(word: Vocab) {
+        val wordClass = word.wordClass ?: return
+        // The other ways to write the word take the same ending, so speech in kanji still matches.
+        val others = word.spellings.map { spelling -> inflect(spelling, word.kana, wordClass) }
+        inflect(word.ja, word.kana, wordClass).forEachIndexed { i, form ->
+            if (form.written == word.ja) return@forEachIndexed
+            val token = Token(
+                form.written,
+                vocab = word.id,
+                role = form.label,
+                kana = form.kana.takeIf { form.written.hasKanji() },
+                spellings = others.mapNotNull { it.getOrNull(i)?.written }.filter { it != form.written }.distinct(),
+            )
+            val found = forms.getOrPut(form.written) { mutableListOf() }
+            if (found.none { it.first.id == word.id }) found += word to token
+        }
+    }
+
+    /** A warning when [token] is a form that another word has too. */
+    private fun doubt(token: Token): String? {
+        val found = forms[token.t]?.takeIf { it.size > 1 && lexicon[token.t]?.vocab == token.vocab } ?: return null
+        if (found.none { it.first.id == token.vocab }) return null
+        fun name(word: Vocab) = if (word.ja == word.kana) word.ja else "${word.ja} (${word.kana})"
+        val used = found.first { it.first.id == token.vocab }.first
+        return "“${token.t}” là dạng của cả ${found.joinToString(" và ") { name(it.first) }}; đang hiểu là ${name(used)}."
+    }
+
     fun tokenize(sentence: String): Result {
         val tokens = mutableListOf<Token>()
         val unknown = mutableListOf<String>()
         val problems = mutableListOf<String>()
+        val ambiguous = mutableListOf<String>()
         var i = 0
         var start = 0
         fun flush(end: Int) {
@@ -59,7 +103,8 @@ internal class Tokenizer(words: List<Vocab>, names: List<Token>, glossed: List<T
             }
         }
         flush(sentence.length)
-        return Result(tokens, unknown, problems)
+        tokens.mapNotNullTo(ambiguous, ::doubt)
+        return Result(tokens, unknown, problems, ambiguous.distinct())
     }
 
     private fun marked(inside: String, problems: MutableList<String>): Token? {
@@ -73,6 +118,8 @@ internal class Tokenizer(words: List<Vocab>, names: List<Token>, glossed: List<T
         val vi = parts.getOrNull(2)?.ifEmpty { null }
         val word = wordsByText[text]?.lastOrNull { kana == null || it.kana == kana }
         if (word != null) return Token(text, vocab = word.id, vi = vi)
+        val form = forms[text]?.lastOrNull { kana == null || it.first.kana == kana || it.second.kana == kana }
+        if (form != null && lexicon[text]?.vocab != null) return form.second.copy(vi = vi)
         val known = lexicon[text]?.takeIf { it.vocab == null }
         if (known?.kind == "particle") return known.copy(role = vi ?: known.role)
         return if (known != null) {

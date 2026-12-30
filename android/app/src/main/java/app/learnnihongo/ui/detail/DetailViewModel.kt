@@ -7,7 +7,9 @@ import app.learnnihongo.core.content.Content
 import app.learnnihongo.core.content.FalseFriend
 import app.learnnihongo.core.content.Kanji
 import app.learnnihongo.core.content.Vocab
+import app.learnnihongo.core.content.inflect
 import app.learnnihongo.core.content.isKanji
+import app.learnnihongo.core.content.isVerb
 import app.learnnihongo.core.hanviet.SoundPattern
 import app.learnnihongo.core.srs.CardKey
 import app.learnnihongo.core.srs.Direction
@@ -61,7 +63,17 @@ data class Detail(
     /** The first lesson that teaches the item; null when none lists it. */
     val lessonId: String?,
     val speech: String,
+    /** For a verb or adjective: its class and, for a verb, the ます form. */
+    val grammar: String? = null,
 )
+
+private fun grammarLine(word: Vocab): String? {
+    val wordClass = word.wordClass ?: return null
+    val masu = if (wordClass.isVerb) inflect(word.ja, word.kana, wordClass).firstOrNull() else null
+    if (masu == null) return wordClass.title
+    val reading = if (masu.written == masu.kana) "" else "（${masu.kana}）"
+    return "${wordClass.title} · thể ます: ${masu.written}$reading"
+}
 
 private fun info(content: Content, kanji: Kanji?, char: String, wordHv: String?): KanjiInfo {
     val readings = listOfNotNull(wordHv) + kanji?.hv.orEmpty().filter { !it.equals(wordHv, ignoreCase = true) }
@@ -103,6 +115,7 @@ fun wordDetail(content: Content, word: Vocab): Detail = Detail(
     lessons = lessonLines(content, word.id),
     lessonId = lessonOf(content, word.id),
     speech = word.kana,
+    grammar = grammarLine(word),
 )
 
 fun kanjiDetail(content: Content, kanji: Kanji): Detail = Detail(

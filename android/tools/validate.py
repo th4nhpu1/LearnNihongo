@@ -93,6 +93,7 @@ def main():
             check(strokes[c] == source_strokes(Path(sys.argv[2]) / f"{ord(c):05x}.svg", c), f"{c}: paths differ from KanjiVG")
 
     for v in vocab:
+        check(v.get("wordClass") in (None, "godan", "ichidan", "irregular", "adj-i", "adj-na"), f"{v['id']}: wordClass")
         chars = [c for c in v["ja"] if HAN.match(c)]
         check([x["char"] for x in v["kanji"]] == chars, f"{v['id']}: kanji list does not match {v['ja']}")
         parts = iter(v["kanji"])
@@ -139,7 +140,10 @@ def check_lesson(lesson, words, taught):
         if isinstance(node, dict) and "t" in node:
             t = node["t"]
             if "vocab" in node:
-                check(node["vocab"] in words and words.get(node["vocab"], {}).get("ja") == t, f"{where}: vocab {node['vocab']} for {t}")
+                word = words.get(node["vocab"], {})
+                # A verb or adjective may show another form: it names the form and reads its own kanji.
+                form = word.get("wordClass") and node.get("role") and (not HAN.search(t) or node.get("kana"))
+                check(node["vocab"] in words and (word.get("ja") == t or bool(form)), f"{where}: vocab {node['vocab']} for {t}")
             elif HAN.search(t):
                 check(bool(node.get("kana") and node.get("vi")), f"{where}: kanji without gloss: {t}")
         elif isinstance(node, str) and not where.endswith(".t") and ".spellings[" not in where:

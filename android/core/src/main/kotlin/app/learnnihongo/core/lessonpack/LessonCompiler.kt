@@ -20,7 +20,9 @@ import app.learnnihongo.core.content.Reading
 import app.learnnihongo.core.content.Sentence
 import app.learnnihongo.core.content.Token
 import app.learnnihongo.core.content.Vocab
+import app.learnnihongo.core.content.WordClass
 import app.learnnihongo.core.content.WordKanji
+import app.learnnihongo.core.content.fits
 import app.learnnihongo.core.content.isKanji
 import app.learnnihongo.core.content.isPunctuation
 
@@ -176,6 +178,12 @@ private class Compilation(
             issues.error(line.line, "Từ $ja được ghi hai lần.", "Bỏ một dòng.")
             return
         }
+        line.wordClass?.let { wordClass ->
+            if (!wordClass.fits(ja, line.kana)) {
+                issues.error(line.line, "Từ $ja không hợp với “loại: ${wordClass.code}”.", classHint(wordClass))
+                return
+            }
+        }
         val kanji = wordKanji(line) ?: return
         val word = Vocab(
             id = if (ja == line.kana) "v-$ja" else "v-$ja-${line.kana}",
@@ -187,6 +195,7 @@ private class Compilation(
             note = line.note,
             falseFriend = line.assumed?.let { FalseFriend(it, line.actual!!) },
             spellings = line.spellings,
+            wordClass = line.wordClass,
         )
         val old = context.vocab.lastOrNull { it.ja == ja && it.kana == line.kana }
         if (old != null) {
@@ -215,6 +224,7 @@ private class Compilation(
             if (word.hanviet != null && word.hanviet != old.hanviet) add("Hán Việt")
             if (word.note != null && word.note != old.note) add("ghi chú")
             if (word.falseFriend != null && word.falseFriend != old.falseFriend) add("bẫy")
+            if (word.wordClass != null && word.wordClass != old.wordClass) add("loại")
         }
         if (differs.isNotEmpty()) {
             issues.error(
@@ -227,6 +237,14 @@ private class Compilation(
         wordLines[old.id] = line.line
         usedWords += old.id
         lessonWords += old
+    }
+
+    private fun classHint(wordClass: WordClass) = when (wordClass) {
+        WordClass.GODAN -> "Động từ nhóm 1 ghi dạng từ điển, tận cùng là う つ る む ぶ ぬ く ぐ hoặc す: 行く, のむ."
+        WordClass.ICHIDAN -> "Động từ nhóm 2 ghi dạng từ điển, tận cùng là る sau một âm hàng i hoặc e: 食べる, みる."
+        WordClass.IRREGULAR -> "Nhóm 3 chỉ có する, 来る (くる) và từ tận cùng bằng する."
+        WordClass.I_ADJECTIVE -> "Tính từ い ghi dạng từ điển, tận cùng là い: 高い, やすい."
+        WordClass.NA_ADJECTIVE -> "Tính từ な ghi không kèm な: しずか."
     }
 
     private fun wordKanji(line: WordLine): List<WordKanji>? {
@@ -393,6 +411,7 @@ private class Compilation(
     private fun say(line: Int, text: String): List<Token> {
         val result = tokenizer.tokenize(text)
         result.problems.forEach { issues.error(line, it) }
+        warnForms(line, result)
         result.unknown.forEach { chunk ->
             val han = chunk.filter { it.isKanji() && it != '々' && it.toString() !in taughtChars }
             if (han.isEmpty()) {
@@ -415,6 +434,13 @@ private class Compilation(
         }
         if (result.tokens.isEmpty()) issues.error(line, "Câu trống.")
         return result.tokens
+    }
+
+    /** Two words may share a form, such as きます of きる and くる; only one reading of it is kept. */
+    private fun warnForms(line: Int, result: Tokenizer.Result) {
+        result.ambiguous.forEach {
+            issues.warn(line, it, "Kiểm tra từ được hiểu có đúng không; nếu sai thì đổi câu.")
+        }
     }
 
     private fun id(kind: String, line: Int, vararg key: String, repeats: Boolean = false): String {
@@ -481,7 +507,9 @@ private class Compilation(
             issues.error(line.line, "Lựa chọn sai “$it” cũng chính là đáp án.", "Đổi lựa chọn đó.")
         }
         fun half(text: String) = if (text.isBlank()) emptyList() else say(line.line, text)
-        val word = tokenizer.tokenize(answers[0]).tokens.singleOrNull() ?: Token(answers[0])
+        val answer = tokenizer.tokenize(answers[0])
+        warnForms(line.line, answer)
+        val word = answer.tokens.singleOrNull() ?: Token(answers[0])
         word.vocab?.let { usedWords += it }
         val ja = half(line.ja.substring(0, blank.range.first)) + word.copy(blank = true) +
             half(line.ja.substring(blank.range.last + 1))

@@ -36,6 +36,8 @@ data class WordInfo(
     val hanViet: String?,
     val meaning: String,
     val detail: Pair<String, String>? = null,
+    /** For a conjugated word: which form of which word it is. */
+    val form: String? = null,
 )
 
 /** Particles and names show their role; other words without a meaning are not tappable. */
@@ -59,6 +61,8 @@ fun wordInfo(token: Token, content: Content): WordInfo? {
             kanji != null -> "kanji" to kanji.id
             else -> null
         },
+        form = vocab?.takeIf { it.wordClass != null && it.ja != token.t }
+            ?.let { word -> token.role?.let { "$it của ${word.ja}" } },
     )
 }
 
@@ -91,6 +95,7 @@ fun WordPanel(
                 }
             }
             Text(japaneseInline(info.meaning))
+            info.form?.let { Text(japaneseInline(it), style = Type.small) }
             info.detail?.let { (kind, id) ->
                 Text(
                     "Xem chi tiết",
