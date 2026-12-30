@@ -53,8 +53,11 @@ Không có cáp: chép file APK vào điện thoại, mở file và cho phép c�
 | `app/src/main/java/app/learnnihongo/ui/theme` | Màu, chữ, bo góc, chuyển động |
 | `app/src/main/java/app/learnnihongo/ui/components` | Thành phần dùng chung |
 | `app/src/main/java/app/learnnihongo/ui/<màn hình>` | Từng màn hình và view model |
-| `app/src/main/java/app/learnnihongo/data` | Đọc nội dung, lưu tiến độ (hiện chỉ trong bộ nhớ) |
+| `app/src/main/java/app/learnnihongo/data` | Đọc nội dung, lưu tiến độ (Room, DataStore), bài nạp thêm, sao lưu |
+| `app/src/main/java/app/learnnihongo/reminder` | Nhắc học hằng ngày |
 | `app/src/debug` | Kiểm tra máy, thư viện thành phần |
+
+File nguồn của các bài nằm ở `lessons/` trong thư mục gốc, xem [cách soạn bài](../docs/soan-bai-moi.md).
 
 `CatPoses.kt` và `IconData.kt` được sinh từ `design/karuta/kit/cat.py` và `kit.py`; không sửa tay.
 
