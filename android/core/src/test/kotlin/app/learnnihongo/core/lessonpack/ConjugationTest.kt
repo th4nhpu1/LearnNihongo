@@ -154,6 +154,30 @@ class ConjugationTest {
     }
 
     @Test
+    fun `the forms of later lessons`() {
+        val tokenizer = Tokenizer(
+            listOf(
+                verb("見る", "みる", WordClass.ICHIDAN), verb("買う", "かう", WordClass.GODAN),
+                verb("行く", "いく", WordClass.GODAN), verb("読む", "よむ", WordClass.GODAN),
+            ),
+            emptyList(), emptyList(),
+        )
+        fun split(text: String) = tokenizer.tokenize(text).tokens.map { it.t }
+        assertEquals(listOf("見に", "行きます"), split("見に行きます"))
+        assertEquals(listOf("買いに", "行ったら"), split("買いに行ったら"))
+        assertEquals(listOf("見たり", "読んだり"), split("見たり読んだり"))
+        assertEquals(listOf("読んだら"), split("読んだら"))
+        assertEquals(listOf("見"), tokenizer.tokenize("見").unknown)
+    }
+
+    @Test
+    fun `a noun and に is not read as a stem form`() {
+        val words = listOf(verb("休む", "やすむ", WordClass.GODAN), Vocab("v-休み", "休み", "やすみ", "ngày nghỉ"))
+        val tokens = Tokenizer(words, emptyList(), emptyList()).tokenize("休みに").tokens
+        assertEquals(listOf("休み", "に"), tokens.map { it.t })
+    }
+
+    @Test
     fun `a form in brackets keeps its word`() {
         val tokenizer = Tokenizer(listOf(verb("行く", "いく", WordClass.GODAN)), emptyList(), emptyList())
         val token = tokenizer.tokenize("[行きます::đi đây]").tokens.single()
@@ -176,7 +200,7 @@ class ConjugationTest {
             folder.deleteRecursively()
         }
         val prompt = LessonPrompt.build(content, 2)
-        assertTrue("- 行く (いく): đi [động 1]" in prompt)
-        assertTrue("- コーヒー: cà phê\n" in prompt)
+        assertTrue("行く(いく) đi [động 1]; " in prompt)
+        assertTrue("; コーヒー cà phê; " in prompt)
     }
 }

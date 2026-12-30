@@ -187,7 +187,11 @@ def check_lesson(lesson, words, taught):
             check(q["evidence"] in ids, f"{block['id']} {q['id']}: evidence")
             check(0 <= q["answer"] < len(q["options"]) == len(set(q["options"])), f"{block['id']} {q['id']}: answer")
     check(len(lesson["speaking"]) == 5, f"{lesson['id']}: 5 phrases")
-    check(14 <= len(lesson["vocab"]) <= 20, f"{lesson['id']}: 14 to 20 words")
+    # Lessons from 4 on are longer; LessonFilesTest holds the same limits.
+    long = lesson["number"] >= 4
+    for key, low, high in (("vocab", 14, 30 if long else 20), ("kanji", 4 if long else 5, 12 if long else 8),
+                           ("exercises", 12, 14 if long else 12)):
+        check(low <= len(lesson[key]) <= high, f"{lesson['id']}: {low} to {high} {key}, has {len(lesson[key])}")
 
 
 if __name__ == "__main__":

@@ -14,6 +14,16 @@ Mỗi bài là một tệp văn bản UTF-8. Ứng dụng (hoặc lệnh trên m
 
 Trước khi nạp, đọc lại phần tiếng Nhật: máy kiểm tra được định dạng và chữ chưa dạy, không kiểm tra được câu có tự nhiên hay lựa chọn sai có thật sự sai không.
 
+## Cỡ một bài
+
+| | Bài 1-3 | Từ bài 4 |
+|---|---|---|
+| Từ mới | 14-20 | 14-30, thường khoảng 25 |
+| Chữ Hán mới | 5-8 | 4-12 |
+| Bài tập | 12 | 12-14 |
+
+Mọi bài: 4-5 điểm ngữ pháp, bài đọc 5-8 câu, bài nghe 6-8 câu, mỗi bài 3 câu hỏi, 5 câu luyện nói.
+
 ## Quy tắc chung
 
 - Mỗi dòng một mục, các phần cách nhau bằng `|`.
@@ -124,15 +134,15 @@ Gặp thông báo “Từ chưa dạy hoặc chưa tách được”: thêm từ
 
 | `loại:` | Từ | Ví dụ | Dạng được nhận |
 |---|---|---|---|
-| `động 1` | tận cùng う つ る む ぶ ぬ く ぐ す | 行く, のむ, ある | ます ません ました ませんでした ましょう, たい (và たく たくて たくない たくなかった たかった), て, た, ない なかった ないで なければ なくて |
+| `động 1` | tận cùng う つ る む ぶ ぬ く ぐ す | 行く, のむ, ある | ます ません ました ませんでした ましょう, たい (và たく たくて たくない たくなかった たかった), て, た, たり, たら, ない なかった ないで なければ なくて, ます bỏ ます thêm に (見に, 買いに) |
 | `động 2` | tận cùng る sau âm hàng i hoặc e | 食べる, みる | như trên |
 | `động 3` | する, 来る (くる), từ tận cùng する | する, 来る | như trên |
-| `tính い` | tận cùng い | 高い, いい | く くて くない くなかった かった |
+| `tính い` | tận cùng い | 高い, いい | く くて くない くなかった かった かったり かったら |
 | `tính な` | không kèm な | しずか | しずかな |
 
 - Gõ không dấu cũng được: `loai: dong 1`, `loai: tinh い`.
 - です không thuộc dạng chia: 高くないです gồm 高くない và です. ませんか là ません + か.
-- Không nhận thể ます bỏ ます (起き). Chưa nhận thể khả năng, bị động, ý chí, điều kiện và kính ngữ như くださいます.
+- Không nhận thể ます bỏ ます đứng một mình (起き); chỉ nhận khi có に, và không nhận nếu phần trước に là một từ đã dạy (休みに là 休み và に). ても là て và も. Chưa nhận thể khả năng, bị động, ý chí, điều kiện và kính ngữ như くださいます.
 - 行く, ある, いい, する, 来る chia bất quy tắc, máy tự xử lý. 来る đọc きます, こない, きて.
 - Từ hoặc tên ghi đúng như vậy được ưu tiên hơn dạng chia (下 した hơn した của する). Hai từ cùng một dạng (きる và くる đều cho きます) thì có “Lưu ý”.
 - Cách viết sau `viết:` cũng được chia theo, nên bài viết おきます vẫn khớp khi máy nghe ra 起きます.

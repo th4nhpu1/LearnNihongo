@@ -49,7 +49,8 @@ class InflectionTest {
             listOf(
                 "のみます", "のみません", "のみました", "のみませんでした", "のみましょう",
                 "のみたい", "のみたく", "のみたくて", "のみたくない", "のみたくなかった", "のみたかった",
-                "のんで", "のんだ", "のまない", "のまなかった", "のまないで", "のまなければ", "のまなくて", "のむ",
+                "のんで", "のんだ", "のんだり", "のんだら",
+                "のまない", "のまなかった", "のまないで", "のまなければ", "のまなくて", "のみに", "のむ",
             ),
             inflect("のむ", "のむ", WordClass.GODAN).map { it.written },
         )
@@ -75,8 +76,14 @@ class InflectionTest {
     @Test
     fun `adjectives`() {
         fun all(written: String, kana: String, type: WordClass) = inflect(written, kana, type).map { it.written }
-        assertEquals(listOf("高く", "高くて", "高くない", "高くなかった", "高かった"), all("高い", "たかい", WordClass.I_ADJECTIVE))
-        assertEquals(listOf("よく", "よくて", "よくない", "よくなかった", "よかった"), all("いい", "いい", WordClass.I_ADJECTIVE))
+        assertEquals(
+            listOf("高く", "高くて", "高くない", "高くなかった", "高かった", "高かったり", "高かったら"),
+            all("高い", "たかい", WordClass.I_ADJECTIVE),
+        )
+        assertEquals(
+            listOf("よく", "よくて", "よくない", "よくなかった", "よかった", "よかったり", "よかったら"),
+            all("いい", "いい", WordClass.I_ADJECTIVE),
+        )
         assertEquals("かっこよくない", all("かっこいい", "かっこいい", WordClass.I_ADJECTIVE)[2])
         assertEquals("かわいくない", all("かわいい", "かわいい", WordClass.I_ADJECTIVE)[2])
         val good = inflect("良い", "いい", WordClass.I_ADJECTIVE)[2]

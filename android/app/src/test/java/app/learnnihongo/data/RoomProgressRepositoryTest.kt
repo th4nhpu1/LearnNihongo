@@ -33,6 +33,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -280,6 +281,47 @@ class RoomProgressRepositoryTest {
         assertEquals(calendar.today(), next.session!!.day)
         assertTrue(next.session!!.log.isEmpty())
         assertEquals(1, next.session!!.queue.size)
+    }
+
+    /** An exam word that a later lesson teaches changes its id; what was saved under the old one follows. */
+    @Test
+    fun cardsFollowAReplacedId() = runBlocking {
+        val db = memory()
+        val before = repository(db)
+        before.addToReview("v-yasui", ItemKind.WORD)
+        before.addToReview("v-nomu", ItemKind.WORD)
+        tomorrow()
+        before.resumeOrStartReview()
+        before.grade(Grade.DUOC)
+        // v-nomu was also added under the lesson id, and is less far along than the card under the old one.
+        before.addToReview("v-飲む-のむ", ItemKind.WORD)
+        val saved = before.reviewState.first().cards
+
+        val renamed = mapOf("v-yasui" to "v-安い-やすい", "v-nomu" to "v-飲む-のむ", "v-kesa" to "v-今朝-けさ")
+        val after = RoomProgressRepository(db, calendar, items = flowOf(renamed.values.toSet()), renamed = renamed)
+        val state = after.reviewState.first()
+
+        assertNull(state.session)
+        assertEquals(saved.keys.map { it.itemId }.map { renamed[it] ?: it }.toSet(), state.cards.keys.map { it.itemId }.toSet())
+        saved.values.filter { it.key.itemId == "v-yasui" || it.key.itemId == "v-nomu" }.forEach { card ->
+            val moved = state.cards.getValue(card.key.copy(itemId = renamed.getValue(card.key.itemId)))
+            assertEquals(card.step to card.due, moved.step to moved.due)
+        }
+        // Nothing is left under the old ids, and reading again changes nothing.
+        assertTrue(db.dao().cards().none { it.itemId in renamed })
+        assertEquals(state, after.reviewState.first())
+    }
+
+    @Test
+    fun anIdTheContentStillHasIsNotReplaced() = runBlocking {
+        val db = memory()
+        repository(db).addToReview("v-yasui", ItemKind.WORD)
+        val aliases = mapOf("v-yasui" to "v-安い-やすい")
+
+        val state = RoomProgressRepository(db, calendar, items = flowOf(setOf("v-yasui", "v-安い-やすい")), renamed = aliases)
+            .reviewState.first()
+
+        assertEquals(setOf("v-yasui"), state.cards.keys.map { it.itemId }.toSet())
     }
 
     // Exercises

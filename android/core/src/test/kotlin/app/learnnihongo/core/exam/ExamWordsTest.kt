@@ -3,6 +3,7 @@ package app.learnnihongo.core.exam
 import app.learnnihongo.core.content.ContentLoader
 import app.learnnihongo.core.content.Vocab
 import java.io.File
+import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -32,6 +33,16 @@ class ExamWordsTest {
             }
         }
         assertEquals(emptyList<String>(), wrong)
+    }
+
+    /** Review cards saved under a replaced id follow exam-aliases.json, so it must lead to a word. */
+    @Test
+    fun `every replaced id leads to a word and is gone from the exams`() {
+        val file = File(assets, "exam-aliases.json")
+        val aliases: Map<String, String> = if (file.isFile) Json.decodeFromString(file.readText()) else emptyMap()
+        val used = exams.flatMap { exam -> exam.words.map { it.id } }.toSet()
+        val known = used + lessons.vocabById.keys
+        assertEquals(emptyList<String>(), aliases.filter { (old, new) -> old in known || new !in known }.keys.toList())
     }
 
     @Test
