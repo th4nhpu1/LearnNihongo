@@ -1,5 +1,6 @@
 package app.learnnihongo.core.lessonpack
 
+import app.learnnihongo.core.content.STEM_NI
 import app.learnnihongo.core.content.Token
 import app.learnnihongo.core.content.Vocab
 import app.learnnihongo.core.content.hasKanji
@@ -31,7 +32,9 @@ internal class Tokenizer(words: List<Vocab>, names: List<Token>, glossed: List<T
         PARTICLES.forEach { (text, role) -> lexicon[text] = Token(text, kind = "particle", role = role) }
         glossed.forEach { lexicon[it.t] = it }
         // A form beats an older gloss, never a word, a name, a particle or です.
-        words.distinctBy { it.id }.forEach(::addForms)
+        // 休みに is the noun 休み and に, not a form of 休む.
+        val written = buildSet { words.forEach { add(it.ja) }; names.forEach { add(it.t) }; addAll(PARTICLES.keys) }
+        words.distinctBy { it.id }.forEach { addForms(it, written) }
         forms.forEach { (text, found) ->
             if (text !in PARTICLES && text !in COPULA) lexicon[text] = found.last().second
         }
@@ -41,12 +44,13 @@ internal class Tokenizer(words: List<Vocab>, names: List<Token>, glossed: List<T
 
     private val longest = lexicon.keys.maxOfOrNull { it.length } ?: 1
 
-    private fun addForms(word: Vocab) {
+    private fun addForms(word: Vocab, written: Set<String>) {
         val wordClass = word.wordClass ?: return
         // The other ways to write the word take the same ending, so speech in kanji still matches.
         val others = word.spellings.map { spelling -> inflect(spelling, word.kana, wordClass) }
         inflect(word.ja, word.kana, wordClass).forEachIndexed { i, form ->
             if (form.written == word.ja) return@forEachIndexed
+            if (form.label == STEM_NI && form.written.dropLast(1) in written) return@forEachIndexed
             val token = Token(
                 form.written,
                 vocab = word.id,

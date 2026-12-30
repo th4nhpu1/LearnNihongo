@@ -15,6 +15,9 @@ enum class WordClass(val code: String, val title: String) {
 
 val WordClass.isVerb: Boolean get() = this == WordClass.GODAN || this == WordClass.ICHIDAN || this == WordClass.IRREGULAR
 
+/** The ます stem with に, as in 見に行く. The bare stem is not a form. */
+const val STEM_NI = "Dạng ます bỏ ます, thêm に"
+
 /** One form of a word. [label] is the Vietnamese name shown to the learner. */
 data class Form(val written: String, val kana: String, val label: String)
 
@@ -66,7 +69,9 @@ private fun verbForms(written: String, kana: String, wordClass: WordClass): List
     val wish = listOf("い", "く", "くて", "くない", "くなかった", "かった").map { want.form(it, "Dạng た$it") }
     val linked = listOf(Form(stems.te.written, stems.te.kana, "Dạng て"), Form(stems.ta.written, stems.ta.kana, "Dạng た"))
     val negative = listOf("ない", "なかった", "ないで", "なければ", "なくて").map { nai.form(it, "Dạng $it") }
-    return polite + wish + linked + negative + Form(written, kana, "Dạng từ điển")
+    val listed = listOf(stems.ta.form("り", "Dạng たり"), stems.ta.form("ら", "Dạng たら"))
+    val purpose = stems.masu.form("に", STEM_NI)
+    return polite + wish + linked + listed + negative + purpose + Form(written, kana, "Dạng từ điển")
 }
 
 private fun godan(written: String, kana: String): Stems {
@@ -96,7 +101,8 @@ private fun iForms(written: String, kana: String): List<Form> {
         written.endsWith("良い") -> Stem(written.dropLast(1), kana.dropLast(2) + "よ")
         else -> Stem(written.dropLast(2) + "よ", kana.dropLast(2) + "よ")
     }
-    return listOf("く", "くて", "くない", "くなかった", "かった").map { stem.form(it, "Dạng $it") }
+    val endings = listOf("く", "くて", "くない", "くなかった", "かった", "かったり", "かったら")
+    return endings.map { stem.form(it, "Dạng $it") }
 }
 
 private class Row(val a: String, val i: String, val te: String)
