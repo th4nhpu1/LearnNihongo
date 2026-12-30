@@ -85,7 +85,7 @@ Bản sao lưu không chứa bài nạp trên điện thoại, nên cần giữ 
 
 ### Thay đổi ngày 30/12 (chưa biên dịch app)
 
-- **Giọng nói:** hội thoại dùng giọng nữ và giọng nam riêng (`core/speech/VoiceCast.kt`). Đề thi: người nói 1 là nữ, 2 là nam. Bài học: Linh, Mai là nữ; Tanaka, nhân viên, người bán, bác sĩ là nam. Máy chỉ có một giọng thì giọng nam đọc thấp hơn (pitch 0.8), giọng nữ cao hơn (1.15).
+- **Giọng nói:** hội thoại dùng giọng nữ và giọng nam riêng (`core/speech/VoiceCast.kt`). Đề thi: người nói 1 là nữ, 2 là nam. Bài học: Linh và Mai là hai giọng nữ khác nhau, giữ nguyên ở mọi bài; Tanaka một giọng nam, nhân viên, người bán, bác sĩ một giọng nam khác. Máy có ít giọng hơn số người thì đổi cao độ: giọng nam thấp hơn (pitch 0.8), giọng nữ cao hơn (1.15), người thứ hai cùng giới lệch thêm 0.1.
 - **Luyện tập không hiện Hán Việt:** bài tập, đọc, nghe, nói, viết và mặt sau thẻ ôn chỉ giữ nghĩa tiếng Việt. Màn Hán Việt và chi tiết từ vẫn giữ.
 - **Đề bài tiếng Nhật:** câu hỏi thi và bài tập hiện thêm một dòng đề bài tiếng Nhật kiểu JLPT (`QuestionType.japaneseInstruction`, `japaneseTitle`).
 - **Soát lại bài 2-28:** mỗi bài một subagent soát, đối chiếu cách dạy của Minna và Genki; đã sửa khoảng 90 dòng (thêm thứ tự xếp câu đúng khác, sửa giải thích, câu dịch). Câu đổi tiếng Nhật thì có ID mới, nên tiến độ ôn của câu đó bắt đầu lại.

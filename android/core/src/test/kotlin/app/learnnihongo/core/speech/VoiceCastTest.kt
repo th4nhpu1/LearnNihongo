@@ -17,11 +17,18 @@ class VoiceCastTest {
     }
 
     @Test
-    fun dialoguesGiveTanakaAMansVoiceAndTwoWomenDifferentVariants() {
-        assertEquals(listOf(LineVoice(VoiceKind.WOMAN), LineVoice(VoiceKind.MAN)), VoiceCast.forDialogue(listOf("Linh", "Tanaka")))
-        assertEquals(listOf(LineVoice(VoiceKind.WOMAN), LineVoice(VoiceKind.WOMAN, 1)), VoiceCast.forDialogue(listOf("マイ", "リン")))
-        // Someone the app does not know takes the kind used less so far.
-        assertEquals(listOf(LineVoice(VoiceKind.WOMAN), LineVoice(VoiceKind.MAN)), VoiceCast.forDialogue(listOf("Linh", "Hùng")))
+    fun linhMaiAndTanakaKeepTheirOwnVoiceInEveryDialogue() {
+        val linh = LineVoice(VoiceKind.WOMAN, 0)
+        val mai = LineVoice(VoiceKind.WOMAN, 1)
+        val tanaka = LineVoice(VoiceKind.MAN, 0)
+        assertEquals(listOf(linh, tanaka), VoiceCast.forDialogue(listOf("Linh", "Tanaka")))
+        assertEquals(listOf(mai, linh), VoiceCast.forDialogue(listOf("マイ", "リン")))
+        assertEquals(listOf(mai, tanaka), VoiceCast.forDialogue(listOf("Mai", "田中")))
+        // Staff never sound like Tanaka.
+        assertEquals(listOf(linh, LineVoice(VoiceKind.MAN, 1)), VoiceCast.forDialogue(listOf("Linh", "Nhân viên")))
+        // Someone the app does not know takes the kind used less, with a voice no one else has.
+        assertEquals(listOf(linh, tanaka), VoiceCast.forDialogue(listOf("Linh", "Hùng")))
+        assertEquals(listOf(linh, mai, tanaka, LineVoice(VoiceKind.MAN, 1)), VoiceCast.forDialogue(listOf("Linh", "Mai", "Tanaka", "Hùng")))
     }
 
     @Test

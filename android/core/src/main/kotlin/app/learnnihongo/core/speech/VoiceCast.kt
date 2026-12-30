@@ -26,26 +26,28 @@ object VoiceCast {
      * doctor and the man asked for directions get a man's voice so that they differ from Linh.
      */
     private val dialogue = mapOf(
-        "linh" to VoiceKind.WOMAN, "リン" to VoiceKind.WOMAN,
-        "mai" to VoiceKind.WOMAN, "マイ" to VoiceKind.WOMAN,
-        "tanaka" to VoiceKind.MAN, "田中" to VoiceKind.MAN,
-        "người đàn ông" to VoiceKind.MAN, "người bán" to VoiceKind.MAN,
-        "nhân viên" to VoiceKind.MAN, "bác sĩ" to VoiceKind.MAN,
+        "linh" to LineVoice(VoiceKind.WOMAN, 0), "リン" to LineVoice(VoiceKind.WOMAN, 0),
+        "mai" to LineVoice(VoiceKind.WOMAN, 1), "マイ" to LineVoice(VoiceKind.WOMAN, 1),
+        "tanaka" to LineVoice(VoiceKind.MAN, 0), "田中" to LineVoice(VoiceKind.MAN, 0),
+        "người đàn ông" to LineVoice(VoiceKind.MAN, 1), "người bán" to LineVoice(VoiceKind.MAN, 1),
+        "nhân viên" to LineVoice(VoiceKind.MAN, 1), "bác sĩ" to LineVoice(VoiceKind.MAN, 1),
     )
 
     /**
-     * One voice per speaker of a lesson dialogue, in the order of [speakers]. Someone not in the
-     * list gets the kind that is least used so far, so two speakers differ when they can. Two
-     * speakers of the same kind get different variants.
+     * One voice per speaker of a lesson dialogue, in the order of [speakers]. Linh and Mai always
+     * have their own woman's voice, and Tanaka his own man's voice, so a learner knows them by ear
+     * in every lesson. Someone not in the list gets the kind that is least used so far, and a
+     * variant that no one else in the dialogue has.
      */
     fun forDialogue(speakers: List<String>): List<LineVoice> {
-        val used = mutableMapOf<VoiceKind, Int>()
-        return speakers.map { name ->
-            val kind = dialogue[name.trim().lowercase()]
-                ?: listOf(VoiceKind.WOMAN, VoiceKind.MAN).minBy { used[it] ?: 0 }
-            val variant = used[kind] ?: 0
-            used[kind] = variant + 1
-            LineVoice(kind, variant)
+        val known = speakers.map { dialogue[it.trim().lowercase()] }
+        val taken = known.filterNotNull().toMutableSet()
+        return speakers.indices.map { i ->
+            known[i]?.takeIf { v -> known.indexOf(v) == i } ?: run {
+                val kind = known[i]?.kind ?: listOf(VoiceKind.WOMAN, VoiceKind.MAN).minBy { k -> taken.count { it.kind == k } }
+                val variant = generateSequence(0) { it + 1 }.first { LineVoice(kind, it) !in taken }
+                LineVoice(kind, variant).also { taken += it }
+            }
         }
     }
 
