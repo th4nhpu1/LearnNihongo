@@ -1,0 +1,121 @@
+Bài 6: Đi và về
+Genki: 3, 4
+Minna: 5
+
+TỪ
+行く | いく | đi | loại: động 1
+来る | くる | đến | loại: động 3 | ghi chú: Đổi âm khi chia: 来ます đọc là きます.
+帰る | かえる | về | loại: động 1 | ghi chú: Kết thúc bằng る nhưng thuộc nhóm 1: 帰ります.
+学校 | がっこう | trường học | hv: học hiệu
+電車 | でんしゃ | tàu điện | hv: điện xa
+バス | xe buýt
+タクシー | xe taxi
+じてんしゃ | xe đạp | viết: 自転車
+ひこうき | máy bay | viết: 飛行機
+ちかてつ | tàu điện ngầm | viết: 地下鉄
+あるいて | đi bộ | viết: 歩いて
+うち | nhà (của mình) | viết: 家
+スーパー | siêu thị
+こうえん | công viên | viết: 公園
+びょういん | bệnh viện | viết: 病院
+かぞく | gia đình | viết: 家族 | bẫy: “gia tộc” là dòng họ -> gia đình
+ひとりで | một mình | viết: 一人で
+いつ | khi nào
+きのう | hôm qua | viết: 昨日
+先週 | せんしゅう | tuần trước | hv: tiên chu
+今週 | こんしゅう | tuần này | hv: kim chu
+来週 | らいしゅう | tuần sau | hv: lai chu
+なつやすみ | kỳ nghỉ hè | viết: 夏休み
+しゅうまつ | cuối tuần | viết: 週末
+りょこう | du lịch | viết: 旅行 | ghi chú: りょこうする là “đi du lịch”.
+
+CHỮ HÁN
+行 | hành | đi | on: こう ぎょう | kun: いく おこなう
+来 | lai | đến | on: らい | kun: くる
+帰 | quy | về | on: き | kun: かえる かえす
+電 | điện | điện | on: でん | kun:
+校 | hiệu | trường học | on: こう | kun:
+週 | chu | tuần | on: しゅう | kun:
+
+NGỮ PHÁP
+
+* N へ 行きます | đi đến N
+mẫu: N(nơi) へ(đọc “e”) 行きます(đi)
+giải thích: へ chỉ hướng đi, làm trợ từ thì đọc là “e”. Với 行く, 来る, 帰る có thể dùng に thay cho へ, nghĩa gần như nhau. 行く là đi khỏi chỗ đang đứng, 来る là đến chỗ người nói, 帰る là về nhà hoặc về nước.
+私は学校へ行きます。 | Tôi đi đến trường.
+あした、うちに来ますか。 | Ngày mai bạn đến nhà tôi không?
+マイさんはうちへ帰ります。 | Mai về nhà.
+điền: 私は学校(へ/に)行きます。 | で の と | Tôi đi đến trường. | vì: Đích đến đi với へ hoặc に.
+chọn: Tôi về nhà. | *うちへ帰ります。 | うちへ行きます。 | うちへ来ます。 | 学校へ帰ります。 | vì: “Về” là 帰る, nhà là うち.
+xếp: 田中さんはびょういんへ行きます。 | Anh Tanaka đi bệnh viện. | vì: Nơi đến cùng へ đứng trước động từ.
+
+* N で 行きます | đi bằng N
+mẫu: N(phương tiện) で(bằng) 行きます(đi)
+giải thích: Phương tiện đi lại đi với で. Đi bộ thì nói あるいて, không thêm で.
+ちかてつで学校へ行きます。 | Tôi đi đến trường bằng tàu điện ngầm.
+じてんしゃでスーパーへ行きます。 | Tôi đi siêu thị bằng xe đạp.
+タクシーでびょういんへ行きます。 | Tôi đi bệnh viện bằng taxi.
+điền: バス(で)学校へ行きます。 | の へ と | Tôi đi đến trường bằng xe buýt. | vì: Phương tiện đi với で.
+chọn: Tôi đi bộ đến công viên. | *あるいてこうえんへ行きます。 | あるいてでこうえんへ行きます。 | じてんしゃでこうえんへ行きます。 | あるいてこうえんへ帰ります。 | vì: Đi bộ là あるいて, không thêm で; “đi” là 行きます.
+xếp: 電車で学校へ行きます。 | Tôi đi đến trường bằng tàu điện. | cũng: 学校へ電車で行きます。 | vì: で đi sau phương tiện, へ đi sau nơi đến.
+
+* N と 行きます | đi cùng N
+mẫu: N(người) と(cùng) 行きます(đi)
+giải thích: と sau từ chỉ người nghĩa là “cùng với”. Đi một mình thì nói ひとりで, không dùng と.
+ともだちとこうえんへ行きます。 | Tôi đi công viên cùng bạn.
+かぞくとりょこうします。 | Tôi đi du lịch cùng gia đình.
+ひとりでびょういんへ行きます。 | Tôi đi bệnh viện một mình.
+điền: ともだち(と)こうえんへ行きます。 | で へ から | Tôi đi công viên cùng bạn. | vì: “Cùng với ai” dùng と.
+chọn: Tôi về nhà một mình. | *ひとりでうちへ帰ります。 | ひとりでうちと帰ります。 | かぞくとうちへ帰ります。 | ひとりでうちへ行きます。 | vì: “Một mình” là ひとりで, “về” là 帰ります.
+
+* V ました・V ませんでした | đã làm, đã không làm
+mẫu: V ました(đã làm) V ませんでした(đã không làm)
+giải thích: Việc đã qua: ます đổi thành ました, ません đổi thành ませんでした. Ví dụ: 行きます → 行きました, 行きません → 行きませんでした.
+きのうスーパーへ行きました。 | Hôm qua tôi đã đi siêu thị.
+先週は学校へ行きませんでした。 | Tuần trước tôi đã không đi học.
+きのうは九時にねました。 | Hôm qua tôi đi ngủ lúc 9 giờ.
+điền: きのう、びょういんへ(行きました)。 | 行きます 行きません 帰ります | Hôm qua tôi đã đi bệnh viện. | vì: きのう là việc đã qua nên dùng ました.
+chọn: Hôm qua tôi đã không học. | *きのうはべんきょうしませんでした。 | きのうはべんきょうしません。 | きのうはべんきょうしました。 | あしたはべんきょうしません。 | vì: Phủ định của việc đã qua là ませんでした.
+xếp: リンさんは先週学校へ来ませんでした。 | Tuần trước Linh đã không đến trường. | cũng: 先週リンさんは学校へ来ませんでした。 | vì: 先週 không đi với に; ませんでした đứng cuối câu.
+
+* いつ V ますか | khi nào làm V
+mẫu: いつ(khi nào) V ます(lịch sự) か(câu hỏi)
+giải thích: いつ hỏi thời điểm và không đi với に. Câu trả lời có thể là ngày, tuần, kỳ nghỉ.
+いつ日本へ来ましたか。先週来ました。 | Bạn đến Nhật khi nào? Tôi đến tuần trước.
+いつうちへ帰りますか。しゅうまつに帰ります。 | Khi nào bạn về nhà? Cuối tuần tôi về.
+いつ日本へ行きますか。来週行きます。 | Khi nào bạn đi Nhật? Tuần sau tôi đi.
+điền: (いつ)日本へ行きますか。 | どこ いくら 何 | Khi nào bạn đi Nhật? | vì: Hỏi thời điểm dùng いつ.
+chọn: Khi nào bạn về nhà? | *いつうちへ帰りますか。 | いつにうちへ帰りますか。 | どこへ帰りますか。 | うちへ帰りますか。 | vì: “Khi nào” là いつ, không thêm に.
+
+ĐỌC: Gia đình đến thăm
+私は毎日ちかてつで学校へ行きます。 | Hằng ngày tôi đi học bằng tàu điện ngầm.
+先週は学校へ行きませんでした。 | Tuần trước tôi đã không đến trường.
+かぞくは先週、ひこうきで日本へ来ました。 | Tuần trước gia đình tôi đã đến Nhật bằng máy bay.
+私はかぞくとタクシーでこうえんへ行きました。 | Tôi đã đi taxi đến công viên cùng gia đình.
+かぞくはきのうベトナムへ帰りました。 | Hôm qua gia đình tôi đã về Việt Nam.
+今週は学校へ行きます。 | Tuần này tôi đi học.
+なつやすみに私もベトナムへ帰ります。 | Kỳ nghỉ hè tôi cũng sẽ về Việt Nam.
+hỏi: Hằng ngày người viết đi học bằng gì? | *Tàu điện ngầm | Xe taxi | Đi bộ | câu 1 | vì: ちかてつで学校へ行きます: đi bằng tàu điện ngầm.
+hỏi: Gia đình người viết đến Nhật bằng gì? | Tàu điện | *Máy bay | Xe buýt | câu 3 | vì: ひこうきで日本へ来ました: đến bằng máy bay.
+hỏi: Khi nào người viết về Việt Nam? | Tuần này | Cuối tuần | *Kỳ nghỉ hè | câu 7 | vì: なつやすみに私もベトナムへ帰ります: về vào kỳ nghỉ hè.
+
+NGHE: Cuối tuần
+cảnh: Tanaka hỏi Linh về cuối tuần vừa rồi.
+Tanaka: リンさん、しゅうまつはどこへ行きましたか。 | Linh, cuối tuần em đã đi đâu?
+Linh: スーパーとこうえんへ行きました。 | Em đã đi siêu thị và công viên.
+Tanaka: ひとりで行きましたか。 | Em đi một mình à?
+Linh: いいえ、ともだちのマイさんと行きました。 | Không, em đi cùng bạn em là Mai.
+Tanaka: バスで行きましたか。 | Hai em đi bằng xe buýt à?
+Linh: いいえ、じてんしゃで行きました。 | Không, bọn em đi bằng xe đạp.
+Tanaka: なつやすみはベトナムへ帰りますか。 | Kỳ nghỉ hè em có về Việt Nam không?
+Linh: はい、帰ります。 | Có ạ, em về.
+hỏi: Cuối tuần Linh đã đi đâu? | *Siêu thị và công viên | Bệnh viện và công viên | Siêu thị và trường học | câu 2 | vì: スーパーとこうえんへ行きました.
+hỏi: Linh đi cùng ai? | Gia đình | *Mai | Không đi cùng ai | câu 4 | vì: マイさんと行きました: đi cùng Mai.
+hỏi: Hai người đi bằng gì? | Xe buýt | Tàu điện | *Xe đạp | câu 6 | vì: じてんしゃで行きました: đi bằng xe đạp.
+
+NÓI
+私は電車で学校へ行きます。 | Tôi đi học bằng tàu điện.
+きのうはどこへ行きましたか。 | Hôm qua bạn đã đi đâu?
+ひとりで行きました。 | Tôi đã đi một mình.
+いつ日本へ来ましたか。 | Bạn đến Nhật khi nào?
+先週は学校へ行きませんでした。 | Tuần trước tôi đã không đi học.

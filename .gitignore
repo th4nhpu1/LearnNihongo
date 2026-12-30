@@ -6,6 +6,9 @@ design/karuta/preview/*
 !design/karuta/preview/giao-dien-*.png
 !design/karuta/preview/sheet-cat.png
 
+# Written by: gradlew :core:lesson --args="prompt N"
+lessons/yeu-cau-*.txt
+
 # Local tool state
 .impeccable/questions/
 .claude/settings.local.json

@@ -1,0 +1,4 @@
+# Read line by line on the phone; keep the file the same size on every machine.
+*.tsv text eol=lf
+# Lesson sources: the same line endings on every machine.
+lessons/*.txt text eol=lf

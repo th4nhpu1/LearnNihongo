@@ -1,0 +1,123 @@
+Bài 13: So sánh
+Genki: 10
+Minna: 12
+
+TỪ
+東 | ひがし | phía đông
+西 | にし | phía tây
+南 | みなみ | phía nam
+北 | きた | phía bắc
+東京 | とうきょう | Tokyo | hv: đông kinh | ghi chú: Thủ đô của Nhật Bản.
+長い | ながい | dài | loại: tính い
+みじかい | ngắn | viết: 短い | loại: tính い
+はやい | nhanh, sớm | viết: 速い 早い | loại: tính い
+おそい | chậm, muộn | viết: 遅い | loại: tính い
+とおい | xa | viết: 遠い | loại: tính い
+ちかい | gần | viết: 近い | loại: tính い
+あたたかい | ấm áp | viết: 暖かい | loại: tính い
+すずしい | mát mẻ | viết: 涼しい | loại: tính い
+おもい | nặng | viết: 重い | loại: tính い
+かるい | nhẹ | viết: 軽い | loại: tính い
+きせつ | mùa | viết: 季節
+はる | mùa xuân | viết: 春
+なつ | mùa hè | viết: 夏
+あき | mùa thu | viết: 秋
+ふゆ | mùa đông | viết: 冬
+くだもの | trái cây | viết: 果物
+どちら | cái nào (trong hai)
+どれ | cái nào (trong ba trở lên)
+いちばん | nhất | viết: 一番
+ほう | phía, bên (được chọn hơn)
+ずっと | hơn nhiều
+
+CHỮ HÁN
+東 | đông | phía đông | on: とう | kun: ひがし
+西 | tây | phía tây | on: せい さい | kun: にし
+南 | nam | phía nam | on: なん | kun: みなみ
+北 | bắc | phía bắc | on: ほく | kun: きた
+長 | trường | dài | on: ちょう | kun: ながい
+京 | kinh | kinh đô | on: きょう けい | kun:
+
+NGỮ PHÁP
+
+* A は B より | A … hơn B
+mẫu: A は(đọc “wa”) B より(hơn) 〜い(tính từ) です(lịch sự)
+giải thích: より đứng sau cái được đem ra làm mốc so sánh. Tính từ giữ nguyên, không thêm từ “hơn”. ずっと đặt trước tính từ nghĩa là “hơn nhiều”.
+東京は私のまちよりずっと大きいです。 | Tokyo lớn hơn thành phố của tôi nhiều.
+この川はあの川より長いです。 | Con sông này dài hơn con sông kia.
+バスは電車よりおそいです。 | Xe buýt chậm hơn tàu điện.
+điền: 北は南(より)さむいです。 | まで を に | Phía bắc lạnh hơn phía nam. | vì: Mốc so sánh đi với より.
+chọn: Mùa thu mát hơn mùa hè. | *あきはなつよりすずしいです。 | なつはあきよりすずしいです。 | あきはなつよりさむいです。 | あきはなつのすずしいです。 | vì: Cái mát hơn là あき, mốc so sánh là なつ.
+xếp: このかばんはそのかばんよりおもいです。 | Cái cặp này nặng hơn cái cặp đó. | cũng: そのかばんよりこのかばんはおもいです。 | vì: より đi ngay sau cái làm mốc so sánh.
+
+* A と B と どちらが | A và B, cái nào … hơn
+mẫu: A と(và) B と(và) どちら(cái nào) が(chủ ngữ) 〜い(tính từ) ですか(câu hỏi)
+giải thích: Hỏi chọn một trong hai thì dùng どちら, dù là vật, nơi chốn hay mùa.
+はるとあきとどちらがすきですか。 | Mùa xuân và mùa thu, bạn thích mùa nào hơn?
+バスと電車とどちらがはやいですか。 | Xe buýt và tàu điện, cái nào nhanh hơn?
+東と西とどちらがにぎやかですか。 | Phía đông và phía tây, bên nào nhộn nhịp hơn?
+điền: なつとふゆと(どちら)がすきですか。 | どれ いちばん どんな | Mùa hè và mùa đông, bạn thích mùa nào hơn? | vì: Chọn một trong hai dùng どちら.
+chọn: Núi và sông, cái nào gần hơn? | *山と川とどちらがちかいですか。 | 山と川とどれがちかいですか。 | 山と川とどちらがとおいですか。 | 山より川がちかいですか。 | vì: Hai lựa chọn dùng どちら; “gần” là ちかい.
+xếp: はるとあきとどちらがあたたかいですか。 | Mùa xuân và mùa thu, mùa nào ấm hơn? | cũng: あきとはるとどちらがあたたかいですか。 | vì: Hai thứ được so sánh đều có と, rồi đến どちらが.
+
+* A の ほうが | A … hơn
+mẫu: A の(của) ほう(bên) が(chủ ngữ) 〜い(tính từ) です(lịch sự)
+giải thích: Trả lời câu hỏi どちら bằng “A のほうが”. Muốn nói rõ mốc so sánh thì thêm “B より”.
+あきのほうがすきです。 | Tôi thích mùa thu hơn.
+電車のほうがずっとはやいです。 | Tàu điện nhanh hơn nhiều.
+このかばんのほうがかるいです。 | Cái cặp này nhẹ hơn.
+điền: はる(の)ほうがあたたかいです。 | が と より | Mùa xuân ấm hơn. | vì: ほう nối với danh từ bằng の.
+chọn: Trả lời câu hỏi “はるとあきとどちらがすきですか。” Tôi thích mùa xuân hơn. | *はるのほうがすきです。 | あきのほうがすきです。 | はるがほうすきです。 | はるよりすきです。 | vì: Chọn bên nào thì nói bên đó のほうが.
+
+* N の中で いちばん | … nhất trong N
+mẫu: N の(của) 中で(trong số) 何(cái gì) が(chủ ngữ) いちばん(nhất) 〜い(tính từ) ですか(câu hỏi)
+giải thích: Khi chọn trong ba thứ trở lên, dùng いちばん. Từ để hỏi: 何 (vật), どこ (nơi), だれ (người), いつ (thời gian), どれ (trong các thứ đang thấy).
+くだものの中で[何:なに:cái gì]がいちばんすきですか。 | Trong các loại trái cây, bạn thích gì nhất?
+りんごがいちばんすきです。 | Tôi thích táo nhất.
+きせつの中でいつがいちばんすきですか。 | Trong các mùa, bạn thích mùa nào nhất?
+điền: この中で(どれ)がいちばん安いですか。 | どちら どんな どう | Trong số này, cái nào rẻ nhất? | vì: Chọn một trong nhiều thứ đang thấy dùng どれ.
+chọn: Ở Nhật, nơi nào lạnh nhất? | *日本の中でどこがいちばんさむいですか。 | 日本の中でどちらがいちばんさむいですか。 | 日本の中でだれがいちばんさむいですか。 | 日本の中でどこがさむいですか。 | vì: Hỏi nơi chốn dùng どこ, “nhất” là いちばん.
+xếp: 学生の中でだれがいちばんはやいですか。 | Trong các sinh viên, ai nhanh nhất? | vì: Phạm vi đi với の中で, rồi đến từ để hỏi và いちばん.
+
+* A は B ほど 〜くないです | A không … bằng B
+mở rộng
+mẫu: A は(đọc “wa”) B ほど(bằng) A(dạng phủ định)
+giải thích: ほど đứng sau mốc so sánh và luôn đi với phủ định: A không đạt đến mức của B.
+あきはなつ[ほど:ほど:đến mức]あつくないです。 | Mùa thu không nóng bằng mùa hè.
+バスは電車[ほど:ほど:đến mức]はやくないです。 | Xe buýt không nhanh bằng tàu điện.
+このかばんはそのかばん[ほど:ほど:đến mức]おもくないです。 | Cái cặp này không nặng bằng cái cặp đó.
+điền: 今日はきのう[ほど:ほど:đến mức](さむくない)です。 | さむい さむかった さむく | Hôm nay không lạnh bằng hôm qua. | vì: ほど đi với dạng phủ định.
+chọn: Mùa xuân không nóng bằng mùa hè. | *はるはなつ[ほど:ほど:đến mức]あつくないです。 | なつははる[ほど:ほど:đến mức]あつくないです。 | はるはなつよりあついです。 | はるはなつ[ほど:ほど:đến mức]さむくないです。 | vì: Cái kém hơn đứng trước は, mốc so sánh đứng trước ほど.
+
+ĐỌC: Bốn mùa ở Nhật
+東京は日本の東にあります。 | Tokyo nằm ở phía đông Nhật Bản.
+はるはあたたかいです。 | Mùa xuân ấm áp.
+なつはとてもあついです。 | Mùa hè rất nóng.
+あきはすずしいです。そして、くだものがおいしいです。 | Mùa thu mát mẻ. Hơn nữa trái cây ngon.
+ふゆはさむいです。 | Mùa đông lạnh.
+北はゆきが多いです。南はあまりさむくないです。 | Phía bắc nhiều tuyết. Phía nam không lạnh lắm.
+私ははるがいちばんすきです。 | Tôi thích mùa xuân nhất.
+hỏi: Mùa thu thế nào? | *Mát và trái cây ngon | Ấm và nhiều mưa | Ngắn và mát | câu 4 | vì: あきはすずしいです。そして、くだものがおいしいです.
+hỏi: Nơi nào nhiều tuyết? | Phía nam | *Phía bắc | Tokyo | câu 6 | vì: 北はゆきが多いです.
+hỏi: Người viết thích mùa nào nhất? | Mùa thu | Mùa hè | *Mùa xuân | câu 7 | vì: はるがいちばんすきです.
+
+NGHE: Đi đến trường
+cảnh: Tanaka hỏi Linh về đường đến trường.
+Tanaka: リンさんのうちは大学からとおいですか。 | Nhà em có xa trường không?
+Linh: いいえ、ちかいです。大学の西にあります。 | Không ạ, gần thôi. Ở phía tây trường.
+Tanaka: バスとじてんしゃとどちらがはやいですか。 | Xe buýt và xe đạp, cái nào nhanh hơn?
+Linh: じてんしゃのほうがはやいです。 | Xe đạp nhanh hơn ạ.
+Tanaka: じゅぎょうはいつがいちばん多いですか。 | Em nhiều giờ học nhất vào hôm nào?
+Linh: 月曜日がいちばん多いです。 | Thứ Hai nhiều nhất ạ.
+Tanaka: かばんはおもいですか。 | Cặp của em có nặng không?
+Linh: 月曜日はとてもおもいです。 | Thứ Hai thì rất nặng ạ.
+hỏi: Nhà Linh ở đâu? | *Phía tây trường, gần trường | Phía đông trường, xa trường | Phía bắc trường, xa trường | câu 2 | vì: いいえ、ちかいです。大学の西にあります.
+hỏi: Cái nào nhanh hơn? | Xe buýt | *Xe đạp | Hai cái như nhau | câu 4 | vì: じてんしゃのほうがはやいです.
+hỏi: Linh nhiều giờ học nhất vào hôm nào? | *Thứ Hai | Thứ Tư | Thứ Sáu | câu 6 | vì: 月曜日がいちばん多いです.
+
+NÓI
+このまちのふゆはみじかいです。 | Mùa đông ở thành phố này ngắn.
+はるとあきとどちらがすきですか。 | Mùa xuân và mùa thu, bạn thích mùa nào hơn?
+あきのほうがすきです。 | Tôi thích mùa thu hơn.
+くだものの中でりんごがいちばんすきです。 | Trong các loại trái cây, tôi thích táo nhất.
+うちは駅からとおいです。 | Nhà tôi xa nhà ga.

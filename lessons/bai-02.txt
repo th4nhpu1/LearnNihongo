@@ -1,0 +1,118 @@
+Bài 2: Cái này, cái đó
+Genki: 2
+Minna: 2
+
+TỪ
+これ | cái này, đây
+それ | cái đó, đó
+あれ | cái kia, kia
+この | này (đứng trước danh từ)
+その | đó (đứng trước danh từ)
+あの | kia (đứng trước danh từ)
+何 | なん | cái gì | ghi chú: Đọc là なん trước です và の; ở nhiều chỗ khác đọc là なに.
+だれ | ai
+人 | ひと | người | ghi chú: Đứng một mình đọc là ひと; đứng sau tên nước đọc là じん.
+本 | ほん | sách | bẫy: “bản” như bản sao, bản gốc -> sách
+辞書 | じしょ | từ điển | hv: từ thư
+英語 | えいご | tiếng Anh | hv: Anh ngữ
+車 | くるま | ô tô, xe hơi
+名前 | なまえ | tên
+かばん | cặp, túi xách
+かさ | ô, dù | viết: 傘
+とけい | đồng hồ | viết: 時計
+かぎ | chìa khóa | viết: 鍵
+そう | đúng thế, như vậy
+ありがとうございます | cảm ơn
+
+CHỮ HÁN
+何 | hà | cái gì | on: か | kun: なに なん
+車 | xa | xe | on: しゃ | kun: くるま
+英 | anh | nước Anh, xuất sắc | on: えい | kun:
+語 | ngữ | lời nói, ngôn ngữ | on: ご | kun: かたる
+名 | danh | tên | on: めい みょう | kun: な
+前 | tiền | trước | on: ぜん | kun: まえ
+辞 | từ | lời, từ ngữ | on: じ | kun: やめる
+書 | thư | viết, sách | on: しょ | kun: かく
+
+NGỮ PHÁP
+
+* これ・それ・あれは N です | Đây / đó / kia là N
+mẫu: これ(cái này) は(đọc “wa”) N(là gì) です(lịch sự)
+giải thích: これ chỉ vật ở gần người nói, それ chỉ vật ở gần người nghe, あれ chỉ vật ở xa cả hai người. Ba từ này đứng một mình, thay cho danh từ.
+これは本です。 | Đây là sách.
+それは辞書です。 | Đó là từ điển.
+あれは車です。 | Kia là ô tô.
+chọn: Quyển từ điển đang ở trong tay người nghe. Người nói bảo: “Đó là từ điển.” | *それは辞書です。 | これは辞書です。 | あれは辞書です。 | それの辞書です。 | vì: Vật ở gần người nghe thì dùng それ. これ là vật ở gần người nói, あれ là vật ở xa cả hai.
+xếp: あれは車です。 | Kia là ô tô. | vì: あれ là chủ đề nên đứng trước は.
+
+* この・その・あの N | N này / đó / kia
+mẫu: この(này) N(danh từ)
+giải thích: この, その, あの luôn đi liền trước danh từ, không đứng một mình. Cách chọn gần xa giống これ, それ, あれ. Nói この本, không nói これ本.
+この辞書は英語の辞書です。 | Quyển từ điển này là từ điển tiếng Anh.
+そのかばんはマイさんのかばんです。 | Cái cặp đó là cặp của Mai.
+あの人は先生です。 | Người kia là giáo viên.
+điền: (この)車は日本の車です。 | これ それ あれ | Chiếc ô tô này là ô tô Nhật. | vì: Trước danh từ 車 dùng この, không dùng これ.
+chọn: Người kia là giáo viên tiếng Anh. | *あの人は英語の先生です。 | あれ人は英語の先生です。 | この人は英語の先生です。 | あの人は先生の英語です。 | vì: “Người kia” là あの人. “Giáo viên tiếng Anh” là 英語の先生.
+xếp: その本はにほんごの本です。 | Quyển sách đó là sách tiếng Nhật. | vì: その đứng ngay trước 本; にほんごの đứng ngay trước 本 thứ hai.
+
+* だれの N ですか | N của ai
+mẫu: N(vật) は(đọc “wa”) だれ(ai) の(của) ですか(câu hỏi)
+giải thích: だれ nghĩa là “ai”, だれの là “của ai”. Khi đã rõ đang nói về vật gì, có thể bỏ danh từ sau の: 私の nghĩa là “của tôi”.
+これはだれのかばんですか。 | Đây là cặp của ai?
+そのとけいはだれのですか。 | Cái đồng hồ đó là của ai?
+この本は私のです。 | Quyển sách này là của tôi.
+điền: このかぎは(だれ)のですか。 | この その そう | Chìa khóa này là của ai? | vì: “Của ai” là だれの. この và その không đứng trước の.
+chọn: Cái ô đó là của tôi. | *そのかさは私のです。 | そのかさは私です。 | あのかさは私のです。 | それかさは私のです。 | vì: “Cái ô đó” là そのかさ, “của tôi” là 私の. Thiếu の thì thành “cái ô đó là tôi”.
+xếp: あれはだれの車ですか。 | Kia là ô tô của ai? | vì: だれの đứng trước danh từ 車; câu hỏi kết thúc bằng ですか.
+
+* N は何ですか | N là cái gì
+mẫu: N(vật) は(đọc “wa”) 何(cái gì) ですか(câu hỏi)
+giải thích: 何 đọc là なん trước です. Trả lời bằng tên của vật, không dùng はい hay いいえ. 何の đứng trước danh từ để hỏi loại hoặc nội dung: 何の本 là “sách gì, sách về cái gì”.
+これは何ですか。 | Đây là cái gì?
+それは何の本ですか。 | Đó là sách gì?
+英語の本です。 | Là sách tiếng Anh.
+điền: それは(何)ですか。 | この その あの | Đó là cái gì? | vì: Hỏi “cái gì” dùng 何. この, その, あの phải có danh từ đi sau.
+xếp: これは何のかぎですか。 | Đây là chìa khóa của cái gì? | vì: 何の đứng trước danh từ cần hỏi, ở đây là かぎ.
+
+* A ですか、B ですか | Là A hay là B
+mẫu: A(lựa chọn 1) ですか(câu hỏi) B(lựa chọn 2) ですか(câu hỏi)
+giải thích: Đặt hai câu hỏi liền nhau để hỏi chọn một trong hai. Trả lời thẳng bằng lựa chọn đúng, không dùng はい hay いいえ. Với câu hỏi có hay không, có thể trả lời はい、そうです nghĩa là “vâng, đúng vậy”.
+これは本ですか、辞書ですか。 | Đây là sách hay từ điển?
+あの人は先生ですか、学生ですか。 | Người kia là giáo viên hay sinh viên?
+それは英語の辞書ですか。はい、そうです。 | Đó là từ điển tiếng Anh à? Vâng, đúng vậy.
+điền: これは本です(か)、辞書ですか。 | を は に | Đây là sách hay từ điển? | vì: Mỗi vế của câu hỏi lựa chọn đều kết thúc bằng か.
+chọn: Người hỏi: あれは車ですか、とけいですか。 Vật đó là đồng hồ. Câu trả lời đúng là gì? | *とけいです。 | はい、とけいです。 | はい、そうです。 | 車です。 | vì: Câu hỏi lựa chọn được trả lời bằng chính lựa chọn đúng, không dùng はい.
+
+ĐỌC: Đồ của ai
+私の名前はリンです。 | Tên tôi là Linh.
+これは私のかばんです。 | Đây là cặp của tôi.
+それはマイさんの本です。 | Đó là sách của Mai.
+マイさんの本は英語の本です。 | Sách của Mai là sách tiếng Anh.
+これは私の辞書です。 | Đây là từ điển của tôi.
+にほんごの辞書です。 | Là từ điển tiếng Nhật.
+あのかさは私のかさじゃありません。 | Cái ô kia không phải là ô của tôi.
+田中先生のかさです。 | Là ô của thầy Tanaka.
+hỏi: Sách của Mai là sách gì? | *Sách tiếng Anh | Sách tiếng Nhật | Sách tiếng Việt | câu 4 | vì: マイさんの本は英語の本です: sách của Mai là sách tiếng Anh.
+hỏi: Linh có quyển từ điển nào? | Từ điển tiếng Anh | *Từ điển tiếng Nhật | Từ điển tiếng Việt | câu 6 | vì: これは私の辞書です。にほんごの辞書です: đó là từ điển tiếng Nhật.
+hỏi: Cái ô kia là của ai? | Của Linh | Của Mai | *Của thầy Tanaka | câu 8 | vì: Câu cuối cho biết đó là ô của thầy Tanaka.
+
+NGHE: Chiếc chìa khóa
+cảnh: Linh nhặt được một chiếc chìa khóa có chữ Mitsubishi và hỏi Mai.
+Linh: マイさん、これはマイさんのかぎですか。 | Mai ơi, đây là chìa khóa của bạn phải không?
+Mai: いいえ、私のじゃありません。何のかぎですか。 | Không, không phải của mình. Chìa khóa gì thế?
+Linh: 車のかぎです。 | Chìa khóa ô tô.
+Mai: 田中先生の車のかぎですか。 | Chìa khóa ô tô của thầy Tanaka à?
+Linh: 田中先生の車はあれですか。 | Ô tô của thầy Tanaka là chiếc kia à?
+Mai: はい、そうです。日本の車です。 | Ừ, đúng rồi. Là xe Nhật.
+Linh: これは日本の車のかぎです。田中先生のかぎですね。 | Đây là chìa khóa xe Nhật. Vậy là chìa khóa của thầy Tanaka nhỉ.
+Mai: はい、そうですね。 | Ừ, đúng vậy nhỉ.
+hỏi: Linh nhặt được chìa khóa gì? | *Chìa khóa ô tô | Chìa khóa cặp | Chìa khóa đồng hồ | câu 3 | vì: 車のかぎです: là chìa khóa ô tô.
+hỏi: Chiếc chìa khóa có phải của Mai không? | Phải | *Không phải | Mai không biết | câu 2 | vì: いいえ、私のじゃありません: Mai nói không phải của mình.
+hỏi: Cuối cùng hai người cho là chìa khóa của ai? | Của Linh | Của Mai | *Của thầy Tanaka | câu 7 | vì: Linh kết luận đó là chìa khóa của thầy Tanaka.
+
+NÓI
+これは何ですか。 | Đây là cái gì?
+それはだれのかばんですか。 | Đó là cặp của ai?
+この本は私のです。 | Quyển sách này là của tôi.
+これは本ですか、辞書ですか。 | Đây là sách hay từ điển?
+はい、そうです。ありがとうございます。 | Vâng, đúng vậy. Xin cảm ơn.

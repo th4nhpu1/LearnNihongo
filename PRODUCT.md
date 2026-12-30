@@ -8,7 +8,7 @@ android
 
 ## Stack
 
-Kotlin and Jetpack Compose, Android 13+, phone. No app code exists yet. The current interface is a design canvas: https://claude.ai/artifact/K6aLqfZCMCJJrxZDNG4bNX
+Kotlin and Jetpack Compose, Android 13+, phone. The app is in `android/`; it runs on an emulator and has not been tried on a phone yet. The design canvas: https://claude.ai/artifact/K6aLqfZCMCJJrxZDNG4bNX
 
 ## Users
 

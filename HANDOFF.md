@@ -4,11 +4,10 @@ Cập nhật: 30/12/2026. App Android học tiếng Nhật cho một người d�
 
 ## Tóm tắt
 
-- **Đã chốt:** yêu cầu, use case và phong cách hình ảnh mới (bài karuta và chú mèo).
-- **Xong:** 18/18 màn hình theo phong cách mới, đã soát. 108 trạng thái, `build.py` báo 0 lỗi. Người soát độc lập kết luận "ship" cho canvas thiết kế, không phải cho một bản Android.
-- **Canvas đã là thiết kế mới.** Thiết kế cũ nằm trong [design/ban-cu/](design/ban-cu/).
-- **Nhánh:** thiết kế mới đã gộp vào `main` và push lên GitHub (repo công khai) ngày 30/12/2026.
-- **Chưa có:** code Android, nội dung bài học, đề thi đầy đủ.
+- **App Android đã chạy được trên máy ảo, chưa thử trên điện thoại thật.** Mọi màn trong thiết kế đều có code.
+- **Nội dung:** bài 1 đến 13 trong lộ trình 28 bài ([docs/lo-trinh-n5.md](docs/lo-trinh-n5.md)), 320 từ, 96 chữ Hán, một bộ đề N5 và một bộ đề N4 (152 câu).
+- **Nhánh:** code app nằm trên `feature/android-lesson1`, đã push lên GitHub, chưa gộp vào `main`. `main` trên GitHub (repo công khai) mới có thiết kế.
+- **Việc cần nhất:** cài lên Galaxy M34 để thử giọng đọc, nhận dạng giọng nói và viết tay.
 
 ## Đọc trước
 
@@ -16,6 +15,11 @@ Cập nhật: 30/12/2026. App Android học tiếng Nhật cho một người d�
 |---|---|
 | [PRODUCT.md](PRODUCT.md) | Người dùng, mục tiêu, ràng buộc, giọng văn |
 | [docs/use-case-model.md](docs/use-case-model.md) | 19 use case, 18 màn hình, 7 câu hỏi mở. Người dùng đã duyệt |
+| [docs/android-architecture.md](docs/android-architecture.md) | Cấu trúc app và định dạng nội dung |
+| [android/README.md](android/README.md) | Build, cài đặt, chạy test |
+| [docs/soan-bai-moi.md](docs/soan-bai-moi.md) | Cách soạn và nạp bài mới |
+| [docs/lo-trinh-n5.md](docs/lo-trinh-n5.md) | Danh sách 28 bài N5, từ và ngữ pháp từng bài |
+| [docs/exam-format.md](docs/exam-format.md) | Định dạng đề thi |
 | [DESIGN.md](DESIGN.md) | Hệ thống thiết kế |
 | [.impeccable/surfaces/app-screens.md](.impeccable/surfaces/app-screens.md) | Quy tắc của phong cách mới: màu, chữ, thẻ, mèo, chuyển động |
 | [design/karuta/kit/README.md](design/karuta/kit/README.md) | Cách dùng bộ thành phần và thêm màn hình |
@@ -32,25 +36,71 @@ Cập nhật: 30/12/2026. App Android học tiếng Nhật cho một người d�
 - Có phòng thi với câu hỏi N5 và N4.
 - Giao diện đầu tiên quá nghiêm túc. Muốn màu tươi, chuyển động và nhân vật; câu chữ gọn, trung tính.
 - Đã chọn hướng **Bài karuta và chú mèo** trong bốn bản phác.
+- Giữ hướng offline, không làm server. Điện thoại là Samsung Galaxy M34.
+- Muốn có cách nạp bài mới nhanh.
 - Yêu cầu dùng skill `impeccable` theo thứ tự init, clarify, polish.
 
 Các mục ghi "(proposed)" trong use case là đề xuất của Claude. Người dùng duyệt tài liệu nói chung, chưa xác nhận từng mục. Bảy câu hỏi mở đang dùng phương án mặc định.
 
-## Tiến độ thiết kế lại
+## App Android
 
-| Bước | Trạng thái |
+| Phần | Có gì |
 |---|---|
-| Init: PRODUCT.md, chọn phong cách | Xong |
-| Bộ thành phần, 8 dáng mèo | Xong, đã duyệt qua ảnh |
-| Clarify: bảng câu chữ | Xong |
-| Vẽ lại màn hình | 18/18 xong |
-| Polish và soát độc lập | Xong, kết luận "ship" (cho canvas) |
-| Đăng canvas, viết DESIGN.md | Xong |
-| Người dùng dùng thử canvas | Chưa |
+| Học bài | Danh sách từ, Ngữ pháp, Bài tập, Đọc, Nghe, Nói, Viết từng nét, Chi tiết từ |
+| Ôn tập | Lặp lại ngắt quãng, hoàn tác, tiếp tục sau khi app bị đóng |
+| Phòng thi | N5 và N4, tính giờ từng phần, xem lại câu sai, kết quả đạt và chưa đạt |
+| Hán Việt | Quy tắc âm, họ từ, từ dễ nhầm, tìm kiếm |
+| Ôn kana | Hiragana và katakana, không có phần viết |
+| Cá nhân | Tiến độ, cài đặt, sao lưu và khôi phục, nhắc học |
+| Nạp bài mới | Chọn tệp hoặc dán nội dung, app kiểm tra và chỉ chỗ sai |
 
-**Màn hình** (tên file trong `screens/`): Main (S02), Lesson1 (S04), Review (S10), WordList (S15), Grammar (S05), Detail (S06), Write (S07), Exercise (S09), Artboard-m7k4 (S01), Speak (S08), Reading (S13), Listening (S14), HanViet (S11), Path (S03), Profile (S12), ExamRoom (S16), ExamQuestion (S17), ExamResult (S18). Người dùng đã duyệt riêng Main, Lesson1 và Review; các màn còn lại chờ họ dùng thử.
+Quyền: micro, thông báo, đặt lại lịch nhắc sau khi khởi động máy. Không có quyền `INTERNET`.
 
-## Đã kiểm trên canvas
+### Thêm bài mới
+
+Bài mới là một file chữ theo mẫu trong [docs/soan-bai-moi.md](docs/soan-bai-moi.md). Hai cách nạp:
+
+- **Trên điện thoại:** Lộ trình, "Nạp bài mới". Nút "Sao chép yêu cầu soạn bài" tạo sẵn yêu cầu để dán cho một trợ lý AI.
+- **Trên máy tính:** đặt file vào `lessons/` ở thư mục gốc, chạy từ `android/`:
+
+```powershell
+.\gradlew.bat :core:lesson --args="prompt 14"
+.\gradlew.bat :core:lesson --args="check lessons/bai-14.txt"
+.\gradlew.bat :core:lesson --args="bundle lessons/bai-14.txt"
+```
+
+Sau khi `bundle`, chạy `python tools/align_exam_ids.py` để từ trong đề thi trùng với từ của bài mới chỉ có một thẻ ôn. Không chạy `bundle` cho `bai-01.txt`: lệnh ghi đè dữ liệu gốc và làm hỏng mã từ của bài 2.
+
+Bản sao lưu không chứa bài nạp trên điện thoại, nên cần giữ file bài.
+
+### Đã kiểm tra
+
+- Trên máy tính, ngày 30/12/2026: `:core` 167 test, `:app` 245 test, 0 lỗi. Lint 0 lỗi, 10 cảnh báo. `validate.py` và `validate_exams.py` đạt (`validate_exams.py` trên Windows cần đặt `PYTHONIOENCODING=utf-8`).
+- Bài 4 đến 13: đã đọc lại từng câu, từng đáp án, cách tách từ và cách đọc, xem ảnh các màn chính ở hai cỡ chữ. Chưa học thử trên máy ảo.
+- Học thử trên máy ảo: cả bài 1 đến khi hoàn thành, ôn ngày hôm sau, tắt app giữa chừng, nạp và gỡ bài, thi N5, Hán Việt, ôn kana, sao lưu, khôi phục, hoàn tác, nhắc học kể cả sau khi khởi động lại. Không có lần nào app bị dừng đột ngột.
+- Bài 2 và 3: mở mọi phần, chỉ làm thử vài câu. Đề N4: chỉ mở thử.
+
+### Chưa kiểm chứng, cần điện thoại thật
+
+- Giọng đọc tiếng Nhật và phần Nghe. Máy ảo không có giọng tiếng Nhật nên phần Nghe bị khóa.
+- Nhận dạng tiếng Nhật ngoại tuyến trên Samsung, nghe lại bản ghi và tự đánh giá.
+- Độ khắt khe khi chấm nét viết bằng ngón tay.
+- Mở bản debug, vào **Kiểm tra máy** trước tiên.
+
+### Giới hạn đã biết
+
+- Nội dung do Claude soạn và tự soát, chưa có người bản ngữ hay giáo viên kiểm tra.
+- Dữ liệu Hán Việt đã sửa 11 chữ, ẩn âm của 23 chữ, có thể còn sót. Chỉ ảnh hưởng chữ ngoài bài học.
+- Trong bài điền từ, lựa chọn có chữ Hán (như 飲みません ở bài 7) không kèm cách đọc, chỉ hiện sau khi điền vào câu.
+- Bảng so sánh khi khôi phục đếm cả thẻ của bài đã gỡ, còn Cá nhân thì không, nên hai số có thể khác nhau.
+- Khi còn câu sai phải làm lại, màn Bài tập ghi "Đang làm dở, 12/12 câu đã trả lời", dễ gây khó hiểu.
+- Chưa thử ngắt app đúng lúc đang ghi dữ liệu khôi phục.
+
+## Thiết kế trên canvas
+
+18/18 màn đã xong và được soát độc lập. Người dùng đã duyệt riêng Main, Lesson1 và Review; các màn còn lại chờ họ dùng thử.
+
+### Đã kiểm trên canvas
 
 - **Đã bấm thử trên canvas thật:** lật thẻ, chấm thẻ, hoàn tác, chuyển tab, cuộn, cuộn đến đáp án ở màn Đọc, đánh dấu kanji đã học, mở hộp thoại khôi phục, chấm một câu bài tập, xem thứ tự nét, nói thử, phát hội thoại, chọn đáp án thi.
 - **Chưa bấm trên canvas:** Phòng thi, Kết quả thi, Hán Việt, Chuẩn bị, Ngữ pháp, Chi tiết từ, công tắc Hiện cách đọc và chế độ giảm chuyển động. Những phần này mới chạy trong bản xem thử trên máy.
@@ -73,31 +123,20 @@ python build.py --canvas   # cập nhật canvas.json sau khi đổi chiều cao
 
 Đăng lại bằng `publish_files`, mode patch, lên canvas có sẵn (slug `928bc333-2f25-4827-916a-4c1314c3c430`). Lấy lại phiên bản ngay trước khi đăng, vì người dùng có thể đã sửa.
 
-## Cần nhớ khi làm app Android
-
-- Chừa chỗ cho thanh trạng thái và thanh cử chỉ. Màn Main không còn chiều cao dư.
-- Đóng gói font vào app (chạy offline). Với Google Fonts, chữ "sẽ" trông đậm hơn các chữ bên cạnh, chưa rõ nguyên nhân.
-- Hộp thoại phải giữ focus bên trong.
-- Thẻ Từ vựng ở Bài 1 phải mở tab từ vựng; bản mẫu luôn mở tab Kanji.
-- Chữ mẫu 山 ở màn Viết không thuộc tám kanji của bài 1.
-- Thanh tiến độ: màn Viết tô các nét đã xong, màn bài tập tô đến câu hiện tại. Cần chọn một quy tắc.
-- Mới viết 5 câu hỏi thi. Chưa có thiết kế cho kết quả thi không đạt.
-- Con số 42 thẻ ở Cá nhân là dữ liệu mẫu.
-- Chưa thử cỡ chữ hệ thống lớn hơn, giao diện tối và các bề ngang khác.
-
 ## Việc tiếp theo
 
-1. Người dùng dùng thử canvas.
-2. Dựng bài 1 trên điện thoại (Kotlin, Jetpack Compose), thử chữ viết, giọng đọc, nhận dạng tiếng Nhật.
-3. Phòng thi làm sau đó.
+1. Hỏi người dùng có gộp nhánh app vào `main` không.
+2. Cài lên Galaxy M34, chạy Kiểm tra máy, rồi thử Nghe, Nói và Viết.
+3. Soạn bài 14 đến 28 theo [docs/lo-trinh-n5.md](docs/lo-trinh-n5.md), sau khi người dùng học thử và góp ý độ dài.
+4. Sửa hai điểm dễ gây khó hiểu ở mục Giới hạn đã biết.
+
+Chưa được trả lời: ẩn email trong commit, chọn giấy phép cho repo.
 
 ## Chưa kiểm chứng
 
 - Sơ đồ Mermaid trong use case chưa được render.
 - Giờ thi và điểm đạt lấy từ jlpt.jp, nhưng vài trang đang bảo trì nên chưa loại trừ thay đổi gần đây của JLPT.
 - Tag chương Genki và Minna của bài 2-5 chưa đối chiếu với sách.
-- Âm Hán Việt cần được kiểm tra khi soạn nội dung. Nguồn dự kiến là KANJIDIC2; dữ liệu nét chữ là KanjiVG.
-- Số liệu trên màn hình là dữ liệu mẫu.
 
 ## Cách làm việc
 
