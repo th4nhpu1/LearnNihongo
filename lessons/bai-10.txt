@@ -1,0 +1,122 @@
+Bài 10: Thích và giỏi
+Genki: 5
+Minna: 9, 12
+
+TỪ
+すき | thích | viết: 好き | loại: tính な
+きらい | ghét, không thích | viết: 嫌い | loại: tính な | ghi chú: Tận cùng là い nhưng là tính từ な.
+じょうず | giỏi | viết: 上手 | loại: tính な | ghi chú: Dùng để khen người khác, không nói về mình.
+へた | dở, kém | viết: 下手 | loại: tính な
+わかる | hiểu | viết: 分かる | loại: động 1
+話す | はなす | nói, nói chuyện | loại: động 1
+うたう | hát | viết: 歌う | loại: động 1
+うた | bài hát | viết: 歌
+りょうり | món ăn, việc nấu ăn | viết: 料理 | bẫy: “liệu lý” -> món ăn, nấu ăn
+スポーツ | thể thao
+サッカー | bóng đá
+ピアノ | đàn piano
+かんじ | chữ Hán | viết: 漢字
+天気 | てんき | thời tiết | hv: thiên khí
+雨 | あめ | mưa
+ゆき | tuyết | viết: 雪
+多い | おおい | nhiều | loại: tính い | ghi chú: Không đứng ngay trước danh từ; nói “N が多いです”.
+少ない | すくない | ít | loại: tính い | ghi chú: Không đứng ngay trước danh từ; nói “N が少ないです”.
+むずかしい | khó | viết: 難しい | loại: tính い
+やさしい | dễ | viết: 易しい | loại: tính い
+よく | rõ, giỏi; thường hay
+すこし | một chút, một ít | viết: 少し
+だいたい | đại khái, hầu hết | viết: 大体
+ぜんぜん | hoàn toàn không (đi với phủ định) | viết: 全然
+どう | thế nào
+おととい | hôm kia | viết: 一昨日
+
+CHỮ HÁN
+天 | thiên | trời | on: てん | kun: あめ
+気 | khí | hơi, khí | on: き け | kun:
+雨 | vũ | mưa | on: う | kun: あめ
+話 | thoại | nói chuyện | on: わ | kun: はなす はなし
+多 | đa | nhiều | on: た | kun: おおい
+少 | thiểu | ít | on: しょう | kun: すくない すこし
+
+NGỮ PHÁP
+
+* N が すきです・きらいです | thích, ghét N
+mẫu: N(người) は(đọc “wa”) N が(chủ ngữ) すき(thích) です(lịch sự)
+giải thích: Người thích hoặc ghét đi với は, thứ được thích hoặc ghét đi với が, không dùng を. すき và きらい là tính từ な.
+私はサッカーがすきです。 | Tôi thích bóng đá.
+マイさんはどんなスポーツがすきですか。 | Mai thích môn thể thao nào?
+私は雨がきらいです。 | Tôi ghét mưa.
+điền: 私はピアノ(が)すきです。 | を に で | Tôi thích đàn piano. | vì: Thứ được thích đi với が.
+chọn: Tôi ghét tuyết. | *私はゆきがきらいです。 | 私はゆきがすきです。 | 私は雨がきらいです。 | 私はゆきをきらいです。 | vì: “Tuyết” là ゆき, đi với が きらいです.
+xếp: 私はりょうりがすきです。 | Tôi thích nấu ăn. | vì: Người thích đi với は đứng trước, thứ được thích đi với が.
+
+* N が じょうずです・へたです | giỏi, kém N
+mẫu: N(người) は(đọc “wa”) N が(chủ ngữ) じょうず(giỏi) です(lịch sự)
+giải thích: Kỹ năng đi với が. じょうず dùng để khen người khác; nói về mình thì tránh じょうず. へた có thể dùng cho mình.
+マイさんはりょうりがじょうずです。 | Mai nấu ăn giỏi.
+田中先生はピアノがじょうずです。 | Thầy Tanaka chơi đàn piano giỏi.
+私はうたがへたです。 | Tôi hát dở.
+điền: マイさんはうたが(じょうず)です。 | へた すき きらい | Mai hát giỏi. | vì: “Giỏi” là じょうず.
+chọn: Tôi chơi bóng đá dở. | *私はサッカーがへたです。 | 私はサッカーがじょうずです。 | 私はサッカーがきらいです。 | 私はサッカーをへたです。 | vì: “Dở” là へた, môn thể thao đi với が.
+
+* N が わかります | hiểu N
+mẫu: N(người) は(đọc “wa”) N が(chủ ngữ) よく(rõ) わかります(hiểu)
+giải thích: Thứ được hiểu đi với が. Mức độ đứng trước わかります: よく (rõ), だいたい (đại khái), すこし (một chút), ぜんぜん (hoàn toàn không, đi với わかりません).
+マイさんは英語がよくわかります。 | Mai hiểu tiếng Anh rất rõ.
+にほんごはだいたいわかります。 | Tiếng Nhật thì tôi hiểu đại khái.
+このかんじはぜんぜんわかりません。 | Chữ Hán này tôi hoàn toàn không hiểu.
+điền: 私はかんじが(ぜんぜん)わかりません。 | よく すこし だいたい | Tôi hoàn toàn không hiểu chữ Hán. | vì: “Hoàn toàn không” là ぜんぜん.
+chọn: Mai hiểu tiếng Anh một chút. | *マイさんは英語がすこしわかります。 | マイさんは英語がよくわかります。 | マイさんは英語がぜんぜんわかりません。 | マイさんは英語をすこし話します。 | vì: “Hiểu” là わかります, “một chút” là すこし.
+xếp: 私はにほんごがすこしわかります。 | Tôi hiểu tiếng Nhật một chút. | cũng: 私はすこしにほんごがわかります。 | vì: すこし chỉ mức độ của わかります.
+
+* Quá khứ của tính từ い | đã …
+mẫu: A(bỏ い) かったです(đã) A(bỏ い) くなかったです(đã không)
+giải thích: Bỏ い rồi thêm かったです; phủ định thêm くなかったです. いい đổi thành よかったです. Không nói いでした.
+きのうはさむかったです。 | Hôm qua trời lạnh.
+きのうのテレビはおもしろくなかったです。 | Chương trình ti vi hôm qua không hay.
+先週のかんじはやさしかったです。 | Chữ Hán tuần trước dễ.
+điền: おとといは(あつかったです)。 | あついでした あついです あつくないです | Hôm kia trời nóng. | vì: Quá khứ của あついです là あつかったです.
+chọn: Bộ phim hôm qua không hay. | *きのうのえいがはおもしろくなかったです。 | きのうのえいがはおもしろくないでした。 | きのうのえいがはおもしろくないです。 | きのうのえいがはおもしろかったです。 | vì: Phủ định quá khứ là くなかったです.
+xếp: このりょうりはとてもおいしかったです。 | Món này (đã ăn) rất ngon. | vì: とても đứng trước tính từ.
+
+* Tính từ な・N でした | đã là …
+mẫu: N(danh từ, tính từ な) でした(đã) N じゃありませんでした(đã không)
+giải thích: Danh từ và tính từ な dùng でした cho quá khứ, じゃありませんでした cho phủ định quá khứ. Hỏi cảm nhận về việc đã qua: どうでしたか.
+きのうは雨でした。 | Hôm qua trời mưa.
+おとといはいい天気じゃありませんでした。 | Hôm kia thời tiết không đẹp.
+りょこうはどうでしたか。 | Chuyến du lịch thế nào?
+điền: おとといは雨(でした)。 | です かったです くなかったです | Hôm kia trời mưa. | vì: 雨 là danh từ nên quá khứ dùng でした.
+chọn: Hỏi chuyến du lịch (đã đi) thế nào. | *りょこうはどうでしたか。 | りょこうはどうですか。 | りょこうはどんなでしたか。 | りょこうはいつでしたか。 | vì: Hỏi “thế nào” về việc đã qua dùng どうでしたか.
+
+ĐỌC: Hôm qua và hôm kia
+日本は雨が多いです。 | Nhật Bản mưa nhiều.
+きのうはいい天気でした。 | Hôm qua thời tiết đẹp.
+私はマイさんとこうえんへ行きました。 | Tôi đã đi công viên cùng Mai.
+こうえんでサッカーをしました。 | Chúng tôi chơi bóng đá ở công viên.
+マイさんはサッカーがとてもじょうずです。 | Mai chơi bóng đá rất giỏi.
+おとといは雨でした。 | Hôm kia trời mưa.
+私はうちでうたをうたいました。 | Tôi đã hát ở nhà.
+hỏi: Hôm qua thời tiết thế nào? | *Đẹp | Mưa | Có tuyết | câu 2 | vì: きのうはいい天気でした.
+hỏi: Ai chơi bóng đá rất giỏi? | Người viết | *Mai | Thầy Tanaka | câu 5 | vì: マイさんはサッカーがとてもじょうずです.
+hỏi: Hôm kia người viết đã làm gì? | Chơi bóng đá | Đi công viên | *Hát ở nhà | câu 7 | vì: うちでうたをうたいました.
+
+NGHE: Cuối tuần của Linh
+cảnh: Tanaka hỏi Linh về cuối tuần.
+Tanaka: リンさん、しゅうまつはどうでしたか。 | Linh, cuối tuần của em thế nào?
+Linh: とてもたのしかったです。ともだちとうたをうたいました。 | Rất vui ạ. Em đã hát cùng bạn.
+Tanaka: リンさんはうたがすきですか。 | Em thích hát à?
+Linh: はい、とてもすきです。 | Vâng, em rất thích.
+Tanaka: りょうりもすきですか。 | Em cũng thích nấu ăn chứ?
+Linh: りょうりはあまりすきじゃありません。むずかしいです。 | Nấu ăn thì em không thích lắm. Khó ạ.
+Tanaka: マイさんはりょうりがじょうずですね。 | Mai thì nấu ăn giỏi nhỉ.
+Linh: はい、とてもじょうずです。 | Vâng, rất giỏi ạ.
+hỏi: Cuối tuần của Linh thế nào? | *Rất vui | Rất bận | Không vui lắm | câu 2 | vì: とてもたのしかったです.
+hỏi: Linh nghĩ sao về nấu ăn? | Dễ và thích | *Khó và không thích lắm | Khó nhưng rất thích | câu 6 | vì: あまりすきじゃありません。むずかしいです.
+hỏi: Ai nấu ăn giỏi? | Linh | Tanaka | *Mai | câu 7 | vì: マイさんはりょうりがじょうずです.
+
+NÓI
+このまちはゆきが少ないです。 | Thành phố này ít tuyết.
+私はにほんごをすこし話します。 | Tôi nói được một chút tiếng Nhật.
+かんじはあまりわかりません。 | Chữ Hán thì tôi không hiểu lắm.
+きのうはとてもたのしかったです。 | Hôm qua rất vui.
+りょこうはどうでしたか。 | Chuyến du lịch thế nào?
