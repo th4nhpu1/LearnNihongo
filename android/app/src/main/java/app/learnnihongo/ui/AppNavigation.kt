@@ -6,6 +6,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -35,9 +36,16 @@ import app.learnnihongo.ui.theme.Motion
 import app.learnnihongo.ui.theme.Palette
 import app.learnnihongo.ui.today.TodayScreen
 import app.learnnihongo.ui.today.TodayViewModel
+import app.learnnihongo.widget.WidgetTarget
+import kotlinx.coroutines.flow.MutableStateFlow
 
 @Composable
-fun AppNavigation(container: AppContainer, nav: NavHostController = rememberNavController()) {
+fun AppNavigation(
+    container: AppContainer,
+    nav: NavHostController = rememberNavController(),
+    /** Set by a tap on the home screen widget; Hôm nay opens it once and clears it. */
+    opened: MutableStateFlow<WidgetTarget?>? = null,
+) {
     val reduced = LocalReducedMotion.current
     val enter: EnterTransition =
         if (reduced) EnterTransition.None else fadeIn(tween(Motion.SELECTION, easing = Motion.Ease))
@@ -58,14 +66,25 @@ fun AppNavigation(container: AppContainer, nav: NavHostController = rememberNavC
             val model: TodayViewModel = viewModel(factory = viewModelFactory { initializer { TodayViewModel(container) } })
             val state by model.state.collectAsStateWithLifecycle()
             StateScreen(state, Palette.GroundToday) { data ->
+                val review: () -> Unit = { nav.navigate(Routes.review(data.lessonId)) }
+                val continueLesson: () -> Unit = {
+                    nav.navigate(Routes.lesson(data.lessonId))
+                    // UC03 5b: straight back into the part that was left, with S04 behind it.
+                    data.resume?.let { nav.navigate(Routes.part(it, data.lessonId)) }
+                }
+                val target = opened?.collectAsStateWithLifecycle()?.value
+                LaunchedEffect(target) {
+                    when (target) {
+                        WidgetTarget.REVIEW -> if (data.dueCount > 0) review()
+                        WidgetTarget.LESSON -> continueLesson()
+                        WidgetTarget.TODAY, null -> Unit
+                    }
+                    if (target != null) opened?.value = null
+                }
                 TodayScreen(
                     data,
-                    onReview = { nav.navigate(Routes.review(data.lessonId)) },
-                    onContinue = {
-                        nav.navigate(Routes.lesson(data.lessonId))
-                        // UC03 5b: straight back into the part that was left, with S04 behind it.
-                        data.resume?.let { nav.navigate(Routes.part(it, data.lessonId)) }
-                    },
+                    onReview = review,
+                    onContinue = continueLesson,
                     onTab = { if (it != 0) openTab(it) },
                 )
             }

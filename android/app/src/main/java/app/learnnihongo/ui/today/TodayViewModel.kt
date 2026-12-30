@@ -23,6 +23,8 @@ data class TodayState(
     val next: LessonPart?,
     /** The unfinished part that was last open, which "Học tiếp" goes straight into (UC03 5b). */
     val resume: LessonPart? = null,
+    /** The number of the lesson that "Học tiếp" opens. */
+    val lessonNumber: Int = 0,
 )
 
 fun todayState(
@@ -52,6 +54,7 @@ fun todayState(
         total = current.total,
         next = resume ?: current.next,
         resume = resume,
+        lessonNumber = current.lesson.number,
     )
 }
 
