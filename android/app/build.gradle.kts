@@ -8,6 +8,8 @@ plugins {
 // Room writes the schema here; keep the files in version control so later versions can be migrated.
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 
+val quick = providers.gradleProperty("quick").isPresent
+
 android {
     namespace = "app.learnnihongo"
     compileSdk = 36
@@ -24,7 +26,15 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures { compose = true }
-    testOptions { unitTests { isIncludeAndroidResources = true } }
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            // -Pquick leaves out the screenshot tests, which take most of the time; run them before merging.
+            all { test ->
+                if (quick) test.filter.excludeTestsMatching("*ScreenshotTest")
+            }
+        }
+    }
 }
 
 dependencies {

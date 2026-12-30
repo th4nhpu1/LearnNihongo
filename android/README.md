@@ -54,6 +54,14 @@ Widget 2x2 hiện chuỗi ngày học (lửa cháy khi hôm nay đã học, tắ
 - `:core:test` kiểm tra luật học và cả nội dung trong `app/src/main/assets/content/` (bỏ qua nếu chưa có file).
 - `:app:testDebugUnitTest` chạy trên máy tính bằng Robolectric, không cần điện thoại.
 
+Chạy hằng ngày thì thêm `-Pquick` để bỏ qua các test chụp màn hình (`*ScreenshotTest`), phần tốn nhiều thời gian nhất:
+
+```powershell
+.\gradlew.bat :core:test :app:testDebugUnitTest -Pquick
+```
+
+Trước khi merge hoặc sau khi sửa một màn hình, hãy chạy lệnh đầy đủ ở trên.
+
 ## Cấu trúc
 
 | Thư mục | Nội dung |
