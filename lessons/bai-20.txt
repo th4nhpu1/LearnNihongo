@@ -51,7 +51,7 @@ giải thích: Hỏi số lần: 何度. Trả lời bằng 一度, 二回, 三�
 私は一度ふじさんにのぼったことがあります。 | Tôi đã leo núi Phú Sĩ một lần.
 điền: おんせんに(何度)入ったことがありますか。 | 何時 何人 いくつ | Bạn đã tắm suối nước nóng mấy lần rồi? | vì: Hỏi số lần dùng 何度.
 chọn: Tôi chưa lần nào xem phim Nhật. | *日本のえいがを一度も見たことがありません。 | 日本のえいがを一度も見たことがあります。 | 日本のえいがを一度も見てことがありません。 | 日本のえいがを一度も[見るた:みるた:dạng chia sai]ことがありません。 | vì: 一度も đi với ことがありません.
-xếp: 私は一度おきなわへ行ったことがあります。 | Tôi đã đi Okinawa một lần. | vì: Số lần đứng trước phần còn lại của câu.
+xếp: 私は一度おきなわへ行ったことがあります。 | Tôi đã đi Okinawa một lần. | cũng: 私はおきなわへ一度行ったことがあります。 | vì: Số lần (一度) đứng trước động từ; 行ったことがあります ở cuối câu.
 
 * V たり、V たりします | làm V, làm V (liệt kê)
 mẫu: V1(thể た) り 、 V2(thể た) り します(làm)
@@ -61,11 +61,11 @@ giải thích: Kể vài việc tiêu biểu, không theo thứ tự và không 
 なつやすみは海で泳いだり、山にのぼったりしたいです。 | Kỳ nghỉ hè tôi muốn bơi ở biển, leo núi.
 điền: 日曜日はテレビを見たり、本を(読んだり)します。 | 読んで 読む 読みたり | Chủ nhật tôi xem ti vi, đọc sách. | vì: 読む thành 読んだ, thêm り.
 chọn: Ở Tokyo tôi đã tham quan, mua sắm. | *東京で見物したり、買い物したりしました。 | 東京で見物したり、買い物しました。 | 東京で見物したり、買い物したりします。 | 東京で見物したり、買い物したりでした。 | vì: Hai việc đều có たり, cuối câu là しました vì đã xảy ra.
-xếp: ばんはおんがくを聞いたり、本を読んだりします。 | Buổi tối tôi nghe nhạc, đọc sách. | vì: Hai việc có たり, します ở cuối câu.
+xếp: ばんはおんがくを聞いたり、本を読んだりします。 | Buổi tối tôi nghe nhạc, đọc sách. | cũng: ばんは本を読んだり、おんがくを聞いたりします。 | vì: Hai việc có たり, します ở cuối câu.
 
 * V たあとで | sau khi làm V
 mẫu: V(thể た) あとで(sau khi) 、 V
-giải thích: Thể た + あとで nói việc xảy ra sau. Với danh từ: N のあとで. Thì của câu do động từ cuối quyết định.
+giải thích: V1 thể た + あとで, V2: làm V2 sau khi V1 xong (V1 xảy ra trước). Với danh từ: N のあとで. Thì của câu do động từ cuối quyết định. Khác với あとで đứng một mình (lát nữa) ở bài 15.
 しゅくだいをした[あとで::sau khi]、ゲームをします。 | Làm bài tập xong tôi chơi game.
 ごはんを食べた[あとで::sau khi]、さんぽに行きました。 | Ăn cơm xong tôi đi dạo.
 じゅぎょうの[あとで::sau]、先生に会います。 | Sau giờ học tôi gặp thầy giáo.
@@ -76,12 +76,12 @@ xếp: ばんごはんを食べた[あとで::sau khi]、しゅくだいをし�
 ĐỌC: Chuyến đi Okinawa
 なつやすみに、リンさんはマイさんとおきなわへ行きました。 | Kỳ nghỉ hè, Linh đi Okinawa với Mai.
 リンさんはおきなわへ行ったことがありませんでした。初めてでした。 | Linh chưa từng đi Okinawa. Đó là lần đầu tiên.
-マイさんは前に一度行ったことがあります。 | Mai thì trước đây đã đi một lần.
+マイさんは[前に:まえに:trước đó]一度行ったことがありました。 | Mai thì trước đó đã đi một lần rồi.
 二人は海のちかくのホテルにとまりました。 | Hai người ở khách sạn gần biển.
 海も空もとてもきれいでした。 | Biển và bầu trời đều rất đẹp.
 毎日、海で泳いだり、おいしいりょうりを食べたりしました。 | Ngày nào họ cũng bơi ở biển, ăn món ngon.
 金曜日には、おまつりを見物しました。 | Thứ Sáu thì họ đi xem lễ hội.
-リンさんはいつか、[もう::thêm]一度行きたいです。 | Linh muốn một lúc nào đó lại đi một lần nữa.
+「いつか、[もう::thêm]一度行きたいです。」[と::trích lời]リンさんは[言いました:いいました:đã nói]。 | Linh nói: “Một lúc nào đó tôi muốn đi thêm một lần nữa.”
 hỏi: Trước chuyến đi này, Linh đã từng đi Okinawa chưa? | *Chưa từng | Một lần | Hai lần | câu 2 | vì: おきなわへ行ったことがありませんでした.
 hỏi: Hai người ở đâu? | *Khách sạn gần biển | Nhà của Mai | Khách sạn gần núi | câu 4 | vì: 海のちかくのホテルにとまりました.
 hỏi: Ở Okinawa, ngày nào hai người cũng làm gì? | *Bơi ở biển, ăn món ngon | Leo núi | Xem lễ hội | câu 6 | vì: 海で泳いだり、おいしいりょうりを食べたりしました.

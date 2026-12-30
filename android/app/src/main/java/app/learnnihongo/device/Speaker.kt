@@ -1,6 +1,7 @@
 package app.learnnihongo.device
 
 import android.content.Intent
+import app.learnnihongo.core.speech.LineVoice
 import kotlinx.coroutines.flow.StateFlow
 
 /** FAILED: a voice exists or may exist but does not work; [Speaker.refresh] tries again. */
@@ -8,8 +9,11 @@ enum class VoiceState { CHECKING, READY, NO_VOICE, FAILED }
 
 enum class Speed(val rate: Float) { NORMAL(1.0f), SLOW(0.6f) }
 
-/** [speaker] indexes the dialogue's speakers; each gets its own pitch. */
-data class SpokenLine(val text: String, val speaker: Int = 0)
+/**
+ * [speaker] indexes the dialogue's speakers. With a [voice], a woman or a man is read by an installed
+ * voice of that kind when there is one; without, each speaker gets its own pitch.
+ */
+data class SpokenLine(val text: String, val speaker: Int = 0, val voice: LineVoice? = null)
 
 data class Playback(
     val playing: Boolean = false,

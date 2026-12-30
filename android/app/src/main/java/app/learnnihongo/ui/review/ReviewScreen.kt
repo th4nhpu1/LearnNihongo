@@ -361,10 +361,9 @@ private fun Back(card: CardUi, voice: Boolean, actions: ReviewActions) {
                 card.reading?.let {
                     Text(it, style = Type.japaneseSentence.copy(fontSize = 24.sp), textAlign = TextAlign.Center)
                 }
-                // Hán Việt labels can be wider than their kanji, so long words are smaller.
+                // Practice shows no Hán Việt, only the characters and the Vietnamese meaning.
                 val size = with(LocalDensity.current) { fit(width, height * 0.45f / 0.6f, card.chars.size, 88.dp).toSp() }
-                val label = if (card.chars.size > 3) Type.hanViet else Type.hanVietHero
-                HanVietWord(card.chars, fontSize = size, labelStyle = label)
+                HanVietWord(card.chars.map { it.copy(hv = null) }, fontSize = size)
                 if (card.kind == ItemKind.KANJI) {
                     Readings("Âm On", card.on)
                     Readings("Âm Kun", card.kun)

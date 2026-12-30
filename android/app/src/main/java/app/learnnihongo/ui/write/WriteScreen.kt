@@ -57,7 +57,6 @@ import app.learnnihongo.ui.components.MessageCard
 import app.learnnihongo.ui.components.PipRow
 import app.learnnihongo.ui.components.SegmentedControl
 import app.learnnihongo.ui.components.TopBar
-import app.learnnihongo.ui.components.VietnameseLocale
 import app.learnnihongo.ui.components.japaneseInline
 import app.learnnihongo.ui.components.pips
 import app.learnnihongo.ui.components.pressable
@@ -219,7 +218,7 @@ private fun Header(ui: WriteUi, cat: Boolean) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(Modifier.weight(1f)) {
             Text(
-                japaneseInline("${ui.hanViet.uppercase(VietnameseLocale)} ${ui.meaning}"),
+                japaneseInline(ui.meaning),
                 style = Type.headline.copy(fontSize = 28.sp),
                 color = Skill.WRITING.text,
                 modifier = Modifier.semantics { heading() },

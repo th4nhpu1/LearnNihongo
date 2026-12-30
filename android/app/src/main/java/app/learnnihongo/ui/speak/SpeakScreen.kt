@@ -267,6 +267,7 @@ private fun PhraseCard(ui: SpeakUi, actions: SpeakActions) {
             Modifier.fillMaxWidth().padding(top = 8.dp),
             fontSize = 22.sp,
             alwaysFurigana = ui.alwaysFurigana,
+            showHanViet = false,
             horizontalArrangement = Arrangement.Center,
         )
         Text(ui.vi, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp))

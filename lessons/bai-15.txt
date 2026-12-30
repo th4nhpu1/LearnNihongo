@@ -48,7 +48,7 @@ xếp: あした八時に来てください。 | Ngày mai hãy đến lúc 8 gi
 
 * Thể て của động từ nhóm 1 | đổi đuôi trước て
 mẫu: V(nhóm 1, thể て) ください(xin hãy)
-giải thích: Nhóm 1 đổi theo âm cuối. う, つ, る thành って: 買う thành 買って, 待つ thành 待って, とる thành とって. む, ぶ, ぬ thành んで: 読む thành 読んで, よぶ thành よんで. く thành いて: 書く thành 書いて. ぐ thành いで. す thành して: 話す thành 話して. Riêng 行く thành 行って.
+giải thích: Nhóm 1 đổi theo âm cuối. う, つ, る thành って: 買う thành 買って, 待つ thành 待って, とる thành とって. む, ぶ, ぬ thành んで: 読む thành 読んで, よぶ thành よんで. く thành いて: 書く thành 書いて. ぐ thành いで. す thành して: 話す thành 話して. Riêng 行く thành 行って. Chú ý: 入る (はいる) trông giống nhóm 2 nhưng là nhóm 1, nên thành 入って; còn 入れる là nhóm 2, thành 入れて.
 ちょっと待ってください。 | Xin chờ một chút.
 すみません、ゆっくり話してください。 | Xin lỗi, hãy nói chậm thôi.
 ここに名前を書いてください。 | Hãy viết tên vào đây.
@@ -73,7 +73,7 @@ giải thích: Người nói đề nghị làm giúp người nghe. Đồng ý t
 はい、おねがいします。 | Vâng, nhờ anh.
 てつだいましょうか。 | Để tôi giúp nhé?
 điền: まどを(開けましょう)か。 | 開けて 開けたく 開けまし | Tôi mở cửa sổ nhé? | vì: Đề nghị làm giúp dùng ましょうか.
-chọn: Để tôi gọi taxi nhé? | *タクシーをよびましょうか。 | タクシーをよびましょう。 | タクシーをよんでください。 | タクシーによびましょうか。 | vì: Đề nghị làm giúp dùng ましょうか; vật được gọi đi với を.
+chọn: Để tôi gọi taxi nhé? | *タクシーをよびましょうか。 | タクシーをよびたいですか。 | タクシーをよんでください。 | タクシーによびましょうか。 | vì: Đề nghị làm giúp dùng ましょうか; vật được gọi đi với を.
 xếp: 電気をけしましょうか。 | Tôi tắt đèn nhé? | vì: を đứng trước động từ, ましょうか ở cuối câu.
 
 ĐỌC: Giờ nghỉ trưa ở công ty

@@ -69,7 +69,6 @@ import app.learnnihongo.ui.components.KarutaCard
 import app.learnnihongo.ui.components.PipRow
 import app.learnnihongo.ui.components.StudyScaffold
 import app.learnnihongo.ui.components.TopBar
-import app.learnnihongo.ui.components.VietnameseLocale
 import app.learnnihongo.ui.components.cardShadow
 import app.learnnihongo.ui.components.japaneseInline
 import app.learnnihongo.ui.components.japaneseText
@@ -139,6 +138,14 @@ internal fun title(exercise: Exercise) = when (exercise) {
     is ChoiceExercise -> "Chọn câu đúng"
 }
 
+/** What to do, in Japanese, shown under [title]. */
+internal fun japaneseTitle(exercise: Exercise) = when (exercise) {
+    is ParticleExercise ->
+        if (exercise.options.all { it in PARTICLES }) "＿＿に じょしを いれて ください。" else "＿＿に ことばを いれて ください。"
+    is OrderExercise -> "ことばを ならべて、ぶんを つくって ください。"
+    is ChoiceExercise -> "ただしい ぶんを えらんで ください。"
+}
+
 @Composable
 private fun Question(state: ExerciseState.Question, actions: ExerciseActions) {
     val checked = state.answer.checked
@@ -171,6 +178,7 @@ private fun Question(state: ExerciseState.Question, actions: ExerciseActions) {
         },
     ) {
         Heading(title(state.exercise), if (state.again) "Làm lại câu sai" else Skill.EXERCISE.label)
+        Text(japaneseInline(japaneseTitle(state.exercise)), style = Type.smallStrong)
         Prompt(state, actions)
         when (state.exercise) {
             is ParticleExercise -> Particles(state, state.exercise, actions.onPick)
@@ -211,6 +219,7 @@ private fun Prompt(state: ExerciseState.Question, actions: ExerciseActions) {
                 state.words,
                 fontSize = if (LocalDensity.current.fontScale > 1.15f) 23.sp else 28.sp,
                 alwaysFurigana = state.alwaysFurigana,
+                showHanViet = false,
                 horizontalArrangement = Arrangement.Center,
                 blank = { Blank(chosen, state.answer.checked, state.correct) },
             )
@@ -407,10 +416,8 @@ private fun Tile(word: RubyWord, alwaysFurigana: Boolean, onClick: (() -> Unit)?
             if (alwaysFurigana && word.reading != null) {
                 Text(word.reading.orEmpty(), style = Type.furigana, color = Palette.Furigana)
             }
+            // Practice shows no Hán Việt, only the Japanese.
             Text(japaneseText(word.text), style = Type.japaneseSentence)
-            word.chars.mapNotNull { it.hv }.takeIf { it.isNotEmpty() }?.let {
-                Text(it.joinToString(" ") { hv -> hv.uppercase(VietnameseLocale) }, style = Type.hanVietSmall)
-            }
         }
     }
 }
@@ -455,6 +462,7 @@ private fun Choices(state: ExerciseState.Question, exercise: ChoiceExercise, onP
                         sentence,
                         fontSize = if (LocalDensity.current.fontScale > 1.15f) 18.sp else 21.sp,
                         alwaysFurigana = state.alwaysFurigana,
+                        showHanViet = false,
                         onWordClick = if (state.answer.checked) null else { _ -> onPick(i) },
                     )
                     look.word?.let { Text(it, style = Type.smallStrong) }

@@ -80,7 +80,7 @@ xếp: リンさんは先週学校へ来ませんでした。 | Tuần trước 
 
 * いつ V ますか | khi nào làm V
 mẫu: いつ(khi nào) V ます(lịch sự) か(câu hỏi)
-giải thích: いつ hỏi thời điểm và không đi với に. Câu trả lời có thể là ngày, tuần, kỳ nghỉ.
+giải thích: いつ hỏi thời điểm và không đi với に. Câu trả lời có thể là ngày, tuần, kỳ nghỉ. きのう, 先週, 今週, 来週 không đi với に; しゅうまつ, なつやすみ thường đi với に.
 いつ日本へ来ましたか。先週来ました。 | Bạn đến Nhật khi nào? Tôi đến tuần trước.
 いつうちへ帰りますか。しゅうまつに帰ります。 | Khi nào bạn về nhà? Cuối tuần tôi về.
 いつ日本へ行きますか。来週行きます。 | Khi nào bạn đi Nhật? Tuần sau tôi đi.

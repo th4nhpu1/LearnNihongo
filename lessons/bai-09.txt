@@ -94,12 +94,12 @@ chọn: Hỏi どんな人ですか về thầy giáo. Trả lời: Thầy ấy 
 マイさんのまちは大きいまちじゃありません。 | Thành phố của Mai không phải là thành phố lớn.
 小さいまちです。そして、とてもしずかです。 | Đó là một thành phố nhỏ. Hơn nữa rất yên tĩnh.
 まちにきれいな川があります。 | Trong thành phố có một con sông đẹp.
-川のちかくに古い店がたくさんあります。 | Gần sông có nhiều cửa hàng cổ.
+川のちかくに古い店がたくさんあります。 | Gần sông có nhiều cửa hàng lâu đời.
 店のパンは安いです。そして、おいしいです。 | Bánh mì ở cửa hàng rẻ. Hơn nữa còn ngon.
 まちの人はとてもしんせつです。 | Người trong thành phố rất tốt bụng.
-あまりべんりじゃありません。 | Thành phố không tiện lợi lắm.
+まちはあまりべんりじゃありません。 | Thành phố thì không tiện lợi lắm.
 hỏi: Thành phố của Mai thế nào? | Lớn và nhộn nhịp | *Nhỏ và yên tĩnh | Lớn và yên tĩnh | câu 2 | vì: 小さいまちです。そして、とてもしずかです.
-hỏi: Gần sông có gì? | *Nhiều cửa hàng cổ | Nhiều cửa hàng mới | Một ngân hàng | câu 4 | vì: 川のちかくに古い店がたくさんあります.
+hỏi: Gần sông có gì? | *Nhiều cửa hàng lâu đời | Nhiều cửa hàng mới | Một ngân hàng | câu 4 | vì: 川のちかくに古い店がたくさんあります.
 hỏi: Bánh mì ở đó thế nào? | Đắt và ngon | *Rẻ và ngon | Rẻ và dở | câu 5 | vì: 安いです。そして、おいしいです.
 
 NGHE: Ở đại học

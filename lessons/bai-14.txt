@@ -1,5 +1,5 @@
 Bài 14: Muốn gì
-Genki: 7, 11
+Genki: 7, 8, 11, 14
 Minna: 13
 
 TỪ
@@ -50,7 +50,7 @@ xếp: 私は赤いかばんがほしいです。 | Tôi muốn có một cái c
 
 * V たいです | muốn làm V
 mẫu: V(bỏ ます) たい(muốn) です(lịch sự)
-giải thích: Bỏ ます rồi thêm たい: 食べます thành 食べたい. たい chia như tính từ い: たくないです là không muốn, たかったです là đã muốn. Thứ muốn làm thường đi với を, cũng có thể đổi thành が.
+giải thích: Bỏ ます rồi thêm たい: 食べます thành 食べたい. たい chia như tính từ い: たくないです là không muốn, たかったです là đã muốn. Thứ muốn làm thường đi với を, cũng có thể đổi thành が. Giống ほしい, たい chỉ dùng để nói mong muốn của mình hoặc hỏi người nghe.
 なつやすみに日本へ行きたいです。 | Kỳ nghỉ hè tôi muốn đi Nhật.
 今日は何も食べたくないです。 | Hôm nay tôi không muốn ăn gì cả.
 日曜日にびじゅつかんへ行きたいです。 | Chủ nhật tôi muốn đi bảo tàng mỹ thuật.
@@ -88,13 +88,13 @@ giải thích: Danh từ chỉ một việc làm như 買い物, さんぽ, し�
 chọn: Tôi đi dạo với con chó. | *いぬとさんぽに行きます。 | いぬとさんぽを行きます。 | いぬにさんぽに行きます。 | いぬとさんぽに帰ります。 | vì: Đi cùng ai dùng と; mục đích dùng に.
 
 ĐỌC: Điều Linh muốn
-リンさんは大学生です。毎日とてもいそがしいです。 | Linh là sinh viên đại học. Ngày nào Linh cũng rất bận.
-今、新しいパソコンがほしいです。 | Bây giờ Linh muốn có một cái máy tính mới.
-古いパソコンはとてもおそいです。 | Cái máy tính cũ rất chậm.
-しゅうまつ、マイさんとデパートへパソコンを見に行きます。 | Cuối tuần, Linh đi cửa hàng bách hóa với Mai để xem máy tính.
-なつやすみには国へ帰りたいです。 | Kỳ nghỉ hè thì Linh muốn về nước.
-とくに母のりょうりが食べたいです。 | Linh đặc biệt muốn ăn món mẹ nấu.
-来年はともだちと東京へあそびに行きたいです。 | Năm sau Linh muốn đi Tokyo chơi với bạn.
+私はリンです。大学生です。毎日とてもいそがしいです。 | Tôi là Linh. Tôi là sinh viên đại học. Ngày nào tôi cũng rất bận.
+今、新しいパソコンがほしいです。 | Bây giờ tôi muốn có một cái máy tính mới.
+私の古いパソコンはとてもおそいです。 | Cái máy tính cũ của tôi rất chậm.
+しゅうまつ、マイさんとデパートへパソコンを見に行きます。 | Cuối tuần, tôi đi cửa hàng bách hóa với Mai để xem máy tính.
+なつやすみには国へ帰りたいです。 | Kỳ nghỉ hè thì tôi muốn về nước.
+とくに母のりょうりが食べたいです。 | Tôi đặc biệt muốn ăn món mẹ nấu.
+来年はともだちと東京へあそびに行きたいです。 | Năm sau tôi muốn đi Tokyo chơi với bạn.
 hỏi: Linh muốn có gì? | *Máy tính mới | Máy ảnh mới | Ô tô mới | câu 2 | vì: 新しいパソコンがほしいです.
 hỏi: Cuối tuần Linh đi cửa hàng bách hóa để làm gì? | Mua mũ | *Xem máy tính | Ăn cơm | câu 4 | vì: パソコンを見に行きます.
 hỏi: Kỳ nghỉ hè Linh muốn làm gì? | Đi Tokyo | Làm thêm | *Về nước | câu 5 | vì: なつやすみには国へ帰りたいです.

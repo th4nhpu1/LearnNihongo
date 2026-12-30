@@ -83,6 +83,14 @@ Bản sao lưu không chứa bài nạp trên điện thoại, nên cần giữ 
 - Học thử trên máy ảo: cả bài 1 đến khi hoàn thành, ôn ngày hôm sau, tắt app giữa chừng, nạp và gỡ bài, thi N5, Hán Việt, ôn kana, sao lưu, khôi phục, hoàn tác, nhắc học kể cả sau khi khởi động lại. Không có lần nào app bị dừng đột ngột.
 - Bài 2 và 3: mở mọi phần, chỉ làm thử vài câu. Đề N4: chỉ mở thử.
 
+### Thay đổi ngày 30/12 (chưa biên dịch app)
+
+- **Giọng nói:** hội thoại dùng giọng nữ và giọng nam riêng (`core/speech/VoiceCast.kt`). Đề thi: người nói 1 là nữ, 2 là nam. Bài học: Linh, Mai là nữ; Tanaka, nhân viên, người bán, bác sĩ là nam. Máy chỉ có một giọng thì giọng nam đọc thấp hơn (pitch 0.8), giọng nữ cao hơn (1.15).
+- **Luyện tập không hiện Hán Việt:** bài tập, đọc, nghe, nói, viết và mặt sau thẻ ôn chỉ giữ nghĩa tiếng Việt. Màn Hán Việt và chi tiết từ vẫn giữ.
+- **Đề bài tiếng Nhật:** câu hỏi thi và bài tập hiện thêm một dòng đề bài tiếng Nhật kiểu JLPT (`QuestionType.japaneseInstruction`, `japaneseTitle`).
+- **Soát lại bài 2-28:** mỗi bài một subagent soát, đối chiếu cách dạy của Minna và Genki; đã sửa khoảng 90 dòng (thêm thứ tự xếp câu đúng khác, sửa giải thích, câu dịch). Câu đổi tiếng Nhật thì có ID mới, nên tiến độ ôn của câu đó bắt đầu lại.
+- Chỉ chạy được `:core:test` và test `DeviceSpeakerTest` (biên dịch riêng với android-all 13). Màn hình Compose và ViewModel chưa biên dịch, chưa chạy `:app:testDebugUnitTest` và lint.
+
 ### Chưa kiểm chứng, cần điện thoại thật
 
 - Giọng đọc tiếng Nhật và phần Nghe. Máy ảo không có giọng tiếng Nhật nên phần Nghe bị khóa.
@@ -131,7 +139,7 @@ python build.py --canvas   # cập nhật canvas.json sau khi đổi chiều cao
 ## Việc tiếp theo
 
 1. Cài lên Galaxy M34, chạy Kiểm tra máy, rồi thử Nghe, Nói và Viết.
-2. Học thử bài 14 đến 28 trên máy ảo hoặc điện thoại, chạy `:app:testDebugUnitTest` và lint, rồi sửa theo góp ý.
+2. Biên dịch app, chạy `:app:testDebugUnitTest` và lint, nghe thử giọng nam nữ trên điện thoại, học thử bài 14 đến 28 và 10 đề thi mới.
 3. Sửa hai điểm dễ gây khó hiểu ở mục Giới hạn đã biết.
 
 Chưa được trả lời: ẩn email trong commit, chọn giấy phép cho repo.

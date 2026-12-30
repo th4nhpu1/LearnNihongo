@@ -58,7 +58,7 @@ xếp: このパンは七十円です。 | Cái bánh mì này giá 70 yên. | v
 
 * 今、N 時です | bây giờ là N giờ
 mẫu: 今(bây giờ) N(số) 時(giờ) です(lịch sự)
-giải thích: Giờ là số rồi thêm 時 (じ). Ba giờ cần nhớ cách đọc: 四時 (よじ), 七時 (しちじ), 九時 (くじ). Thêm 半 sau 時 để nói giờ rưỡi. Hỏi giờ dùng 何時 (なんじ).
+giải thích: Giờ là số rồi thêm 時 (じ). Có ba giờ phải nhớ cách đọc riêng: 四時 (よじ), 七時 (しちじ), 九時 (くじ). Thêm 半 sau 時 để nói giờ rưỡi. Hỏi giờ dùng 何時 (なんじ).
 今、何時ですか。 | Bây giờ là mấy giờ?
 今、九時です。 | Bây giờ là 9 giờ.
 今、四時半です。 | Bây giờ là 4 giờ rưỡi.
@@ -86,7 +86,7 @@ chọn: Cho tôi cái này và cái đó. | *これとそれをください。 |
 
 * でんわばんごうは 何ばんですか | số điện thoại là số mấy
 mẫu: N(của ai) の(của) でんわばんごう(số điện thoại) は(đọc “wa”) 何ばん(số mấy) ですか(câu hỏi)
-giải thích: Số điện thoại được đọc từng chữ số; số 0 đọc là ゼロ. Dấu gạch giữa các nhóm số đọc là の.
+giải thích: Số điện thoại được đọc từng chữ số; số 0 đọc là ゼロ. Các số 4, 7, 9 đọc là よん, なな, きゅう (không đọc し, しち, く). Dấu gạch giữa các nhóm số đọc là の.
 でんわばんごうは何ばんですか。 | Số điện thoại của bạn là số mấy?
 としょかんのでんわばんごうは何ばんですか。 | Số điện thoại của thư viện là số mấy?
 二三四の五六七八です。 | Là 234-5678.

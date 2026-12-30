@@ -10,6 +10,7 @@ import app.learnnihongo.core.exam.ExamPhase
 import app.learnnihongo.core.exam.ExamSession
 import app.learnnihongo.core.exam.ReviewFilter
 import app.learnnihongo.core.exam.SectionKind
+import app.learnnihongo.core.speech.VoiceCast
 import app.learnnihongo.core.srs.ItemKind
 import app.learnnihongo.data.ContentRepository
 import app.learnnihongo.data.ExamCatalog
@@ -359,7 +360,7 @@ class ExamSessionViewModel(
             apply { s, now -> s.playStarted(id, now) }
             if (playingId == id && session?.current?.playsOf(id)?.playing != true) stopAudio()
         }
-        speaker.play(item.spoken().map { (speakerIndex, text) -> SpokenLine(text, speakerIndex) }, from = 0)
+        speaker.play(item.spoken().map { (speakerIndex, text) -> SpokenLine(text, speakerIndex, VoiceCast.forExam(speakerIndex)) }, from = 0)
         // The same state as before is not sent again, so look once.
         speaker.playback.value.let { heardSoFar(it.playing, it.interrupted, it.error) }
     }
@@ -487,7 +488,7 @@ class ExamResultViewModel(
             val saved = store.attempt(attemptId) ?: return@launch
             val question = catalog.exam(saved.attempt.examId)?.questions(item.section)
                 ?.firstOrNull { it.question.id == item.id } ?: return@launch
-            speaker.play(question.spoken().map { (speakerIndex, text) -> SpokenLine(text, speakerIndex) }, from = 0)
+            speaker.play(question.spoken().map { (speakerIndex, text) -> SpokenLine(text, speakerIndex, VoiceCast.forExam(speakerIndex)) }, from = 0)
         }
     }
 

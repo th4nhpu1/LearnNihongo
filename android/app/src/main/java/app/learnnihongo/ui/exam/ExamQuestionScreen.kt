@@ -287,6 +287,7 @@ private fun Question(ui: QuestionUi, actions: SessionActions) {
             Text(if (on) "Đã đánh dấu" else "Đánh dấu", style = Type.buttonCompact, color = if (on) Palette.White else Indigo)
         }
     }
+    if (ui.instructionJa.isNotEmpty()) Text(japaneseInline(ui.instructionJa), style = Type.smallStrong)
     Text(japaneseInline(ui.instruction), style = Type.small)
     if (ui.passage.isNotEmpty()) Passage(ui.passage)
     ui.audio?.let { Audio(it, ui.voiceLost, actions) }

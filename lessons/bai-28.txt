@@ -52,11 +52,11 @@ mở rộng
 mẫu: V(thể た) ら 、 B(việc làm sau)
 giải thích: たら còn dùng cho việc chắc chắn sẽ xảy ra: làm xong việc trước rồi mới đến việc sau. 駅に着いたら、電話してください là đến ga rồi thì gọi.
 駅に着いたら、電話してください。 | Đến ga rồi thì gọi điện cho tôi nhé.
-大学をそつぎょうしたら、国へ帰ります。 | Tốt nghiệp đại học xong tôi sẽ về nước.
+大学を[そつぎょうしたら:そつぎょうしたら:tốt nghiệp xong thì]、国へ帰ります。 | Tốt nghiệp đại học xong tôi sẽ về nước.
 なつやすみ[に::kết quả, đi với なる]なったら、りょこうに行きたいです。 | Đến kỳ nghỉ hè thì tôi muốn đi du lịch.
 điền: うちに(帰ったら)、すぐシャワーをあびます。 | 帰っても 帰るたら 帰ったり | Về đến nhà là tôi tắm ngay. | vì: Làm xong việc trước rồi đến việc sau: thể た + ら.
 chọn: Ăn xong rồi mình đi dạo nhé. | *ごはんを食べたら、さんぽに行きましょう。 | ごはんを食べても、さんぽに行きましょう。 | ごはんを食べたり、さんぽに行きましょう。 | ごはんを[食べるたら:たべるたら:dạng chia sai]、さんぽに行きましょう。 | vì: Xong việc trước thì làm việc sau: たら.
-xếp: 駅に着いたら、電話してください。 | Đến ga rồi thì gọi điện cho tôi nhé. | vì: Việc xảy ra trước + たら đứng đầu câu.
+xếp: 日本へ来たら、いっしょにおんせんに行きましょう。 | Khi bạn sang Nhật, mình cùng đi suối nước nóng nhé. | vì: Việc chắc chắn xảy ra trước + たら đứng đầu câu.
 
 * Ôn tập: て・とき・から・たら | nối hai câu
 mẫu: A て B / A とき B / A から B / A たら B
@@ -74,7 +74,7 @@ xếp: しゅくだいをして[から::sau khi]、テレビを見ます。 | L�
 いそがしくても、毎日かんじを書きます。 | Dù bận, ngày nào Linh cũng viết chữ Hán.
 わからないとき、田中さんに聞きます。 | Khi không hiểu, Linh hỏi anh Tanaka.
 しけんにごうかくしたら、かぞくとおんせんへ行くつもりです。 | Nếu thi đỗ, Linh định đi suối nước nóng với gia đình.
-もしごうかくしなくても、あきらめません。 | Nếu không đỗ, Linh cũng không bỏ cuộc.
+もしごうかくしなくても、あきらめません。 | Dù có không đỗ, Linh cũng không bỏ cuộc.
 しょうらい、日本の会社ではたらく[の::biến động từ thành danh từ]がゆめです。 | Ước mơ của Linh là sau này làm việc ở một công ty Nhật.
 hỏi: Mỗi ngày Linh học bao lâu? | Một tiếng | *Hai tiếng | Ba tiếng | câu 2 | vì: 二時間べんきょうしています.
 hỏi: Khi không hiểu, Linh làm gì? | Xem từ điển | *Hỏi anh Tanaka | Hỏi Mai | câu 4 | vì: わからないとき、…に聞きます.

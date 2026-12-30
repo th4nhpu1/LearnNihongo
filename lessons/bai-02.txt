@@ -104,8 +104,8 @@ Linh: 車のかぎです。 | Chìa khóa ô tô.
 Mai: 田中先生の車のかぎですか。 | Chìa khóa ô tô của thầy Tanaka à?
 Linh: 田中先生の車はあれですか。 | Ô tô của thầy Tanaka là chiếc kia à?
 Mai: はい、そうです。日本の車です。 | Ừ, đúng rồi. Là xe Nhật.
-Linh: これは日本の車のかぎです。田中先生のかぎですね。 | Đây là chìa khóa xe Nhật. Vậy là chìa khóa của thầy Tanaka nhỉ.
-Mai: はい、そうですね。 | Ừ, đúng vậy nhỉ.
+Linh: これは日本の車のかぎです。田中先生のかぎです[ね::nhỉ, tìm sự đồng ý của người nghe]。 | Đây là chìa khóa xe Nhật. Vậy là chìa khóa của thầy Tanaka nhỉ.
+Mai: はい、そうです[ね::nhỉ, tỏ ý đồng tình]。 | Ừ, đúng vậy nhỉ.
 hỏi: Linh nhặt được chìa khóa gì? | *Chìa khóa ô tô | Chìa khóa cặp | Chìa khóa đồng hồ | câu 3 | vì: 車のかぎです: là chìa khóa ô tô.
 hỏi: Chiếc chìa khóa có phải của Mai không? | Phải | *Không phải | Mai không biết | câu 2 | vì: いいえ、私のじゃありません: Mai nói không phải của mình.
 hỏi: Cuối cùng hai người cho là chìa khóa của ai? | Của Linh | Của Mai | *Của thầy Tanaka | câu 7 | vì: Linh kết luận đó là chìa khóa của thầy Tanaka.

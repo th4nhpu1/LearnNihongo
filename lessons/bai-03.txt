@@ -56,7 +56,7 @@ xếp: ぎんこうはどこですか。 | Ngân hàng ở đâu? | vì: Từ đ
 
 * N はいくらですか | N giá bao nhiêu
 mẫu: N(món hàng) は(đọc “wa”) いくら(bao nhiêu tiền) ですか(câu hỏi)
-giải thích: いくら hỏi giá. Trả lời bằng số tiền rồi thêm 円. Số đọc từ hàng lớn đến hàng nhỏ: 千百円 là một nghìn một trăm yên. Mười nghìn phải nói 一万, không nói riêng 万. Ba trăm đọc là さんびゃく, ba nghìn đọc là さんぜん.
+giải thích: いくら hỏi giá. Trả lời bằng số tiền rồi thêm 円. Số đọc từ hàng lớn đến hàng nhỏ: 千百円 là một nghìn một trăm yên. Mười nghìn phải nói 一万, không nói riêng 万. Một trăm chỉ nói 百, một nghìn chỉ nói 千, không thêm いち đằng trước.
 このくつはいくらですか。 | Đôi giày này giá bao nhiêu?
 一万円です。 | Mười nghìn yên.
 このパンは百円です。 | Cái bánh mì này giá một trăm yên.
@@ -85,7 +85,7 @@ chọn: Cho tôi đôi giày đó. | *そのくつをください。 | それく
 ĐỌC: Trước nhà ga
 ここは日本の駅です。 | Đây là một nhà ga ở Nhật.
 あそこはぎんこうです。 | Đằng kia là ngân hàng.
-そこはパンの店です。 | Chỗ đó là tiệm bánh mì.
+駅の店はパンの店です。 | Cửa hàng ở nhà ga là tiệm bánh mì.
 その店のパンは百円です。 | Bánh mì của tiệm đó giá một trăm yên.
 あの店はくつの店です。 | Cửa hàng đằng kia là tiệm giày.
 あの店のくつは一万円です。 | Giày của tiệm đằng kia giá mười nghìn yên.

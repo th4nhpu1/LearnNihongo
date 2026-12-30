@@ -5,7 +5,7 @@ Minna: 20
 TỪ
 兄 | あに | anh trai (của mình)
 弟 | おとうと | em trai
-お兄さん | おにいさん | anh trai (của người khác)
+お兄さん | おにいさん | anh trai (của người khác) | ghi chú: Nói về anh chị em của người khác: お兄さん, お姉さん; em trai, em gái của người khác thêm さん: 弟さん, 妹さん.
 姉 | あね | chị gái (của mình)
 妹 | いもうと | em gái
 兄弟 | きょうだい | anh chị em | hv: huynh đệ
@@ -14,7 +14,7 @@ TỪ
 ごめん | xin lỗi (thân mật)
 ひさしぶり | lâu ngày | viết: 久しぶり | ghi chú: Gặp lại sau một thời gian dài thì chào ひさしぶり.
 今度 | こんど | lần tới | hv: kim độ
-すごい | giỏi quá, ghê | viết: 凄い | loại: tính い | ghi chú: すごく đứng trước tính từ nghĩa là rất, cực kỳ.
+すごい | tuyệt, ghê (thật), giỏi quá | viết: 凄い | loại: tính い | ghi chú: すごく đứng trước tính từ nghĩa là rất, cực kỳ.
 つまらない | chán | loại: tính い
 マンガ | truyện tranh
 アニメ | phim hoạt hình
@@ -31,7 +31,7 @@ NGỮ PHÁP
 
 * Thể thường của động từ | nói với bạn bè
 mẫu: V(thể từ điển・ない・た) ？(lên giọng khi hỏi)
-giải thích: Với bạn bè và gia đình, dùng thể thường thay cho thể ます: 行きます thành 行く, 行きません thành 行かない, 行きました thành 行った, 行きませんでした thành 行かなかった. Câu hỏi thường bỏ か và lên giọng ở cuối câu. Trợ từ を và は hay bị lược bỏ.
+giải thích: Với bạn bè và gia đình, dùng thể thường thay cho thể ます: 行きます thành 行く, 行きません thành 行かない, 行きました thành 行った, 行きませんでした thành 行かなかった. V ています thành V ている: 住んでいます thành 住んでいる. Câu hỏi thường bỏ か và lên giọng ở cuối câu. Trợ từ を và は hay bị lược bỏ.
 あした、学校へ行く？ | Mai cậu đi học không?
 うん、行く。 | Ừ, có đi.
 お兄さんはどこに住んでいる？ | Anh trai cậu sống ở đâu?

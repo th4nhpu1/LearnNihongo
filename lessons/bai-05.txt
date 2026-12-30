@@ -42,7 +42,7 @@ NGỮ PHÁP
 
 * V ます | làm V (lịch sự)
 mẫu: N(người) は(đọc “wa”) V ます(lịch sự)
-giải thích: Động từ đứng cuối câu; dạng ます là dạng lịch sự, nói về thói quen hoặc việc sắp làm. Từ điển ghi động từ ở dạng từ điển, chia làm ba nhóm. Nhóm 1: đổi âm cuối sang hàng “i” rồi thêm ます (はたらく → はたらきます, 休む → 休みます). Nhóm 2: bỏ る rồi thêm ます (おきる → おきます, ねる → ねます). Nhóm 3: bất quy tắc (する → します).
+giải thích: Động từ đứng cuối câu; dạng ます là dạng lịch sự, nói về thói quen hoặc việc sắp làm. Từ điển ghi động từ ở dạng từ điển, chia làm ba nhóm. Nhóm 1: đổi âm cuối sang hàng “i” rồi thêm ます (はたらく → はたらきます, 休む → 休みます). Nhóm 2: bỏ る rồi thêm ます (おきる → おきます, ねる → ねます). Không phải động từ nào tận cùng る cũng thuộc nhóm 2: はじまる, おわる thuộc nhóm 1, nên đổi る thành り (はじまります, おわります). Nhóm 3: bất quy tắc (する → します).
 田中さんは毎日はたらきます。 | Anh Tanaka làm việc mỗi ngày.
 リンさんは毎日べんきょうします。 | Linh học mỗi ngày.
 かいぎは午後はじまります。 | Cuộc họp bắt đầu vào buổi chiều.
@@ -77,7 +77,7 @@ giải thích: Mốc giờ cụ thể đi với に. 今日, あした, 毎日, 
 かいぎは何時何分にはじまりますか。三時五分にはじまります。 | Cuộc họp bắt đầu lúc mấy giờ mấy phút? Bắt đầu lúc 3 giờ 5 phút.
 điền: 私は七時(に)おきます。 | で と の | Tôi thức dậy lúc 7 giờ. | vì: Mốc giờ đi với に.
 chọn: Ngày mai tôi thức dậy lúc 6 giờ. | *あしたは六時におきます。 | あしたに六時おきます。 | あしたは六時でおきます。 | あしたは六時におきません。 | vì: に đi sau mốc giờ 六時, không đi sau あした.
-xếp: かいぎは午後三時半におわります。 | Cuộc họp kết thúc lúc 3 giờ rưỡi chiều. | cũng: 午後三時半にかいぎはおわります。 | cũng: 午後かいぎは三時半におわります。 | vì: 午後 đứng trước giờ, に đứng sau mốc giờ.
+xếp: かいぎは午後三時半におわります。 | Cuộc họp kết thúc lúc 3 giờ rưỡi chiều. | cũng: 午後三時半にかいぎはおわります。 | vì: 午後 đứng trước giờ, に đứng sau mốc giờ.
 
 * 〜から 〜まで V | làm V từ … đến …
 mẫu: N(giờ) から(từ) N(giờ) まで(đến) V ます(lịch sự)
@@ -103,7 +103,7 @@ hỏi: Từ 9 giờ tối Linh thường làm gì? | Đi làm thêm | *Làm bài
 NGHE: Buổi sáng của hai người
 cảnh: Mai và Linh nói chuyện về giờ giấc hằng ngày.
 マイ: リンさんは毎朝何時におきますか。 | Mỗi sáng Linh thức dậy lúc mấy giờ?
-リン: たいてい六時半ごろおきます。マイさんは？ | Mình thường dậy khoảng 6 giờ rưỡi. Còn Mai?
+リン: たいてい六時半ごろおきます。マイさん[は::còn … thì sao? (hỏi lại, lược phần sau)]？ | Mình thường dậy khoảng 6 giờ rưỡi. Còn Mai?
 マイ: 私は七時十分におきます。 | Mình dậy lúc 7 giờ 10.
 リン: しごとは何時にはじまりますか。 | Công việc bắt đầu lúc mấy giờ?
 マイ: 九時にはじまります。午後六時ごろおわります。 | Bắt đầu lúc 9 giờ. Khoảng 6 giờ chiều thì xong.

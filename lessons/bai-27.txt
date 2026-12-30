@@ -33,7 +33,7 @@ giải thích: あげます là mình cho người khác, hoặc người khác 
 田中さんは弟に本をくれました。 | Anh Tanaka đã cho em trai tôi sách.
 điền: リンさんが私にカードを(くれました)。 | あげました もらいました くれて | Linh đã tặng tôi tấm thiệp. | vì: Người khác cho mình dùng くれます.
 chọn: Mẹ đã cho tôi tiền. | *母がお金をくれました。 | 母がお金をあげました。 | 母にお金をくれました。 | 母がお金をもらいました。 | vì: Người cho đi với が, cho mình dùng くれました.
-xếp: ともだちが私にプレゼントをくれました。 | Bạn đã tặng quà cho tôi. | vì: Người cho + が, người nhận + に, quà + を.
+xếp: ともだちが私にプレゼントをくれました。 | Bạn đã tặng quà cho tôi. | cũng: 私にともだちがプレゼントをくれました。 | vì: Người cho + が, người nhận + に, quà + を.
 
 * V てあげます | làm giúp người khác
 mở rộng
@@ -44,7 +44,7 @@ giải thích: Mình làm một việc cho người khác: thể て + あげま
 おばあさんのにもつを持ってあげました。 | Tôi đã xách đồ giúp bà cụ.
 điền: マイさんに道をあんないして(あげました)。 | くれました もらいました あげて | Tôi đã dẫn đường cho Mai. | vì: Mình làm cho người khác: てあげます.
 chọn: Tôi đã sửa xe đạp cho em trai. | *弟のじてんしゃを直してあげました。 | 弟のじてんしゃを直してくれました。 | 弟のじてんしゃを直してもらいました。 | 弟のじてんしゃを[直しまして:なおしまして:dạng chia sai]あげました。 | vì: Mình làm giúp người khác: thể て + あげます.
-xếp: 私はおじいさんに道をおしえてあげました。 | Tôi đã chỉ đường cho ông cụ. | vì: Người được giúp + に, てあげました ở cuối câu.
+xếp: 私はおじいさんに道をおしえてあげました。 | Tôi đã chỉ đường cho ông cụ. | cũng: 私は道をおじいさんにおしえてあげました。 | vì: Người được giúp + に, てあげました ở cuối câu.
 
 * V てもらいます | được ai đó làm cho
 mở rộng
@@ -55,13 +55,13 @@ giải thích: Mình được người khác làm giúp: người giúp + に, r
 先生にレポートを見てもらいました。 | Tôi được thầy giáo xem giúp bài báo cáo.
 điền: ともだち(に)引っこしをてつだってもらいました。 | を が で | Tôi được bạn giúp chuyển nhà. | vì: Người giúp đi với に trước てもらいます.
 chọn: Tôi được Mai giới thiệu một nhà hàng ngon. | *マイさんにおいしいレストランをしょうかいしてもらいました。 | マイさんがおいしいレストランをしょうかいしてもらいました。 | マイさんにおいしいレストランをしょうかいしてあげました。 | マイさんをおいしいレストランをしょうかいしてもらいました。 | vì: Người giúp + に, rồi てもらいました.
-xếp: 母にりょうりをつくってもらいました。 | Tôi được mẹ nấu cho ăn. | vì: Người giúp + に, てもらいました ở cuối câu.
+xếp: 母にりょうりをつくってもらいました。 | Tôi được mẹ nấu cho ăn. | cũng: りょうりを母につくってもらいました。 | vì: Người giúp + に, てもらいました ở cuối câu.
 
 * V てくれます | ai đó làm cho mình
 mở rộng
 mẫu: N(người giúp) が(chủ ngữ) V(thể て) くれます(cho mình)
 giải thích: Người khác làm giúp mình: người giúp + が, rồi thể て + くれます. Câu này thường mang ý biết ơn.
-田中さんがにもつを運んでくれました。 | Anh Tanaka đã chở đồ giúp tôi.
+田中さんがにもつを運んでくれました。 | Anh Tanaka đã mang đồ giúp tôi.
 マイさんはかさをかしてくれました。 | Mai đã cho tôi mượn ô.
 父がじてんしゃを直してくれました。 | Bố đã sửa xe đạp cho tôi.
 điền: リンさんが東京を(あんないして)くれました。 | あんないする あんないした あんないし | Linh đã dẫn tôi đi tham quan Tokyo. | vì: くれます đi sau thể て.

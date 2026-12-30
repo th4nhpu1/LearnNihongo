@@ -12,6 +12,7 @@ import app.learnnihongo.core.lesson.ComprehensionAttempt
 import app.learnnihongo.core.lesson.ComprehensionQuestion
 import app.learnnihongo.core.lesson.LessonPart
 import app.learnnihongo.core.lesson.LessonShape
+import app.learnnihongo.core.speech.VoiceCast
 import app.learnnihongo.data.ContentRepository
 import app.learnnihongo.data.LastOpened
 import app.learnnihongo.data.SettingsStore
@@ -116,7 +117,11 @@ class ListeningViewModel(
     private val questions: List<ComprehensionQuestion>
         get() = listening?.questions.orEmpty().map { ComprehensionQuestion(it.id, it.answer) }
     private val lines: List<SpokenLine>
-        get() = listening?.lines.orEmpty().map { SpokenLine(it.ja.spokenText(), it.speaker) }
+        get() {
+            val current = listening ?: return emptyList()
+            val voices = VoiceCast.forDialogue(current.speakers)
+            return current.lines.map { SpokenLine(it.ja.spokenText(), it.speaker, voices.getOrNull(it.speaker)) }
+        }
 
     private data class Sound(val voice: VoiceState, val playback: Playback, val volumeZero: Boolean)
 

@@ -2,6 +2,10 @@ package app.learnnihongo.device
 
 import android.content.Intent
 import android.speech.tts.TextToSpeech
+import app.learnnihongo.core.speech.LineVoice
+import app.learnnihongo.core.speech.VoiceCast
+import app.learnnihongo.core.speech.VoiceKind
+import app.learnnihongo.core.speech.VoiceOption
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -22,6 +26,11 @@ class DeviceSpeaker(
     private class Request(val lines: List<SpokenLine>, val speed: Speed)
 
     private var engine: TtsEngine? = null
+
+    /** The engine's usable Japanese voices, best first, and the one it speaks with now. */
+    private var options: List<VoiceOption> = emptyList()
+    private var defaultVoice: String? = null
+    private var selected: String? = null
 
     /** Asked for while the voice was still being looked for. */
     private var waiting: Pair<Request, Int>? = null
@@ -95,7 +104,10 @@ class DeviceSpeaker(
         val best = candidate.voices()
             .filter { it.language in JAPANESE && !it.needsNetwork && !it.notInstalled }
             .sortedWith(compareByDescending<TtsVoice> { it.quality }.thenBy { it.name })
-        if (best.none { candidate.selectVoice(it.name) }) return false
+        val chosen = best.firstOrNull { candidate.selectVoice(it.name) } ?: return false
+        options = listOf(chosen).plus(best - chosen).map { VoiceOption(it.name, it.features) }
+        defaultVoice = chosen.name
+        selected = chosen.name
         candidate.listen(object : TtsListener {
             override fun onDone(utterance: String) = main.run { lineDone(utterance) }
             override fun onError(utterance: String) = main.run { lineFailed(utterance) }
@@ -147,9 +159,35 @@ class DeviceSpeaker(
         val line = request.lines[index]
         playbackState.value = Playback(playing = true, line = index)
         val spoken = runCatching {
-            engine?.speak(line.text, request.speed.rate, PITCHES[line.speaker.mod(PITCHES.size)], "$generation:$index")
+            val pitch = line.voice?.let(::cast) ?: run {
+                switchTo(defaultVoice)
+                PITCHES[line.speaker.mod(PITCHES.size)]
+            }
+            engine?.speak(line.text, request.speed.rate, pitch, "$generation:$index")
         }.getOrNull() == true
         if (!spoken) failed()
+    }
+
+    /** Selects the voice for a woman, a man or the narrator and returns the pitch to speak with. */
+    private fun cast(voice: LineVoice): Float {
+        val default = defaultVoice ?: return 1.0f
+        val pick = VoiceCast.pick(options, default, voice)
+        if (switchTo(pick.name)) return pick.pitch
+        // That voice would not load: the usual one, with a pitch for the kind of speaker.
+        switchTo(default)
+        return when (voice.kind) {
+            VoiceKind.WOMAN -> VoiceCast.WOMAN_PITCH
+            VoiceKind.MAN -> VoiceCast.MAN_PITCH
+            VoiceKind.NARRATOR -> 1.0f
+        }
+    }
+
+    /** Switches the engine to [name] unless it already speaks with it. */
+    private fun switchTo(name: String?): Boolean {
+        if (name == null || name == selected) return name != null
+        val switched = engine?.selectVoice(name) == true
+        if (switched) selected = name
+        return switched
     }
 
     private fun isCurrent(utterance: String) =
@@ -216,6 +254,9 @@ class DeviceSpeaker(
     private fun closeEngine() {
         runCatching { engine?.shutdown() }
         engine = null
+        options = emptyList()
+        defaultVoice = null
+        selected = null
     }
 
     override fun installVoiceIntent(): Intent =

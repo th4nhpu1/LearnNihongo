@@ -83,16 +83,16 @@ hỏi: Mai thích thành phố lúc nào hơn? | Bây giờ | *Trước đây | 
 NGHE: Sau kỳ nghỉ
 cảnh: Anh Tanaka gặp lại Linh sau kỳ nghỉ hè.
 Tanaka: リンさん、にほんごがじょうず[に::kết quả, đi với なる]なりましたね。 | Linh, tiếng Nhật của em giỏi lên rồi nhỉ.
-Linh: ありがとうございます。毎日べんきょうしています。だんだんおもしろくなりました。 | Cảm ơn anh. Ngày nào em cũng học. Dần dần em thấy thú vị hơn.
+Linh: ありがとうございます。なつやすみに毎日べんきょうしました。だんだんおもしろくなりました。 | Cảm ơn anh. Kỳ nghỉ hè ngày nào em cũng học. Dần dần em thấy thú vị hơn.
 Tanaka: そうですか。 | Vậy à.
 Linh: 田中さんはちょっとやせましたね。 | Anh hơi gầy đi nhỉ.
-Tanaka: ええ、毎朝走っています。体もげんき[に::kết quả, đi với なる]なりました。 | Ừ, sáng nào anh cũng chạy. Người cũng khỏe ra.
+Tanaka: ええ、なつやすみに毎朝走りました。体もげんき[に::kết quả, đi với なる]なりました。 | Ừ, kỳ nghỉ hè sáng nào anh cũng chạy. Người cũng khỏe ra.
 Linh: いいですね。私はなつやすみにちょっと太りました。 | Hay quá. Em thì kỳ nghỉ hè hơi béo lên.
 Tanaka: じゃあ、あしたからいっしょに走りましょう。 | Vậy từ mai mình cùng chạy nhé.
 Linh: はい、おねがいします。 | Vâng, nhờ anh ạ.
 hỏi: Anh Tanaka khen Linh điều gì? | *Tiếng Nhật giỏi lên | Tóc đẹp | Chạy nhanh | câu 1 | vì: にほんごがじょうずになりましたね.
 hỏi: Anh Tanaka đã thay đổi thế nào? | Béo lên | *Gầy đi | Cao lên | câu 4 | vì: ちょっとやせましたね.
-hỏi: Sáng nào anh Tanaka cũng làm gì? | Bơi | *Chạy | Đi dạo | câu 5 | vì: 毎朝走っています.
+hỏi: Sáng nào anh Tanaka cũng làm gì? | Bơi | *Chạy | Đi dạo | câu 5 | vì: 毎朝走りました.
 
 NÓI
 さむくなりましたね。 | Trời trở lạnh rồi nhỉ.

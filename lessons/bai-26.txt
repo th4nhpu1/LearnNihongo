@@ -29,7 +29,7 @@ NGỮ PHÁP
 
 * 〜から | vì
 mẫu: A(lý do) から(vì) 、 B(kết quả)
-giải thích: から đứng sau lý do, trước kết quả: 雨ですから、行きません. Trước から dùng được thể ます hoặc thể thường. Hỏi lý do: どうして…か. Trả lời bằng …からです.
+giải thích: から đứng sau lý do, trước kết quả: 雨ですから、行きません. Trước から dùng được thể ます hoặc thể thường. Hỏi lý do: どうして…か. Trả lời bằng thể thường + からです: ねつがあったからです (không nói ありましたからです); danh từ và tính từ な thêm だ: 雨だからです.
 時間がありません[から::vì]、急ぎましょう。 | Vì không có thời gian, mình nhanh lên nào.
 どうしてきのう休みましたか。 | Tại sao hôm qua bạn nghỉ?
 ねつがあった[から::vì]です。 | Vì tôi bị sốt.
@@ -42,7 +42,7 @@ mẫu: A が(nhưng) 、 B
 giải thích: が nối hai ý trái ngược nhau: おいしいですが、高いです. Đầu câu thì dùng でも. すみませんが ở đầu lời nhờ làm câu nhẹ nhàng hơn.
 このレストランはおいしいです[が::nhưng]、高いです。 | Nhà hàng này ngon nhưng đắt.
 にほんごはむずかしいです[が::nhưng]、おもしろいです。 | Tiếng Nhật khó nhưng thú vị.
-すみません[が::nhưng]、ちょっと待ってください。 | Xin lỗi, phiền bạn chờ một chút.
+すみません[が::mở lời, làm câu nhẹ nhàng hơn]、ちょっと待ってください。 | Xin lỗi, phiền bạn chờ một chút.
 điền: 私の家は古いです(が)、ひろいです。 | を と に | Nhà tôi cũ nhưng rộng. | vì: Hai ý trái ngược nối bằng が.
 chọn: Tôi muốn đi nhưng không có thời gian. | *行きたいです[が::nhưng]、時間がありません。 | 行きたいです[から::vì]、時間がありません。 | 行きたくないです[が::nhưng]、時間がありません。 | 行きたいです[が::nhưng]、時間があります。 | vì: “Nhưng” là が.
 xếp: このへやはせまいです[が::nhưng]、明るいです。 | Phòng này hẹp nhưng sáng sủa. | vì: が đứng giữa hai ý trái ngược.
@@ -55,7 +55,7 @@ giải thích: もう đi với phủ định là không còn nữa: もうた�
 [もう::không … nữa, đi với phủ định]時間がありません。 | Không còn thời gian nữa.
 điền: 兄は(もう)その会社につとめていません。 | まだ ずっと とても | Anh tôi không còn làm ở công ty đó nữa. | vì: Không còn nữa: もう + phủ định.
 chọn: Mai vẫn đang ngủ. | *マイさんは[まだ::vẫn còn]ねています。 | マイさんはもうねています。 | マイさんはまだねていません。 | マイさんは[まだ::vẫn còn]ねました。 | vì: Vẫn còn đang làm: まだ + ています.
-xếp: 田中さんは[まだ::vẫn còn]会社にいます。 | Anh Tanaka vẫn còn ở công ty. | vì: まだ đứng trước phần nói về nơi chốn.
+xếp: 田中さんは[まだ::vẫn còn]会社にいます。 | Anh Tanaka vẫn còn ở công ty. | cũng: 田中さんは会社に[まだ::vẫn còn]います。 | vì: まだ đứng sau chủ ngữ, trước động từ いる; trước hay sau 会社に đều được.
 
 * V つもりです | định làm V
 mẫu: V(thể từ điển) つもり(dự định) です(lịch sự)
@@ -70,7 +70,7 @@ xếp: 来年、家を買うつもりです。 | Năm sau tôi định mua nhà.
 ĐỌC: Kế hoạch của Linh
 リンさんは来年の[三月:さんがつ:tháng Ba]に大学をそつぎょうします。 | Tháng Ba năm sau Linh sẽ tốt nghiệp đại học.
 そつぎょうして[から::sau khi]、日本の会社にしゅうしょくするつもりです。 | Tốt nghiệp xong, Linh định vào làm ở một công ty Nhật.
-日本のしごとはいそがしいです[が::nhưng]、たのしい[と::nội dung nói, nghĩ]思います。 | Công việc ở Nhật bận nhưng Linh nghĩ sẽ vui.
+リンさんは、日本のしごとはいそがしい[が::nhưng]たのしい[と::nội dung nói, nghĩ]思っています。 | Linh nghĩ công việc ở Nhật bận nhưng vui.
 リンさんのお母さんはさびしい[と::nội dung nói, nghĩ]言っています。 | Mẹ Linh nói là bà thấy buồn.
 [でも::nhưng]、リンさんはもう決めました。 | Nhưng Linh đã quyết định rồi.
 一年に一回国へ帰るつもりです。 | Linh định mỗi năm về nước một lần.
