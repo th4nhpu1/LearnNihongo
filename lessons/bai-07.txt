@@ -1,0 +1,123 @@
+Bài 7: Ăn gì, làm gì
+Genki: 3
+Minna: 6
+
+TỪ
+食べる | たべる | ăn | loại: động 2
+飲む | のむ | uống | loại: động 1
+見る | みる | xem, nhìn | loại: động 2
+聞く | きく | nghe, hỏi | loại: động 1
+読む | よむ | đọc | loại: động 1
+書く | かく | viết | loại: động 1
+買う | かう | mua | loại: động 1
+ごはん | cơm, bữa ăn | viết: ご飯 御飯
+朝ごはん | あさごはん | bữa sáng
+ひるごはん | bữa trưa | viết: 昼ご飯
+ばんごはん | bữa tối | viết: 晩ご飯
+水 | みず | nước | ghi chú: Thường chỉ nước lạnh để uống.
+おちゃ | trà | viết: お茶
+コーヒー | cà phê
+ぎゅうにゅう | sữa bò | viết: 牛乳
+たまご | trứng | viết: 卵
+にく | thịt | viết: 肉
+さかな | cá | viết: 魚
+やさい | rau | viết: 野菜
+テレビ | ti vi
+えいが | phim | viết: 映画
+おんがく | âm nhạc | viết: 音楽
+しんぶん | tờ báo | viết: 新聞
+てがみ | lá thư | viết: 手紙
+レストラン | nhà hàng
+いっしょに | cùng nhau | viết: 一緒に
+ちょっと | một chút | ghi chú: Nói “ちょっと…” là cách từ chối nhẹ nhàng.
+
+CHỮ HÁN
+食 | thực | ăn
+飲 | ẩm | uống
+見 | kiến | nhìn, xem
+聞 | văn | nghe
+読 | độc | đọc
+買 | mãi | mua
+水 | thủy | nước
+
+NGỮ PHÁP
+
+* N を V | làm V với N
+mẫu: N(đồ_vật) を(đọc “o”) V ます(lịch sự)
+giải thích: を đánh dấu vật chịu tác động của động từ: ăn gì, uống gì, mua gì.
+朝ごはんを食べます。 | Tôi ăn sáng.
+きのうてがみを書きました。 | Hôm qua tôi đã viết thư.
+ばんはしんぶんを読みます。 | Buổi tối tôi đọc báo.
+điền: 水(を)飲みます。 | に の へ | Tôi uống nước. | vì: Vật được uống đi với を.
+chọn: Tôi xem ti vi. | *テレビを見ます。 | テレビを聞きます。 | テレビを読みます。 | テレビを買います。 | vì: “Xem” là 見る.
+xếp: 私は毎朝コーヒーを飲みます。 | Mỗi sáng tôi uống cà phê. | cũng: 毎朝私はコーヒーを飲みます。 | vì: Vật được uống cùng を đứng trước động từ.
+
+* 何を V ますか | làm V cái gì
+mẫu: [何:なに:cái_gì] を(đọc “o”) V ます(lịch sự) か(câu hỏi)
+giải thích: Trước を, 何 đọc là なに. Câu trả lời đặt tên vật vào đúng chỗ của 何.
+[何:なに:cái gì]を食べますか。 | Bạn ăn gì?
+きのう[何:なに:cái gì]を見ましたか。えいがを見ました。 | Hôm qua bạn đã xem gì? Tôi đã xem phim.
+[何:なに:cái gì]を買いましたか。たまごとやさいを買いました。 | Bạn đã mua gì? Tôi đã mua trứng và rau.
+điền: [何:なに:cái gì](を)食べますか。 | の へ は | Bạn ăn gì? | vì: 何 là vật được ăn nên đi với を.
+xếp: リンさんは[何:なに:cái gì]を飲みますか。 | Linh uống gì? | vì: [何:なに:cái gì]を đứng đúng chỗ của vật được uống, trước động từ.
+
+* N(nơi) で V | làm V ở N
+mẫu: N(nơi) で(ở) V ます(lịch sự)
+giải thích: Nơi diễn ra hành động đi với で. Còn đích đến của 行く, 来る, 帰る vẫn dùng へ hoặc に.
+レストランでばんごはんを食べます。 | Tôi ăn tối ở nhà hàng.
+うちでえいがを見ます。 | Tôi xem phim ở nhà.
+スーパーでにくとさかなを買いました。 | Tôi đã mua thịt và cá ở siêu thị.
+điền: こうえん(で)ひるごはんを食べます。 | へ に を | Tôi ăn trưa ở công viên. | vì: Nơi diễn ra việc ăn đi với で.
+chọn: Tôi nghe nhạc ở nhà. | *うちでおんがくを聞きます。 | うちへおんがくを聞きます。 | うちでおんがくを読みます。 | うちでおんがくを聞きました。 | vì: Nơi đi với で, “nghe” là 聞く, việc hiện tại dùng ます.
+xếp: 私はレストランでさかなを食べます。 | Tôi ăn cá ở nhà hàng. | cũng: 私はさかなをレストランで食べます。 | cũng: レストランで私はさかなを食べます。 | vì: で đi sau nơi chốn, を đi sau món ăn.
+
+* V ませんか | cùng làm V không
+mẫu: いっしょに(cùng) V ませんか(rủ)
+giải thích: Dùng để mời hoặc rủ, lịch sự vì để người nghe tự quyết. Nhận lời thì dùng ましょう; từ chối nhẹ thì nói ちょっと….
+いっしょにひるごはんを食べませんか。 | Mình cùng ăn trưa nhé?
+おちゃを飲みませんか。 | Bạn uống trà nhé?
+しゅうまつ、えいがを見ませんか。すみません、しゅうまつはちょっと…。 | Cuối tuần đi xem phim không? Xin lỗi, cuối tuần thì hơi khó.
+điền: いっしょにおちゃを(飲みませんか)。 | 飲みました 飲みません 飲みませんでした | Mình cùng uống trà nhé? | vì: Rủ ai dùng ませんか.
+chọn: Rủ bạn cùng xem phim. | *いっしょにえいがを見ませんか。 | いっしょにえいがを見ましたか。 | いっしょにえいがを見ません。 | いっしょにえいがを見ます。 | vì: Lời rủ là ませんか.
+
+* V ましょう | cùng làm V nào
+mẫu: V ましょう(cùng_làm)
+giải thích: ましょう là lời đề nghị cùng làm, cũng dùng để nhận lời rủ.
+あのレストランで食べましょう。 | Ăn ở nhà hàng đằng kia đi.
+はい、見ましょう。 | Vâng, mình cùng xem.
+いっしょに行きましょう。 | Mình cùng đi nào.
+điền: はい、いっしょに(行きましょう)。 | 行きました 行きません 行きませんでした | Vâng, mình cùng đi nhé. | vì: Nhận lời rủ bằng ましょう.
+xếp: うちでばんごはんを食べましょう。 | Mình ăn tối ở nhà nhé. | cũng: ばんごはんをうちで食べましょう。 | vì: ましょう đứng cuối câu.
+
+ĐỌC: Một ngày của Mai
+きのうの朝、マイさんはパンとたまごを食べました。 | Sáng hôm qua Mai đã ăn bánh mì và trứng.
+コーヒーも飲みました。 | Mai cũng đã uống cà phê.
+スーパーでやさいとぎゅうにゅうを買いました。 | Mai đã mua rau và sữa ở siêu thị.
+ひるはうちでてがみを書きました。 | Buổi trưa Mai viết thư ở nhà.
+午後はおんがくを聞きました。 | Buổi chiều Mai nghe nhạc.
+ばんはリンさんとレストランへ行きました。 | Buổi tối Mai đến nhà hàng cùng Linh.
+レストランでさかなとごはんを食べました。 | Ở nhà hàng, Mai đã ăn cá và cơm.
+hỏi: Buổi sáng Mai uống gì? | *Cà phê | Trà | Sữa | câu 2 | vì: コーヒーも飲みました: Mai uống cà phê.
+hỏi: Mai mua gì ở siêu thị? | Thịt và cá | *Rau và sữa | Bánh mì và trứng | câu 3 | vì: やさいとぎゅうにゅうを買いました.
+hỏi: Buổi tối Mai ăn gì ở nhà hàng? | Thịt và cơm | *Cá và cơm | Trứng và rau | câu 7 | vì: さかなとごはんを食べました.
+
+NGHE: Rủ ăn trưa
+cảnh: Mai rủ Linh đi ăn trưa.
+マイ: リンさん、いっしょにひるごはんを食べませんか。 | Linh ơi, cùng ăn trưa không?
+リン: はい、食べましょう。 | Ừ, mình cùng ăn.
+マイ: あのレストランで食べませんか。 | Ăn ở nhà hàng đằng kia nhé?
+リン: はい。マイさんは[何:なに:cái gì]を食べますか。 | Ừ. Mai ăn gì?
+マイ: 私はにくとごはんを食べます。 | Mình ăn thịt và cơm.
+リン: 午後、いっしょにえいがを見ませんか。 | Chiều nay cùng xem phim không?
+マイ: すみません、午後はちょっと…。アルバイトです。 | Xin lỗi, chiều thì hơi khó. Mình phải làm thêm.
+リン: じゃあ、しゅうまつに見ましょう。 | Vậy cuối tuần mình xem nhé.
+hỏi: Hai người định ăn trưa ở đâu? | *Ở nhà hàng đằng kia | Ở nhà Mai | Ở công viên | câu 3 | vì: あのレストランで食べませんか, và Linh đồng ý.
+hỏi: Mai định ăn gì? | Cá và cơm | *Thịt và cơm | Bánh mì và trứng | câu 5 | vì: にくとごはんを食べます.
+hỏi: Vì sao chiều nay Mai không xem phim được? | Phải đi học | *Phải làm thêm | Phải đi siêu thị | câu 7 | vì: アルバイトです: Mai có việc làm thêm.
+
+NÓI
+いっしょにおちゃを飲みませんか。 | Mình cùng uống trà không?
+はい、飲みましょう。 | Vâng, mình cùng uống.
+毎朝しんぶんを読みます。 | Mỗi sáng tôi đọc báo.
+[何:なに:cái gì]を食べますか。 | Bạn ăn gì?
+すみません、今日はちょっと…。 | Xin lỗi, hôm nay thì hơi khó.
