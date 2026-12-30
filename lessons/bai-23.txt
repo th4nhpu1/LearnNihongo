@@ -1,0 +1,101 @@
+Bài 23: Tôi nghĩ là
+Genki: 8, 9
+Minna: 21
+
+TỪ
+思う | おもう | nghĩ | loại: động 1
+言う | いう | nói | loại: động 1
+つたえる | nhắn lại, truyền đạt | viết: 伝える | loại: động 2
+ちこくする | đến muộn | viết: 遅刻する | loại: động 3
+かつ | thắng | viết: 勝つ | loại: động 1
+まける | thua | viết: 負ける | loại: động 2
+強い | つよい | mạnh | loại: tính い
+多分 | たぶん | có lẽ | bẫy: đa phần (phần lớn) -> có lẽ
+きっと | chắc chắn
+みんな | mọi người | viết: 皆
+意見 | いけん | ý kiến | hv: ý kiến
+電話 | でんわ | điện thoại | hv: điện thoại | ghi chú: 電話する là gọi điện.
+天気よほう | てんきよほう | dự báo thời tiết | viết: 天気予報
+しあい | trận đấu | viết: 試合
+チーム | đội
+つぎ | tiếp theo | viết: 次
+
+CHỮ HÁN
+思 | tư | nghĩ | on: し | kun: おもう
+言 | ngôn | nói | on: げん ごん | kun: いう
+強 | cường | mạnh
+意 | ý | ý nghĩ, ý muốn
+
+NGỮ PHÁP
+
+* Thể thường + と思います | tôi nghĩ là
+mẫu: A(thể thường) と(nội dung) 思います(nghĩ)
+giải thích: Nói suy nghĩ hoặc dự đoán của mình: thể thường + と思います. Danh từ và tính từ な thêm だ: いい人だと思います. Phủ định: ないと思います. Nói người khác nghĩ gì thì dùng と思っています.
+あしたはさむい[と::nội dung nói, nghĩ]思います。 | Tôi nghĩ ngày mai trời lạnh.
+田中さんはいい先生[だ::thể thường của です][と::nội dung nói, nghĩ]思います。 | Tôi nghĩ anh Tanaka là giáo viên tốt.
+マイさんは多分来ない[と::nội dung nói, nghĩ]思います。 | Tôi nghĩ có lẽ Mai không đến.
+điền: この本はおもしろい(と)思います。 | を が に | Tôi nghĩ cuốn sách này hay. | vì: Nội dung suy nghĩ đi với と.
+chọn: Tôi nghĩ người kia là người Nhật. | *あの人は日本人[だ::thể thường của です][と::nội dung nói, nghĩ]思います。 | あの人は日本人[と::nội dung nói, nghĩ]思います。 | あの人は日本人です[と::nội dung nói, nghĩ]思います。 | あの人は日本人[だ::thể thường của です][と::nội dung nói, nghĩ]言いました。 | vì: Danh từ đứng trước と思います phải thêm だ.
+xếp: あしたは多分さむい[と::nội dung nói, nghĩ]思います。 | Tôi nghĩ ngày mai có lẽ trời lạnh. | vì: Nội dung + と思います ở cuối câu.
+
+* Thể thường + と言いました | ai đó đã nói rằng
+mẫu: N(người) は(đọc “wa”) A(thể thường) と(nội dung) 言いました(đã nói)
+giải thích: Kể lại lời người khác: chép nguyên văn trong 「 」 rồi thêm と言いました, hoặc đổi sang thể thường rồi thêm と言いました.
+田中さんは「あした来ます」[と::nội dung nói, nghĩ]言いました。 | Anh Tanaka nói: “Ngày mai tôi sẽ đến.”
+マイさんはあしたは休む[と::nội dung nói, nghĩ]言いました。 | Mai nói ngày mai sẽ nghỉ.
+先生はしけんはかんたん[だ::thể thường của です][と::nội dung nói, nghĩ]言いました。 | Thầy giáo nói bài thi dễ.
+điền: リンさんは「おいしい」(と)言いました。 | を が で | Linh nói: “Ngon quá.” | vì: Lời được kể lại đi với と.
+chọn: Mai nói là mai sẽ không đến. | *マイさんはあした来ない[と::nội dung nói, nghĩ]言いました。 | マイさんはあした来る[と::nội dung nói, nghĩ]言いました。 | マイさんはあした来ないを言いました。 | マイさんはあした来ない[と::nội dung nói, nghĩ]思いました。 | vì: Kể lại lời nói dùng と言いました; “không đến” là 来ない.
+xếp: 田中さんは今日はいそがしい[と::nội dung nói, nghĩ]言いました。 | Anh Tanaka nói hôm nay bận. | vì: Lời kể lại + と言いました ở cuối câu.
+
+* でしょう | chắc là, có lẽ
+mẫu: A(thể thường) でしょう(chắc là)
+giải thích: Dự đoán, nghe nhẹ hơn と思います, hay dùng trong dự báo thời tiết. Danh từ và tính từ な không thêm だ: いい天気でしょう.
+あしたは雨でしょう。 | Ngày mai có lẽ mưa.
+大学のチームはまけないでしょう。 | Đội của trường chắc không thua đâu.
+マイさんは多分来ないでしょう。 | Có lẽ Mai sẽ không đến.
+điền: あしたはいい天気(でしょう)。 | だでしょう ですでしょう でした | Ngày mai chắc trời đẹp. | vì: Danh từ đi thẳng với でしょう, không thêm だ.
+chọn: Ngày mai có lẽ sẽ nóng. | *あしたはあついでしょう。 | あしたはあつい[だでしょう]。 | あしたはあつかったでしょう。 | あしたはさむいでしょう。 | vì: Tính từ い đi thẳng với でしょう.
+xếp: 東京は多分雨でしょう。 | Tokyo có lẽ sẽ mưa. | vì: 多分 đứng trước, でしょう ở cuối câu.
+
+* どう思いますか | bạn nghĩ sao
+mẫu: N を(đọc “o”) どう(thế nào) 思いますか(nghĩ)
+giải thích: Hỏi ý kiến: N をどう思いますか. Đồng ý: 私もそう思います. Không đồng ý: 私はそう思いません.
+リンさんの意見をどう思いますか。 | Bạn nghĩ sao về ý kiến của Linh?
+いい[と::nội dung nói, nghĩ]思います。 | Tôi nghĩ là hay.
+私もそう思います。 | Tôi cũng nghĩ vậy.
+điền: この本を(どう)思いますか。 | どれ どちら どこ | Bạn nghĩ sao về cuốn sách này? | vì: Hỏi ý kiến dùng どう.
+chọn: Tôi không nghĩ vậy. | *私はそう思いません。 | 私はそう思います。 | 私はそう言いません。 | 私はそう思いませんでした。 | vì: Không nghĩ vậy là そう思いません.
+xếp: 私もそう思います。 | Tôi cũng nghĩ vậy. | vì: も đi sau 私, そう đứng trước 思います.
+
+ĐỌC: Trận đấu ngày mai
+あした、大学のサッカーのしあいがあります。 | Ngày mai có trận bóng đá của trường đại học.
+リンさんはともだちとしあいを見に行きます。 | Linh sẽ đi xem trận đấu với bạn.
+天気よほうは、あしたはいい天気[だ::thể thường của です][と::nội dung nói, nghĩ]言いました。 | Dự báo thời tiết nói ngày mai trời đẹp.
+リンさんのともだちは、大学のチームはとても強い[と::nội dung nói, nghĩ]言いました。 | Bạn của Linh nói đội của trường rất mạnh.
+みんな、大学のチームがかつ[と::nội dung nói, nghĩ]思っています。 | Mọi người đều nghĩ đội của trường sẽ thắng.
+[でも::nhưng]、つぎのしあいはむずかしいでしょう。 | Nhưng trận tiếp theo có lẽ sẽ khó.
+しあいは午後二時からです。 | Trận đấu bắt đầu từ 2 giờ chiều.
+hỏi: Dự báo thời tiết nói gì về ngày mai? | *Trời đẹp | Trời mưa | Trời lạnh | câu 3 | vì: あしたはいい天気だと言いました.
+hỏi: Bạn của Linh nói gì về đội của trường? | *Rất mạnh | Không mạnh lắm | Sẽ thua | câu 4 | vì: 大学のチームはとても強いと言いました.
+hỏi: Trận đấu bắt đầu lúc mấy giờ? | 12 giờ trưa | *2 giờ chiều | 4 giờ chiều | câu 7 | vì: 午後二時からです.
+
+NGHE: Chờ Mai
+cảnh: Linh và anh Tanaka chờ Mai ở ga.
+Tanaka: マイさん、おそいですね。 | Mai muộn nhỉ.
+Linh: マイさんはきのう、ちこくしない[と::nội dung nói, nghĩ]言いました。 | Hôm qua Mai nói sẽ không đến muộn.
+Tanaka: 電話しましたか。 | Em gọi điện chưa?
+Linh: はい、二回しました。 | Rồi, em gọi hai lần.
+Tanaka: きっとすぐ来るでしょう。 | Chắc cô ấy sẽ đến ngay thôi.
+Linh: [あ::à (chợt nhận ra)]、マイさんからメールです。「すみません、今、電車の中です」。 | À, có tin nhắn của Mai: “Xin lỗi, mình đang ở trên tàu điện.”
+Tanaka: じゃあ、ここで待ちましょう。 | Vậy mình chờ ở đây nhé.
+hỏi: Hôm qua Mai đã nói gì? | *Sẽ không đến muộn | Sẽ đến muộn | Sẽ không đến | câu 2 | vì: ちこくしないと言いました.
+hỏi: Linh đã gọi điện cho Mai mấy lần? | Một lần | *Hai lần | Chưa gọi | câu 4 | vì: はい、二回しました.
+hỏi: Bây giờ Mai đang ở đâu? | Ở nhà | Ở ga | *Trên tàu điện | câu 6 | vì: 今、電車の中です.
+
+NÓI
+あしたはさむい[と::nội dung nói, nghĩ]思います。 | Tôi nghĩ ngày mai trời lạnh.
+私もそう思います。 | Tôi cũng nghĩ vậy.
+先生はしけんはかんたん[だ::thể thường của です][と::nội dung nói, nghĩ]言いました。 | Thầy giáo nói bài thi dễ.
+あしたは多分雨でしょう。 | Ngày mai có lẽ mưa.
+田中さんにつたえてください。 | Hãy nhắn lại với anh Tanaka.

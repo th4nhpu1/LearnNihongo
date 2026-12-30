@@ -1,0 +1,116 @@
+Bài 17: Rồi sau đó
+Genki: 6, 7
+Minna: 16
+
+TỪ
+出る | でる | ra, rời khỏi | loại: động 2
+のる | lên (xe), đi (xe) | viết: 乗る | loại: động 1
+おりる | xuống (xe) | viết: 降りる | loại: động 2
+あびる | tắm (vòi sen) | viết: 浴びる | loại: động 2
+あらう | rửa | viết: 洗う | loại: động 1
+シャワー | vòi sen
+目 | め | mắt
+足 | あし | chân
+かお | mặt | viết: 顔
+かみ | tóc | viết: 髪
+あたま | đầu | viết: 頭 | ghi chú: あたまがいい là thông minh.
+せ | chiều cao (dáng người) | viết: 背 | ghi chú: せが高い là cao người.
+わかい | trẻ | viết: 若い | loại: tính い
+かわいい | dễ thương | loại: tính い
+ひろい | rộng | viết: 広い | loại: tính い
+せまい | hẹp | viết: 狭い | loại: tính い
+明るい | あかるい | sáng sủa | loại: tính い
+まじめ | nghiêm túc, chăm chỉ | viết: 真面目 | loại: tính な
+ハンサム | đẹp trai | loại: tính な
+かんたん | đơn giản, dễ | viết: 簡単 | loại: tính な
+それから | sau đó
+毎ばん | まいばん | mỗi tối
+
+CHỮ HÁN
+出 | xuất | ra | on: しゅつ | kun: でる だす
+目 | mục | mắt | on: もく | kun: め
+足 | túc | chân | on: そく | kun: あし たりる
+明 | minh | sáng
+
+NGỮ PHÁP
+
+* V て、V ます | làm V1 rồi V2
+mẫu: V1(thể て) 、 V2 ます
+giải thích: Nối các việc theo thứ tự xảy ra bằng thể て. Động từ cuối câu cho biết thì của cả câu. Lên xe dùng N に のります, xuống xe dùng N を おります, ra khỏi đâu dùng N を 出ます.
+朝おきて、シャワーをあびて、朝ごはんを食べます。 | Buổi sáng tôi thức dậy, tắm, rồi ăn sáng.
+きのうはデパートへ行って、くつを買いました。 | Hôm qua tôi đi cửa hàng bách hóa rồi mua giày.
+駅で電車をおりて、バスにのります。 | Tôi xuống tàu điện ở ga rồi lên xe buýt.
+điền: うちへ帰って、ばんごはんを(食べました)。 | 食べて 食べに 食べ物 | Tôi đã về nhà rồi ăn tối. | vì: Động từ cuối câu ở thì quá khứ, có ます.
+chọn: Tôi lên xe buýt ở trước ga. | *駅の前でバスにのります。 | 駅の前でバスをのります。 | 駅の前にバスにのります。 | 駅の前でバスをおります。 | vì: Lên xe là N に のります; nơi diễn ra việc đi với で.
+xếp: 朝おきて、かおをあらいます。 | Buổi sáng tôi thức dậy rồi rửa mặt. | vì: Việc xảy ra trước ở thể て, việc sau ở cuối câu.
+
+* V てから | làm V1 xong rồi mới V2
+mẫu: V1(thể て) から(sau khi) 、 V2
+giải thích: てから nhấn mạnh V1 xong rồi V2 mới bắt đầu. Thì của câu do động từ cuối quyết định.
+しゅくだいをして[から::sau khi]、テレビを見ます。 | Làm bài tập xong tôi mới xem ti vi.
+手をあらって[から::sau khi]、ごはんを食べてください。 | Hãy rửa tay rồi mới ăn cơm.
+毎ばん、シャワーをあびて[から::sau khi]ねます。 | Tối nào tôi cũng tắm xong rồi mới ngủ.
+điền: ごはんを食べて(から)、さんぽに行きます。 | まで より が | Ăn cơm xong tôi đi dạo. | vì: Sau khi làm xong việc gì: thể て + から.
+chọn: Rửa tay xong rồi hãy ăn bánh. | *手をあらって[から::sau khi]、ケーキを食べてください。 | ケーキを食べて[から::sau khi]、手をあらってください。 | 手をあらってまで、ケーキを食べてください。 | 手を[あらいて]から、ケーキを食べてください。 | vì: Việc làm trước đứng trước てから; あらう thành あらって.
+xếp: うちへ帰って[から::sau khi]しゅくだいをします。 | Về nhà rồi tôi mới làm bài tập. | vì: Việc trước + てから, việc sau ở cuối câu.
+
+* Tính từ い + くて | … và …
+mẫu: A(bỏ い) くて(và) 、 B です
+giải thích: Bỏ い, thêm くて để nối hai tính từ hoặc hai ý cùng chiều: 安くて、おいしい. いい thành よくて.
+このへやはひろくて、明るいです。 | Căn phòng này rộng và sáng sủa.
+あの店は安くて、おいしいです。 | Quán đó rẻ và ngon.
+あの先生はわかくて、げんきです。 | Thầy giáo đó trẻ và khỏe khoắn.
+điền: この本は(やさしくて)、おもしろいです。 | やさしい やさしいで やさしく | Cuốn sách này dễ và hay. | vì: Tính từ い nối câu: bỏ い, thêm くて.
+chọn: Thành phố này nhỏ và yên tĩnh. | *このまちは小さくて、しずかです。 | このまちは小さい[で::nối câu]、しずかです。 | このまちは小さくて、にぎやかです。 | このまちは[小さいくて:ちいさいくて:dạng chia sai]、しずかです。 | vì: 小さい bỏ い, thêm くて; “yên tĩnh” là しずか.
+
+* Tính từ な・N + で | … và …
+mẫu: A(tính từ な) で(và) 、 B です
+giải thích: Tính từ な và danh từ thêm で để nối câu: しずかで, 学生で.
+マイさんはきれい[で::nối câu]、しんせつです。 | Mai xinh đẹp và tốt bụng.
+このまちはにぎやか[で::nối câu]、べんりです。 | Thành phố này nhộn nhịp và tiện lợi.
+リンさんはベトナム人[で::nối câu]、大学生です。 | Linh là người Việt Nam, là sinh viên đại học.
+điền: 田中さんはハンサム(で)、まじめです。 | な に と | Anh Tanaka đẹp trai và chăm chỉ. | vì: Tính từ な nối câu bằng で.
+chọn: Bài thi này đơn giản và ngắn. | *このしけんはかんたん[で::nối câu]、みじかいです。 | このしけんは[かんたんくて]、みじかいです。 | このしけんはかんたんな、みじかいです。 | このしけんはかんたん[で::nối câu]、長いです。 | vì: かんたん là tính từ な nên nối bằng で; “ngắn” là みじかい.
+
+* N は N が A | ai đó có … (đặc điểm)
+mẫu: N(người, vật) は(đọc “wa”) N(bộ phận) が(chủ ngữ) A(tính từ) です(lịch sự)
+giải thích: Tả đặc điểm của người hay vật: người hoặc vật đi với は, bộ phận đi với が, rồi đến tính từ.
+マイさんはかみが長いです。 | Mai có mái tóc dài.
+田中さんはせが高いです。 | Anh Tanaka cao.
+このねこは目が大きくて、かわいいです。 | Con mèo này mắt to, dễ thương.
+điền: リンさんは足(が)はやいです。 | を で に | Linh chạy nhanh. | vì: Bộ phận được tả đi với が.
+chọn: Đứa bé kia mắt to. | *あの子どもは目が大きいです。 | あの子どもを目が大きいです。 | あの子どもは目を大きいです。 | あの子どもは目が小さいです。 | vì: Người đi với は, bộ phận đi với が.
+xếp: 父はあたまがいいです。 | Bố tôi thông minh. | vì: Người + は, bộ phận + が, rồi tính từ.
+
+ĐỌC: Buổi sáng của anh Tanaka
+田中さんは毎朝六時に[おきます:おきる]。 | Anh Tanaka thức dậy lúc 6 giờ mỗi sáng.
+おきて[から::sau khi]、こうえんへさんぽに行きます。 | Thức dậy xong, anh ấy ra công viên đi dạo.
+それから、うちへ帰って、シャワーをあびて、朝ごはんを食べます。 | Sau đó anh ấy về nhà, tắm, rồi ăn sáng.
+七時半にうちを出ます。 | 7 giờ rưỡi anh ấy ra khỏi nhà.
+駅で電車にのって、会社へ行きます。 | Anh ấy lên tàu điện ở ga rồi đến công ty.
+会社は新しくて、ひろいです。 | Công ty mới và rộng.
+会社の人はしんせつ[で::nối câu]、まじめです。 | Người trong công ty tốt bụng và chăm chỉ.
+hỏi: Thức dậy xong, anh Tanaka làm gì? | *Ra công viên đi dạo | Tắm | Ăn sáng | câu 2 | vì: おきてから、こうえんへさんぽに行きます.
+hỏi: Anh Tanaka ra khỏi nhà lúc mấy giờ? | 6 giờ | 7 giờ | *7 giờ rưỡi | câu 4 | vì: 七時半にうちを出ます.
+hỏi: Công ty thế nào? | Cũ và rộng | *Mới và rộng | Mới và hẹp | câu 6 | vì: 会社は新しくて、ひろいです.
+
+NGHE: Ảnh gia đình
+cảnh: Mai cho Linh xem ảnh gia đình.
+Linh: これはマイさんのかぞくのしゃしんですか。 | Đây là ảnh gia đình Mai à?
+Mai: はい。これは父[で::nối câu]、これは母です。 | Ừ. Đây là bố mình, còn đây là mẹ mình.
+Linh: お父さんはせが高くて、ハンサムですね。 | Bố Mai cao và đẹp trai nhỉ.
+Mai: 父はまじめ[で::nối câu]、しんせつな人です。 | Bố mình là người chăm chỉ và tốt bụng.
+Linh: お母さんはかみが長くて、きれいですね。 | Mẹ Mai tóc dài, đẹp quá.
+Mai: 母はりょうりがじょうずです。 | Mẹ mình nấu ăn giỏi.
+Linh: この子どもはマイさんですか。目が大きくて、かわいいですね。 | Đứa bé này là Mai à? Mắt to, dễ thương quá.
+Mai: はい、そうです。 | Ừ, đúng rồi.
+hỏi: Bố của Mai trông thế nào? | *Cao và đẹp trai | Thấp và đẹp trai | Cao và trẻ | câu 3 | vì: お父さんはせが高くて、ハンサムですね.
+hỏi: Mẹ của Mai giỏi gì? | Hát | *Nấu ăn | Thể thao | câu 6 | vì: 母はりょうりがじょうずです.
+hỏi: Đứa bé trong ảnh có đặc điểm gì? | Tóc dài | Cao | *Mắt to | câu 7 | vì: 目が大きくて、かわいいですね.
+
+NÓI
+朝おきて、シャワーをあびます。 | Buổi sáng tôi thức dậy rồi tắm.
+手をあらって[から::sau khi]、食べます。 | Tôi rửa tay xong rồi mới ăn.
+私のへやはせまくて、古いです。 | Phòng tôi hẹp và cũ.
+このまちはしずか[で::nối câu]、きれいです。 | Thành phố này yên tĩnh và đẹp.
+駅で電車をおりて、バスにのります。 | Tôi xuống tàu điện ở ga rồi lên xe buýt.

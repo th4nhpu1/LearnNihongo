@@ -1,0 +1,102 @@
+Bài 21: Thay đổi
+Genki: 10
+Minna: 19
+
+TỪ
+なる | trở thành, trở nên | viết: 成る | loại: động 1
+変わる | かわる | thay đổi | loại: động 1
+やせる | gầy đi | viết: 痩せる | loại: động 2
+太る | ふとる | béo lên | loại: động 1
+夜 | よる | ban đêm
+色 | いろ | màu sắc
+くらい | tối | viết: 暗い | loại: tính い
+つめたい | lạnh (khi chạm vào) | viết: 冷たい | loại: tính い
+ねむい | buồn ngủ | viết: 眠い | loại: tính い
+だんだん | dần dần
+もっと | hơn nữa
+さいきん | gần đây | viết: 最近
+しょうらい | sau này, tương lai | viết: 将来
+高校生 | こうこうせい | học sinh cấp ba | hv: cao hiệu sinh
+かんごし | y tá | viết: 看護師
+エンジニア | kỹ sư
+
+CHỮ HÁN
+夜 | dạ | đêm | on: や | kun: よる
+色 | sắc | màu | on: しょく しき | kun: いろ
+太 | thái | to, béo
+変 | biến | thay đổi
+
+NGỮ PHÁP
+
+* A くなります | trở nên A (tính từ い)
+mẫu: A(bỏ い) く なります(trở nên)
+giải thích: Tính từ い bỏ い, thêm くなります: さむい thành さむくなります. いい thành よくなります. Đã thay đổi thì dùng くなりました.
+さいきん、さむくなりましたね。 | Gần đây trời trở lạnh nhỉ.
+コーヒーがつめたくなりました。 | Cà phê đã nguội rồi.
+あき[に::kết quả, đi với なる]なって、山の色が赤くなりました。 | Sang thu, núi chuyển sang màu đỏ.
+điền: へやが(明るく)なりました。 | 明るい 明るいに 明るくて | Căn phòng đã sáng sủa hơn. | vì: Tính từ い: bỏ い, thêm く trước なります.
+chọn: Bánh mì này đã rẻ đi. | *このパンは安くなりました。 | このパンは安いになりました。 | このパンは安くなります。 | このパンは高くなりました。 | vì: Đã thay đổi: bỏ い, thêm くなりました.
+xếp: 母の病気は[よく:いい]なりました。 | Bệnh của mẹ tôi đã đỡ. | vì: いい thành よく, rồi なりました.
+
+* Tính từ な + に なります | trở nên A (tính từ な)
+mẫu: A(tính từ な) に(kết quả) なります(trở nên)
+giải thích: Tính từ な thêm になります: げんきになります. Không thêm く.
+このまちはにぎやか[に::kết quả, đi với なる]なりました。 | Thành phố này đã trở nên nhộn nhịp.
+リンさんはにほんごがじょうず[に::kết quả, đi với なる]なりました。 | Linh đã giỏi tiếng Nhật lên.
+母はもうげんき[に::kết quả, đi với なる]なりました。 | Mẹ tôi đã khỏe lại rồi.
+điền: へやがきれい(に)なりました。 | く が を | Căn phòng đã sạch sẽ. | vì: きれい là tính từ な nên thêm になります.
+chọn: Thành phố đã trở nên yên tĩnh. | *まちはしずか[に::kết quả, đi với なる]なりました。 | まちは[しずかく]なりました。 | まちはしずか[に::kết quả, đi với なる]なります。 | まちはにぎやか[に::kết quả, đi với なる]なりました。 | vì: しずか là tính từ な, đã thay đổi là になりました.
+xếp: 田中さんはりょうりがじょうず[に::kết quả, đi với なる]なりました。 | Anh Tanaka đã nấu ăn giỏi lên. | vì: Tính từ な + になりました ở cuối câu.
+
+* N に なります | trở thành N, đến N
+mẫu: N に(kết quả) なります(trở thành)
+giải thích: Danh từ thêm になります: trở thành một nghề, một vai trò, hoặc nói thời gian đã đến: ふゆになりました, 夜になりました.
+しょうらい、いしゃ[に::kết quả, đi với なる]なりたいです。 | Sau này tôi muốn trở thành bác sĩ.
+夜[に::kết quả, đi với なる]なって、へやがくらくなりました。 | Đêm xuống, căn phòng trở nên tối.
+来年、私は大学生[に::kết quả, đi với なる]なります。 | Năm sau tôi sẽ thành sinh viên đại học.
+điền: 子どもは大きくなって、高校生(に)なりました。 | が を で | Đứa trẻ lớn lên và đã thành học sinh cấp ba. | vì: Trở thành gì: danh từ + になります.
+chọn: Tôi muốn trở thành kỹ sư. | *エンジニア[に::kết quả, đi với なる]なりたいです。 | [エンジニアく]なりたいです。 | エンジニアがなりたいです。 | エンジニア[に::kết quả, đi với なる]なりました。 | vì: Danh từ + に + なりたい.
+xếp: マイさんはかんごし[に::kết quả, đi với なる]なりたいです。 | Mai muốn trở thành y tá. | vì: Danh từ + に + なりたいです.
+
+* A く V・A に V | làm V một cách A
+mẫu: A(bỏ い) く V / A(tính từ な) に V
+giải thích: Muốn tính từ bổ nghĩa cho động từ: tính từ い bỏ い thêm く (はやくおきます), tính từ な thêm に (しずかに話します).
+毎朝はやく[おきます:おきる]。 | Mỗi sáng tôi dậy sớm.
+としょかんではしずか[に::thành trạng từ]してください。 | Trong thư viện hãy giữ yên lặng.
+字をきれい[に::thành trạng từ]書いてください。 | Hãy viết chữ cho đẹp.
+điền: もっと(大きく)話してください。 | 大きい 大きに 大きくて | Hãy nói to hơn nữa. | vì: Tính từ い bổ nghĩa cho động từ: bỏ い, thêm く.
+chọn: Hãy dọn phòng cho sạch. | *へやをきれい[に::thành trạng từ]そうじしてください。 | へやを[きれいく]そうじしてください。 | へやをきれいなそうじしてください。 | へやをきれい[に::thành trạng từ]そうじしました。 | vì: きれい là tính từ な nên thêm に trước động từ.
+xếp: 私は毎朝はやく[おきます:おきる]。 | Mỗi sáng tôi dậy sớm. | vì: はやく đứng ngay trước động từ.
+
+ĐỌC: Thành phố của Mai
+マイさんのまちはさいきん大きく変わりました。 | Gần đây thành phố của Mai đã thay đổi nhiều.
+前はしずかなまちでした。 | Trước đây đó là một thành phố yên tĩnh.
+今はとてもにぎやか[に::kết quả, đi với なる]なりました。 | Bây giờ nó đã trở nên rất nhộn nhịp.
+駅の前に大きいデパートやホテルがあります。 | Trước ga có cửa hàng bách hóa lớn, khách sạn.
+夜も明るいです。 | Ban đêm cũng sáng sủa.
+車も多くなりました。 | Ô tô cũng nhiều lên.
+マイさんは前のしずかなまちのほうがすきです。 | Mai thích thành phố yên tĩnh trước đây hơn.
+hỏi: Trước đây thành phố của Mai thế nào? | *Yên tĩnh | Nhộn nhịp | Nhiều ô tô | câu 2 | vì: 前はしずかなまちでした.
+hỏi: Bây giờ ban đêm ở đó thế nào? | Tối | *Sáng sủa | Yên tĩnh | câu 5 | vì: 夜も明るいです.
+hỏi: Mai thích thành phố lúc nào hơn? | Bây giờ | *Trước đây | Cả hai như nhau | câu 7 | vì: 前のしずかなまちのほうがすきです.
+
+NGHE: Sau kỳ nghỉ
+cảnh: Anh Tanaka gặp lại Linh sau kỳ nghỉ hè.
+Tanaka: リンさん、にほんごがじょうず[に::kết quả, đi với なる]なりましたね。 | Linh, tiếng Nhật của em giỏi lên rồi nhỉ.
+Linh: ありがとうございます。毎日べんきょうしています。だんだんおもしろくなりました。 | Cảm ơn anh. Ngày nào em cũng học. Dần dần em thấy thú vị hơn.
+Tanaka: そうですか。 | Vậy à.
+Linh: 田中さんはちょっとやせましたね。 | Anh hơi gầy đi nhỉ.
+Tanaka: ええ、毎朝走っています。体もげんき[に::kết quả, đi với なる]なりました。 | Ừ, sáng nào anh cũng chạy. Người cũng khỏe ra.
+Linh: いいですね。私はなつやすみにちょっと太りました。 | Hay quá. Em thì kỳ nghỉ hè hơi béo lên.
+Tanaka: じゃあ、あしたからいっしょに走りましょう。 | Vậy từ mai mình cùng chạy nhé.
+Linh: はい、おねがいします。 | Vâng, nhờ anh ạ.
+hỏi: Anh Tanaka khen Linh điều gì? | *Tiếng Nhật giỏi lên | Tóc đẹp | Chạy nhanh | câu 1 | vì: にほんごがじょうずになりましたね.
+hỏi: Anh Tanaka đã thay đổi thế nào? | Béo lên | *Gầy đi | Cao lên | câu 4 | vì: ちょっとやせましたね.
+hỏi: Sáng nào anh Tanaka cũng làm gì? | Bơi | *Chạy | Đi dạo | câu 5 | vì: 毎朝走っています.
+
+NÓI
+さむくなりましたね。 | Trời trở lạnh rồi nhỉ.
+しょうらい、エンジニア[に::kết quả, đi với なる]なりたいです。 | Sau này tôi muốn trở thành kỹ sư.
+もっと大きく書いてください。 | Hãy viết to hơn nữa.
+夜はしずか[に::thành trạng từ]してください。 | Ban đêm hãy giữ yên lặng.
+ねむくなりました。 | Tôi buồn ngủ rồi.

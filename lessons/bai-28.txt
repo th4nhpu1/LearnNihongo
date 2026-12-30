@@ -1,0 +1,101 @@
+Bài 28: Nếu
+Minna: 25
+
+TỪ
+降る | ふる | rơi (mưa, tuyết) | loại: động 1 | ghi chú: 雨が降る là trời mưa.
+晴れる | はれる | trời quang, trời nắng | loại: động 2
+晴れ | はれ | trời nắng
+もし | nếu
+ちゅうし | sự hủy bỏ (sự kiện) | viết: 中止 | ghi chú: ちゅうしになる là bị hủy.
+世界 | せかい | thế giới | hv: thế giới
+ピクニック | buổi dã ngoại
+来月 | らいげつ | tháng sau | hv: lai nguyệt
+受ける | うける | dự (thi) | loại: động 2
+ごうかくする | thi đỗ | viết: 合格する | loại: động 3
+がんばる | cố gắng | viết: 頑張る | loại: động 1
+あきらめる | từ bỏ | viết: 諦める | loại: động 2
+いっしょうけんめい | hết sức | viết: 一生懸命
+ゆめ | ước mơ, giấc mơ | viết: 夢
+
+CHỮ HÁN
+降 | giáng | rơi xuống | on: こう | kun: ふる おりる
+晴 | tình | trời quang | on: せい | kun: はれる
+世 | thế | đời, thế gian
+界 | giới | ranh giới, thế giới
+
+NGỮ PHÁP
+
+* V たら | nếu … thì
+mở rộng
+mẫu: もし(nếu) V(thể た) ら 、 B
+giải thích: Thêm ら sau thể た để nói điều kiện: 降ったら. Tính từ い: さむかったら. Tính từ な và danh từ: ひまだったら, 雨だったら. Vế sau dùng được cả lời nhờ, lời rủ và mong muốn. もし ở đầu câu nhấn mạnh “nếu”.
+もし雨が降ったら、うちでゲームをします。 | Nếu trời mưa, tôi sẽ chơi game ở nhà.
+お金がたくさんあったら、世界をりょこうしたいです。 | Nếu có nhiều tiền, tôi muốn đi du lịch vòng quanh thế giới.
+ひま[だったら::nếu là]、いっしょに行きませんか。 | Nếu rảnh thì cùng đi không?
+điền: あした(晴れたら)、ピクニックに行きましょう。 | 晴れても 晴れる 晴れたり | Nếu ngày mai trời nắng, mình đi dã ngoại nhé. | vì: Điều kiện: thể た + ら.
+chọn: Nếu rẻ thì tôi sẽ mua. | *安かったら、買います。 | [安いたら:やすいたら:dạng chia sai]、買います。 | 安くても、買います。 | 高かったら、買います。 | vì: Tính từ い: bỏ い, thêm かったら.
+xếp: しごとがおわったら、電話してください。 | Xong việc thì hãy gọi điện cho tôi. | vì: Điều kiện + たら đứng trước lời nhờ.
+
+* V ても | dù … cũng
+mở rộng
+mẫu: V(thể て) も(cũng) 、 B
+giải thích: Thể て + も: dù có như vậy, kết quả vẫn không đổi. Tính từ い: さむくても. Tính từ な và danh từ: ひまでも, 雨でも.
+雨が降っても、しあいはちゅうし[に::kết quả, đi với なる]なりません。 | Dù trời mưa, trận đấu cũng không bị hủy.
+たくさん食べても、太りません。 | Dù ăn nhiều tôi cũng không béo lên.
+さむくても、毎朝走ります。 | Dù lạnh, sáng nào tôi cũng chạy.
+điền: 雨が降って(も)、行きます。 | は が を | Dù mưa tôi vẫn đi. | vì: Dù … cũng: thể て + も.
+chọn: Dù bận, ngày nào tôi cũng học tiếng Nhật. | *いそがしくても、毎日にほんごをべんきょうします。 | いそがしかったら、毎日にほんごをべんきょうします。 | [いそがしいても]、毎日にほんごをべんきょうします。 | いそがしくて、毎日にほんごをべんきょうします。 | vì: Tính từ い: bỏ い, thêm くても.
+xếp: 何度聞いても、わかりません。 | Nghe bao nhiêu lần tôi cũng không hiểu. | vì: 何度 + thể て + も đứng trước kết quả.
+
+* V たら (khi … xong) | khi đã … thì
+mở rộng
+mẫu: V(thể た) ら 、 B(việc làm sau)
+giải thích: たら còn dùng cho việc chắc chắn sẽ xảy ra: làm xong việc trước rồi mới đến việc sau. 駅に着いたら、電話してください là đến ga rồi thì gọi.
+駅に着いたら、電話してください。 | Đến ga rồi thì gọi điện cho tôi nhé.
+大学をそつぎょうしたら、国へ帰ります。 | Tốt nghiệp đại học xong tôi sẽ về nước.
+なつやすみ[に::kết quả, đi với なる]なったら、りょこうに行きたいです。 | Đến kỳ nghỉ hè thì tôi muốn đi du lịch.
+điền: うちに(帰ったら)、すぐシャワーをあびます。 | 帰っても 帰るたら 帰ったり | Về đến nhà là tôi tắm ngay. | vì: Làm xong việc trước rồi đến việc sau: thể た + ら.
+chọn: Ăn xong rồi mình đi dạo nhé. | *ごはんを食べたら、さんぽに行きましょう。 | ごはんを食べても、さんぽに行きましょう。 | ごはんを食べたり、さんぽに行きましょう。 | ごはんを[食べるたら:たべるたら:dạng chia sai]、さんぽに行きましょう。 | vì: Xong việc trước thì làm việc sau: たら.
+xếp: 駅に着いたら、電話してください。 | Đến ga rồi thì gọi điện cho tôi nhé. | vì: Việc xảy ra trước + たら đứng đầu câu.
+
+* Ôn tập: て・とき・から・たら | nối hai câu
+mẫu: A て B / A とき B / A から B / A たら B
+giải thích: Chọn cách nối theo nghĩa. て: làm A rồi B. てから: làm A xong rồi mới B. とき: lúc A. から: vì A. たら: nếu A, hoặc khi A xong. ても: dù A.
+朝おきて、かおをあらいます。 | Tôi thức dậy rồi rửa mặt.
+ひまなとき、マンガを読みます。 | Lúc rảnh tôi đọc truyện tranh.
+雨です[から::vì]、タクシーで行きます。 | Vì trời mưa nên tôi đi taxi.
+điền: ねつがあります(から)、学校を休みます。 | ても たら とき | Vì bị sốt nên tôi nghỉ học. | vì: Nêu lý do dùng から.
+chọn: Nếu có thời gian, hãy đến chơi nhé. | *時間があったら、あそびに来てください。 | 時間があった[から::vì]、あそびに来てください。 | 時間があっても、あそびに来てください。 | 時間があるとき、あそびに来ました。 | vì: Điều kiện “nếu” dùng たら.
+xếp: しゅくだいをして[から::sau khi]、テレビを見ます。 | Làm bài tập xong tôi mới xem ti vi. | vì: てから: việc trước xong rồi mới đến việc sau.
+
+ĐỌC: Trước kỳ thi
+リンさんは来月、にほんごのしけんを受けます。 | Tháng sau Linh sẽ dự kỳ thi tiếng Nhật.
+毎日、ばんごはんを食べたあとで、二時間べんきょうしています。 | Ngày nào Linh cũng học hai tiếng sau bữa tối.
+いそがしくても、毎日かんじを書きます。 | Dù bận, ngày nào Linh cũng viết chữ Hán.
+わからないとき、田中さんに聞きます。 | Khi không hiểu, Linh hỏi anh Tanaka.
+しけんにごうかくしたら、かぞくとおんせんへ行くつもりです。 | Nếu thi đỗ, Linh định đi suối nước nóng với gia đình.
+もしごうかくしなくても、あきらめません。 | Nếu không đỗ, Linh cũng không bỏ cuộc.
+しょうらい、日本の会社ではたらく[の::biến động từ thành danh từ]がゆめです。 | Ước mơ của Linh là sau này làm việc ở một công ty Nhật.
+hỏi: Mỗi ngày Linh học bao lâu? | Một tiếng | *Hai tiếng | Ba tiếng | câu 2 | vì: 二時間べんきょうしています.
+hỏi: Khi không hiểu, Linh làm gì? | Xem từ điển | *Hỏi anh Tanaka | Hỏi Mai | câu 4 | vì: わからないとき、…に聞きます.
+hỏi: Nếu thi đỗ, Linh định làm gì? | *Đi suối nước nóng với gia đình | Về nước | Mua máy tính | câu 5 | vì: ごうかくしたら、かぞくとおんせんへ行くつもりです.
+
+NGHE: Kế hoạch Chủ nhật
+cảnh: Mai rủ Linh đi dã ngoại.
+Mai: リンさん、日曜日にピクニックに行きませんか。 | Linh ơi, Chủ nhật đi dã ngoại không?
+Linh: いいですね。天気はどうですか。 | Hay đấy. Thời tiết thế nào?
+Mai: 日曜日は多分晴れでしょう。 | Chủ nhật có lẽ trời nắng.
+Linh: もし雨が降ったら、どうしますか。 | Nếu trời mưa thì làm sao?
+Mai: 雨が降ったら、びじゅつかんへ行きましょう。 | Nếu mưa thì mình đi bảo tàng mỹ thuật nhé.
+Linh: わかりました。じゃあ、ひるごはんは私がつくります。 | Được rồi. Vậy bữa trưa mình sẽ nấu.
+Mai: ありがとう。私は飲み物を買って行きます。 | Cảm ơn. Mình sẽ mua đồ uống mang theo.
+hỏi: Mai rủ Linh làm gì vào Chủ nhật? | *Đi dã ngoại | Đi bảo tàng mỹ thuật | Đi suối nước nóng | câu 1 | vì: 日曜日にピクニックに行きませんか.
+hỏi: Nếu trời mưa, hai người sẽ làm gì? | Ở nhà | *Đi bảo tàng mỹ thuật | Vẫn đi dã ngoại | câu 5 | vì: 雨が降ったら、びじゅつかんへ行きましょう.
+hỏi: Ai sẽ nấu bữa trưa? | Mai | *Linh | Hai người cùng nấu | câu 6 | vì: ひるごはんは私がつくります.
+
+NÓI
+もし雨が降ったら、うちにいます。 | Nếu trời mưa, tôi sẽ ở nhà.
+ひま[だったら::nếu là]、いっしょに行きませんか。 | Nếu rảnh thì cùng đi không?
+駅に着いたら、電話してください。 | Đến ga rồi thì gọi điện cho tôi nhé.
+雨が降っても、行きます。 | Dù mưa tôi vẫn đi.
+いっしょうけんめいがんばります。 | Tôi sẽ cố gắng hết sức.

@@ -1,0 +1,110 @@
+Bài 15: Làm giúp tôi
+Genki: 6, 7
+Minna: 14
+
+TỪ
+待つ | まつ | chờ, đợi | loại: động 1
+入る | はいる | vào | loại: động 1
+入れる | いれる | cho vào, bỏ vào | loại: động 2
+立つ | たつ | đứng | loại: động 1
+すわる | ngồi | viết: 座る | loại: động 1
+見せる | みせる | cho xem | loại: động 2
+開ける | あける | mở | loại: động 2
+しめる | đóng | viết: 閉める | loại: động 2
+つける | bật (đèn, máy) | viết: 付ける | loại: động 2
+けす | tắt (đèn, máy) | viết: 消す | loại: động 1
+てつだう | giúp, phụ giúp | viết: 手伝う | loại: động 1
+よぶ | gọi | viết: 呼ぶ | loại: động 1
+とる | lấy, chụp (ảnh) | viết: 取る 撮る | loại: động 1
+ゆっくり | chậm rãi, thong thả
+すぐ | ngay
+あとで | lát nữa, sau đó
+ドア | cửa ra vào
+電気 | でんき | điện, đèn điện | hv: điện khí | ghi chú: 電気をつける là bật đèn.
+エアコン | máy lạnh
+しお | muối | viết: 塩
+さとう | đường (để nêm) | viết: 砂糖
+おねがいします | nhờ bạn, làm ơn | viết: お願いします
+どうぞ | xin mời
+だいじょうぶ | ổn, không sao | viết: 大丈夫 | loại: tính な
+
+CHỮ HÁN
+入 | nhập | vào | on: にゅう | kun: はいる いれる
+待 | đãi | chờ đợi | on: たい | kun: まつ
+立 | lập | đứng | on: りつ | kun: たつ
+開 | khai | mở
+
+NGỮ PHÁP
+
+* V てください | hãy làm V
+mẫu: V(thể て) ください(xin hãy)
+giải thích: Dùng để nhờ hoặc mời người nghe làm gì. Thể て của động từ nhóm 2: bỏ る, thêm て (見せる thành 見せて). Nhóm 3: する thành して, 来る thành 来て (きて). Thể て của nhóm 1 ở điểm ngữ pháp sau.
+このしゃしんを見せてください。 | Cho tôi xem bức ảnh này.
+電気をつけてください。 | Hãy bật đèn lên.
+すぐ来てください。 | Hãy đến ngay.
+điền: まどを(開けて)ください。 | 開けます 開ける 開けたい | Hãy mở cửa sổ ra. | vì: ください đi sau thể て: 開ける thành 開けて.
+chọn: Hãy đóng cửa lại. | *ドアをしめてください。 | ドアをしめるください。 | ドアを開けてください。 | ドアにしめてください。 | vì: “Đóng” là しめる, thể て là しめて; vật bị đóng đi với を.
+xếp: あした八時に来てください。 | Ngày mai hãy đến lúc 8 giờ. | vì: Thời điểm đi với に, 来てください ở cuối câu.
+
+* Thể て của động từ nhóm 1 | đổi đuôi trước て
+mẫu: V(nhóm 1, thể て) ください(xin hãy)
+giải thích: Nhóm 1 đổi theo âm cuối. う, つ, る thành って: 買う thành 買って, 待つ thành 待って, とる thành とって. む, ぶ, ぬ thành んで: 読む thành 読んで, よぶ thành よんで. く thành いて: 書く thành 書いて. ぐ thành いで. す thành して: 話す thành 話して. Riêng 行く thành 行って.
+ちょっと待ってください。 | Xin chờ một chút.
+すみません、ゆっくり話してください。 | Xin lỗi, hãy nói chậm thôi.
+ここに名前を書いてください。 | Hãy viết tên vào đây.
+điền: すみません、しおを(とって)ください。 | とりて とんで とて | Xin lỗi, lấy giúp tôi lọ muối. | vì: とる là nhóm 1, tận cùng る nên thành とって.
+chọn: Hãy đọc cuốn sách này. | *この本を読んでください。 | この本を[読みて:よみて:dạng chia sai]ください。 | この本を[読いて:よいて:dạng chia sai]ください。 | この本を[読って:よって:dạng chia sai]ください。 | vì: 読む tận cùng む nên thành 読んで.
+điền: 午後、ゆうびんきょくへ(行って)ください。 | 行いて 行きて 行んで | Buổi chiều hãy đến bưu điện. | vì: 行く là ngoại lệ, thể て là 行って.
+
+* V ています | đang làm V
+mẫu: V(thể て) います(đang)
+giải thích: Nói việc đang diễn ra lúc nói. Phủ định là ていません. Hỏi người khác đang làm gì: 何をしていますか.
+今、[何:なに:cái gì]をしていますか。 | Bây giờ bạn đang làm gì?
+テレビを見ています。 | Tôi đang xem ti vi.
+リンさんは今、としょかんでべんきょうしています。 | Bây giờ Linh đang học ở thư viện.
+điền: 田中さんは今、しんぶんを(読んで)います。 | 読みます 読む 読みたい | Bây giờ anh Tanaka đang đọc báo. | vì: Đang làm gì: thể て + います.
+chọn: Mai đang ngồi trên ghế. | *マイさんはいすにすわっています。 | マイさんはいすですわっています。 | マイさんはいすに立っています。 | マイさんはいすに[すわりて]います。 | vì: Ngồi ở đâu dùng に; thể て của すわる là すわって.
+xếp: 男の人がドアの前に立っています。 | Một người đàn ông đang đứng trước cửa. | cũng: ドアの前に男の人が立っています。 | vì: Nơi chốn đi với に, 立っています ở cuối câu.
+
+* V ましょうか | để tôi làm V nhé
+mẫu: V(bỏ ます) ましょう(làm nhé) か(câu hỏi)
+giải thích: Người nói đề nghị làm giúp người nghe. Đồng ý thì nói はい、おねがいします. Từ chối nhẹ nhàng thì nói いいえ、だいじょうぶです.
+エアコンをつけましょうか。 | Tôi bật máy lạnh nhé?
+はい、おねがいします。 | Vâng, nhờ anh.
+てつだいましょうか。 | Để tôi giúp nhé?
+điền: まどを(開けましょう)か。 | 開けて 開けたく 開けまし | Tôi mở cửa sổ nhé? | vì: Đề nghị làm giúp dùng ましょうか.
+chọn: Để tôi gọi taxi nhé? | *タクシーをよびましょうか。 | タクシーをよびましょう。 | タクシーをよんでください。 | タクシーによびましょうか。 | vì: Đề nghị làm giúp dùng ましょうか; vật được gọi đi với を.
+xếp: 電気をけしましょうか。 | Tôi tắt đèn nhé? | vì: を đứng trước động từ, ましょうか ở cuối câu.
+
+ĐỌC: Giờ nghỉ trưa ở công ty
+今、ひるやすみです。 | Bây giờ là giờ nghỉ trưa.
+田中さんはへやでコーヒーを飲んでいます。 | Anh Tanaka đang uống cà phê trong phòng.
+マイさんはまどのちかくでしんぶんを読んでいます。 | Mai đang đọc báo gần cửa sổ.
+男の人が二人、ドアの前に立っています。 | Hai người đàn ông đang đứng trước cửa.
+女の人はいすにすわっています。 | Một người phụ nữ đang ngồi trên ghế.
+へやはとてもあついです。 | Căn phòng rất nóng.
+マイさんはまどを開けました。 | Mai đã mở cửa sổ.
+hỏi: Anh Tanaka đang làm gì? | *Uống cà phê | Đọc báo | Đứng trước cửa | câu 2 | vì: コーヒーを飲んでいます.
+hỏi: Có mấy người đàn ông đứng trước cửa? | Một người | *Hai người | Ba người | câu 4 | vì: 男の人が二人、ドアの前に立っています.
+hỏi: Mai đã làm gì? | Bật máy lạnh | Đóng cửa | *Mở cửa sổ | câu 7 | vì: マイさんはまどを開けました.
+
+NGHE: Ở nhà Mai
+cảnh: Linh đến nhà Mai chơi.
+Mai: どうぞ、入ってください。 | Mời Linh vào.
+Linh: ありがとうございます。 | Cảm ơn Mai.
+Mai: そのいすにすわってください。何か飲みますか。 | Linh ngồi ghế đó nhé. Linh uống gì không?
+Linh: じゃあ、コーヒーをおねがいします。 | Vậy cho mình cà phê nhé.
+Mai: さとうを入れますか。 | Linh có cho đường không?
+Linh: はい、すこし入れてください。 | Có, cho mình một chút.
+Mai: へやがあついですね。エアコンをつけましょうか。 | Phòng nóng nhỉ. Mình bật máy lạnh nhé?
+Linh: いいえ、だいじょうぶです。まどを開けてください。 | Không sao đâu. Mai mở cửa sổ giúp mình nhé.
+hỏi: Linh uống gì? | *Cà phê | Trà | Nước trái cây | câu 4 | vì: コーヒーをおねがいします.
+hỏi: Linh cho bao nhiêu đường? | *Một chút | Không cho | Nhiều | câu 6 | vì: すこし入れてください.
+hỏi: Linh nhờ Mai làm gì? | Bật máy lạnh | Đóng cửa | *Mở cửa sổ | câu 8 | vì: まどを開けてください.
+
+NÓI
+ちょっと待ってください。 | Xin chờ một chút.
+[もう::thêm]一回、ゆっくり話してください。 | Hãy nói lại một lần nữa, chậm thôi.
+しゃしんをとりましょうか。 | Để tôi chụp ảnh giúp nhé?
+今、しゅくだいをしています。 | Bây giờ tôi đang làm bài tập về nhà.
+あとで電気をけしてください。 | Lát nữa hãy tắt đèn.

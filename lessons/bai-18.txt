@@ -1,0 +1,105 @@
+Bài 18: Đừng và phải
+Genki: 8
+Minna: 17
+
+TỪ
+体 | からだ | cơ thể | ghi chú: 体にいい là tốt cho sức khỏe.
+病気 | びょうき | bệnh, ốm
+いしゃ | bác sĩ | viết: 医者
+薬 | くすり | thuốc
+ねつ | cơn sốt | viết: 熱
+かぜ | cảm | viết: 風邪
+のど | họng | viết: 喉
+いたい | đau | viết: 痛い | loại: tính い
+あぶない | nguy hiểm | viết: 危ない | loại: tính い
+はらう | trả (tiền) | viết: 払う | loại: động 1
+忘れる | わすれる | quên | loại: động 2
+しんぱいする | lo lắng | viết: 心配する | loại: động 3
+出す | だす | nộp, gửi, đưa ra | loại: động 1
+かえす | trả lại | viết: 返す | loại: động 1
+さわる | chạm vào | viết: 触る | loại: động 1
+おふろ | bồn tắm | viết: お風呂 | ghi chú: おふろに入る là tắm bồn.
+レポート | bài báo cáo
+おだいじに | mong bạn mau khỏe | viết: お大事に
+
+CHỮ HÁN
+体 | thể | thân thể | on: たい | kun: からだ
+病 | bệnh | bệnh | on: びょう | kun: やまい
+薬 | dược | thuốc
+忘 | vong | quên
+
+NGỮ PHÁP
+
+* V ないでください | xin đừng làm V
+mẫu: V(thể ない) で ください(xin hãy)
+giải thích: Thể ない là dạng phủ định thông thường. Nhóm 2: bỏ る, thêm ない (食べる thành 食べない). Nhóm 3: する thành しない, 来る thành 来ない (こない). Nhóm 1: đổi âm cuối sang hàng あ rồi thêm ない: 書く thành 書かない, 待つ thành 待たない, 飲む thành 飲まない; riêng う thành わ: 買う thành 買わない. ある thành ない. Nhờ ai đừng làm gì: thể ない + でください.
+ここでしゃしんをとらないでください。 | Xin đừng chụp ảnh ở đây.
+しんぱいしないでください。 | Xin đừng lo.
+あぶないです。さわらないでください。 | Nguy hiểm. Xin đừng chạm vào.
+điền: 電気を(けさないで)ください。 | けしないで けすないで けさなくて | Xin đừng tắt đèn. | vì: けす đổi す thành さ, thêm ないで.
+chọn: Xin đừng quên chìa khóa. | *かぎを忘れないでください。 | かぎを忘れてください。 | かぎを忘れなくてください。 | かぎを[わすらないで]ください。 | vì: 忘れる là nhóm 2: bỏ る, thêm ないで.
+xếp: ここに車をおかないでください。 | Xin đừng để ô tô ở đây. | vì: Nơi đi với に, ないでください ở cuối câu.
+
+* V なければなりません | phải làm V
+mẫu: V(thể ない bỏ い) ければ [なりません:なりません:phải, đi sau なければ]
+giải thích: Bỏ い ở cuối thể ない, thêm ければなりません: 行かない thành 行かなければなりません. Nghĩa là phải làm, dù muốn hay không.
+毎日薬を飲まなければ[なりません:なりません:phải, đi sau なければ]。 | Mỗi ngày tôi phải uống thuốc.
+あしたレポートを出さなければ[なりません:なりません:phải, đi sau なければ]。 | Ngày mai tôi phải nộp báo cáo.
+今日、としょかんに本をかえさなければ[なりません:なりません:phải, đi sau なければ]。 | Hôm nay tôi phải trả sách cho thư viện.
+điền: 九時に学校へ(来なければ)[なりません:なりません:phải, đi sau なければ]。 | 来ないで 来なくて 来なかった | 9 giờ tôi phải đến trường. | vì: Phải làm: thể ない bỏ い, thêm ければなりません.
+chọn: Tôi phải trả tiền. | *お金をはらわなければ[なりません:なりません:phải, đi sau なければ]。 | お金をはらわないでください。 | お金をはらわなくてもいいです。 | お金をはらって[は::đọc “wa”, đi với いけません]いけません。 | vì: “Phải” là なければなりません.
+xếp: あしたは六時におきなければ[なりません:なりません:phải, đi sau なければ]。 | Ngày mai tôi phải dậy lúc 6 giờ. | vì: Thời điểm đi với に, なければなりません ở cuối câu.
+
+* V なくてもいいです | không cần làm V
+mẫu: V(thể ない bỏ い) くても(dù không) いい(được) です(lịch sự)
+giải thích: Bỏ い ở cuối thể ない, thêm くてもいいです. Dùng để trả lời câu hỏi なければなりませんか khi không cần làm.
+あしたは来なくてもいいです。 | Ngày mai bạn không cần đến.
+くつをぬがなければ[なりません:なりません:phải, đi sau なければ]か。 | Tôi có phải cởi giày không?
+いいえ、ぬがなくてもいいです。 | Không, không cần cởi.
+điền: 今日はしゅくだいを(しなくて)もいいです。 | しなければ しません しない | Hôm nay không cần làm bài tập. | vì: Không cần làm: thể ない bỏ い, thêm くてもいいです.
+chọn: Bạn không cần trả tiền. | *お金をはらわなくてもいいです。 | お金をはらわなければ[なりません:なりません:phải, đi sau なければ]。 | お金をはらってもいいです。 | お金をはらって[は::đọc “wa”, đi với いけません]いけません。 | vì: “Không cần” là なくてもいいです.
+xếp: 土曜日は会社へ行かなくてもいいです。 | Thứ Bảy không cần đến công ty. | vì: Nơi đến đi với へ, なくてもいいです ở cuối câu.
+
+* N が いたいです | bị đau N
+mẫu: N(bộ phận) が(chủ ngữ) いたい(đau) です(lịch sự)
+giải thích: Chỗ đau đi với が rồi đến いたいです. Bị sốt nói ねつがあります. Hỏi người khác bị làm sao: どうしましたか.
+どうしましたか。 | Bạn bị làm sao?
+あたまがいたいです。 | Tôi bị đau đầu.
+のどがいたいです。ねつもあります。 | Tôi đau họng. Tôi cũng bị sốt.
+điền: 足(が)いたいです。 | を に で | Tôi bị đau chân. | vì: Chỗ đau đi với が.
+chọn: Tôi bị sốt. | *ねつがあります。 | ねつがいます。 | ねつをあります。 | ねつがいたいです。 | vì: Bị sốt là ねつがあります.
+xếp: きのうからあたまがいたいです。 | Tôi bị đau đầu từ hôm qua. | vì: Chỗ đau + が + いたいです.
+
+ĐỌC: Linh bị ốm
+リンさんは今、病気です。 | Linh đang bị ốm.
+きのうからねつがあって、のどもいたいです。 | Từ hôm qua Linh bị sốt, họng cũng đau.
+今日、びょういんでいしゃに会いました。 | Hôm nay Linh đã gặp bác sĩ ở bệnh viện.
+かぜでした。 | Linh bị cảm.
+毎日[三回:さんかい:ba lần]薬を飲まなければ[なりません:なりません:phải, đi sau なければ]。 | Mỗi ngày Linh phải uống thuốc ba lần.
+今日はおふろに入って[は::đọc “wa”, đi với いけません]いけません。 | Hôm nay Linh không được tắm bồn.
+あしたは学校へ行かなくてもいいです。 | Ngày mai Linh không cần đi học.
+ばんごはんを食べて[から::sau khi]、はやくねます。 | Ăn tối xong, Linh sẽ đi ngủ sớm.
+hỏi: Mỗi ngày Linh phải uống thuốc mấy lần? | Một lần | Hai lần | *Ba lần | câu 5 | vì: 毎日三回薬を飲まなければなりません.
+hỏi: Hôm nay Linh không được làm gì? | Ăn tối | *Tắm bồn | Uống thuốc | câu 6 | vì: 今日はおふろに入ってはいけません.
+hỏi: Ngày mai Linh có phải đi học không? | *Không cần đi | Phải đi | Phải đi bệnh viện | câu 7 | vì: あしたは学校へ行かなくてもいいです.
+
+NGHE: Ở phòng khám
+cảnh: Linh gặp bác sĩ.
+Bác sĩ: どうしましたか。 | Em bị làm sao?
+Linh: あたまがいたいです。ねつもあります。 | Em đau đầu. Em cũng bị sốt.
+Bác sĩ: のどもいたいですか。 | Họng có đau không?
+Linh: いいえ、のどはだいじょうぶです。 | Không, họng thì không sao ạ.
+Bác sĩ: かぜですね。この薬を朝とばんに飲んでください。 | Em bị cảm rồi. Hãy uống thuốc này vào buổi sáng và buổi tối.
+Linh: あした、大学へ行ってもいいですか。 | Ngày mai em đi học được không ạ?
+Bác sĩ: いいえ、あしたはうちで休んでください。 | Không, ngày mai em hãy nghỉ ở nhà.
+Linh: はい、わかりました。 | Vâng, em hiểu rồi ạ.
+hỏi: Linh bị làm sao? | *Đau đầu và sốt | Đau họng và sốt | Đau chân | câu 2 | vì: あたまがいたいです。ねつもあります.
+hỏi: Linh phải uống thuốc khi nào? | *Buổi sáng và buổi tối | Chỉ buổi tối | Buổi trưa | câu 5 | vì: この薬を朝とばんに飲んでください.
+hỏi: Ngày mai Linh làm gì? | Đi học | *Nghỉ ở nhà | Đi bệnh viện | câu 7 | vì: あしたはうちで休んでください.
+
+NÓI
+しんぱいしないでください。 | Xin đừng lo.
+毎日薬を飲まなければ[なりません:なりません:phải, đi sau なければ]。 | Mỗi ngày tôi phải uống thuốc.
+あしたは来なくてもいいです。 | Ngày mai bạn không cần đến.
+やさいは体にいいです。 | Rau tốt cho sức khỏe.
+おだいじに。 | Mong bạn mau khỏe.
