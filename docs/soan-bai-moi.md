@@ -35,6 +35,8 @@ TỪ
 これ | cái này
 大丈夫 | だいじょうぶ | ổn, không sao | hv: đại trượng phu | bẫy: người đàn ông khí phách -> ổn, không sao
 ぎんこう | ngân hàng | viết: 銀行 | ghi chú: Đóng cửa sớm.
+おきる | thức dậy | viết: 起きる | loại: động 2
+行く | いく | đi | loại: động 1
 ```
 
 - Ba cột: chữ, cách đọc (kana), nghĩa. Từ toàn kana chỉ cần chữ và nghĩa.
@@ -42,7 +44,8 @@ TỪ
 - `bẫy:` điều người Việt dễ tưởng `->` nghĩa thật.
 - `viết:` các cách viết khác để nhận giọng nói so khớp (không hiển thị).
 - `đọc:` cách đọc từng chữ Hán, chỉ cần khi máy báo không chia được, ví dụ `đọc: じょう ず`.
-- Từ đã dạy ở bài trước không cần ghi lại. Ghi lại với nghĩa khác là lỗi.
+- `loại:` dành cho động từ và tính từ, xem mục “Dạng chia” bên dưới.
+- Từ đã dạy ở bài trước không cần ghi lại. Ghi lại với nghĩa hoặc loại khác là lỗi.
 
 ```
 CHỮ HÁN
@@ -103,7 +106,7 @@ NÓI
 
 ## Tách từ và chú giải
 
-Câu tiếng Nhật viết bình thường. Máy tách theo từ của bài này và các bài trước, trợ từ, です và các dạng của nó, tên người.
+Câu tiếng Nhật viết bình thường. Máy tách theo từ của bài này và các bài trước (kể cả dạng chia), trợ từ, です và các dạng của nó, tên người.
 
 | Viết | Nghĩa |
 |---|---|
@@ -114,6 +117,26 @@ Câu tiếng Nhật viết bình thường. Máy tách theo từ của bài này
 | `[は::nhấn mạnh sự đối lập]` | đổi lời giải thích của một trợ từ |
 
 Gặp thông báo “Từ chưa dạy hoặc chưa tách được”: thêm từ vào mục TỪ, thêm tên vào TÊN, hoặc chú giải ngay trong câu.
+
+## Dạng chia
+
+Động từ và tính từ ghi ở mục TỪ bằng dạng từ điển, kèm `loại:`. Không có `loại:` thì máy chỉ nhận đúng chữ đã ghi.
+
+| `loại:` | Từ | Ví dụ | Dạng được nhận |
+|---|---|---|---|
+| `động 1` | tận cùng う つ る む ぶ ぬ く ぐ す | 行く, のむ, ある | ます ません ました ませんでした ましょう, たい (và たく たくて たくない たくなかった たかった), て, た, ない なかった ないで なければ なくて |
+| `động 2` | tận cùng る sau âm hàng i hoặc e | 食べる, みる | như trên |
+| `động 3` | する, 来る (くる), từ tận cùng する | する, 来る | như trên |
+| `tính い` | tận cùng い | 高い, いい | く くて くない くなかった かった |
+| `tính な` | không kèm な | しずか | しずかな |
+
+- Gõ không dấu cũng được: `loai: dong 1`, `loai: tinh い`.
+- です không thuộc dạng chia: 高くないです gồm 高くない và です. ませんか là ません + か.
+- Không nhận thể ます bỏ ます (起き). Chưa nhận thể khả năng, bị động, ý chí, điều kiện và kính ngữ như くださいます.
+- 行く, ある, いい, する, 来る chia bất quy tắc, máy tự xử lý. 来る đọc きます, こない, きて.
+- Từ hoặc tên ghi đúng như vậy được ưu tiên hơn dạng chia (下 した hơn した của する). Hai từ cùng một dạng (きる và くる đều cho きます) thì có “Lưu ý”.
+- Cách viết sau `viết:` cũng được chia theo, nên bài viết おきます vẫn khớp khi máy nghe ra 起きます.
+- Chỉ dùng trong câu những dạng đã dạy; máy không kiểm tra việc này.
 
 ## Sửa và thay bài
 
