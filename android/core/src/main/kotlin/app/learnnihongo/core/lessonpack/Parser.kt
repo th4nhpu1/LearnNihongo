@@ -1,5 +1,7 @@
 package app.learnnihongo.core.lessonpack
 
+import app.learnnihongo.core.content.WordClass
+
 /**
  * Reads the lesson format of docs/soan-bai-moi.md: one item per line, fields split by "|", sections
  * opened by a line holding only their name. Keywords work with or without Vietnamese marks.
@@ -124,9 +126,19 @@ internal class Parser(private val issues: Issues) {
                 "hv", "han viet" -> word.hanviet = value
                 "viet" -> word.spellings = list(value)
                 "doc" -> word.readings = list(value)
+                "loai" -> {
+                    val code = plain(value)
+                    word.wordClass = WordClass.entries.firstOrNull { plain(it.code) == code }
+                    if (word.wordClass == null) {
+                        issues.error(
+                            n, "Không hiểu “loại: $value” của từ ${word.ja}.",
+                            "Chỉ dùng: ${WordClass.entries.joinToString { "loại: ${it.code}" }}.",
+                        )
+                    }
+                }
                 else -> issues.error(
                     n, "Không hiểu phần “$field” của từ ${word.ja}.",
-                    "Sau nghĩa chỉ dùng: ghi chú: …, bẫy: … -> …, hv: …, viết: …, đọc: …",
+                    "Sau nghĩa chỉ dùng: ghi chú: …, bẫy: … -> …, hv: …, viết: …, đọc: …, loại: …",
                 )
             }
         }
@@ -136,6 +148,9 @@ internal class Parser(private val issues: Issues) {
         }
         source.words += word
     }
+
+    /** No marks and no spaces, so "dong1" is "động 1". */
+    private fun plain(value: String) = fold(value.replace('\u3000', ' ')).replace(" ", "")
 
     private fun kanji(n: Int, line: String) {
         val all = fields(line)
@@ -326,7 +341,7 @@ internal class Parser(private val issues: Issues) {
         val CHAPTERS = Regex("""(?i)^(genki|minna)\s*[:=]?\s*([\d ,]+)$""")
         val EVIDENCE = Regex("""cau (\d+)""")
         val KEYS = setOf("vi", "cung", "cau")
-        val WORD_KEYS = setOf("ghi chu", "bay", "hv", "han viet", "viet", "doc")
+        val WORD_KEYS = setOf("ghi chu", "bay", "hv", "han viet", "viet", "doc", "loai")
         val KANJI_KEYS = setOf("hv", "han viet", "nghia", "on", "kun")
         val SECTIONS = mapOf(
             "tu" to Section.WORDS, "tu vung" to Section.WORDS,
