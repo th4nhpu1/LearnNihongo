@@ -40,6 +40,9 @@ def unique(items, label):
 
 
 def main():
+    # A Windows console or pipe is not UTF-8 by default.
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
     names = sorted(p.stem for p in CONTENT.glob("lesson*.json"))
@@ -96,9 +99,14 @@ def main():
         check(v.get("wordClass") in (None, "godan", "ichidan", "irregular", "adj-i", "adj-na"), f"{v['id']}: wordClass")
         chars = [c for c in v["ja"] if HAN.match(c)]
         check([x["char"] for x in v["kanji"]] == chars, f"{v['id']}: kanji list does not match {v['ja']}")
-        parts = iter(v["kanji"])
-        joined = "".join(next(parts, {"kana": "?"})["kana"] if HAN.match(c) else c for c in v["ja"])
-        check(joined == v["kana"], f"{v['id']}: {joined} is not {v['kana']}")
+        # A special reading, such as 今日, belongs to the whole word: then no kanji has one of its own.
+        readings = [x.get("kana") for x in v["kanji"]]
+        if None in readings:
+            check(not any(readings), f"{v['id']}: reading given for some kanji only")
+        else:
+            parts = iter(readings)
+            joined = "".join(next(parts, "?") if HAN.match(c) else c for c in v["ja"])
+            check(joined == v["kana"], f"{v['id']}: {joined} is not {v['kana']}")
         for x in v["kanji"]:
             check(x["char"] in taught, f"{v['id']}: untaught kanji {x['char']}")
             check(hv_ok(x["char"], x["hv"]), f"{v['id']}: Hán Việt {x['hv']} of {x['char']} not in KANJIDIC2")
