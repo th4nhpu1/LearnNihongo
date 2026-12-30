@@ -51,8 +51,15 @@ class CatShape(
  * Draws a pose in its own SVG units (the pose's viewBox is not applied). [pawMotion] is applied to the
  * "paw" group of [CatPose.REACH].
  */
-fun DrawScope.drawCat(pose: CatPose, pawMotion: (androidx.compose.ui.graphics.drawscope.DrawTransform.() -> Unit)? = null) {
-    pose.shapes.forEach { shape ->
+fun DrawScope.drawCat(pose: CatPose, pawMotion: (androidx.compose.ui.graphics.drawscope.DrawTransform.() -> Unit)? = null) =
+    drawCatShapes(pose.shapes, pawMotion)
+
+/** Some of a pose's shapes, in the pose's own units; the home screen widget puts a card between them. */
+fun DrawScope.drawCatShapes(
+    shapes: List<CatShape>,
+    pawMotion: (androidx.compose.ui.graphics.drawscope.DrawTransform.() -> Unit)? = null,
+) {
+    shapes.forEach { shape ->
         val draw: DrawScope.() -> Unit = {
             withTransform({
                 if (shape.group == "paw") pawMotion?.invoke(this)

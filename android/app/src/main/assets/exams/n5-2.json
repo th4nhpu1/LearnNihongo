@@ -1266,40 +1266,44 @@
           "questions": [
             {
               "id": "n5-2-s3-q14",
-              "prompt": "これから　ごはんを　食べます。",
+              "prompt": "レストランで　水が　ほしいです。",
               "options": [
-                "ごちそうさまでした。",
-                "いただきます。",
-                "いってきます。"
+                "お水は　いかがですか。",
+                "すみません、お水を　ください。",
+                "どうぞ、お水です。"
               ],
               "answer": 1,
-              "explanation": "Trước khi ăn nói いただきます; ăn xong mới nói ごちそうさまでした.",
-              "words": [],
+              "explanation": "Muốn xin thứ gì thì nói 〜をください. お水はいかがですか và どうぞ là câu của người mời nước.",
+              "words": [
+                "v-水-みず"
+              ],
               "script": [
                 {
                   "speaker": 0,
-                  "ja": "これからごはんを食べます。",
-                  "vi": "Bạn sắp ăn cơm."
+                  "ja": "レストランで水がほしいです。",
+                  "vi": "Bạn đang ở nhà hàng và muốn xin nước."
                 }
               ],
               "ask": "何と言いますか。"
             },
             {
               "id": "n5-2-s3-q15",
-              "prompt": "ともだちの　うちに　入ります。",
+              "prompt": "一年　会わなかった　ともだちに　会いました。",
               "options": [
-                "いらっしゃい。",
-                "おかえりなさい。",
-                "おじゃまします。"
+                "はじめまして。",
+                "おやすみなさい。",
+                "おひさしぶりです。"
               ],
               "answer": 2,
-              "explanation": "Bước vào nhà người khác thì nói おじゃまします.",
-              "words": [],
+              "explanation": "Lâu ngày gặp lại thì chào おひさしぶりです. はじめまして chỉ dùng khi gặp lần đầu.",
+              "words": [
+                "v-ひさしぶり"
+              ],
               "script": [
                 {
                   "speaker": 0,
-                  "ja": "ともだちのうちに入ります。",
-                  "vi": "Bạn bước vào nhà bạn mình."
+                  "ja": "一年会わなかったともだちに会いました。",
+                  "vi": "Bạn gặp lại người bạn đã một năm không gặp."
                 }
               ],
               "ask": "何と言いますか。"
@@ -1402,20 +1406,18 @@
               "id": "n5-2-s3-q20",
               "prompt": "",
               "options": [
-                "はい、食べました。",
-                "ええ、食べましょう。",
-                "いいえ、ごはんです。"
+                "いいえ、ひとりで　行きます。",
+                "ええ、あにが　ひとり　います。",
+                "はい、きょうだいに　あいます。"
               ],
               "answer": 1,
-              "explanation": "Lời mời Vませんか thì nhận lời bằng Vましょう.",
-              "words": [
-                "v-ひるごはん"
-              ],
+              "explanation": "Được hỏi có anh chị em không thì trả lời bằng います: có một anh trai.",
+              "words": [],
               "script": [
                 {
                   "speaker": 1,
-                  "ja": "いっしょにひるごはんを食べませんか。",
-                  "vi": "Cùng ăn trưa không?"
+                  "ja": "きょうだいはいますか。",
+                  "vi": "Bạn có anh chị em không?"
                 }
               ],
               "ask": ""
@@ -1466,21 +1468,21 @@
               "id": "n5-2-s3-q23",
               "prompt": "",
               "options": [
-                "どちらも　ありません。",
-                "コーヒーを　おねがいします。",
-                "はい、いいですね。"
+                "はい、見ましょう。",
+                "とても　たのしかったです。",
+                "えいがかんです。"
               ],
               "answer": 1,
-              "explanation": "Hỏi chọn một trong hai thì nói món mình chọn.",
+              "explanation": "Hỏi cảm tưởng bằng どうでしたか thì trả lời bằng tính từ ở thì quá khứ: たのしかったです.",
               "words": [
-                "v-コーヒー",
-                "v-どちら"
+                "v-えいが",
+                "v-どう"
               ],
               "script": [
                 {
                   "speaker": 2,
-                  "ja": "コーヒーとこうちゃと、どちらがいいですか。",
-                  "vi": "Cà phê với hồng trà, bạn thích cái nào?"
+                  "ja": "きのうのえいがはどうでしたか。",
+                  "vi": "Bộ phim hôm qua thế nào?"
                 }
               ],
               "ask": ""
@@ -2170,14 +2172,6 @@
       "kanji": []
     },
     {
-      "id": "v-ひるごはん",
-      "ja": "ひるごはん",
-      "kana": "ひるごはん",
-      "vi": "bữa trưa",
-      "hanviet": null,
-      "kanji": []
-    },
-    {
       "id": "v-どのぐらい",
       "ja": "どのぐらい",
       "kana": "どのぐらい",
@@ -2186,26 +2180,40 @@
       "kanji": []
     },
     {
-      "id": "v-コーヒー",
-      "ja": "コーヒー",
-      "kana": "コーヒー",
-      "vi": "cà phê",
-      "hanviet": null,
-      "kanji": []
-    },
-    {
-      "id": "v-どちら",
-      "ja": "どちら",
-      "kana": "どちら",
-      "vi": "cái nào (trong hai)",
-      "hanviet": null,
-      "kanji": []
-    },
-    {
       "id": "v-パーティー",
       "ja": "パーティー",
       "kana": "パーティー",
       "vi": "bữa tiệc",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-水-みず",
+      "ja": "水",
+      "kana": "みず",
+      "vi": "nước",
+      "hanviet": null,
+      "kanji": [
+        {
+          "char": "水",
+          "kana": "みず",
+          "hv": "thủy"
+        }
+      ]
+    },
+    {
+      "id": "v-ひさしぶり",
+      "ja": "ひさしぶり",
+      "kana": "ひさしぶり",
+      "vi": "lâu ngày",
+      "hanviet": null,
+      "kanji": []
+    },
+    {
+      "id": "v-どう",
+      "ja": "どう",
+      "kana": "どう",
+      "vi": "thế nào",
       "hanviet": null,
       "kanji": []
     }

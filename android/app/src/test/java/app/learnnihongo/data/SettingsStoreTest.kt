@@ -1,5 +1,6 @@
 package app.learnnihongo.data
 
+import android.app.Application
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
@@ -12,7 +13,16 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
+/**
+ * Runs on Robolectric so that DataStore replaces its file as it does on a phone; without an Android version it falls back
+ * to File.renameTo, which on Windows cannot overwrite with some JDKs.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(application = Application::class)
 class SettingsStoreTest {
     @get:Rule
     val folder = TemporaryFolder()

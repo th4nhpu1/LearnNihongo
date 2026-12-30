@@ -65,13 +65,15 @@ fun NavGraphBuilder.examScreens(container: AppContainer, nav: NavHostController,
 /**
  * Put next to the NavHost: after a start of the app, goes straight back to a timed section that is still
  * running, or whose time ran out while away (UC18 clock rule). The rest of the app is not reached first.
+ * [onResume] is called just before going back to it.
  */
 @Composable
-fun ExamResumeEffect(container: AppContainer, nav: NavHostController) {
+fun ExamResumeEffect(container: AppContainer, nav: NavHostController, onResume: () -> Unit = {}) {
     LaunchedEffect(Unit) {
         val session = container.examStore.session.first() ?: return@LaunchedEffect
         val current = nav.currentDestination?.route
         if (session.timed && session.current.startedAt != null && current != ExamRoutes.SESSION) {
+            onResume()
             nav.navigate(ExamRoutes.ROOM) { launchSingleTop = true }
             // S16 applies the clock and moves on to the question or the result.
         }
