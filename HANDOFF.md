@@ -4,10 +4,10 @@ Cập nhật: 30/12/2026. App Android học tiếng Nhật cho một người d�
 
 ## Tóm tắt
 
-- **App Android đã chạy được trên máy ảo, chưa thử trên điện thoại thật.** Mọi màn trong thiết kế đều có code.
+- **App Android đã chạy được trên máy ảo, chưa thử trên điện thoại thật.** Mọi màn trong thiết kế đều có code, thêm widget 2x2 trên màn hình chính.
 - **Nội dung:** đủ 28 bài của lộ trình N5 ([docs/lo-trinh-n5.md](docs/lo-trinh-n5.md)), 602 từ, 156 chữ Hán, sáu đề N5 (67 câu mỗi đề) và sáu đề N4 (85 câu mỗi đề), tổng 912 câu. Bài 14 đến 28 và các đề 2 đến 6 của mỗi cấp soạn ngày 30/12/2026, chưa học thử.
-- **Nhánh:** `main` trên GitHub (repo công khai) có đủ thiết kế và code app.
-- **Việc cần nhất:** cài lên Galaxy M34 để thử giọng đọc, nhận dạng giọng nói và viết tay.
+- **Nhánh:** `main` trên GitHub (repo công khai) có đủ thiết kế, code app, 28 bài, 12 đề và widget.
+- **Việc cần nhất:** cài lên Galaxy M34 để thử giọng đọc, nhận dạng giọng nói và viết tay, và chạm thử widget.
 
 ## Đọc trước
 
@@ -53,6 +53,7 @@ Các mục ghi "(proposed)" trong use case là đề xuất của Claude. Ngư�
 | Ôn kana | Hiragana và katakana, không có phần viết |
 | Cá nhân | Tiến độ, cài đặt, sao lưu và khôi phục, nhắc học |
 | Nạp bài mới | Chọn tệp hoặc dán nội dung, app kiểm tra và chỉ chỗ sai |
+| Widget 2x2 | Chuỗi ngày học, số thẻ cần ôn, bài đang học; chạm để mở Hôm nay, Ôn tập hoặc bài. Xem [android/README.md](android/README.md) |
 
 Quyền: micro, thông báo, đặt lại lịch nhắc sau khi khởi động máy. Không có quyền `INTERNET`.
 
@@ -75,10 +76,12 @@ Bản sao lưu không chứa bài nạp trên điện thoại, nên cần giữ 
 
 ### Đã kiểm tra
 
-- Trên máy tính, ngày 30/12/2026: `:core` 167 test, `:app` 245 test, 0 lỗi. Lint 0 lỗi, 10 cảnh báo. `validate.py` và `validate_exams.py` đạt (`validate_exams.py` trên Windows cần đặt `PYTHONIOENCODING=utf-8`).
+- Trên máy tính, ngày 30/12/2026: `:core` 174 test, `:app` 255 test (gồm test chụp màn hình), 0 lỗi. Lint 0 lỗi, 12 cảnh báo. `validate.py` và `validate_exams.py` đạt (`validate_exams.py` trên Windows cần đặt `PYTHONIOENCODING=utf-8`), dùng tệp KANJIDIC2 thật.
+- Chạy test hằng ngày: thêm `-Pquick` để bỏ qua test chụp màn hình. Chạy đủ trước khi merge hoặc sau khi sửa màn hình. Máy đang nặng (chơi game chẳng hạn) thì test chậm đi nhiều.
 - Bài 4 đến 13: đã đọc lại từng câu, từng đáp án, cách tách từ và cách đọc, xem ảnh các màn chính ở hai cỡ chữ. Chưa học thử trên máy ảo.
-- Bài 14 đến 28 (30/12/2026, trong môi trường không có Android SDK): đã đọc lại từng câu, đáp án và cách tách từ, `check` không còn lưu ý nào ngoài お兄さん, `:core:test` 167 test đạt, `validate.py` và `validate_exams.py` đạt với dữ liệu chữ Hán dựng lại từ `jouyou.tsv` (không tải được KANJIDIC2). Chưa chạy `:app:testDebugUnitTest`, lint, chưa xem ảnh màn hình, chưa học thử.
-- Đề N5 số 2 đến 6 và đề N4 số 2 đến 6 (30/12/2026, cùng môi trường): nội dung tự soạn, đã đọc lại từng câu và đáp án, chữ Hán trong đề nằm trong danh sách cấp độ của `validate_exams.py`. `validate_exams.py` đạt, `align_exam_ids.py` không có gì để đổi, `:core:test` 168 test đạt (thêm `everyBundledExamLoads`). Chưa có người bản ngữ soát, chưa làm thử trên app.
+- Bài 14 đến 28 (30/12/2026): đã đọc lại từng câu, đáp án và cách tách từ, rồi một lượt soát riêng. Đã sửa: bảy câu xếp nhận thêm trật tự khác cũng đúng, bỏ âm はは của 姉. `check` không còn lưu ý nào ngoài お兄さん. Chưa xem ảnh màn hình của các bài này, chưa học thử.
+- Đề N5 số 2 đến 6 và đề N4 số 2 đến 6 (30/12/2026): nội dung tự soạn, đã giải lại cả 760 câu trong một lượt soát riêng, không có đáp án sai. Đã sửa: bốn câu có hai đáp án chấp nhận được, một lời giải thích, một câu sai ngữ pháp, bốn câu nghe của đề N5 số 2 trùng đề số 1. Chưa có người bản ngữ soát, chưa làm thử trên app.
+- Widget: đã xem ảnh vẽ của mọi trạng thái (`app/build/screens/widget/`), có test cho số liệu và cách tính vùng chạm. Chưa đặt lên màn hình chính của máy ảo hay điện thoại.
 - Dữ liệu `jouyou.tsv`: thêm âm trú cho 住 và đổi âm của 着 thành trước, trứ (KANJIDIC2 ghi khán, là âm của 看). Ba âm này nằm trong `HAND_CHECKED` của `validate.py`.
 - Học thử trên máy ảo: cả bài 1 đến khi hoàn thành, ôn ngày hôm sau, tắt app giữa chừng, nạp và gỡ bài, thi N5, Hán Việt, ôn kana, sao lưu, khôi phục, hoàn tác, nhắc học kể cả sau khi khởi động lại. Không có lần nào app bị dừng đột ngột.
 - Bài 2 và 3: mở mọi phần, chỉ làm thử vài câu. Đề N4: chỉ mở thử.
@@ -88,6 +91,7 @@ Bản sao lưu không chứa bài nạp trên điện thoại, nên cần giữ 
 - Giọng đọc tiếng Nhật và phần Nghe. Máy ảo không có giọng tiếng Nhật nên phần Nghe bị khóa.
 - Nhận dạng tiếng Nhật ngoại tuyến trên Samsung, nghe lại bản ghi và tự đánh giá.
 - Độ khắt khe khi chấm nét viết bằng ngón tay.
+- Widget: ba vùng chạm (phụ thuộc kích thước ô mà màn hình chính của Samsung báo), và việc vẽ lại lúc 4 giờ sáng.
 - Mở bản debug, vào **Kiểm tra máy** trước tiên.
 
 ### Giới hạn đã biết
@@ -100,6 +104,8 @@ Bản sao lưu không chứa bài nạp trên điện thoại, nên cần giữ 
 - Chưa thử ngắt app đúng lúc đang ghi dữ liệu khôi phục.
 - Trong bài điền, đáp án là một trợ từ thì giữ lời giải thích mặc định của trợ từ đó, ví dụ で sau tính từ な ở bài 17 vẫn hiện “nơi hành động”. Trong câu thường thì đã ghi lời giải thích riêng.
 - います trong ています trỏ tới từ いる nên hiện nghĩa “có, ở”; ý “đang” chỉ có trong phần ngữ pháp.
+- Ba chỗ câu chữ nên sửa, chưa sửa: `n4-5-s2-q21` (前の駅 khó hiểu, つぎの駅 rõ hơn), `n4-6-s2-q13` (やせるでしょうよ nghe xẵng, nên bỏ よ), `lessons/bai-18.txt` dòng 76 (いしゃに会いました không tự nhiên khi đi khám).
+- Widget: mở lại app từ danh sách ứng dụng gần đây có thể lặp lại lần chạm widget trước. Mới suy ra từ code, chưa gặp.
 
 ## Thiết kế trên canvas
 
@@ -130,9 +136,9 @@ python build.py --canvas   # cập nhật canvas.json sau khi đổi chiều cao
 
 ## Việc tiếp theo
 
-1. Cài lên Galaxy M34, chạy Kiểm tra máy, rồi thử Nghe, Nói và Viết.
-2. Học thử bài 14 đến 28 trên máy ảo hoặc điện thoại, chạy `:app:testDebugUnitTest` và lint, rồi sửa theo góp ý.
-3. Sửa hai điểm dễ gây khó hiểu ở mục Giới hạn đã biết.
+1. Cài lên Galaxy M34, chạy Kiểm tra máy, rồi thử Nghe, Nói, Viết và widget.
+2. Học thử bài 14 đến 28 và làm thử các đề mới trên máy ảo hoặc điện thoại, rồi sửa theo góp ý.
+3. Sửa các điểm còn lại ở mục Giới hạn đã biết.
 
 Chưa được trả lời: ẩn email trong commit, chọn giấy phép cho repo.
 
