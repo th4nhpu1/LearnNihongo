@@ -1,0 +1,121 @@
+Bài 11: Quà tặng
+Minna: 7
+
+TỪ
+あげる | cho, tặng | loại: động 2 | ghi chú: Không dùng khi người khác cho mình.
+もらう | nhận | loại: động 1
+かす | cho mượn | viết: 貸す | loại: động 1
+かりる | mượn | viết: 借りる | loại: động 2
+おしえる | dạy, chỉ cho | viết: 教える | loại: động 2
+ならう | học (từ ai) | viết: 習う | loại: động 1
+つくる | làm, nấu | viết: 作る | loại: động 1
+会う | あう | gặp | loại: động 1 | ghi chú: Người được gặp đi với に.
+会社 | かいしゃ | công ty | hv: hội xã | bẫy: “hội xã” dễ hiểu là hội đoàn -> công ty
+父 | ちち | bố (của mình) | ghi chú: Nói về bố người khác thì dùng お父さん.
+母 | はは | mẹ (của mình) | ghi chú: Nói về mẹ người khác thì dùng お母さん.
+お父さん | おとうさん | bố (của người khác)
+お母さん | おかあさん | mẹ (của người khác)
+お金 | おかね | tiền
+手 | て | tay
+プレゼント | quà tặng
+たんじょうび | sinh nhật | viết: 誕生日
+しゃしん | bức ảnh | viết: 写真
+ペン | bút
+はし | đũa | viết: 箸
+スマホ | điện thoại thông minh
+メール | thư điện tử
+チョコレート | sô cô la
+カード | tấm thiệp
+もう | đã … rồi
+まだ | vẫn chưa
+
+CHỮ HÁN
+父 | phụ | bố | on: ふ | kun: ちち
+母 | mẫu | mẹ | on: ぼ | kun: はは
+手 | thủ | tay | on: しゅ | kun: て
+金 | kim | tiền, vàng | on: きん こん | kun: かね
+会 | hội | gặp | on: かい | kun: あう
+社 | xã | công ty, đền | on: しゃ | kun: やしろ
+
+NGỮ PHÁP
+
+* N に N を あげます | tặng ai cái gì
+mẫu: N(người cho) は(đọc “wa”) N(người nhận) に(cho) N(vật) を(đọc “o”) あげます(tặng)
+giải thích: Người nhận đi với に, vật đi với を. かします (cho mượn) và おしえます (dạy) cũng theo mẫu này. Không dùng あげます khi người nhận là mình.
+私はマイさんにプレゼントをあげます。 | Tôi tặng quà cho Mai.
+私はマイさんに辞書をかしました。 | Tôi đã cho Mai mượn từ điển.
+田中先生は学生に英語をおしえます。 | Thầy Tanaka dạy tiếng Anh cho sinh viên.
+điền: 私はマイさん(に)プレゼントをあげます。 | を で の | Tôi tặng quà cho Mai. | vì: Người nhận đi với に.
+chọn: Tôi cho Mai mượn từ điển. | *私はマイさんに辞書をかします。 | 私はマイさんに辞書をかります。 | 私はマイさんから辞書をかります。 | 私はマイさんに辞書をあげます。 | vì: “Cho mượn” là かします, người được mượn đi với に.
+xếp: 私はマイさんにチョコレートをあげました。 | Tôi đã tặng sô cô la cho Mai. | cũng: 私はチョコレートをマイさんにあげました。 | vì: に đi sau người nhận, を đi sau món quà.
+
+* N に・から N を もらいます | nhận cái gì từ ai
+mẫu: N(người nhận) は(đọc “wa”) N(người cho) に(từ, cũng dùng から) N(vật) を(đọc “o”) もらいます(nhận)
+giải thích: Người đưa cho mình đi với に hoặc から, hai cách đều đúng. かります (mượn) và ならいます (học từ ai) cũng theo mẫu này.
+私はたんじょうびに母からカードをもらいました。 | Sinh nhật, tôi nhận được thiệp từ mẹ.
+私はマイさんに本をかりました。 | Tôi đã mượn sách của Mai.
+母にりょうりをならいます。 | Tôi học nấu ăn từ mẹ.
+điền: 私は母(に/から)カードをもらいました。 | を で へ | Tôi nhận được thiệp từ mẹ. | vì: Người cho đi với に hoặc から.
+chọn: Tôi học nấu ăn từ mẹ. | *私は母にりょうりをならいます。 | 私は母にりょうりをおしえます。 | 私は母をりょうりにならいます。 | 私は父にりょうりをならいます。 | vì: “Học từ ai” là に ならいます, “mẹ” là 母.
+xếp: 私は父からお金をかりました。 | Tôi đã mượn tiền của bố. | cũng: 私はお金を父からかりました。 | vì: から đi sau người cho mượn, を đi sau vật được mượn.
+
+* N(dụng cụ) で V | làm bằng gì
+mẫu: N(dụng cụ) で(bằng) V
+giải thích: Dụng cụ dùng để làm việc gì đi với で, giống phương tiện đi lại.
+はしでごはんを食べます。 | Tôi ăn cơm bằng đũa.
+スマホでメールを書きます。 | Tôi viết thư điện tử bằng điện thoại.
+手でパンを食べます。 | Tôi ăn bánh mì bằng tay.
+điền: はし(で)ごはんを食べます。 | を に へ | Tôi ăn cơm bằng đũa. | vì: Dụng cụ đi với で.
+chọn: Tôi viết thư bằng bút. | *ペンでてがみを書きます。 | てがみでペンを書きます。 | ペンにてがみを書きます。 | ペンとてがみを書きます。 | vì: Bút là dụng cụ nên đi với で, thư đi với を.
+
+* もう V ました | đã làm rồi
+mẫu: もう(đã) V ました(rồi)
+giải thích: Hỏi một việc đã xong chưa bằng もう V ましたか. Đã xong: はい、もう V ました. Chưa xong: いいえ、まだです.
+もうひるごはんを食べましたか。 | Bạn đã ăn trưa chưa?
+はい、もう食べました。 | Rồi, tôi ăn rồi.
+プレゼントを買いましたか。いいえ、まだです。 | Bạn đã mua quà chưa? Chưa.
+điền: もう食べましたか。いいえ、(まだ)です。 | もう とても あまり | Bạn ăn chưa? Chưa. | vì: “Chưa” trả lời bằng まだです.
+chọn: Trả lời câu hỏi “もうメールを書きましたか。” Rồi, tôi viết rồi. | *はい、もう書きました。 | はい、まだです。 | いいえ、もう書きました。 | はい、もう書きます。 | vì: Việc đã xong: はい, もう và ました.
+
+* N に 会います | gặp ai
+mẫu: N(người) に(đối tượng) 会います(gặp)
+giải thích: Người được gặp đi với に, không dùng を. Nơi gặp đi với で.
+きのう駅で田中先生に会いました。 | Hôm qua tôi đã gặp thầy Tanaka ở nhà ga.
+あした父に会います。 | Ngày mai tôi gặp bố.
+どこでマイさんに会いますか。 | Bạn gặp Mai ở đâu?
+điền: きのう、駅で田中先生(に)会いました。 | を で へ | Hôm qua tôi đã gặp thầy Tanaka ở nhà ga. | vì: Người được gặp đi với に.
+xếp: 私はあした母に会います。 | Ngày mai tôi gặp mẹ. | cũng: あした私は母に会います。 | cũng: 私は母にあした会います。 | vì: 母に đứng trước 会います; あした không đi với に.
+
+ĐỌC: Sinh nhật của Linh
+きのうは私のたんじょうびでした。 | Hôm qua là sinh nhật của tôi.
+母からきれいなカードをもらいました。 | Tôi nhận được từ mẹ một tấm thiệp đẹp.
+父からお金をもらいました。 | Tôi nhận được tiền từ bố.
+駅でマイさんに会いました。 | Tôi gặp Mai ở nhà ga.
+マイさんから新しいペンをもらいました。 | Tôi nhận được từ Mai một cây bút mới.
+レストランでいっしょにばんごはんを食べました。 | Chúng tôi cùng ăn tối ở nhà hàng.
+ばん、うちで母にメールを書きました。 | Buổi tối, tôi viết thư điện tử cho mẹ ở nhà.
+とてもたのしいたんじょうびでした。 | Đó là một sinh nhật rất vui.
+hỏi: Linh nhận được gì từ mẹ? | *Một tấm thiệp | Tiền | Một cây bút | câu 2 | vì: 母からきれいなカードをもらいました.
+hỏi: Linh gặp Mai ở đâu? | Ở nhà hàng | *Ở nhà ga | Ở nhà | câu 4 | vì: 駅でマイさんに会いました.
+hỏi: Buổi tối Linh viết thư cho ai? | Bố | Mai | *Mẹ | câu 7 | vì: うちで母にメールを書きました.
+
+NGHE: Bức ảnh gia đình
+cảnh: Tanaka thấy Linh đang xem một bức ảnh.
+Tanaka: それはかぞくのしゃしんですか。 | Đó là ảnh gia đình em à?
+Linh: はい、そうです。父と母です。 | Vâng ạ. Đây là bố và mẹ em.
+Tanaka: お父さんはかいしゃいんですか。 | Bố em là nhân viên công ty à?
+Linh: いいえ、父は先生です。母は会社ではたらきます。 | Không, bố em là giáo viên. Mẹ em làm ở công ty.
+Tanaka: お母さんはよくりょうりをつくりますか。 | Mẹ em có hay nấu ăn không?
+Linh: はい。私は母にりょうりをならいました。 | Có ạ. Em đã học nấu ăn từ mẹ.
+Tanaka: もうかぞくにメールを書きましたか。 | Em đã viết thư cho gia đình chưa?
+Linh: いいえ、まだです。 | Chưa ạ.
+hỏi: Bố của Linh làm gì? | *Giáo viên | Nhân viên công ty | Sinh viên | câu 4 | vì: 父は先生です: bố là giáo viên.
+hỏi: Linh học nấu ăn từ ai? | Bố | *Mẹ | Mai | câu 6 | vì: 母にりょうりをならいました.
+hỏi: Linh đã viết thư cho gia đình chưa? | Đã viết rồi | *Chưa viết | Sẽ không viết | câu 8 | vì: いいえ、まだです.
+
+NÓI
+これはかぞくのしゃしんです。 | Đây là ảnh gia đình tôi.
+父にプレゼントをあげました。 | Tôi đã tặng quà cho bố.
+母からお金をもらいました。 | Tôi đã nhận tiền từ mẹ.
+もうごはんを食べましたか。 | Bạn ăn cơm chưa?
+いいえ、まだです。 | Chưa.
