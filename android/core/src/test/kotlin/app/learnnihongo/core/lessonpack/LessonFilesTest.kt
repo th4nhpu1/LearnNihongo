@@ -20,16 +20,23 @@ class LessonFilesTest {
     private fun compile(number: Int, content: Content = bundled) =
         Repo.compiler.compile(Repo.source(number), content)
 
+    /** Lesson 1 is written by hand; RoundTripTest compares it with its file. */
+    private val compiled = bundled.lessons.map { it.number }.filter { it >= 2 }
+
     @Test
-    fun `lessons 2 and 3 compile cleanly`() {
-        listOf(2, 3).forEach { number -> assertEquals("lesson $number", emptyList<Issue>(), compile(number).issues) }
+    fun `every bundled lesson from 2 on compiles cleanly`() {
+        // 今日 and the like are read as a whole word, which the compiler mentions.
+        compiled.forEach { number ->
+            assertEquals("lesson $number", emptyList<Issue>(), compile(number).issues.filterNot { "đọc đặc biệt" in it.message })
+        }
     }
 
     @Test
-    fun `the bundled lessons 2 and 3 are what their files compile to`() {
-        listOf(2, 3).forEach { number ->
+    fun `every bundled lesson from 2 on is what its file compiles to`() {
+        assertEquals((2..bundled.lessons.size).toList(), compiled)
+        compiled.forEach { number ->
             val result = compile(number)
-            assertEquals("run: gradlew :core:lesson --args=\"bundle lessons/bai-0$number.txt\"",
+            assertEquals("run: gradlew :core:lesson --args=\"bundle lessons/bai-%02d.txt\"".format(number),
                 bundled.lessons[number - 1], result.lesson)
             assertEquals(result.vocab, result.vocab.map { bundled.vocabById.getValue(it.id) })
             result.kanji.forEach { k ->
@@ -82,8 +89,9 @@ class LessonFilesTest {
 
     @Test
     fun `the prompt lists what was taught and stays within one paste`() {
-        val prompt = LessonPrompt.build(bundled, 4)
-        listOf("Bài 4:", "ここ", "いくら", "N をください", "駅", "田中").forEach { assertTrue(it, it in prompt) }
+        val next = bundled.lessons.maxOf { it.number } + 1
+        val prompt = LessonPrompt.build(bundled, next)
+        listOf("Bài $next:", "ここ", "いくら", "N をください", "駅", "田中").forEach { assertTrue(it, it in prompt) }
         bundled.vocab.forEach { assertTrue(it.ja, it.ja in prompt) }
         assertTrue(prompt.length < promptCap)
     }

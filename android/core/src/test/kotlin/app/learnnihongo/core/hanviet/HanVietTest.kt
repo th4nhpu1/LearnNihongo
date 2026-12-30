@@ -107,8 +107,12 @@ class HanVietTest {
     fun `words are found by kanji, kana and meaning`() {
         val byKanji = index.search("学")
         assertEquals("学", byKanji.kanji.single().char)
-        assertEquals(setOf("学生", "大学", "大学生"), byKanji.words.map { it.text }.toSet())
-        assertEquals(3, byKanji.families.single().words.size)
+        val found = byKanji.words.map { it.text }.toSet()
+        assertTrue(found.containsAll(listOf("学生", "大学", "大学生", "学校")))
+        // Every word of the lessons written with the kanji, and nothing else, as later lessons add more.
+        assertEquals(content.vocab.filter { "学" in it.ja }.map { it.ja }.toSet(), found)
+        assertEquals(found, byKanji.families.single().words.map { it.text }.toSet())
+        assertEquals(byKanji.words.size, byKanji.families.single().words.size)
         assertEquals("学生", index.search("学生").words.first().text)
         assertTrue(index.search("がくせい").words.any { it.text == "学生" })
         assertTrue(index.search("ガク").kanji.any { it.char == "学" })
