@@ -48,7 +48,7 @@ mẫu: N(thứ) に(vào) V
 giải thích: Thứ trong tuần đi với に. Bảy thứ: 月曜日, 火曜日, 水曜日, 木曜日, 金曜日, 土曜日, 日曜日.
 月曜日に大学へ行きます。 | Thứ Hai tôi đến trường đại học.
 火曜日と金曜日にアルバイトします。 | Tôi làm thêm vào thứ Ba và thứ Sáu.
-日曜日に何をしますか。 | Chủ nhật bạn làm gì?
+日曜日に[何:なに:cái gì]をしますか。 | Chủ nhật bạn làm gì?
 điền: 水曜日(に)サッカーをします。 | を で へ | Thứ Tư tôi chơi bóng đá. | vì: Thứ trong tuần đi với に.
 chọn: Thứ Năm tôi học tiếng Anh. | *木曜日に英語をべんきょうします。 | 火曜日に英語をべんきょうします。 | 木曜日で英語をべんきょうします。 | 金曜日に英語をべんきょうします。 | vì: Thứ Năm là 木曜日, đi với に.
 xếp: 私は土曜日にアルバイトします。 | Tôi làm thêm vào thứ Bảy. | cũng: 土曜日に私はアルバイトします。 | vì: に đi ngay sau thứ.

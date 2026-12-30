@@ -31,7 +31,7 @@ TỪ
 おととい | hôm kia | viết: 一昨日
 
 CHỮ HÁN
-天 | thiên | trời | on: てん | kun: あめ
+天 | thiên | trời | on: てん | kun:
 気 | khí | hơi, khí | on: き け | kun:
 雨 | vũ | mưa | on: う | kun: あめ
 話 | thoại | nói chuyện | on: わ | kun: はなす はなし
@@ -86,7 +86,7 @@ giải thích: Danh từ và tính từ な dùng でした cho quá khứ, じ�
 おとといはいい天気じゃありませんでした。 | Hôm kia thời tiết không đẹp.
 りょこうはどうでしたか。 | Chuyến du lịch thế nào?
 điền: おとといは雨(でした)。 | です かったです くなかったです | Hôm kia trời mưa. | vì: 雨 là danh từ nên quá khứ dùng でした.
-chọn: Hỏi chuyến du lịch (đã đi) thế nào. | *りょこうはどうでしたか。 | りょこうはどうですか。 | りょこうはどんなでしたか。 | りょこうはいつでしたか。 | vì: Hỏi “thế nào” về việc đã qua dùng どうでしたか.
+chọn: Hỏi chuyến du lịch (đã đi) thế nào. | *りょこうはどうでしたか。 | りょこうはどうですか。 | りょこうはどこでしたか。 | りょこうはいつでしたか。 | vì: Hỏi “thế nào” về việc đã qua dùng どうでしたか.
 
 ĐỌC: Hôm qua và hôm kia
 日本は雨が多いです。 | Nhật Bản mưa nhiều.

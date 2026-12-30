@@ -41,7 +41,7 @@ CHỮ HÁN
 NGỮ PHÁP
 
 * A は B より | A … hơn B
-mẫu: A は(đọc “wa”) B より(hơn) い(tính từ) です(lịch sự)
+mẫu: A は(đọc “wa”) B より(hơn) 〜い(tính từ) です(lịch sự)
 giải thích: より đứng sau cái được đem ra làm mốc so sánh. Tính từ giữ nguyên, không thêm từ “hơn”. ずっと đặt trước tính từ nghĩa là “hơn nhiều”.
 東京は私のまちよりずっと大きいです。 | Tokyo lớn hơn thành phố của tôi nhiều.
 この川はあの川より長いです。 | Con sông này dài hơn con sông kia.
@@ -51,7 +51,7 @@ chọn: Mùa thu mát hơn mùa hè. | *あきはなつよりすずしいです�
 xếp: このかばんはそのかばんよりおもいです。 | Cái cặp này nặng hơn cái cặp đó. | cũng: そのかばんよりこのかばんはおもいです。 | vì: より đi ngay sau cái làm mốc so sánh.
 
 * A と B と どちらが | A và B, cái nào … hơn
-mẫu: A と(và) B と(và) どちら(cái nào) が(chủ ngữ) い(tính từ) ですか(câu hỏi)
+mẫu: A と(và) B と(và) どちら(cái nào) が(chủ ngữ) 〜い(tính từ) ですか(câu hỏi)
 giải thích: Hỏi chọn một trong hai thì dùng どちら, dù là vật, nơi chốn hay mùa.
 はるとあきとどちらがすきですか。 | Mùa xuân và mùa thu, bạn thích mùa nào hơn?
 バスと電車とどちらがはやいですか。 | Xe buýt và tàu điện, cái nào nhanh hơn?
@@ -61,7 +61,7 @@ chọn: Núi và sông, cái nào gần hơn? | *山と川とどちらがちか�
 xếp: はるとあきとどちらがあたたかいですか。 | Mùa xuân và mùa thu, mùa nào ấm hơn? | cũng: あきとはるとどちらがあたたかいですか。 | vì: Hai thứ được so sánh đều có と, rồi đến どちらが.
 
 * A の ほうが | A … hơn
-mẫu: A の(của) ほう(bên) が(chủ ngữ) い(tính từ) です(lịch sự)
+mẫu: A の(của) ほう(bên) が(chủ ngữ) 〜い(tính từ) です(lịch sự)
 giải thích: Trả lời câu hỏi どちら bằng “A のほうが”. Muốn nói rõ mốc so sánh thì thêm “B より”.
 あきのほうがすきです。 | Tôi thích mùa thu hơn.
 電車のほうがずっとはやいです。 | Tàu điện nhanh hơn nhiều.
@@ -70,7 +70,7 @@ giải thích: Trả lời câu hỏi どちら bằng “A のほうが”. Mu�
 chọn: Trả lời câu hỏi “はるとあきとどちらがすきですか。” Tôi thích mùa xuân hơn. | *はるのほうがすきです。 | あきのほうがすきです。 | はるがほうすきです。 | はるよりすきです。 | vì: Chọn bên nào thì nói bên đó のほうが.
 
 * N の中で いちばん | … nhất trong N
-mẫu: N の(của) 中で(trong số) 何(cái gì) が(chủ ngữ) いちばん(nhất) い(tính từ) ですか(câu hỏi)
+mẫu: N の(của) 中で(trong số) 何(cái gì) が(chủ ngữ) いちばん(nhất) 〜い(tính từ) ですか(câu hỏi)
 giải thích: Khi chọn trong ba thứ trở lên, dùng いちばん. Từ để hỏi: 何 (vật), どこ (nơi), だれ (người), いつ (thời gian), どれ (trong các thứ đang thấy).
 くだものの中で[何:なに:cái gì]がいちばんすきですか。 | Trong các loại trái cây, bạn thích gì nhất?
 りんごがいちばんすきです。 | Tôi thích táo nhất.

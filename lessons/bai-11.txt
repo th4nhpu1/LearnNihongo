@@ -10,7 +10,7 @@ TỪ
 ならう | học (từ ai) | viết: 習う | loại: động 1
 つくる | làm, nấu | viết: 作る | loại: động 1
 会う | あう | gặp | loại: động 1 | ghi chú: Người được gặp đi với に.
-会社 | かいしゃ | công ty | hv: hội xã | bẫy: “hội xã” dễ hiểu là hội đoàn -> công ty
+会社 | かいしゃ | công ty | hv: hội xã | bẫy: “hội xã” như một hội đoàn -> công ty
 父 | ちち | bố (của mình) | ghi chú: Nói về bố người khác thì dùng お父さん.
 母 | はは | mẹ (của mình) | ghi chú: Nói về mẹ người khác thì dùng お母さん.
 お父さん | おとうさん | bố (của người khác)
