@@ -77,7 +77,7 @@ giải thích: Dùng để mời hoặc rủ, lịch sự vì để người ngh
 いっしょにひるごはんを食べませんか。 | Mình cùng ăn trưa nhé?
 おちゃを飲みませんか。 | Bạn uống trà nhé?
 しゅうまつ、えいがを見ませんか。すみません、しゅうまつはちょっと…。 | Cuối tuần đi xem phim không? Xin lỗi, cuối tuần thì hơi khó.
-điền: いっしょにおちゃを(飲みませんか)。 | 飲みました 飲みません 飲みませんでした | Mình cùng uống trà nhé? | vì: Rủ ai dùng ませんか.
+điền: いっしょにおちゃを(飲みません)か。 | 飲みました 飲みませんでした 買いません | Mình cùng uống trà nhé? | vì: Rủ ai dùng ませんか.
 chọn: Rủ bạn cùng xem phim. | *いっしょにえいがを見ませんか。 | いっしょにえいがを見ましたか。 | いっしょにえいがを見ません。 | いっしょにえいがを見ます。 | vì: Lời rủ là ませんか.
 
 * V ましょう | cùng làm V nào

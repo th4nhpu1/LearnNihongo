@@ -49,7 +49,7 @@ giải thích: Tính từ い đứng trước です để tả sự vật. Ph�
 あの山はとても高いです。 | Ngọn núi kia rất cao.
 この川は大きくないです。 | Con sông này không lớn.
 この辞書はよくないです。 | Quyển từ điển này không tốt.
-điền: この山は(高くないです)。 | 高いです 高いじゃありません 安くないです | Ngọn núi này không cao. | vì: Phủ định của 高いです là 高くないです.
+điền: この山は(高くない)です。 | 高い 高く 安くない | Ngọn núi này không cao. | vì: Phủ định của 高いです là 高くないです.
 chọn: Cái đồng hồ này không tốt. | *このとけいはよくないです。 | このとけいはいいじゃありません。 | このとけいはわるくないです。 | このとけいはいいです。 | vì: Phủ định của いい là よくないです.
 xếp: 日本のくつは高いです。 | Giày Nhật đắt. | vì: Chủ đề đứng trước は, tính từ đứng trước です.
 

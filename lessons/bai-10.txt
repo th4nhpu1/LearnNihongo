@@ -75,7 +75,7 @@ giải thích: Bỏ い rồi thêm かったです; phủ định thêm くな�
 きのうはさむかったです。 | Hôm qua trời lạnh.
 きのうのテレビはおもしろくなかったです。 | Chương trình ti vi hôm qua không hay.
 先週のかんじはやさしかったです。 | Chữ Hán tuần trước dễ.
-điền: おとといは(あつかったです)。 | あついでした あついです あつくないです | Hôm kia trời nóng. | vì: Quá khứ của あついです là あつかったです.
+điền: おとといは(あつかった)です。 | あつい あつく あつくない | Hôm kia trời nóng. | vì: Quá khứ của あついです là あつかったです.
 chọn: Bộ phim hôm qua không hay. | *きのうのえいがはおもしろくなかったです。 | きのうのえいがはおもしろくないでした。 | きのうのえいがはおもしろくないです。 | きのうのえいがはおもしろかったです。 | vì: Phủ định quá khứ là くなかったです.
 xếp: このりょうりはとてもおいしかったです。 | Món này (đã ăn) rất ngon. | vì: とても đứng trước tính từ.
 

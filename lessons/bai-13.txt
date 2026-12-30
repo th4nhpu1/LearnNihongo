@@ -86,7 +86,7 @@ giải thích: ほど đứng sau mốc so sánh và luôn đi với phủ đị
 あきはなつ[ほど:ほど:đến mức]あつくないです。 | Mùa thu không nóng bằng mùa hè.
 バスは電車[ほど:ほど:đến mức]はやくないです。 | Xe buýt không nhanh bằng tàu điện.
 このかばんはそのかばん[ほど:ほど:đến mức]おもくないです。 | Cái cặp này không nặng bằng cái cặp đó.
-điền: 今日はきのう[ほど:ほど:đến mức](さむくないです)。 | さむいです さむかったです さむいじゃありません | Hôm nay không lạnh bằng hôm qua. | vì: ほど đi với dạng phủ định.
+điền: 今日はきのう[ほど:ほど:đến mức](さむくない)です。 | さむい さむかった さむく | Hôm nay không lạnh bằng hôm qua. | vì: ほど đi với dạng phủ định.
 chọn: Mùa xuân không nóng bằng mùa hè. | *はるはなつ[ほど:ほど:đến mức]あつくないです。 | なつははる[ほど:ほど:đến mức]あつくないです。 | はるはなつよりあついです。 | はるはなつ[ほど:ほど:đến mức]さむくないです。 | vì: Cái kém hơn đứng trước は, mốc so sánh đứng trước ほど.
 
 ĐỌC: Bốn mùa ở Nhật
