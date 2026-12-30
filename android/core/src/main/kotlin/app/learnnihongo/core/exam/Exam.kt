@@ -64,6 +64,24 @@ enum class QuestionType {
 
     /** The options are only spoken; the screen shows their numbers. */
     val spokenOptions: Boolean get() = this == UTTERANCE || this == RESPONSE
+
+    /** What to do, in Japanese and in kana, the way JLPT papers say it; shown above the Vietnamese instruction. */
+    val japaneseInstruction: String get() = when (this) {
+        KANJI_READING -> "【　】の ことばは どう よみますか。"
+        ORTHOGRAPHY -> "【　】の ことばは どう かきますか。"
+        CONTEXT -> "＿＿に なにを いれますか。いちばん いい ものを えらんで ください。"
+        PARAPHRASE -> "つぎの ぶんと だいたい おなじ いみの ぶんを えらんで ください。"
+        USAGE -> "つぎの ことばの つかいかたで いちばん いい ものを えらんで ください。"
+        GRAMMAR_FORM -> "＿＿に はいる ものを えらんで ください。"
+        COMPOSITION -> "★に はいる ものは どれですか。"
+        TEXT_GRAMMAR -> "ぶんしょうを よんで、［1］から［4］に はいる ものを えらんで ください。"
+        READING_SHORT, READING_MID -> "ぶんしょうを よんで、しつもんに こたえて ください。"
+        INFO_SEARCH -> "おしらせを よんで、しつもんに こたえて ください。"
+        TASK -> "はなしを きいて、なにを するか えらんで ください。"
+        POINT -> "しつもんを きいてから はなしを きいて、こたえを えらんで ください。"
+        UTTERANCE -> "ばめんを よんで ください。なんと いいますか。"
+        RESPONSE -> "ぶんを きいて、ただしい へんじを えらんで ください。"
+    }
 }
 
 @Serializable

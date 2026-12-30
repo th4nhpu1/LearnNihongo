@@ -46,9 +46,9 @@ mẫu: V(thể từ điển) こと(việc) が(chủ ngữ) できます(có th
 giải thích: Nói khả năng hoặc điều được phép: thể từ điển + ことができます. Phủ định là ことができません. Với danh từ chỉ kỹ năng chỉ cần N ができます: にほんごができます.
 リンさんは百メートル泳ぐことができます。 | Linh có thể bơi 100 mét.
 私は車をうんてんすることができません。 | Tôi không biết lái ô tô.
-マイさんはピアノができます。 | Mai biết chơi piano.
+リンさんはピアノができます。 | Linh biết chơi piano.
 điền: リンさんはカタカナを(書く)ことができます。 | 書きます 書いて 書か | Linh có thể viết katakana. | vì: Trước ことができます dùng thể từ điển.
-chọn: Tôi không chạy nhanh được. | *私ははやく走ることができません。 | 私ははやく走りますことができません。 | 私ははやく走ることをできません。 | 私ははやく泳ぐことができません。 | vì: ことができません đi với が; “chạy” là 走る.
+chọn: Tôi không chạy được 10 km. | *私は十キロ走ることができません。 | 私は十キロ走りますことができません。 | 私は十キロ走ることをできません。 | 私は十キロ泳ぐことができません。 | vì: ことができません đi với が; “chạy” là 走る.
 xếp: 私はひらがなを書くことができます。 | Tôi có thể viết hiragana. | vì: Thể từ điển + ことができます ở cuối câu.
 
 * V 前に | trước khi làm V
@@ -66,9 +66,9 @@ mẫu: V(thể từ điển) の(biến thành danh từ) が(chủ ngữ) す�
 giải thích: Thêm の sau thể từ điển để động từ đứng được trước が, giống một danh từ. Dùng với すき, きらい, じょうず, へた.
 私は泳ぐ[の::biến động từ thành danh từ]がすきです。 | Tôi thích bơi.
 マイさんは字を書く[の::biến động từ thành danh từ]がじょうずです。 | Mai viết chữ đẹp.
-父は朝はやくおきる[の::biến động từ thành danh từ]がきらいです。 | Bố tôi ghét dậy sớm.
+父は朝六時におきる[の::biến động từ thành danh từ]がきらいです。 | Bố tôi ghét dậy lúc 6 giờ sáng.
 điền: 私はりょうりをつくる(の)がすきです。 | を に で | Tôi thích nấu ăn. | vì: Động từ thêm の để đi với が.
-chọn: Tôi không thích dậy sớm. | *朝はやくおきる[の::biến động từ thành danh từ]がすきじゃありません。 | 朝はやく[おきます:おきる][の::biến động từ thành danh từ]がすきじゃありません。 | 朝はやくおきるがすきじゃありません。 | 朝はやくねる[の::biến động từ thành danh từ]がすきじゃありません。 | vì: Thể từ điển + の + が.
+chọn: Tôi không thích dậy lúc 6 giờ sáng. | *朝六時におきる[の::biến động từ thành danh từ]がすきじゃありません。 | 朝六時に[おきます:おきる][の::biến động từ thành danh từ]がすきじゃありません。 | 朝六時におきるがすきじゃありません。 | 朝六時にねる[の::biến động từ thành danh từ]がすきじゃありません。 | vì: Thể từ điển + の + が.
 xếp: 私はえいがを見る[の::biến động từ thành danh từ]がすきです。 | Tôi thích xem phim. | vì: Thể từ điển + の, rồi が すきです.
 
 ĐỌC: Sở thích của Mai
@@ -92,7 +92,7 @@ Linh: 日本の古い本がすきです。田中さんのしゅみは何です�
 Tanaka: 私はつりがすきです。毎週日曜日に川へ行きます。 | Anh thích câu cá. Chủ nhật hằng tuần anh ra sông.
 Linh: いいですね。私もつりをしたいです。 | Hay quá. Em cũng muốn câu cá.
 Tanaka: じゃあ、来週いっしょに行きましょう。 | Vậy tuần sau mình cùng đi nhé.
-Linh: はい、行きたいです。 | Vâng, em muốn đi ạ.
+Linh: はい、行きましょう。 | Vâng, mình cùng đi ạ.
 hỏi: Sở thích của Linh là gì? | *Đọc sách | Câu cá | Nghe nhạc | câu 2 | vì: 読書です.
 hỏi: Linh đọc sách khi nào? | *Trước khi ngủ | Trước khi đi học | Chủ nhật | câu 2 | vì: ねる前に、毎日、本を読みます.
 hỏi: Anh Tanaka đi câu cá khi nào? | Thứ Bảy hằng tuần | *Chủ nhật hằng tuần | Mỗi ngày | câu 5 | vì: 毎週日曜日に川へ行きます.

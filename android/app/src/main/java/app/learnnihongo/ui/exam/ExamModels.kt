@@ -179,6 +179,8 @@ data class QuestionUi(
     val questionId: String,
     val type: QuestionType,
     val instruction: String,
+    /** The same instruction in Japanese, shown above [instruction]. */
+    val instructionJa: String = "",
     val passage: List<String>,
     val prompt: String,
     /** Empty strings for options that are only spoken. */
@@ -253,6 +255,7 @@ fun questionUi(
         questionId = question.id,
         type = item.type,
         instruction = item.group.instruction,
+        instructionJa = item.type.japaneseInstruction,
         passage = item.group.passage,
         prompt = question.prompt,
         options = if (item.type.spokenOptions) question.options.map { "" } else question.options,
@@ -315,6 +318,8 @@ data class ReviewItemUi(
     val status: AnswerStatus,
     val flagged: Boolean,
     val instruction: String,
+    /** The same instruction in Japanese, shown above [instruction]. */
+    val instructionJa: String = "",
     val passage: List<String>,
     val prompt: String,
     /** Spoken options in writing, shown only here. */
@@ -419,6 +424,7 @@ fun resultUi(
                 status = reviewed.status,
                 flagged = reviewed.flagged,
                 instruction = item.group.instruction,
+                instructionJa = item.type.japaneseInstruction,
                 passage = item.group.passage,
                 prompt = q.prompt,
                 spokenOptions = if (item.type.spokenOptions) q.options.indices.map(::option) else emptyList(),

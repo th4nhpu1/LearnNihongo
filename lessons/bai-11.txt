@@ -46,7 +46,7 @@ giải thích: Người nhận đi với に, vật đi với を. かします 
 私はマイさんに辞書をかしました。 | Tôi đã cho Mai mượn từ điển.
 田中先生は学生に英語をおしえます。 | Thầy Tanaka dạy tiếng Anh cho sinh viên.
 điền: 私はマイさん(に)プレゼントをあげます。 | を で の | Tôi tặng quà cho Mai. | vì: Người nhận đi với に.
-chọn: Tôi cho Mai mượn từ điển. | *私はマイさんに辞書をかします。 | 私はマイさんに辞書をかります。 | 私はマイさんから辞書をかります。 | 私はマイさんに辞書をあげます。 | vì: “Cho mượn” là かします, người được mượn đi với に.
+chọn: Tôi cho Mai mượn từ điển. | *私はマイさんに辞書をかします。 | 私はマイさんに辞書をかります。 | 私はマイさんから辞書をかります。 | 私はマイさんに辞書をあげます。 | vì: “Cho mượn” là かします, người được cho mượn (Mai) đi với に.
 xếp: 私はマイさんにチョコレートをあげました。 | Tôi đã tặng sô cô la cho Mai. | cũng: 私はチョコレートをマイさんにあげました。 | vì: に đi sau người nhận, を đi sau món quà.
 
 * N に・から N を もらいます | nhận cái gì từ ai
@@ -73,7 +73,7 @@ mẫu: もう(đã) V ました(rồi)
 giải thích: Hỏi một việc đã xong chưa bằng もう V ましたか. Đã xong: はい、もう V ました. Chưa xong: いいえ、まだです.
 もうひるごはんを食べましたか。 | Bạn đã ăn trưa chưa?
 はい、もう食べました。 | Rồi, tôi ăn rồi.
-プレゼントを買いましたか。いいえ、まだです。 | Bạn đã mua quà chưa? Chưa.
+もうプレゼントを買いましたか。いいえ、まだです。 | Bạn đã mua quà chưa? Chưa.
 điền: もう食べましたか。いいえ、(まだ)です。 | もう とても あまり | Bạn ăn chưa? Chưa. | vì: “Chưa” trả lời bằng まだです.
 chọn: Trả lời câu hỏi “もうメールを書きましたか。” Rồi, tôi viết rồi. | *はい、もう書きました。 | はい、まだです。 | いいえ、もう書きました。 | はい、もう書きます。 | vì: Việc đã xong: はい, もう và ました.
 
@@ -104,12 +104,12 @@ cảnh: Tanaka thấy Linh đang xem một bức ảnh.
 Tanaka: それはかぞくのしゃしんですか。 | Đó là ảnh gia đình em à?
 Linh: はい、そうです。父と母です。 | Vâng ạ. Đây là bố và mẹ em.
 Tanaka: お父さんはかいしゃいんですか。 | Bố em là nhân viên công ty à?
-Linh: いいえ、父は先生です。母は会社ではたらきます。 | Không, bố em là giáo viên. Mẹ em làm ở công ty.
+Linh: いいえ、父は[きょうし:きょうし:giáo viên (khi nói về người nhà mình)]です。母は会社ではたらきます。 | Không, bố em là giáo viên. Mẹ em làm ở công ty.
 Tanaka: お母さんはよくりょうりをつくりますか。 | Mẹ em có hay nấu ăn không?
 Linh: はい。私は母にりょうりをならいました。 | Có ạ. Em đã học nấu ăn từ mẹ.
 Tanaka: もうかぞくにメールを書きましたか。 | Em đã viết thư cho gia đình chưa?
 Linh: いいえ、まだです。 | Chưa ạ.
-hỏi: Bố của Linh làm gì? | *Giáo viên | Nhân viên công ty | Sinh viên | câu 4 | vì: 父は先生です: bố là giáo viên.
+hỏi: Bố của Linh làm gì? | *Giáo viên | Nhân viên công ty | Sinh viên | câu 4 | vì: 父はきょうしです: bố là giáo viên. Nói về người nhà mình dùng きょうし, không dùng 先生.
 hỏi: Linh học nấu ăn từ ai? | Bố | *Mẹ | Mai | câu 6 | vì: 母にりょうりをならいました.
 hỏi: Linh đã viết thư cho gia đình chưa? | Đã viết rồi | *Chưa viết | Sẽ không viết | câu 8 | vì: いいえ、まだです.
 

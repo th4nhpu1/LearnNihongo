@@ -242,6 +242,7 @@ private fun Passage(ui: ReadingUi, actions: ReadingActions, tops: MutableMap<Int
                     sentence.words,
                     fontSize = 19.sp,
                     alwaysFurigana = ui.alwaysFurigana,
+                    showHanViet = false,
                     onWordClick = { actions.onTap(sentence.id, it) },
                     isTappable = { it.token.isExplained() },
                     selected = ui.selected?.takeIf { it.substringBefore(':') == sentence.id }?.substringAfter(':')?.toInt(),

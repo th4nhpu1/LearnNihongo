@@ -1,5 +1,7 @@
 package app.learnnihongo.device
 
+import app.learnnihongo.core.speech.LineVoice
+import app.learnnihongo.core.speech.VoiceKind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -142,6 +144,45 @@ class DeviceSpeakerTest {
         assertTrue(engine.spoken[0].pitch != engine.spoken[1].pitch)
         assertEquals(Playback(), speaker.playback.value)
         assertFalse(audio.active)
+    }
+
+    @Test
+    fun aWomanAndAManAreReadByTheirOwnVoices() {
+        val woman = TtsVoice("ja-jp-x-htm-local", "ja", needsNetwork = false, notInstalled = false, quality = 400)
+        val man = TtsVoice("ja-jp-x-jac-local", "ja", needsNetwork = false, notInstalled = false, quality = 300)
+        val engine = engine("a", woman, man)
+        val speaker = speaker()
+        val voiced = listOf(
+            SpokenLine("一", 0, LineVoice(VoiceKind.NARRATOR)),
+            SpokenLine("二", 1, LineVoice(VoiceKind.WOMAN)),
+            SpokenLine("三", 2, LineVoice(VoiceKind.MAN)),
+        )
+        val used = mutableListOf<String?>()
+
+        speaker.play(voiced)
+        used += engine.selected
+        engine.done()
+        main.advance(450)
+        used += engine.selected
+        engine.done()
+        main.advance(450)
+        used += engine.selected
+
+        assertEquals(listOf("ja-jp-x-htm-local", "ja-jp-x-htm-local", "ja-jp-x-jac-local"), used)
+        assertEquals(listOf(1.0f, 1.0f, 1.0f), engine.spoken.map { it.pitch })
+    }
+
+    @Test
+    fun withOnlyOneVoiceAManIsLower() {
+        val engine = engine("a", good)
+        val speaker = speaker()
+
+        speaker.play(listOf(SpokenLine("一", 1, LineVoice(VoiceKind.WOMAN)), SpokenLine("二", 2, LineVoice(VoiceKind.MAN))))
+        engine.done()
+        main.advance(450)
+
+        assertEquals("ja-local", engine.selected)
+        assertTrue(engine.spoken[1].pitch < engine.spoken[0].pitch)
     }
 
     @Test

@@ -87,7 +87,7 @@ mẫu: N(khoảng thời gian) に(trong mỗi) N(số lần) V
 giải thích: Khoảng thời gian thêm に, rồi số lần: 一週間に二回 là “một tuần hai lần”. Một lần là 一回 (いっかい).
 一週間に二回アルバイトします。 | Một tuần tôi làm thêm hai lần.
 一年に一回国へ帰ります。 | Một năm tôi về nước một lần.
-一週間に一回母にメールを書きます。 | Một tuần một lần tôi viết thư cho mẹ.
+一週間に一回母にメールを書きます。 | Một tuần một lần tôi viết thư điện tử cho mẹ.
 điền: 一週間(に)二回サッカーをします。 | を へ と | Một tuần tôi chơi bóng đá hai lần. | vì: Khoảng thời gian tính số lần đi với に.
 chọn: Một năm tôi về nước một lần. | *一年に一回国へ帰ります。 | 一回に一年国へ帰ります。 | 一年に二回国へ帰ります。 | 一年に一回国へ来ます。 | vì: 一年に đứng trước 一回; “về” là 帰ります.
 
@@ -108,7 +108,7 @@ cảnh: Linh mua táo và tem.
 Linh: すみません、このりんごは一ついくらですか。 | Cho hỏi, táo này một quả giá bao nhiêu?
 Người bán: 一つ百円です。 | Một quả 100 yên.
 Linh: じゃあ、五つください。 | Vậy cho tôi năm quả.
-Linh: きってもありますか。二まいください。 | Có tem không? Cho tôi hai con.
+Linh: きってもありますか。二まいください。 | Có cả tem nữa không? Cho tôi hai con.
 Người bán: はい。 | Vâng.
 Linh: ベトナムまでてがみはどのぐらいかかりますか。 | Thư gửi đến Việt Nam mất bao lâu?
 Người bán: 一週間ぐらいかかります。 | Mất khoảng một tuần.

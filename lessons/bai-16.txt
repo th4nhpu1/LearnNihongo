@@ -14,7 +14,7 @@ TỪ
 つとめる | làm việc (cho một nơi) | viết: 勤める | loại: động 2
 いけません | không được
 だめ | không được (cách nói thân mật) | viết: 駄目 | loại: tính な
-うるさい | ồn ào | loại: tính い
+うるさい | ồn ào | loại: tính い | ghi chú: うるさくする là làm ồn (bỏ い, thêm く rồi する).
 たばこ | thuốc lá
 じゅうしょ | địa chỉ | viết: 住所
 しけん | bài thi, kỳ thi | viết: 試験
@@ -99,7 +99,7 @@ cảnh: Linh hỏi nhân viên bảo tàng.
 Linh: すみません、ここでしゃしんをとってもいいですか。 | Xin lỗi, tôi chụp ảnh ở đây được không?
 Nhân viên: すみません、しゃしんはちょっと…。 | Xin lỗi, chụp ảnh thì không được ạ.
 Linh: そうですか。中でジュースを飲んでもいいですか。 | Vậy à. Ở trong có được uống nước trái cây không?
-Nhân viên: いいえ、中で飲み物を飲んで[は::đọc “wa”, đi với いけません]いけません。 | Không, không được uống đồ uống ở trong.
+Nhân viên: すみません、中で飲み物を飲んで[は::đọc “wa”, đi với いけません]いけません。 | Xin lỗi, ở trong không được uống đồ uống ạ.
 Linh: わかりました。大きいかばんを持っています。ここにおいてもいいですか。 | Tôi hiểu rồi. Tôi có cái cặp to. Để ở đây được không?
 Nhân viên: はい、どうぞ。 | Vâng, xin mời.
 Linh: ありがとうございます。 | Cảm ơn anh.

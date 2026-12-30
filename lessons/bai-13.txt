@@ -55,7 +55,7 @@ mẫu: A と(và) B と(và) どちら(cái nào) が(chủ ngữ) 〜い(tính 
 giải thích: Hỏi chọn một trong hai thì dùng どちら, dù là vật, nơi chốn hay mùa.
 はるとあきとどちらがすきですか。 | Mùa xuân và mùa thu, bạn thích mùa nào hơn?
 バスと電車とどちらがはやいですか。 | Xe buýt và tàu điện, cái nào nhanh hơn?
-東と西とどちらがにぎやかですか。 | Phía đông và phía tây, bên nào nhộn nhịp hơn?
+まちの東と西とどちらがにぎやかですか。 | Phía đông và phía tây của thành phố, bên nào nhộn nhịp hơn?
 điền: なつとふゆと(どちら)がすきですか。 | どれ いちばん どんな | Mùa hè và mùa đông, bạn thích mùa nào hơn? | vì: Chọn một trong hai dùng どちら.
 chọn: Núi và sông, cái nào gần hơn? | *山と川とどちらがちかいですか。 | 山と川とどれがちかいですか。 | 山と川とどちらがとおいですか。 | 山より川がちかいですか。 | vì: Hai lựa chọn dùng どちら; “gần” là ちかい.
 xếp: はるとあきとどちらがあたたかいですか。 | Mùa xuân và mùa thu, mùa nào ấm hơn? | cũng: あきとはるとどちらがあたたかいですか。 | vì: Hai thứ được so sánh đều có と, rồi đến どちらが.
@@ -81,7 +81,7 @@ xếp: 学生の中でだれがいちばんはやいですか。 | Trong các si
 
 * A は B ほど 〜くないです | A không … bằng B
 mở rộng
-mẫu: A は(đọc “wa”) B ほど(bằng) A(dạng phủ định)
+mẫu: A は(đọc “wa”) B ほど(bằng) 〜くない(tính từ phủ định) です(lịch sự)
 giải thích: ほど đứng sau mốc so sánh và luôn đi với phủ định: A không đạt đến mức của B.
 あきはなつ[ほど:ほど:đến mức]あつくないです。 | Mùa thu không nóng bằng mùa hè.
 バスは電車[ほど:ほど:đến mức]はやくないです。 | Xe buýt không nhanh bằng tàu điện.
@@ -90,7 +90,7 @@ giải thích: ほど đứng sau mốc so sánh và luôn đi với phủ đị
 chọn: Mùa xuân không nóng bằng mùa hè. | *はるはなつ[ほど:ほど:đến mức]あつくないです。 | なつははる[ほど:ほど:đến mức]あつくないです。 | はるはなつよりあついです。 | はるはなつ[ほど:ほど:đến mức]さむくないです。 | vì: Cái kém hơn đứng trước は, mốc so sánh đứng trước ほど.
 
 ĐỌC: Bốn mùa ở Nhật
-東京は日本の東にあります。 | Tokyo nằm ở phía đông Nhật Bản.
+東京は日本の東のほうにあります。 | Tokyo nằm ở phía đông Nhật Bản.
 はるはあたたかいです。 | Mùa xuân ấm áp.
 なつはとてもあついです。 | Mùa hè rất nóng.
 あきはすずしいです。そして、くだものがおいしいです。 | Mùa thu mát mẻ. Hơn nữa trái cây ngon.
@@ -107,7 +107,7 @@ Tanaka: リンさんのうちは大学からとおいですか。 | Nhà em có 
 Linh: いいえ、ちかいです。大学の西にあります。 | Không ạ, gần thôi. Ở phía tây trường.
 Tanaka: バスとじてんしゃとどちらがはやいですか。 | Xe buýt và xe đạp, cái nào nhanh hơn?
 Linh: じてんしゃのほうがはやいです。 | Xe đạp nhanh hơn ạ.
-Tanaka: じゅぎょうはいつがいちばん多いですか。 | Em nhiều giờ học nhất vào hôm nào?
+Tanaka: じゅぎょうは[何曜日:なんようび:thứ mấy]がいちばん多いですか。 | Em có nhiều giờ học nhất vào thứ mấy?
 Linh: 月曜日がいちばん多いです。 | Thứ Hai nhiều nhất ạ.
 Tanaka: かばんはおもいですか。 | Cặp của em có nặng không?
 Linh: 月曜日はとてもおもいです。 | Thứ Hai thì rất nặng ạ.

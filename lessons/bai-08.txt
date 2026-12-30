@@ -80,7 +80,7 @@ giải thích: Vị trí được nói bằng “vật mốc + の + từ chỉ 
 はこの中に[何:なに:cái gì]がありますか。 | Trong hộp có gì?
 điền: いすの(下)にねこがいます。 | 上 中 外 | Dưới ghế có con mèo. | vì: “Dưới” là 下.
 chọn: Trong tủ lạnh có trứng. | *れいぞうこの中にたまごがあります。 | れいぞうこの上にたまごがあります。 | たまごの中にれいぞうこがあります。 | れいぞうこの中にたまごがいます。 | vì: “Trong tủ lạnh” là れいぞうこの中; trứng dùng あります.
-xếp: コンビニは駅の前にあります。 | Cửa hàng tiện lợi ở trước nhà ga. | cũng: 駅の前にコンビニはあります。 | vì: 駅の前 là “trước nhà ga”, theo sau là に.
+xếp: コンビニは駅の前にあります。 | Cửa hàng tiện lợi ở trước nhà ga. | vì: コンビニ là chủ đề đi với は; 駅の前 là “trước nhà ga”, theo sau là に.
 
 * N1 や N2 など | N1, N2 và những thứ khác
 mẫu: N1(thứ nhất) や(và) N2(thứ hai) など(vân vân)
@@ -123,4 +123,4 @@ NÓI
 つくえの上に[何:なに:cái gì]がありますか。 | Trên bàn có gì?
 コンビニはどこにありますか。 | Cửa hàng tiện lợi ở đâu?
 駅の前にコンビニがあります。 | Trước nhà ga có cửa hàng tiện lợi.
-へやにねこはいません。 | Trong phòng không có mèo.
+へやにねこ[は::thay が, nhấn mạnh trong câu phủ định]いません。 | Trong phòng không có mèo.

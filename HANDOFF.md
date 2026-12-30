@@ -76,7 +76,7 @@ Bản sao lưu không chứa bài nạp trên điện thoại, nên cần giữ 
 
 ### Đã kiểm tra
 
-- Trên máy tính, ngày 30/12/2026: `:core` 174 test, `:app` 255 test (gồm test chụp màn hình), 0 lỗi. Lint 0 lỗi, 12 cảnh báo. `validate.py` và `validate_exams.py` đạt (`validate_exams.py` trên Windows cần đặt `PYTHONIOENCODING=utf-8`), dùng tệp KANJIDIC2 thật.
+- Trên máy tính, ngày 30/12/2026: `:core` 178 test, `:app` 257 test (gồm test chụp màn hình), 0 lỗi. Lint 0 lỗi, 12 cảnh báo. `validate.py` và `validate_exams.py` đạt (`validate_exams.py` trên Windows cần đặt `PYTHONIOENCODING=utf-8`), dùng tệp KANJIDIC2 thật.
 - Chạy test hằng ngày: thêm `-Pquick` để bỏ qua test chụp màn hình. Chạy đủ trước khi merge hoặc sau khi sửa màn hình. Máy đang nặng (chơi game chẳng hạn) thì test chậm đi nhiều.
 - Bài 4 đến 13: đã đọc lại từng câu, từng đáp án, cách tách từ và cách đọc, xem ảnh các màn chính ở hai cỡ chữ. Chưa học thử trên máy ảo.
 - Bài 14 đến 28 (30/12/2026): đã đọc lại từng câu, đáp án và cách tách từ, rồi một lượt soát riêng. Đã sửa: bảy câu xếp nhận thêm trật tự khác cũng đúng, bỏ âm はは của 姉. `check` không còn lưu ý nào ngoài お兄さん. Chưa xem ảnh màn hình của các bài này, chưa học thử.
@@ -86,9 +86,18 @@ Bản sao lưu không chứa bài nạp trên điện thoại, nên cần giữ 
 - Học thử trên máy ảo: cả bài 1 đến khi hoàn thành, ôn ngày hôm sau, tắt app giữa chừng, nạp và gỡ bài, thi N5, Hán Việt, ôn kana, sao lưu, khôi phục, hoàn tác, nhắc học kể cả sau khi khởi động lại. Không có lần nào app bị dừng đột ngột.
 - Bài 2 và 3: mở mọi phần, chỉ làm thử vài câu. Đề N4: chỉ mở thử.
 
+### Thay đổi ngày 30/12: giọng nói, đề bài tiếng Nhật, soát lại bài
+
+- **Giọng nói:** hội thoại dùng giọng nữ và giọng nam riêng (`core/speech/VoiceCast.kt`). Đề thi: người nói 1 là nữ, 2 là nam. Bài học: Linh và Mai là hai giọng nữ khác nhau, giữ nguyên ở mọi bài; Tanaka một giọng nam, nhân viên, người bán, bác sĩ một giọng nam khác. Máy có ít giọng hơn số người thì đổi cao độ: giọng nam thấp hơn (pitch 0.8), giọng nữ cao hơn (1.15), người thứ hai cùng giới lệch thêm 0.1.
+- **Luyện tập không hiện Hán Việt:** bài tập, đọc, nghe, nói, viết và mặt sau thẻ ôn chỉ giữ nghĩa tiếng Việt. Màn Hán Việt và chi tiết từ vẫn giữ.
+- **Đề bài tiếng Nhật:** câu hỏi thi và bài tập hiện thêm một dòng đề bài tiếng Nhật kiểu JLPT (`QuestionType.japaneseInstruction`, `japaneseTitle`).
+- **Soát lại bài 2-28:** mỗi bài một subagent soát, đối chiếu cách dạy của Minna và Genki; đã sửa khoảng 90 dòng (thêm thứ tự xếp câu đúng khác, sửa giải thích, câu dịch). Câu đổi tiếng Nhật thì có ID mới, nên tiến độ ôn của câu đó bắt đầu lại.
+- Đã biên dịch, chạy đủ test và lint, xem ảnh các màn Bài tập, Đọc, Nghe, Nói, Viết, Ôn tập và Phòng thi, một số màn ở cả cỡ chữ lớn. Chưa nghe thử giọng trên điện thoại.
+
 ### Chưa kiểm chứng, cần điện thoại thật
 
 - Giọng đọc tiếng Nhật và phần Nghe. Máy ảo không có giọng tiếng Nhật nên phần Nghe bị khóa.
+- Giọng nam và giọng nữ: máy có đủ giọng hay phải đổi cao độ, và app có nhận đúng giọng nam, nữ của Samsung không.
 - Nhận dạng tiếng Nhật ngoại tuyến trên Samsung, nghe lại bản ghi và tự đánh giá.
 - Độ khắt khe khi chấm nét viết bằng ngón tay.
 - Widget: ba vùng chạm (phụ thuộc kích thước ô mà màn hình chính của Samsung báo), và việc vẽ lại lúc 4 giờ sáng.
@@ -104,7 +113,7 @@ Bản sao lưu không chứa bài nạp trên điện thoại, nên cần giữ 
 - Chưa thử ngắt app đúng lúc đang ghi dữ liệu khôi phục.
 - Trong bài điền, đáp án là một trợ từ thì giữ lời giải thích mặc định của trợ từ đó, ví dụ で sau tính từ な ở bài 17 vẫn hiện “nơi hành động”. Trong câu thường thì đã ghi lời giải thích riêng.
 - います trong ています trỏ tới từ いる nên hiện nghĩa “có, ở”; ý “đang” chỉ có trong phần ngữ pháp.
-- Ba chỗ câu chữ nên sửa, chưa sửa: `n4-5-s2-q21` (前の駅 khó hiểu, つぎの駅 rõ hơn), `n4-6-s2-q13` (やせるでしょうよ nghe xẵng, nên bỏ よ), `lessons/bai-18.txt` dòng 76 (いしゃに会いました không tự nhiên khi đi khám).
+- Hai chỗ câu chữ nên sửa, chưa sửa: `n4-5-s2-q21` (前の駅 khó hiểu, つぎの駅 rõ hơn), `n4-6-s2-q13` (やせるでしょうよ nghe xẵng, nên bỏ よ).
 - Widget: mở lại app từ danh sách ứng dụng gần đây có thể lặp lại lần chạm widget trước. Mới suy ra từ code, chưa gặp.
 
 ## Thiết kế trên canvas
@@ -136,7 +145,7 @@ python build.py --canvas   # cập nhật canvas.json sau khi đổi chiều cao
 
 ## Việc tiếp theo
 
-1. Cài lên Galaxy M34, chạy Kiểm tra máy, rồi thử Nghe, Nói, Viết và widget.
+1. Cài lên Galaxy M34, chạy Kiểm tra máy, rồi thử Nghe (giọng nam, giọng nữ), Nói, Viết và widget.
 2. Học thử bài 14 đến 28 và làm thử các đề mới trên máy ảo hoặc điện thoại, rồi sửa theo góp ý.
 3. Sửa các điểm còn lại ở mục Giới hạn đã biết.
 

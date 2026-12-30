@@ -41,9 +41,9 @@ giải thích: Trước とき dùng thể thường. Tính từ な thêm な: 
 chọn: Hồi học cấp ba, tôi đã chơi bóng đá. | *高校生のとき、サッカーをしました。 | 高校生とき、サッカーをしました。 | 高校生[な]とき、サッカーをしました。 | 高校生のとき、サッカーをします。 | vì: Danh từ thêm の trước とき; chuyện đã qua dùng しました.
 xếp: さびしいとき、母に電話します。 | Khi buồn tôi gọi điện cho mẹ. | vì: Tính từ い đứng thẳng trước とき.
 
-* V る とき・V た とき | lúc sắp làm, lúc đã làm
+* V る とき・V た とき | lúc làm (chưa xong), lúc đã làm xong
 mẫu: V(thể từ điển) とき / V(thể た) とき
-giải thích: Thể từ điển + とき: việc ở vế sau xảy ra trước hoặc trong lúc làm V. Thể た + とき: việc ở vế sau xảy ra sau khi V đã xong. 日本へ来るとき là trên đường sang Nhật, 日本へ来たとき là khi đã đến Nhật.
+giải thích: Thể từ điển + とき: việc ở vế sau xảy ra trước hoặc trong lúc làm V. Thể た + とき: việc ở vế sau xảy ra sau khi V đã xong. 日本へ来るとき là lúc chưa đến Nhật (trước khi đi hoặc trên đường đi), 日本へ来たとき là khi đã đến Nhật.
 うちを出るとき、[行ってきます:いってきます:con đi đây][と::nội dung nói, nghĩ]言います。 | Lúc ra khỏi nhà, tôi nói “Con đi đây”.
 日本へ来るとき、ひこうきの中でにほんごをべんきょうしました。 | Trên đường sang Nhật, tôi học tiếng Nhật trên máy bay.
 日本へ来たとき、駅で道にまよいました。 | Khi mới đến Nhật, tôi bị lạc đường ở ga.

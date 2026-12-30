@@ -401,6 +401,7 @@ private fun Transcript(ui: ListeningUi, actions: ListeningActions) {
                     line.words,
                     fontSize = 19.sp,
                     alwaysFurigana = ui.alwaysFurigana,
+                    showHanViet = false,
                     onWordClick = { actions.onTap(line.id, it) },
                     isTappable = { it.token.isExplained() },
                     selected = ui.selected?.takeIf { it.substringBefore(':') == line.id }?.substringAfter(':')?.toInt(),

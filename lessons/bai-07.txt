@@ -14,7 +14,7 @@ TỪ
 朝ごはん | あさごはん | bữa sáng
 ひるごはん | bữa trưa | viết: 昼ご飯
 ばんごはん | bữa tối | viết: 晩ご飯
-水 | みず | nước | ghi chú: Thường chỉ nước lạnh để uống.
+水 | みず | nước | ghi chú: Chỉ nước lạnh hoặc nước thường (không đun nóng); nước nóng là おゆ.
 おちゃ | trà | viết: お茶
 コーヒー | cà phê
 ぎゅうにゅう | sữa bò | viết: 牛乳
@@ -68,7 +68,7 @@ giải thích: Nơi diễn ra hành động đi với で. Còn đích đến c�
 うちでえいがを見ます。 | Tôi xem phim ở nhà.
 スーパーでにくとさかなを買いました。 | Tôi đã mua thịt và cá ở siêu thị.
 điền: こうえん(で)ひるごはんを食べます。 | へ に を | Tôi ăn trưa ở công viên. | vì: Nơi diễn ra việc ăn đi với で.
-chọn: Tôi nghe nhạc ở nhà. | *うちでおんがくを聞きます。 | うちへおんがくを聞きます。 | うちでおんがくを読みます。 | うちでおんがくを聞きました。 | vì: Nơi đi với で, “nghe” là 聞く, việc hiện tại dùng ます.
+chọn: Tôi nghe nhạc ở nhà. | *うちでおんがくを聞きます。 | うちへおんがくを聞きます。 | うちでおんがくを読みます。 | うちでおんがくを見ます。 | vì: Nơi đi với で, “nghe nhạc” là おんがくを聞く, không dùng 読む hay 見る.
 xếp: 私はレストランでさかなを食べます。 | Tôi ăn cá ở nhà hàng. | cũng: 私はさかなをレストランで食べます。 | cũng: レストランで私はさかなを食べます。 | vì: で đi sau nơi chốn, を đi sau món ăn.
 
 * V ませんか | cùng làm V không
@@ -91,7 +91,7 @@ xếp: うちでばんごはんを食べましょう。 | Mình ăn tối ở nh
 
 ĐỌC: Một ngày của Mai
 きのうの朝、マイさんはパンとたまごを食べました。 | Sáng hôm qua Mai đã ăn bánh mì và trứng.
-コーヒーも飲みました。 | Mai cũng đã uống cà phê.
+コーヒー[も::cũng, thay cho を]飲みました。 | Mai cũng đã uống cà phê.
 スーパーでやさいとぎゅうにゅうを買いました。 | Mai đã mua rau và sữa ở siêu thị.
 ひるはうちでてがみを書きました。 | Buổi trưa Mai viết thư ở nhà.
 午後はおんがくを聞きました。 | Buổi chiều Mai nghe nhạc.

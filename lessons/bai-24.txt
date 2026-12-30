@@ -71,15 +71,15 @@ chọn: Tôi có hẹn đi xem phim với bạn. | *ともだちとえいがを�
 
 ĐỌC: Bữa tiệc của công ty
 きのう、会社のパーティーがありました。 | Hôm qua có tiệc của công ty.
-マイさんはきれいな着物を着ていました。 | Mai mặc một bộ kimono đẹp.
+マイさんはきれいな着物を着て、パーティーに来ました。 | Mai mặc một bộ kimono đẹp đến dự tiệc.
 白いシャツを着て、ネクタイをしている人は社長です。 | Người mặc áo sơ mi trắng, thắt cà vạt là giám đốc.
 社長のとなりにいる女の人は社長のおくさんです。 | Người phụ nữ ở bên cạnh giám đốc là vợ giám đốc.
 めがねをかけている男の人は田中さんです。 | Người đàn ông đeo kính là anh Tanaka.
 マイさんがつくったケーキはとてもおいしかったです。 | Bánh Mai làm rất ngon.
 パーティーはとてもたのしかったです。 | Bữa tiệc rất vui.
-hỏi: Mai mặc gì? | *Kimono | Áo sơ mi trắng | Váy đỏ | câu 2 | vì: きれいな着物を着ていました.
+hỏi: Mai mặc gì? | *Kimono | Áo sơ mi trắng | Váy đỏ | câu 2 | vì: きれいな着物を着て、パーティーに来ました.
 hỏi: Người đeo kính là ai? | Giám đốc | *Anh Tanaka | Vợ giám đốc | câu 5 | vì: めがねをかけている男の人は…です.
-hỏi: Bánh ai làm rất ngon? | *Mai | Vợ giám đốc | Linh | câu 6 | vì: マイさんがつくったケーキはとてもおいしかったです.
+hỏi: Bánh do ai làm rất ngon? | *Mai | Vợ giám đốc | Linh | câu 6 | vì: マイさんがつくったケーキはとてもおいしかったです.
 
 NGHE: Người đội mũ
 cảnh: Linh và Mai nói chuyện ở bữa tiệc.

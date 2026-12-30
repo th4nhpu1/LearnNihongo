@@ -68,12 +68,12 @@ giải thích: Chỗ đau đi với が rồi đến いたいです. Bị sốt
 のどがいたいです。ねつもあります。 | Tôi đau họng. Tôi cũng bị sốt.
 điền: 足(が)いたいです。 | を に で | Tôi bị đau chân. | vì: Chỗ đau đi với が.
 chọn: Tôi bị sốt. | *ねつがあります。 | ねつがいます。 | ねつをあります。 | ねつがいたいです。 | vì: Bị sốt là ねつがあります.
-xếp: きのうからあたまがいたいです。 | Tôi bị đau đầu từ hôm qua. | vì: Chỗ đau + が + いたいです.
+xếp: きのうからあたまがいたいです。 | Tôi bị đau đầu từ hôm qua. | cũng: あたまがきのうからいたいです。 | vì: Chỗ đau + が + いたいです.
 
 ĐỌC: Linh bị ốm
 リンさんは今、病気です。 | Linh đang bị ốm.
-きのうからねつがあって、のどもいたいです。 | Từ hôm qua Linh bị sốt, họng cũng đau.
-今日、びょういんでいしゃに会いました。 | Hôm nay Linh đã gặp bác sĩ ở bệnh viện.
+きのうからねつがあって、あたまもいたいです。 | Từ hôm qua Linh bị sốt, đầu cũng đau.
+今日、いしゃに行きました。 | Hôm nay Linh đã đi khám bác sĩ.
 かぜでした。 | Linh bị cảm.
 毎日[三回:さんかい:ba lần]薬を飲まなければ[なりません:なりません:phải, đi sau なければ]。 | Mỗi ngày Linh phải uống thuốc ba lần.
 今日はおふろに入って[は::đọc “wa”, đi với いけません]いけません。 | Hôm nay Linh không được tắm bồn.
@@ -89,12 +89,12 @@ Bác sĩ: どうしましたか。 | Em bị làm sao?
 Linh: あたまがいたいです。ねつもあります。 | Em đau đầu. Em cũng bị sốt.
 Bác sĩ: のどもいたいですか。 | Họng có đau không?
 Linh: いいえ、のどはだいじょうぶです。 | Không, họng thì không sao ạ.
-Bác sĩ: かぜですね。この薬を朝とばんに飲んでください。 | Em bị cảm rồi. Hãy uống thuốc này vào buổi sáng và buổi tối.
+Bác sĩ: かぜですね。この薬を朝とひるとばんに飲んでください。 | Em bị cảm rồi. Hãy uống thuốc này vào buổi sáng, buổi trưa và buổi tối.
 Linh: あした、大学へ行ってもいいですか。 | Ngày mai em đi học được không ạ?
 Bác sĩ: いいえ、あしたはうちで休んでください。 | Không, ngày mai em hãy nghỉ ở nhà.
 Linh: はい、わかりました。 | Vâng, em hiểu rồi ạ.
 hỏi: Linh bị làm sao? | *Đau đầu và sốt | Đau họng và sốt | Đau chân | câu 2 | vì: あたまがいたいです。ねつもあります.
-hỏi: Linh phải uống thuốc khi nào? | *Buổi sáng và buổi tối | Chỉ buổi tối | Buổi trưa | câu 5 | vì: この薬を朝とばんに飲んでください.
+hỏi: Linh phải uống thuốc khi nào? | *Sáng, trưa và tối | Chỉ buổi tối | Sáng và tối | câu 5 | vì: この薬を朝とひるとばんに飲んでください.
 hỏi: Ngày mai Linh làm gì? | Đi học | *Nghỉ ở nhà | Đi bệnh viện | câu 7 | vì: あしたはうちで休んでください.
 
 NÓI

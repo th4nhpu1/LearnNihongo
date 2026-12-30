@@ -33,7 +33,7 @@ giải thích: あげます là mình cho người khác, hoặc người khác 
 田中さんは弟に本をくれました。 | Anh Tanaka đã cho em trai tôi sách.
 điền: リンさんが私にカードを(くれました)。 | あげました もらいました くれて | Linh đã tặng tôi tấm thiệp. | vì: Người khác cho mình dùng くれます.
 chọn: Mẹ đã cho tôi tiền. | *母がお金をくれました。 | 母がお金をあげました。 | 母にお金をくれました。 | 母がお金をもらいました。 | vì: Người cho đi với が, cho mình dùng くれました.
-xếp: ともだちが私にプレゼントをくれました。 | Bạn đã tặng quà cho tôi. | vì: Người cho + が, người nhận + に, quà + を.
+xếp: ともだちが私にプレゼントをくれました。 | Bạn đã tặng quà cho tôi. | cũng: 私にともだちがプレゼントをくれました。 | vì: Người cho + が, người nhận + に, quà + を.
 
 * V てあげます | làm giúp người khác
 mở rộng
@@ -61,7 +61,7 @@ xếp: 母にりょうりをつくってもらいました。 | Tôi được m�
 mở rộng
 mẫu: N(người giúp) が(chủ ngữ) V(thể て) くれます(cho mình)
 giải thích: Người khác làm giúp mình: người giúp + が, rồi thể て + くれます. Câu này thường mang ý biết ơn.
-田中さんがにもつを運んでくれました。 | Anh Tanaka đã chở đồ giúp tôi.
+田中さんがにもつを運んでくれました。 | Anh Tanaka đã mang đồ giúp tôi.
 マイさんはかさをかしてくれました。 | Mai đã cho tôi mượn ô.
 父がじてんしゃを直してくれました。 | Bố đã sửa xe đạp cho tôi.
 điền: リンさんが東京を(あんないして)くれました。 | あんないする あんないした あんないし | Linh đã dẫn tôi đi tham quan Tokyo. | vì: くれます đi sau thể て.

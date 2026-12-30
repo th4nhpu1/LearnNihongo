@@ -41,7 +41,7 @@ CHỮ HÁN
 NGỮ PHÁP
 
 * N が すきです・きらいです | thích, ghét N
-mẫu: N(người) は(đọc “wa”) N が(chủ ngữ) すき(thích) です(lịch sự)
+mẫu: N(người) は(đọc “wa”) N が(đối tượng) すき(thích) です(lịch sự)
 giải thích: Người thích hoặc ghét đi với は, thứ được thích hoặc ghét đi với が, không dùng を. すき và きらい là tính từ な.
 私はサッカーがすきです。 | Tôi thích bóng đá.
 マイさんはどんなスポーツがすきですか。 | Mai thích môn thể thao nào?
@@ -51,18 +51,18 @@ chọn: Tôi ghét tuyết. | *私はゆきがきらいです。 | 私はゆき�
 xếp: 私はりょうりがすきです。 | Tôi thích nấu ăn. | vì: Người thích đi với は đứng trước, thứ được thích đi với が.
 
 * N が じょうずです・へたです | giỏi, kém N
-mẫu: N(người) は(đọc “wa”) N が(chủ ngữ) じょうず(giỏi) です(lịch sự)
+mẫu: N(người) は(đọc “wa”) N が(đối tượng) じょうず(giỏi) です(lịch sự)
 giải thích: Kỹ năng đi với が. じょうず dùng để khen người khác; nói về mình thì tránh じょうず. へた có thể dùng cho mình.
 マイさんはりょうりがじょうずです。 | Mai nấu ăn giỏi.
-田中先生はピアノがじょうずです。 | Thầy Tanaka chơi đàn piano giỏi.
+田中さんはピアノがじょうずです。 | Anh Tanaka chơi đàn piano giỏi.
 私はうたがへたです。 | Tôi hát dở.
 điền: マイさんはうたが(じょうず)です。 | へた すき きらい | Mai hát giỏi. | vì: “Giỏi” là じょうず.
 chọn: Tôi chơi bóng đá dở. | *私はサッカーがへたです。 | 私はサッカーがじょうずです。 | 私はサッカーがきらいです。 | 私はサッカーをへたです。 | vì: “Dở” là へた, môn thể thao đi với が.
 
 * N が わかります | hiểu N
-mẫu: N(người) は(đọc “wa”) N が(chủ ngữ) よく(rõ) わかります(hiểu)
+mẫu: N(người) は(đọc “wa”) N が(đối tượng) よく(rõ) わかります(hiểu)
 giải thích: Thứ được hiểu đi với が. Mức độ đứng trước わかります: よく (rõ), だいたい (đại khái), すこし (một chút), ぜんぜん (hoàn toàn không, đi với わかりません).
-マイさんは英語がよくわかります。 | Mai hiểu tiếng Anh rất rõ.
+マイさんは英語がよくわかります。 | Mai hiểu tiếng Anh tốt.
 にほんごはだいたいわかります。 | Tiếng Nhật thì tôi hiểu đại khái.
 このかんじはぜんぜんわかりません。 | Chữ Hán này tôi hoàn toàn không hiểu.
 điền: 私はかんじが(ぜんぜん)わかりません。 | よく すこし だいたい | Tôi hoàn toàn không hiểu chữ Hán. | vì: “Hoàn toàn không” là ぜんぜん.
@@ -116,7 +116,7 @@ hỏi: Ai nấu ăn giỏi? | Linh | Tanaka | *Mai | câu 7 | vì: マイさん�
 
 NÓI
 このまちはゆきが少ないです。 | Thành phố này ít tuyết.
-私はにほんごをすこし話します。 | Tôi nói được một chút tiếng Nhật.
+私はにほんごをすこし話します。 | Tôi nói một chút tiếng Nhật.
 かんじはあまりわかりません。 | Chữ Hán thì tôi không hiểu lắm.
 きのうはとてもたのしかったです。 | Hôm qua rất vui.
 りょこうはどうでしたか。 | Chuyến du lịch thế nào?

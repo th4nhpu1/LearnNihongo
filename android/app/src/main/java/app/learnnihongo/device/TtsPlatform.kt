@@ -11,6 +11,8 @@ data class TtsVoice(
     val needsNetwork: Boolean,
     val notInstalled: Boolean,
     val quality: Int,
+    /** As the engine reports them; some say whether the voice is a woman's or a man's. */
+    val features: Set<String> = emptySet(),
 )
 
 interface TtsListener {
@@ -77,6 +79,7 @@ private class AndroidTtsEngine(private val tts: TextToSpeech) : TtsEngine {
         needsNetwork = voice.isNetworkConnectionRequired,
         notInstalled = voice.features.orEmpty().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED),
         quality = voice.quality,
+        features = voice.features.orEmpty(),
     )
 
     override fun selectVoice(name: String): Boolean {

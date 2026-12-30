@@ -274,6 +274,7 @@ private fun Details(item: ReviewItemUi, ui: ResultUi, actions: ResultActions) {
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Box(Modifier.fillMaxWidth().height(2.dp).background(Palette.ExamPanel))
+        if (item.instructionJa.isNotEmpty()) Text(japaneseInline(item.instructionJa), style = Type.smallStrong)
         Text(japaneseInline(item.instruction), style = Type.small)
         if (item.passage.isNotEmpty()) Passage(item.passage)
         if (item.script.isNotEmpty()) Transcript(item, ui, actions)
