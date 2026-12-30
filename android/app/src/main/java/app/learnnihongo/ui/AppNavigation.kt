@@ -16,6 +16,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import app.learnnihongo.data.AppContainer
+import app.learnnihongo.ui.components.TabBar
+import app.learnnihongo.ui.hanviet.hanVietScreens
+import app.learnnihongo.ui.kana.KanaRoutes
+import app.learnnihongo.ui.kana.kanaScreens
 import app.learnnihongo.ui.exam.ExamResumeEffect
 import app.learnnihongo.ui.exam.examScreens
 import app.learnnihongo.ui.lesson.LessonScreen
@@ -23,6 +27,8 @@ import app.learnnihongo.ui.lesson.LessonViewModel
 import app.learnnihongo.ui.lessonimport.ImportRoute
 import app.learnnihongo.ui.path.PathScreen
 import app.learnnihongo.ui.path.PathViewModel
+import app.learnnihongo.ui.profile.RestoreFromBackup
+import app.learnnihongo.ui.profile.profileScreens
 import app.learnnihongo.ui.setup.setupDeps
 import app.learnnihongo.ui.theme.LocalReducedMotion
 import app.learnnihongo.ui.theme.Motion
@@ -38,14 +44,7 @@ fun AppNavigation(container: AppContainer, nav: NavHostController = rememberNavC
     val exit: ExitTransition =
         if (reduced) ExitTransition.None else fadeOut(tween(Motion.SELECTION, easing = Motion.Ease))
 
-    /** The tabs share one back entry above Hôm nay. */
-    fun openTab(index: Int) {
-        nav.navigate(TabRoutes[index]) {
-            popUpTo(Routes.TODAY) { saveState = true }
-            launchSingleTop = true
-            restoreState = true
-        }
-    }
+    fun openTab(index: Int) = nav.openTab(index)
 
     NavHost(
         nav,
@@ -81,6 +80,7 @@ fun AppNavigation(container: AppContainer, nav: NavHostController = rememberNavC
                     onTab = { if (it != 1) openTab(it) },
                     onSources = { nav.navigate(Routes.SOURCES) },
                     onImport = { nav.navigate(Routes.IMPORT) },
+                    onKana = { nav.navigate(KanaRoutes.KANA) },
                 )
             }
         }
@@ -100,9 +100,12 @@ fun AppNavigation(container: AppContainer, nav: NavHostController = rememberNavC
                 }
             }
         }
-        learnScreens(container.studyDeps(), container.setupDeps(), nav)
+        learnScreens(container.studyDeps(), container.setupDeps(), nav) { RestoreFromBackup(container) }
         practiceScreens(container, nav)
         examScreens(container, nav, ::openTab)
+        hanVietScreens(container, nav, bottomBar = { TabBar(MainTabs, 3, { if (it != 3) openTab(it) }) })
+        kanaScreens(container, nav)
+        profileScreens(container, nav, ::openTab)
     }
     ExamResumeEffect(container, nav)
 }

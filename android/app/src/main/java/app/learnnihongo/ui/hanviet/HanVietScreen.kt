@@ -89,6 +89,9 @@ private val Ground = Palette.GroundHanViet
 /** The pale row the design puts an example on. */
 private val RowGround = androidx.compose.ui.graphics.Color(0xFFFFF0EC)
 
+/** The heading, the search field and the tabs. */
+private const val ITEMS_ABOVE_PATTERNS = 3
+
 private fun upper(text: String) = text.uppercase(VietnameseLocale)
 
 /**
@@ -101,6 +104,7 @@ fun HanVietScreen(
     actions: HanVietActions,
     onBack: (() -> Unit)? = null,
     bottomBar: (@Composable () -> Unit)? = null,
+    showFirst: SoundPattern? = null,
 ) {
     val typing = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     val list = rememberLazyListState()
@@ -112,6 +116,12 @@ fun HanVietScreen(
             list.scrollToItem(0)
         }
     }
+    // A link to a pattern further down brings it into view, once.
+    var brought by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (!brought && showFirst != null && showFirst.ordinal > 0) list.scrollToItem(ITEMS_ABOVE_PATTERNS + showFirst.ordinal)
+        brought = true
+    }
     val footer = ui.query.isBlank() && ui.tab == HanVietTab.PATTERNS && !typing
     val tabs = bottomBar.takeUnless { typing }
     Column(
@@ -121,13 +131,17 @@ fun HanVietScreen(
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
             .imePadding(),
     ) {
+        // Pinned: a link may open the list further down, and the way out must stay in sight.
+        if (onBack != null) {
+            RoundIconButton(AppIcon.BACK, "Quay lại", onBack, Modifier.padding(start = 20.dp, top = 12.dp))
+        }
         LazyColumn(
             Modifier.weight(1f).fillMaxWidth().testTag("content"),
             state = list,
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            item(key = "head") { Header(onBack) }
+            item(key = "head") { Header() }
             item(key = "search") { SearchField(ui.query, actions.onQuery) }
             if (ui.query.isNotBlank()) {
                 ui.result?.let { results(it, actions) }
@@ -160,9 +174,8 @@ fun HanVietScreen(
 }
 
 @Composable
-private fun Header(onBack: (() -> Unit)?) {
+private fun Header() {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        if (onBack != null) RoundIconButton(AppIcon.BACK, "Quay lại", onBack)
         Text("Hán Việt", style = Type.headline.copy(fontSize = 32.sp), modifier = Modifier.semantics { heading() })
         Text("Đoán âm On từ âm Hán Việt. Đây là xu hướng, có ngoại lệ.", style = Type.small)
     }

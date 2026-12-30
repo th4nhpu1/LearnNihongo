@@ -213,7 +213,7 @@ class ReviewViewModel(
     }
 
     fun play() {
-        card()?.let { speaker.speak(it.speak) }
+        card()?.let { speaker.speak(it.speak, speaker.preferredSpeed) }
     }
 
     fun stopAudio() = speaker.stop()

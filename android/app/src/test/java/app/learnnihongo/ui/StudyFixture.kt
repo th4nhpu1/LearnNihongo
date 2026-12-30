@@ -16,7 +16,9 @@ import app.learnnihongo.device.FakeSpeaker
 import app.learnnihongo.device.RecognizerStatus
 import app.learnnihongo.device.VoiceState
 import app.learnnihongo.ui.setup.SetupDeps
+import app.learnnihongo.ui.study.settle
 import java.io.File
+import java.time.Duration
 import java.time.Clock
 import java.time.Instant
 import java.time.ZoneOffset
@@ -45,7 +47,13 @@ class StudyFixture(voice: VoiceState = VoiceState.READY, recognition: Recognizer
     val setupDone = MutableStateFlow(false)
     val setup = SetupDeps(speaker, repository, { recognizer }, setupDone) { setupDone.value = true }
 
-    fun close() = db.close()
+    /** Screen models are never cleared here, so their database work is let go before the database is. */
+    fun close() {
+        // Past the stop timeout of the models' state flows.
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(6))
+        settle()
+        db.close()
+    }
 }
 
 /** Collects [flow] and pumps the main looper until [ready] holds. */

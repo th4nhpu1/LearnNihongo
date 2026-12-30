@@ -62,6 +62,9 @@ class StudyWorld {
 
     fun close() {
         collectors.cancel()
+        // Past the stop timeout of the models' state flows, so no query is left running on the closed database.
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(6))
+        settle()
         scope.cancel()
         db.close()
         file.delete()

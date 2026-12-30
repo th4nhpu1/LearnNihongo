@@ -33,7 +33,18 @@ object AssetWriter {
 
     /** The bundled content with the compiled lesson added or replaced. */
     fun merge(content: Content, result: CompileResult): Content =
-        result.addTo(content.keeping(content.lessons.filter { it.number != result.number }))
+        result.addTo(content.keeping(content.lessons.filter { it.number != result.number })).inLessonOrder()
+
+    /**
+     * Words and kanji in the order the lessons list them, and each kanji's words in the order of the words,
+     * so that bundling an older lesson again moves nothing.
+     */
+    private fun Content.inLessonOrder(): Content {
+        val words = lessons.flatMap { it.vocab }.distinct().mapNotNull { vocabById[it] }
+        val taught = lessons.flatMap { it.kanji }.distinct().mapNotNull { kanjiById[it] }
+            .map { k -> k.copy(words = words.filter { k.char in it.ja }.map { it.id }) }
+        return Content(lessons, words, taught, strokes)
+    }
 
     fun write(folder: File, content: Content, number: Int) {
         folder.mkdirs()

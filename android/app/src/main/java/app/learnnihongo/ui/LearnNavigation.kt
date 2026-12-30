@@ -25,6 +25,8 @@ import app.learnnihongo.ui.exercise.ExerciseViewModel
 import app.learnnihongo.ui.grammar.GrammarActions
 import app.learnnihongo.ui.grammar.GrammarScreen
 import app.learnnihongo.ui.grammar.GrammarViewModel
+import app.learnnihongo.ui.hanviet.HanVietRoutes
+import app.learnnihongo.ui.kana.KanaRoutes
 import app.learnnihongo.ui.setup.SetupDeps
 import app.learnnihongo.ui.setup.SetupRoute
 import app.learnnihongo.ui.sources.SourcesScreen
@@ -42,12 +44,19 @@ private fun optional(name: String) = navArgument(name) {
 }
 
 /** S01, S05, S06, S09, S15 and the data sources page. */
-fun NavGraphBuilder.learnScreens(deps: StudyDeps, setup: SetupDeps, nav: NavHostController) {
+fun NavGraphBuilder.learnScreens(
+    deps: StudyDeps,
+    setup: SetupDeps,
+    nav: NavHostController,
+    restore: @Composable () -> Unit = {},
+) {
     val back: () -> Unit = { nav.popBackStack() }
 
     fun openSetup(lessonId: String): () -> Unit = { nav.navigate(Routes.setup(lessonId)) }
 
-    composable(Routes.SETUP) { SetupRoute(setup, first = false, onDone = back) }
+    composable(Routes.SETUP) {
+        SetupRoute(setup, first = false, onDone = back, onKana = { nav.navigate(KanaRoutes.KANA) }, restore = restore)
+    }
 
     composable(Routes.SOURCES) { SourcesScreen(back) }
 
@@ -133,6 +142,7 @@ fun NavGraphBuilder.learnScreens(deps: StudyDeps, setup: SetupDeps, nav: NavHost
                     onWrite = { nav.navigate(Routes.write(home, it)) },
                     onOpen = { nav.navigate(Routes.word(home, it)) },
                     onSetup = openSetup(home),
+                    onPattern = { nav.navigate(HanVietRoutes.pattern(it)) },
                 ),
             )
         }

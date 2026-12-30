@@ -7,6 +7,8 @@ import android.os.Bundle
 import app.learnnihongo.core.content.ContentLoader
 import app.learnnihongo.core.lessonpack.KanjiDataFile
 import app.learnnihongo.core.srs.StudyCalendar
+import app.learnnihongo.data.backup.AndroidBackupFiles
+import app.learnnihongo.data.backup.BackupStore
 import app.learnnihongo.data.db.ProgressDatabase
 import app.learnnihongo.data.db.RoomProgressRepository
 import app.learnnihongo.data.lessonpack.LessonStore
@@ -23,6 +25,7 @@ import app.learnnihongo.device.DeviceSpeaker
 import app.learnnihongo.device.Recognizer
 import app.learnnihongo.device.Recorder
 import app.learnnihongo.device.Speaker
+import app.learnnihongo.reminder.Reminders
 import java.io.File
 import java.io.FileNotFoundException
 import java.time.Clock
@@ -30,8 +33,11 @@ import java.time.ZoneId
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 
 /** The app's few shared objects, created by hand. One per process. */
 class AppContainer(context: Context) {
@@ -64,6 +70,18 @@ class AppContainer(context: Context) {
 
     private val database = ProgressDatabase.open(app)
 
+    val settings = SettingsStore.open(app)
+
+    /** Export and restore (UC13). */
+    val backup = BackupStore(
+        database, settings, AndroidBackupFiles(app.contentResolver), File(app.filesDir, "restore"), exams, calendar,
+    )
+
+    init {
+        // A restore that was cut off is finished or forgotten before anything reads what is saved.
+        if (backup.interrupted) runBlocking { backup.recover() }
+    }
+
     /** Everything the app saves. */
     val study: StudyRepository = RoomProgressRepository(
         database,
@@ -78,8 +96,6 @@ class AppContainer(context: Context) {
 
     /** What the S02 to S04 screens read. The debug gallery swaps in sample data. */
     var progress: ProgressRepository = study
-
-    val settings = SettingsStore.open(app)
 
     private val main = AndroidMainThread()
 
@@ -134,4 +150,21 @@ class AppContainer(context: Context) {
 
     /** What S11 searches; read on first use. */
     val hanViet by lazy { HanVietRepository(content, { assets.open("kanjidata/jouyou.tsv") }) }
+
+    init {
+        // Settings that no screen reads for itself (UC14).
+        (study as RoomProgressRepository).sessionLimit = { settings.settings.first().cardsPerSession }
+        scope.launch { settings.settings.collect { speaker.preferredSpeed = it.speechSpeed } }
+    }
+
+    /** The daily reminder (UC15). */
+    val reminders = Reminders(app, settings, study, calendar)
+
+    init {
+        // Follows the switch and the time, also after a restore; setting it again on each start is harmless.
+        scope.launch {
+            settings.settings.map { it.reminderOn to it.reminderMinutes }.distinctUntilChanged()
+                .collect { (on, minutes) -> reminders.apply(on, minutes) }
+        }
+    }
 }
