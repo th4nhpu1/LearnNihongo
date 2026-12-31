@@ -76,7 +76,7 @@ Bản sao lưu không chứa bài nạp trên điện thoại, nên cần giữ 
 
 ### Đã kiểm tra
 
-- Trên máy tính, ngày 30/12/2026: `:core` 178 test, `:app` 257 test (gồm test chụp màn hình), 0 lỗi. Lint 0 lỗi, 12 cảnh báo. `validate.py` và `validate_exams.py` đạt (`validate_exams.py` trên Windows cần đặt `PYTHONIOENCODING=utf-8`), dùng tệp KANJIDIC2 thật.
+- Trên máy tính, ngày 31/12/2026: `:core` 189 test, `:app` 288 test (gồm test chụp màn hình), 0 lỗi. Lint 0 lỗi, 12 cảnh báo. `validate.py` và `validate_exams.py` đạt (`validate_exams.py` trên Windows cần đặt `PYTHONIOENCODING=utf-8`), dùng tệp KANJIDIC2 thật.
 - Chạy test hằng ngày: thêm `-Pquick` để bỏ qua test chụp màn hình. Chạy đủ trước khi merge hoặc sau khi sửa màn hình. Máy đang nặng (chơi game chẳng hạn) thì test chậm đi nhiều.
 - Bài 4 đến 13: đã đọc lại từng câu, từng đáp án, cách tách từ và cách đọc, xem ảnh các màn chính ở hai cỡ chữ. Chưa học thử trên máy ảo.
 - Bài 14 đến 28 (30/12/2026): đã đọc lại từng câu, đáp án và cách tách từ, rồi một lượt soát riêng. Đã sửa: bảy câu xếp nhận thêm trật tự khác cũng đúng, bỏ âm はは của 姉. `check` không còn lưu ý nào ngoài お兄さん. Chưa xem ảnh màn hình của các bài này, chưa học thử.
@@ -96,7 +96,7 @@ Bản sao lưu không chứa bài nạp trên điện thoại, nên cần giữ 
 
 ### Thay đổi ngày 31/12: âm thanh, tô chữ, ôn thẻ
 
-**Chưa biên dịch và chưa chạy trên app.** Phiên làm việc không tải được Android SDK (`dl.google.com` bị chặn). Chỉ `:core` được chạy (76 test của phần ôn, nét viết, bài học và chuỗi ngày, đều đạt); các file Kotlin đã sửa mới được kiểm cú pháp. Trước khi cài, chạy `.\gradlew.bat :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug`.
+Đã biên dịch, chạy đủ test và lint, xem ảnh các màn Ôn tập, Viết, Bài tập, Chi tiết chữ Hán và Cá nhân ở cỡ chữ thường và 150%. Chưa nghe thử âm thanh, chưa thử trên điện thoại.
 
 - **Âm thanh hiệu ứng:** đúng, sai, tiếp tục, hoàn thành (`res/raw/sfx_*.wav`, tạo bằng `tools/make_sounds.py`). Công tắc "Âm thanh hiệu ứng" ở Cá nhân. Phòng thi không có âm thanh.
 - **Bài tập:** trả lời đúng thì máy đọc cả câu; đúng hay sai đều có nút "Nghe câu đúng".
@@ -109,6 +109,7 @@ Bản sao lưu không chứa bài nạp trên điện thoại, nên cần giữ 
 
 - Giọng đọc tiếng Nhật và phần Nghe. Máy ảo không có giọng tiếng Nhật nên phần Nghe bị khóa.
 - Giọng nam và giọng nữ: máy có đủ giọng hay phải đổi cao độ, và app có nhận đúng giọng nam, nữ của Samsung không.
+- Âm thanh hiệu ứng: độ to, và câu đọc có bắt đầu gọn sau tiếng báo đúng không.
 - Nhận dạng tiếng Nhật ngoại tuyến trên Samsung, nghe lại bản ghi và tự đánh giá.
 - Độ khắt khe khi chấm nét viết bằng ngón tay.
 - Widget: ba vùng chạm (phụ thuộc kích thước ô mà màn hình chính của Samsung báo), và việc vẽ lại lúc 4 giờ sáng.
@@ -125,6 +126,8 @@ Bản sao lưu không chứa bài nạp trên điện thoại, nên cần giữ 
 - Trong bài điền, đáp án là một trợ từ thì giữ lời giải thích mặc định của trợ từ đó, ví dụ で sau tính từ な ở bài 17 vẫn hiện “nơi hành động”. Trong câu thường thì đã ghi lời giải thích riêng.
 - います trong ています trỏ tới từ いる nên hiện nghĩa “có, ở”; ý “đang” chỉ có trong phần ngữ pháp.
 - Hai chỗ câu chữ nên sửa, chưa sửa: `n4-5-s2-q21` (前の駅 khó hiểu, つぎの駅 rõ hơn), `n4-6-s2-q13` (やせるでしょうよ nghe xẵng, nên bỏ よ).
+- Ôn tập: không còn mức Dễ, nên từ dễ quay lại thường hơn; chọn đoán trúng vẫn tính là nhớ.
+- Ôn tập, kết quả viết chữ Hán: ô nhỏ nên nhãn か chạm vào đầu nét của vài chữ, ví dụ 学.
 - Widget: mở lại app từ danh sách ứng dụng gần đây có thể lặp lại lần chạm widget trước. Mới suy ra từ code, chưa gặp.
 
 ## Thiết kế trên canvas
@@ -156,7 +159,7 @@ python build.py --canvas   # cập nhật canvas.json sau khi đổi chiều cao
 
 ## Việc tiếp theo
 
-1. Cài lên Galaxy M34, chạy Kiểm tra máy, rồi thử Nghe (giọng nam, giọng nữ), Nói, Viết và widget.
+1. Cài lên Galaxy M34, chạy Kiểm tra máy, rồi thử Nghe (giọng nam, giọng nữ), Nói, Viết, Ôn tập, âm thanh hiệu ứng và widget.
 2. Học thử bài 14 đến 28 và làm thử các đề mới trên máy ảo hoặc điện thoại, rồi sửa theo góp ý.
 3. Sửa các điểm còn lại ở mục Giới hạn đã biết.
 
