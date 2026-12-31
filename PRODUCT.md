@@ -31,7 +31,7 @@ It uses what a Vietnamese speaker already knows: Hán Việt readings sit under 
 ## Capabilities and Constraints
 
 - Lesson parts, in order: Từ vựng, Ngữ pháp, Kanji, Bài tập ngữ pháp, Đọc, Nghe, Nói, Viết.
-- Daily spaced repetition with four grades: Quên, Khó, Được, Dễ.
+- Daily spaced repetition that grades itself: words by four choices in both directions, kanji by writing from memory.
 - Exam room (Phòng thi) for N5 and N4. Lessons stop at N5. Results are estimates, always labelled "ước tính".
 - Speaking feedback covers recognized words only, never pitch accent.
 - During an exam there is no furigana, Hán Việt, translation, hint or feedback.

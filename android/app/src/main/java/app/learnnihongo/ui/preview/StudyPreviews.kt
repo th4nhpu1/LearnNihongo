@@ -8,6 +8,9 @@ import app.learnnihongo.core.content.ContentLoader
 import app.learnnihongo.core.content.ParticleExercise
 import app.learnnihongo.core.content.rubyWord
 import app.learnnihongo.core.lesson.Score
+import app.learnnihongo.core.strokes.CharacterPractice
+import app.learnnihongo.core.strokes.KanjiVgPath
+import app.learnnihongo.core.strokes.WritingMode
 import app.learnnihongo.device.RecognizerStatus
 import app.learnnihongo.device.VoiceState
 import app.learnnihongo.ui.AudioUi
@@ -33,6 +36,9 @@ import app.learnnihongo.ui.words.WordsScreen
 import app.learnnihongo.ui.words.WordsState
 import app.learnnihongo.ui.words.kanjiCards
 import app.learnnihongo.ui.words.vocabCards
+import app.learnnihongo.ui.write.TraceBox
+import app.learnnihongo.ui.write.WriteActions
+import app.learnnihongo.ui.write.writeUi
 
 /** The previews of S01, S05, S06, S09 and S15 show the bundled content itself. */
 @Composable
@@ -80,8 +86,11 @@ private fun Grammar(index: Int, furigana: Boolean = false, lookup: Boolean = fal
 @PhonePreviews @Composable private fun GrammarLookup() = Grammar(3, lookup = true)
 
 @Composable
-private fun Word(id: String, added: Boolean = false) = WithContent {
-    DetailScreen(DetailState(detail(it, id), added), DetailActions())
+private fun Word(id: String, added: Boolean = false) = WithContent { content ->
+    DetailScreen(DetailState(detail(content, id), added), DetailActions()) { char ->
+        val strokes = content.strokes.getValue(char).map(KanjiVgPath::parse)
+        TraceBox(writeUi(content, char, CharacterPractice(strokes, WritingMode.TRACE), 0, 1, true), WriteActions())
+    }
 }
 
 @PhonePreviews @Composable private fun DetailWord() = Word("v-gakusei", added = true)

@@ -46,10 +46,12 @@ data class BackupSettings(
     val reminderOn: Boolean = false,
     val reminderMinutes: Int = Settings.DEFAULT_REMINDER_MINUTES,
     val cardsPerSession: Int = Settings.DEFAULT_CARDS,
+    val soundEffects: Boolean = true,
 )
 
 fun Settings.forBackup() = BackupSettings(
     alwaysShowFurigana, reduceMotion, speechSpeed, reminderOn, reminderMinutes, cardsPerSession,
+    soundEffects,
 )
 
 /** Everything the learner has done: one list for each saved table, and the settings. */

@@ -118,7 +118,8 @@ fun WordsScreen(state: WordsState, actions: WordsActions) {
             }
             if (state.audio.unavailable) item { VoiceNotice(state.audio, actions.onSetup) }
             if (!state.allReadings) {
-                item { Text("Chạm vào chữ để hiện cách đọc, chạm vào nghĩa để xem chi tiết.", style = Type.small) }
+                val detail = if (state.kanjiTab) "xem chi tiết và tô chữ" else "xem chi tiết"
+                item { Text("Chạm vào chữ để hiện cách đọc, chạm vào nghĩa để $detail.", style = Type.small) }
             }
             items(rows(state.cards, large), key = { it.first().id }) { row ->
                 Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {

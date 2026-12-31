@@ -23,6 +23,8 @@ import kotlinx.coroutines.flow.map
 
 data class Settings(
     val alwaysShowFurigana: Boolean = false,
+    /** The sounds for right, wrong, next and finished. */
+    val soundEffects: Boolean = true,
     /** Null follows the system's animation setting. */
     val reduceMotion: Boolean? = null,
     val setupDone: Boolean = false,
@@ -53,6 +55,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
         .map {
             Settings(
                 alwaysShowFurigana = it[FURIGANA] ?: false,
+                soundEffects = it[SOUND_EFFECTS] ?: true,
                 reduceMotion = it[REDUCE_MOTION],
                 setupDone = it[SETUP_DONE] ?: false,
                 microphoneRefused = it[MICROPHONE_REFUSED] ?: false,
@@ -67,6 +70,8 @@ class SettingsStore(private val store: DataStore<Preferences>) {
         .distinctUntilChanged()
 
     suspend fun setAlwaysShowFurigana(value: Boolean) = edit { it[FURIGANA] = value }
+
+    suspend fun setSoundEffects(value: Boolean) = edit { it[SOUND_EFFECTS] = value }
 
     suspend fun setReduceMotion(value: Boolean?) = edit {
         if (value == null) it.remove(REDUCE_MOTION) else it[REDUCE_MOTION] = value
@@ -96,6 +101,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
     suspend fun replace(value: BackupSettings) {
         store.edit {
             it[FURIGANA] = value.alwaysShowFurigana
+            it[SOUND_EFFECTS] = value.soundEffects
             val motion = value.reduceMotion
             if (motion == null) it.remove(REDUCE_MOTION) else it[REDUCE_MOTION] = motion
             it[SPEECH_SPEED] = value.speechSpeed.name
@@ -115,6 +121,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
 
     companion object {
         private val FURIGANA = booleanPreferencesKey("always_show_furigana")
+        private val SOUND_EFFECTS = booleanPreferencesKey("sound_effects")
         private val REDUCE_MOTION = booleanPreferencesKey("reduce_motion")
         private val SETUP_DONE = booleanPreferencesKey("setup_done")
         private val MICROPHONE_REFUSED = booleanPreferencesKey("microphone_refused")

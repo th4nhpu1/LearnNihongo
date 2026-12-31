@@ -390,13 +390,13 @@ Heavy, round and easy to hit.
 
 ### Cards
 - **Karuta card:** white, skill border, kana circle, word with Hán Việt. Sizes are in Shapes.
-- **Fold:** a mint flap with a curved top edge covers the bottom of a hidden card and invites the flip.
+- **Fold:** a mint flap with a curved top edge covers the bottom of the pile on Hôm nay.
 - **Lesson part cards (S04):** done is a medium card with a check and "Đã xong"; next is a full-width hero card with the reading cat; not started is a small card with "Chưa học".
 - **Rule card (S05):** the one card filled with its skill colour, with white text and white slots for A and B.
-- **Grade buttons (S10):** Quên `#E8452F`, Khó `#E57A00`, Được `#1FA36B`, Dễ `#2B6FE0`; 4px border, 76 high, each with its next interval. These colours mean a grade here, not a skill.
+- **Review card (S10):** a word is asked on a medium karuta card with four choices under it, a kanji in the writing box from memory. There are no grade buttons: the answer grades itself, and the panel says when the card comes back.
 
 ### Choices and answer states
-Used in Đọc, Nghe and the exam: at least 52 high, 3px border, radius 18.
+Used in Đọc, Nghe, Ôn tập and the exam: at least 52 high, 3px border, radius 18.
 
 | State | Border | Ground | Mark | Word |
 |---|---|---|---|---|
@@ -452,10 +452,9 @@ Main easing: `cubic-bezier(.16,1,.3,1)`.
 
 | Motion | Value |
 |---|---|
-| Card flip | 700ms on the vertical axis, perspective 1200px. Faces swap at 200ms; the card lifts 6px late in the turn, then settles |
 | Land (correct choice, panel, dialog) | 300ms from 8px above and -3 degrees |
 | Deal (next review card, exercise panel) | 300ms from 16px below, scale 0.95, opacity 0.4 |
-| Graded card leaves | 260ms, ease-in: Quên left, Khó down, Được up, Dễ right |
+| Answered card leaves | 260ms, ease-in: wrong left, right up |
 | Correct particle lands in the blank | 550ms from 90px below, comes to rest at -6 degrees |
 | Selection, arrow | 200 to 250ms |
 | Press | 150ms |
@@ -464,7 +463,7 @@ Main easing: `cubic-bezier(.16,1,.3,1)`.
 | Sound bars | 500 to 700ms loop, only while playing or recording |
 | Hôm nay | the cat reaches and the top card tilts once, 1.6s after a 300ms delay |
 
-**Reduced motion:** every animation and transition is off and every change is instant, including the flip, the graded card and automatic scrolling. Nothing is lost: sound and recording also have words ("Đang phát", "Đang ghi"). In the app, follow Android's "Remove animations" setting.
+**Reduced motion:** every animation and transition is off and every change is instant, including the answered card and automatic scrolling. Nothing is lost: sound and recording also have words ("Đang phát", "Đang ghi"). In the app, follow Android's "Remove animations" setting.
 
 **The Quiet Exam Rule.** S17 has no cat, tilt or motion whatever the system setting, and no furigana, Hán Việt, translation, hint or feedback.
 

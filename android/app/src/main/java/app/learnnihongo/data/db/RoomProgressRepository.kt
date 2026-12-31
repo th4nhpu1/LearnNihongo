@@ -22,6 +22,7 @@ import app.learnnihongo.core.srs.ReviewState
 import app.learnnihongo.core.srs.Scheduler
 import app.learnnihongo.core.srs.SessionEntry
 import app.learnnihongo.core.srs.StudyCalendar
+import app.learnnihongo.core.strokes.WritingMode
 import app.learnnihongo.core.strokes.WritingResult
 import app.learnnihongo.data.ComprehensionRecord
 import app.learnnihongo.data.LastOpened
@@ -434,7 +435,7 @@ class RoomProgressRepository(
         }
 
     override val writtenCharacters: Flow<Set<String>> =
-        observe("writing_result") { dao.writtenCharacters().toSet() }
+        observe("writing_result") { dao.writtenCharacters(WritingMode.MEMORY).toSet() }
 
     override suspend fun saveWriting(
         character: String,
@@ -451,8 +452,9 @@ class RoomProgressRepository(
                     calendar.today(),
                 ),
             )
-            if (lessonId != null && shape != null) {
-                val written = dao.writtenCharacters().toSet()
+            // Tracing is learning: only what was written from memory is practice.
+            if (lessonId != null && shape != null && result.mode == WritingMode.MEMORY) {
+                val written = dao.writtenCharacters(WritingMode.MEMORY).toSet()
                 changeLesson(lessonId) { it.recordWriting(written, required, shape) }
             }
         }

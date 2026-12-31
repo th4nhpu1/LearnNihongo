@@ -1,6 +1,6 @@
 # Handoff: LearnNihongo
 
-Cập nhật: 30/12/2026. App Android học tiếng Nhật cho một người dùng nói tiếng Việt.
+Cập nhật: 31/12/2026. App Android học tiếng Nhật cho một người dùng nói tiếng Việt.
 
 ## Tóm tắt
 
@@ -89,10 +89,21 @@ Bản sao lưu không chứa bài nạp trên điện thoại, nên cần giữ 
 ### Thay đổi ngày 30/12: giọng nói, đề bài tiếng Nhật, soát lại bài
 
 - **Giọng nói:** hội thoại dùng giọng nữ và giọng nam riêng (`core/speech/VoiceCast.kt`). Đề thi: người nói 1 là nữ, 2 là nam. Bài học: Linh và Mai là hai giọng nữ khác nhau, giữ nguyên ở mọi bài; Tanaka một giọng nam, nhân viên, người bán, bác sĩ một giọng nam khác. Máy có ít giọng hơn số người thì đổi cao độ: giọng nam thấp hơn (pitch 0.8), giọng nữ cao hơn (1.15), người thứ hai cùng giới lệch thêm 0.1.
-- **Luyện tập không hiện Hán Việt:** bài tập, đọc, nghe, nói, viết và mặt sau thẻ ôn chỉ giữ nghĩa tiếng Việt. Màn Hán Việt và chi tiết từ vẫn giữ.
+- **Luyện tập không hiện Hán Việt:** bài tập, đọc, nghe, nói, viết và thẻ ôn chỉ giữ nghĩa tiếng Việt. Màn Hán Việt và chi tiết từ vẫn giữ.
 - **Đề bài tiếng Nhật:** câu hỏi thi và bài tập hiện thêm một dòng đề bài tiếng Nhật kiểu JLPT (`QuestionType.japaneseInstruction`, `japaneseTitle`).
 - **Soát lại bài 2-28:** mỗi bài một subagent soát, đối chiếu cách dạy của Minna và Genki; đã sửa khoảng 90 dòng (thêm thứ tự xếp câu đúng khác, sửa giải thích, câu dịch). Câu đổi tiếng Nhật thì có ID mới, nên tiến độ ôn của câu đó bắt đầu lại.
 - Đã biên dịch, chạy đủ test và lint, xem ảnh các màn Bài tập, Đọc, Nghe, Nói, Viết, Ôn tập và Phòng thi, một số màn ở cả cỡ chữ lớn. Chưa nghe thử giọng trên điện thoại.
+
+### Thay đổi ngày 31/12: âm thanh, tô chữ, ôn thẻ
+
+**Chưa biên dịch và chưa chạy trên app.** Phiên làm việc không tải được Android SDK (`dl.google.com` bị chặn). Chỉ `:core` được chạy (76 test của phần ôn, nét viết, bài học và chuỗi ngày, đều đạt); các file Kotlin đã sửa mới được kiểm cú pháp. Trước khi cài, chạy `.\gradlew.bat :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug`.
+
+- **Âm thanh hiệu ứng:** đúng, sai, tiếp tục, hoàn thành (`res/raw/sfx_*.wav`, tạo bằng `tools/make_sounds.py`). Công tắc "Âm thanh hiệu ứng" ở Cá nhân. Phòng thi không có âm thanh.
+- **Bài tập:** trả lời đúng thì máy đọc cả câu; đúng hay sai đều có nút "Nghe câu đúng".
+- **Kanji (Học):** trang chi tiết chữ có ô "Tô theo mẫu".
+- **Viết (Luyện tập):** chỉ viết từ trí nhớ, có "Gợi ý". Chỉ kết quả từ trí nhớ mới tính xong phần Viết.
+- **Ôn tập:** từ vựng là câu 4 lựa chọn, cả hai chiều: đúng = Được, sai = Quên. Kanji là viết từ trí nhớ: không sai, không gợi ý = Được; tổng lỗi và gợi ý tới 2 = Khó; nhiều hơn hoặc bỏ qua nét = Quên.
+- Bản sao lưu có thêm `soundEffects`, `BackupFormat.VERSION` vẫn là 1: bản sao lưu cũ khôi phục được, bản mới mở bằng app cũ sẽ bị báo hỏng.
 
 ### Chưa kiểm chứng, cần điện thoại thật
 

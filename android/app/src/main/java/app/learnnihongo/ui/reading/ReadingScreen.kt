@@ -89,7 +89,7 @@ fun ReadingRoute(container: AppContainer, lessonId: String, onClose: () -> Unit,
             initializer {
                 ReadingViewModel(
                     container.content, container.study, container.availability, container.settings,
-                    createSavedStateHandle(), lessonId,
+                    createSavedStateHandle(), lessonId, container.sfx,
                 )
             }
         },

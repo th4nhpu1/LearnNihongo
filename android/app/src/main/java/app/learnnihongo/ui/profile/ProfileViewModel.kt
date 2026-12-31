@@ -120,6 +120,8 @@ class ProfileViewModel(
 
     fun setFurigana(on: Boolean) = change { settings.setAlwaysShowFurigana(on) }
 
+    fun setSoundEffects(on: Boolean) = change { settings.setSoundEffects(on) }
+
     fun setSpeed(speed: Speed) = change { settings.setSpeechSpeed(speed) }
 
     fun stepCards(by: Int) = change { settings.addCardsPerSession(by * Settings.CARDS_STEP) }

@@ -12,6 +12,7 @@ import app.learnnihongo.data.db.ProgressDatabase
 import app.learnnihongo.data.db.RoomProgressRepository
 import app.learnnihongo.device.FakeAvailability
 import app.learnnihongo.device.FakeRecognizer
+import app.learnnihongo.device.FakeSoundEffects
 import app.learnnihongo.device.FakeSpeaker
 import app.learnnihongo.device.RecognizerStatus
 import app.learnnihongo.device.VoiceState
@@ -43,7 +44,8 @@ class StudyFixture(voice: VoiceState = VoiceState.READY, recognition: Recognizer
     val recognizer = FakeRecognizer(recognition)
     val settings = MutableStateFlow(Settings())
     val availability = FakeAvailability()
-    val deps = StudyDeps(repository, study, settings, speaker, availability)
+    val sfx = FakeSoundEffects()
+    val deps = StudyDeps(repository, study, settings, speaker, availability, sfx)
     val setupDone = MutableStateFlow(false)
     val setup = SetupDeps(speaker, repository, { recognizer }, setupDone) { setupDone.value = true }
 

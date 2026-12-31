@@ -20,7 +20,9 @@ object KanaRoutes {
 fun NavGraphBuilder.kanaScreens(container: AppContainer, nav: NavHostController) {
     composable(KanaRoutes.KANA) {
         val model: KanaViewModel = viewModel(
-            factory = viewModelFactory { initializer { KanaViewModel(container.speaker, createSavedStateHandle()) } },
+            factory = viewModelFactory {
+                initializer { KanaViewModel(container.speaker, createSavedStateHandle(), container.sfx) }
+            },
         )
         val state by model.state.collectAsStateWithLifecycle()
         DisposableEffect(Unit) { onDispose { model.stopAudio() } }

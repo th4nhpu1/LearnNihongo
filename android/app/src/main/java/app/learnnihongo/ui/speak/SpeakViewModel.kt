@@ -26,6 +26,8 @@ import app.learnnihongo.device.Recognizer
 import app.learnnihongo.device.RecognizerStatus
 import app.learnnihongo.device.Recorder
 import app.learnnihongo.device.RecorderState
+import app.learnnihongo.device.Sfx
+import app.learnnihongo.device.SoundEffects
 import app.learnnihongo.device.Speaker
 import app.learnnihongo.device.Speed
 import app.learnnihongo.device.VoiceState
@@ -93,6 +95,7 @@ class SpeakViewModel(
     private val settings: SettingsStore,
     private val saved: SavedStateHandle,
     private val lessonId: String,
+    private val sfx: SoundEffects = SoundEffects.Silent,
     private val micGranted: () -> Boolean,
 ) : ViewModel() {
     private val local = MutableStateFlow(
@@ -329,6 +332,7 @@ class SpeakViewModel(
     fun next() {
         val last = local.value.index >= phrases.lastIndex
         quiet()
+        sfx.play(if (last) Sfx.FINISH else Sfx.NEXT)
         if (last) {
             saved[SUMMARY] = true
             local.value = local.value.copy(summary = true)

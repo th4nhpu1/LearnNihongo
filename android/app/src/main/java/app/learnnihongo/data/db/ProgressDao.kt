@@ -7,6 +7,7 @@ import androidx.room.Query
 import androidx.room.Upsert
 import app.learnnihongo.core.lesson.LessonPart
 import app.learnnihongo.core.srs.Direction
+import app.learnnihongo.core.strokes.WritingMode
 import java.time.LocalDate
 
 @Dao
@@ -127,8 +128,8 @@ interface ProgressDao {
     @Query("SELECT * FROM writing_result WHERE character = :character ORDER BY id")
     suspend fun writing(character: String): List<WritingRow>
 
-    @Query("SELECT DISTINCT character FROM writing_result")
-    suspend fun writtenCharacters(): List<String>
+    @Query("SELECT DISTINCT character FROM writing_result WHERE mode = :mode")
+    suspend fun writtenCharacters(mode: WritingMode): List<String>
 
     // Speaking
     @Query("SELECT * FROM speaking_phrase WHERE lessonId = :lessonId")

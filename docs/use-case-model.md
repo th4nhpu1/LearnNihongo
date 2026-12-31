@@ -210,7 +210,7 @@ flowchart LR
 | Đọc (UC16) | Comprehension score of 70% or more (proposed) |
 | Nghe (UC17) | Comprehension score of 70% or more (proposed) |
 | Nói (UC06, UC07) | Each phrase attempted once, whatever the result (proposed) |
-| Viết (UC05) | Each lesson kanji with stroke data written to the last stroke once, in either mode; skipped strokes allowed (proposed) |
+| Viết (UC05) | Each lesson kanji with stroke data written to the last stroke once from memory; a traced kanji does not count; skipped strokes allowed (proposed) |
 - Furigana is hidden until tapped (assumption); a setting can always show it (proposed).
 
 ### UC04 View vocabulary/kanji detail with Hán Việt (full)
@@ -244,12 +244,12 @@ flowchart LR
 
 ### UC05 Practise writing a character (full)
 
-**Trigger:** The learner opens the Viết part on S04 (S07 then goes through the lesson's kanji), taps "write" on S06, or picks a kana in UC11.
+**Trigger:** The learner opens the Viết part on S04 (S07 then goes through the lesson's kanji), taps "write" on a word's S06, or picks a kana in UC11. A kanji's own S06 has a box to trace it in.
 
 **Preconditions:** KanjiVG stroke data exists for the character.
 
 **Main flow**
-1. S07 shows an empty writing box, the meaning and reading, and the stroke count. The learner chooses trace mode (faint outline) or memory mode (empty box).
+1. S07 shows an empty writing box, the meaning and reading, and the stroke count. The lesson's Viết part is memory mode only (empty box). For a single character the learner chooses trace mode (faint outline) or memory mode.
 2. The learner draws one stroke.
 3. The app checks order, direction and shape against the expected stroke.
 4. A correct stroke is accepted and replaced by a clean version; the counter advances.
@@ -258,7 +258,7 @@ flowchart LR
 7. The learner retries, goes to the next character or returns.
 
 **Alternate and exception flows**
-- 1a. At any time, the learner can replay the stroke order: the animation plays over the box, then drawing resumes with accepted strokes kept (proposed).
+- 1a. At any time, except before the last stroke in the Viết part, the learner can replay the stroke order: the animation plays over the box, then drawing resumes with accepted strokes kept (proposed).
 - 2a. Accidental tap or very short mark: ignored, not counted as a mistake. A genuine short stroke (dot) is still accepted.
 - 2b. A second finger or palm touches the box: only the first touch is drawn.
 - 2c. The learner asks for a hint: the next stroke's start point and direction are shown.
@@ -375,11 +375,11 @@ Extends UC06 at steps 1a, 4b and 6a, and on the learner's request.
 
 **Main flow**
 1. S02 shows the number of due cards; the learner starts and S10 opens.
-2. A card shows its front: a Japanese word or kanji (recognition), or a Vietnamese meaning (recall).
-3. The learner recalls the answer and reveals it.
-4. The back shows reading, meaning, Hán Việt where available, and audio.
-5. The learner grades "Quên" (forgot), "Khó" (hard), "Được" (good) or "Dễ" (easy); each button shows the next interval it would give.
-6. The app saves the grade immediately and schedules the next review.
+2. A card asks: a Japanese word (recognition), or a Vietnamese meaning (recall, and every kanji).
+3. The learner answers. A word: taps one of four choices. A kanji, shown by its meaning and readings: writes it from memory, or taps "Không nhớ".
+4. The app grades the answer itself, saves the grade immediately and schedules the next review.
+5. The result shows right or wrong, the reading and meaning, audio, and when the card comes back.
+6. The learner goes on with "Tiếp tục".
 7. Steps 2 to 6 repeat until the session is finished.
 8. A summary shows cards reviewed, forgotten, and still due.
 
@@ -387,9 +387,10 @@ Extends UC06 at steps 1a, 4b and 6a, and on the learner's request.
 - 1a. Nothing due: S02 says so, shows when the next cards are due and suggests continuing the path. With no items at all, it suggests starting a lesson.
 - 1b. Large overdue backlog: a session holds at most 50 cards, most overdue first (proposed); the learner may start another. The remaining count is shown without penalty.
 - 1c. More than 100 cards overdue: suggest clearing reviews before finishing new vocabulary or kanji parts; nothing is blocked (proposed).
-- 4a. The learner opens full detail (UC04) and returns to the same card.
-- 4b. No TTS voice or no Hán Việt: that element is omitted.
-- 5a. The learner undoes the last grade (proposed).
+- 3a. A kanji without stroke data is shown, and the learner says "Nhớ" or "Không nhớ".
+- 5a. The learner undoes the last answer, and the card is asked again.
+- 5b. The learner opens full detail (UC04) and returns to the same card.
+- 5c. No TTS voice: the button is omitted.
 - 7a. App closed mid-review: graded cards stay saved; ungraded ones are still due.
 
 **Postconditions:** Each graded card has a new due date; the day's activity is recorded.
@@ -397,6 +398,7 @@ Extends UC06 at steps 1a, 4b and 6a, and on the learner's request.
 **Business rules**
 - Only vocabulary and kanji are in the queue (entry rule in UC03). Kana are not (proposed).
 - Interval ladder: 1, 3, 7, 14, 30, 90, 180 days; 180 days is the maximum (proposed).
+- A right choice counts as "Được" and a wrong one as "Quên". A kanji written without a slip is "Được", with up to two mistakes and hints together "Khó", with more or a skipped stroke "Quên"; starting the character again does not clear the slips.
 - "Được" moves the card one step up the ladder; "Dễ" moves it two steps; "Khó" repeats the current interval (proposed).
 - "Quên" returns the card later in the same session and resets its interval to 1 day (proposed).
 - A brand-new card counts as being on the 1-day step: "Khó" gives 1 day, "Được" 3 days, "Dễ" 7 days; "Quên" repeats it in the session, then 1 day (proposed).
@@ -675,6 +677,6 @@ The current test-section and results pages on jlpt.jp were under maintenance, so
 | Q2 | Minna no Nihongo I has some points usually counted above N5. Include them? | Yes, labelled as extension, not required for lesson completion. |
 | Q3 | Review words Japanese to Vietnamese only, or also Vietnamese to Japanese? | Both, with recall starting later (UC09); it roughly increases word cards to two per word. |
 | Q4 | Should kanji review require writing the character? | No; writing stays separate practice so reviews remain quick. |
-| Q5 | Self-grade with four buttons (Quên / Khó / Được / Dễ) or two? | Four: it matches the Anki-like spaced repetition chosen and lets easy cards move faster. Simpler alternative: two (Quên / Được), with fewer decisions per card. |
+| Q5 | Self-grade with four buttons (Quên / Khó / Được / Dễ) or two? | Changed: the app grades the answers itself (see UC09). Earlier: four: it matches the Anki-like spaced repetition chosen and lets easy cards move faster. Simpler alternative: two (Quên / Được), with fewer decisions per card. |
 | Q6 | How many full exam sets per level in the first version? | One for N5 and one for N4; add more later. |
 | Q7 | Should N4 lessons follow later? | Yes, after the N5 path has been used; for now N4 is exam content only. |

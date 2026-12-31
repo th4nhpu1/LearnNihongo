@@ -59,6 +59,7 @@ import app.learnnihongo.core.lessonpack.PARTICLES
 import app.learnnihongo.core.lesson.Score
 import app.learnnihongo.ui.components.AppButton
 import app.learnnihongo.ui.components.AppIcon
+import app.learnnihongo.ui.components.AudioState
 import app.learnnihongo.ui.components.ButtonKind
 import app.learnnihongo.ui.components.Cat
 import app.learnnihongo.ui.components.CatPose
@@ -88,6 +89,8 @@ data class ExerciseActions(
     val onTile: (Int) -> Unit = {},
     val onCheck: () -> Unit = {},
     val onNext: () -> Unit = {},
+    /** Says the right sentence, or stops it. */
+    val onPlay: () -> Unit = {},
     val onGrammar: (String) -> Unit = {},
 )
 
@@ -187,7 +190,7 @@ private fun Question(state: ExerciseState.Question, actions: ExerciseActions) {
         }
         Column(Modifier.bringIntoViewRequester(panel)) {
             if (checked) {
-                Feedback(state) { actions.onGrammar(state.exercise.grammar) }
+                Feedback(state, actions.onPlay) { actions.onGrammar(state.exercise.grammar) }
             } else {
                 // Room for the panel, so that checking moves nothing above it.
                 Column(Modifier.fillMaxWidth().heightIn(min = 140.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -473,7 +476,7 @@ private fun Choices(state: ExerciseState.Question, exercise: ChoiceExercise, onP
 }
 
 @Composable
-private fun Feedback(state: ExerciseState.Question, onGrammar: () -> Unit) {
+private fun Feedback(state: ExerciseState.Question, onPlay: () -> Unit, onGrammar: () -> Unit) {
     val correct = state.correct
     val color = if (correct) Palette.Correct else Palette.Wrong
     Column(
@@ -499,6 +502,15 @@ private fun Feedback(state: ExerciseState.Question, onGrammar: () -> Unit) {
             Text(japaneseText(state.solution), style = Type.japaneseSentence.copy(fontSize = 20.sp))
         }
         Text(japaneseInline(state.exercise.explanation))
+        val audio = state.audio.state(ExerciseViewModel.SENTENCE)
+        AppButton(
+            if (audio == AudioState.PLAYING) "Đang phát" else "Nghe câu đúng",
+            onPlay,
+            Modifier.fillMaxWidth(),
+            kind = ButtonKind.SECONDARY,
+            enabled = audio != AudioState.UNAVAILABLE,
+            icon = if (audio == AudioState.PLAYING) AppIcon.STOP else AppIcon.SOUND,
+        )
         AppButton("Xem ngữ pháp", onGrammar, kind = ButtonKind.QUIET)
     }
 }

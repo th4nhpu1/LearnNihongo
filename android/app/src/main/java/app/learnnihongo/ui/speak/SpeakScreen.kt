@@ -135,6 +135,7 @@ fun SpeakRoute(container: AppContainer, lessonId: String, onClose: () -> Unit, o
                     container.content, container.study, container.speaker,
                     container.newRecognizer(), container.newRecorder(),
                     container.availability, container.settings, createSavedStateHandle(), lessonId,
+                    container.sfx,
                 ) { DeviceAvailability.microphoneGranted(app) }
             }
         },

@@ -22,8 +22,6 @@ object Motion {
     val Ease = CubicBezierEasing(0.16f, 1f, 0.3f, 1f)
     val EaseIn = CubicBezierEasing(0.42f, 0f, 1f, 1f)
 
-    const val FLIP = 700
-    const val FLIP_FACE_SWAP = 200
     const val LAND = 300
     const val DEAL = 300
     const val GRADE_LEAVE = 260

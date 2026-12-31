@@ -71,6 +71,6 @@ fun sampleLessonState(done: Int = 2) = LessonState(
         LessonPart.READING to "Đoạn tự giới thiệu ngắn",
         LessonPart.LISTENING to "Hội thoại chào hỏi",
         LessonPart.SPEAKING to "Chào và tự giới thiệu",
-        LessonPart.WRITING to "Theo thứ tự nét",
+        LessonPart.WRITING to "Viết từ trí nhớ",
     ),
 )

@@ -17,6 +17,7 @@ import app.learnnihongo.device.AndroidAudioSession
 import app.learnnihongo.device.AndroidMainThread
 import app.learnnihongo.device.AndroidRecognitionPlatform
 import app.learnnihongo.device.AndroidRecorderPlatform
+import app.learnnihongo.device.AndroidSoundEffects
 import app.learnnihongo.device.AndroidTtsFactory
 import app.learnnihongo.device.Availability
 import app.learnnihongo.device.DeviceAvailability
@@ -25,6 +26,7 @@ import app.learnnihongo.device.DeviceRecorder
 import app.learnnihongo.device.DeviceSpeaker
 import app.learnnihongo.device.Recognizer
 import app.learnnihongo.device.Recorder
+import app.learnnihongo.device.SoundEffects
 import app.learnnihongo.device.Speaker
 import app.learnnihongo.reminder.Reminders
 import app.learnnihongo.ui.today.todayState
@@ -123,6 +125,8 @@ class AppContainer(context: Context) {
 
     val speaker: Speaker = DeviceSpeaker(AndroidTtsFactory(app, main), AndroidAudioSession(app), main)
 
+    val sfx: SoundEffects = AndroidSoundEffects(app)
+
     val availability: Availability = DeviceAvailability(
         speaker.voice,
         settings.settings.map { it.microphoneRefused },
@@ -176,7 +180,12 @@ class AppContainer(context: Context) {
     init {
         // Settings that no screen reads for itself (UC14).
         (study as RoomProgressRepository).sessionLimit = { settings.settings.first().cardsPerSession }
-        scope.launch { settings.settings.collect { speaker.preferredSpeed = it.speechSpeed } }
+        scope.launch {
+            settings.settings.collect {
+                speaker.preferredSpeed = it.speechSpeed
+                sfx.enabled = it.soundEffects
+            }
+        }
     }
 
     /** The daily reminder (UC15). */

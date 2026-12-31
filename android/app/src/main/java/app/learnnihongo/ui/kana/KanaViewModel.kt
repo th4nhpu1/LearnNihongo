@@ -10,6 +10,8 @@ import app.learnnihongo.core.kana.KanaGroup
 import app.learnnihongo.core.kana.KanaQuestion
 import app.learnnihongo.core.kana.KanaQuiz
 import app.learnnihongo.core.kana.KanaScript
+import app.learnnihongo.device.Sfx
+import app.learnnihongo.device.SoundEffects
 import app.learnnihongo.device.Speaker
 import app.learnnihongo.ui.AudioUi
 import app.learnnihongo.ui.ScreenAudio
@@ -55,6 +57,7 @@ fun speakerKey(kana: Kana) = kana.hiragana
 class KanaViewModel(
     speaker: Speaker,
     private val saved: SavedStateHandle,
+    private val sfx: SoundEffects = SoundEffects.Silent,
     private val newSeed: () -> Long = { Random.nextLong() },
 ) : ViewModel() {
     private val audio = ScreenAudio(speaker)
@@ -169,6 +172,7 @@ class KanaViewModel(
         val picked = question.picked ?: return
         if (question.checked) return
         saved[ANSWERS] = answers + picked
+        sfx.play(if (picked == question.question.answer) Sfx.CORRECT else Sfx.WRONG)
         changed()
     }
 
@@ -176,6 +180,7 @@ class KanaViewModel(
         val question = state(AudioUi()) as? KanaState.Question ?: return
         if (!question.checked) return
         audio.stop()
+        sfx.play(if (question.number == question.total) Sfx.FINISH else Sfx.NEXT)
         saved[INDEX] = question.number
         saved[PICKED] = null
         changed()

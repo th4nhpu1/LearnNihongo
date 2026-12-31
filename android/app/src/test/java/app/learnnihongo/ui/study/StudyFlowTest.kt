@@ -83,23 +83,47 @@ class StudyFlowTest {
         node.performClick()
     }
 
-    @Test
-    fun `a card is flipped, graded and undone`() {
-        world.read { world.study.addToReview("v-gakusei", ItemKind.WORD) }
+    private fun showReview(id: String, kind: ItemKind) {
+        world.read { world.study.addToReview(id, kind) }
         world.clock.local = world.clock.local.plusDays(1)
         val model = ReviewViewModel(world.content, world.study, speaker, world.calendar, SavedStateHandle())
         show {
             val state by model.state.collectAsStateWithLifecycle()
             StateScreen(state, Skill.VOCAB.tint) { ui ->
-                ReviewScreen(ui, ReviewActions(onFlip = model::flip, onGrade = model::grade, onUndo = model::undo))
+                ReviewScreen(
+                    ui,
+                    ReviewActions(
+                        onChoose = model::choose, onTell = model::tell, onTouch = model::touch, onStroke = model::draw,
+                        onOrderShown = model::orderShown, onNext = model::next, onUndo = model::undo,
+                    ),
+                )
             }
         }
-        click("Lật thẻ")
-        click("Được")
+    }
+
+    @Test
+    fun `a word is chosen, its result shown and the answer undone`() {
+        showReview("v-gakusei", ItemKind.WORD)
+        waitForText("Từ này nghĩa là gì?")
+        click(bundled.vocabById.getValue("v-gakusei").vi)
+        waitForText("Bạn chọn")
+        waitForText("Ôn lại sau 3 ngày.")
+        click("Tiếp tục")
         waitForText("Xong phiên ôn")
         click("Hoàn tác")
-        waitForText("Được")
+        waitForText("Từ này nghĩa là gì?")
         assertEquals(0, world.read { world.study.reviewState.now() }.session!!.log.size)
+    }
+
+    @Test
+    fun `a kanji card is written from memory`() {
+        showReview("k-人", ItemKind.KANJI)
+        waitForText("Viết nét 1.")
+        check(compose.onAllNodesWithText("Xem thứ tự nét").fetchSemanticsNodes().isEmpty())
+        bundled.strokes.getValue("人").forEach { drawStroke(KanjiVgPath.parse(it).points) }
+        waitForText("Viết đúng từ trí nhớ.")
+        click("Tiếp tục")
+        waitForText("Xong phiên ôn")
     }
 
     private fun drawStroke(points: List<Point>) {

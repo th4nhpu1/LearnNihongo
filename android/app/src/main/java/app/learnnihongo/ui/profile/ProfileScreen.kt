@@ -86,6 +86,7 @@ data class ProfileActions(
     val onReminder: (Boolean) -> Unit = {},
     val onTime: () -> Unit = {},
     val onFurigana: (Boolean) -> Unit = {},
+    val onSoundEffects: (Boolean) -> Unit = {},
     val onSpeed: (Speed) -> Unit = {},
     val onCards: (Int) -> Unit = {},
     val onSetup: () -> Unit = {},
@@ -354,6 +355,10 @@ private fun SettingsPanel(ui: ProfileUi, actions: ProfileActions) {
                 onAction = actions.onNotificationSettings,
             )
         }
+        Divider()
+        SwitchRow("Âm thanh hiệu ứng", settings.soundEffects, actions.onSoundEffects)
+        Note("Tiếng báo đúng, sai, chuyển câu và hoàn thành.")
+        Spacer(Modifier.height(8.dp))
         Divider()
         SwitchRow("Luôn hiện furigana", settings.alwaysShowFurigana, actions.onFurigana)
         Note("Tắt: chạm vào chữ Hán để xem.")

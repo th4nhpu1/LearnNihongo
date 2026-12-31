@@ -15,6 +15,8 @@ import app.learnnihongo.data.ContentRepository
 import app.learnnihongo.data.LastOpened
 import app.learnnihongo.data.StudyRepository
 import app.learnnihongo.device.Availability
+import app.learnnihongo.device.Sfx
+import app.learnnihongo.device.SoundEffects
 import app.learnnihongo.ui.UiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -69,6 +71,11 @@ fun writeUi(
     )
 }
 
+/**
+ * With [singleChar] it is that character, traced first, with a switch to memory; [traceOnly] is the box on
+ * the kanji's own page, which has no switch and leaves the "continue" pointer alone. Without one it is the
+ * lesson's practice: every kanji in turn, from memory.
+ */
 class WriteViewModel(
     private val contentRepository: ContentRepository,
     private val study: StudyRepository,
@@ -76,6 +83,8 @@ class WriteViewModel(
     private val saved: SavedStateHandle,
     private val lessonId: String,
     private val singleChar: String?,
+    private val sfx: SoundEffects = SoundEffects.Silent,
+    private val traceOnly: Boolean = false,
 ) : ViewModel() {
     private val mutable = MutableStateFlow<UiState<WriteUi?>>(UiState.Loading)
 
@@ -103,8 +112,11 @@ class WriteViewModel(
                 return@launch
             }
             // Leaving midway keeps the finished kanji: start at the first one not written yet.
-            val index = saved.get<Int>(INDEX) ?: study.writtenCharacters.first().let { written ->
-                characters.indexOfFirst { it !in written }.coerceAtLeast(0)
+            val index = when {
+                singleChar != null -> 0
+                else -> saved.get<Int>(INDEX) ?: study.writtenCharacters.first().let { written ->
+                    characters.indexOfFirst { it !in written }.coerceAtLeast(0)
+                }
             }
             open(index.coerceIn(characters.indices), restore = true)
         }
@@ -116,12 +128,17 @@ class WriteViewModel(
         mutable.value = UiState.Ready(ui)
     }
 
+    private fun startMode(): WritingMode = when {
+        traceOnly -> WritingMode.TRACE
+        singleChar == null || saved.get<Boolean>(MEMORY) == true -> WritingMode.MEMORY
+        else -> WritingMode.TRACE
+    }
+
     private fun open(index: Int, restore: Boolean) {
         val content = content ?: return
         val char = characters[index]
         val strokes = content.strokes.getValue(char).map(KanjiVgPath::parse)
-        val mode = saved.get<Boolean>(MEMORY)?.let { if (it) WritingMode.MEMORY else WritingMode.TRACE } ?: WritingMode.TRACE
-        var practice = CharacterPractice(strokes, mode)
+        var practice = CharacterPractice(strokes, startMode())
         // A finished character stays finished after process death; a half-written one starts again (UC05 5a).
         val done = if (restore) saved.get<IntArray>(DONE) else null
         if (done != null) {
@@ -136,76 +153,81 @@ class WriteViewModel(
         }
         saved[INDEX] = index
         show(writeUi(content, char, practice, index, characters.size, singleChar != null))
-        viewModelScope.launch { study.setLastOpened(LastOpened(lessonId, LessonPart.WRITING, index)) }
+        if (!traceOnly) viewModelScope.launch { study.setLastOpened(LastOpened(lessonId, LessonPart.WRITING, index)) }
     }
 
     /** The finger is down: the rejected stroke clears and the stroke order stops. */
     fun touch() {
         val ui = ui ?: return
-        if (ui.rejected != null || ui.demo != 0) show(ui.copy(rejected = null, demo = 0))
+        show(ui.touched())
     }
 
     /** One drawn stroke, in box units. */
     fun draw(points: List<Point>) {
         val ui = ui ?: return
-        if (ui.practice.isComplete) return
-        val (practice, verdict) = ui.practice.submit(points)
+        val (next, verdict) = ui.drawn(points)
         when (verdict) {
             StrokeVerdict.IGNORED -> Unit
-            StrokeVerdict.CORRECT -> advance(ui, practice)
-            else -> show(ui.copy(practice = practice, rejected = Rejected(points, verdict)))
+            StrokeVerdict.CORRECT -> advance(next)
+            else -> {
+                sfx.play(Sfx.WRONG)
+                show(next)
+            }
         }
     }
 
-    private fun advance(ui: WriteUi, practice: CharacterPractice) {
-        val next = ui.copy(practice = practice, rejected = null, demo = 0)
-        val result = practice.result
+    /** One stroke further, drawn or skipped; the last one saves the character. */
+    private fun advance(next: WriteUi) {
+        val result = next.practice.result
         if (result == null) {
             show(next)
             return
         }
+        val lastOfLesson = singleChar == null && next.index == characters.lastIndex
+        sfx.play(if (lastOfLesson) Sfx.FINISH else Sfx.CORRECT)
         saved[DONE] = intArrayOf(result.mistakes, result.hintsUsed, result.skippedStrokes)
         show(next.copy(demo = ++demos))
         val content = content ?: return
         viewModelScope.launch {
             val required = lessonCharacters(content, lessonId).toSet()
             val lesson = content.lesson(lessonId)
-            if (lesson != null && ui.char in required) {
+            if (lesson != null && next.char in required) {
                 val shape = LessonShape.of(lesson.kanji.isNotEmpty(), availability.unavailable.first())
-                study.saveWriting(ui.char, result, lessonId, required, shape)
+                study.saveWriting(next.char, result, lessonId, required, shape)
             } else {
-                study.saveWriting(ui.char, result)
+                study.saveWriting(next.char, result)
             }
         }
     }
 
     fun hint() {
         val ui = ui ?: return
-        show(ui.copy(practice = ui.practice.hint(), demo = 0))
+        show(ui.hinted())
     }
 
     fun showOrder() {
         val ui = ui ?: return
-        show(ui.copy(practice = ui.practice.replayed(), demo = ++demos, rejected = null))
+        show(ui.orderRequested(++demos))
     }
 
     fun orderShown(demo: Int) {
         val ui = ui ?: return
-        if (ui.demo == demo) show(ui.copy(demo = 0))
+        show(ui.orderShown(demo))
     }
 
     fun skip() {
         val ui = ui ?: return
         val practice = ui.practice.skip()
-        if (practice !== ui.practice) advance(ui, practice)
+        if (practice !== ui.practice) advance(ui.copy(practice = practice, rejected = null, demo = 0))
     }
 
     fun restart() {
         restart(ui?.practice?.mode ?: return)
     }
 
+    /** Only a single character on S07 has the switch. */
     fun mode(mode: WritingMode) {
-        if (ui?.practice?.mode == mode) return
+        if (singleChar == null || traceOnly || ui?.practice?.mode == mode) return
         saved[MEMORY] = mode == WritingMode.MEMORY
         restart(mode)
     }
@@ -218,7 +240,10 @@ class WriteViewModel(
 
     fun next() {
         val ui = ui ?: return
-        if (ui.index < characters.lastIndex && ui.practice.isComplete) open(ui.index + 1, restore = false)
+        if (ui.index < characters.lastIndex && ui.practice.isComplete) {
+            sfx.play(Sfx.NEXT)
+            open(ui.index + 1, restore = false)
+        }
     }
 
     private companion object {

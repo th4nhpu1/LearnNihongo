@@ -4,6 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -34,6 +36,7 @@ import app.learnnihongo.ui.theme.Skill
 import app.learnnihongo.ui.words.WordsActions
 import app.learnnihongo.ui.words.WordsScreen
 import app.learnnihongo.ui.words.WordsViewModel
+import app.learnnihongo.ui.write.TraceRoute
 
 private fun NavBackStackEntry.argument(name: String): String? = arguments?.getString(name)
 
@@ -144,6 +147,7 @@ fun NavGraphBuilder.learnScreens(
                     onSetup = openSetup(home),
                     onPattern = { nav.navigate(HanVietRoutes.pattern(it)) },
                 ),
+                tracing = { char -> TraceRoute(deps, home, char) },
             )
         }
     }
@@ -154,6 +158,9 @@ fun NavGraphBuilder.learnScreens(
             factory = viewModelFactory { initializer { ExerciseViewModel(deps, lessonId, createSavedStateHandle()) } },
         )
         val state by model.state.collectAsStateWithLifecycle()
+        Silence(model::stopAudio)
+        // Earlier than Silence, which waits for the transition: a sentence still to come must not start over it.
+        LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { model.stopAudio() }
         StateScreen(state, Skill.EXERCISE.tint) { data ->
             ExerciseScreen(
                 data,
@@ -165,6 +172,7 @@ fun NavGraphBuilder.learnScreens(
                     onTile = model::toggleTile,
                     onCheck = model::check,
                     onNext = model::next,
+                    onPlay = model::play,
                     onGrammar = { nav.navigate(Routes.grammarPoint(lessonId, it)) },
                 ),
             )

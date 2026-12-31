@@ -166,6 +166,7 @@ class BackupWorld {
             dao.insertTaken(listOf(ExamTakenRow(exam.id)))
         }
         settings.setAlwaysShowFurigana(true)
+        settings.setSoundEffects(false)
         settings.setSpeechSpeed(Speed.SLOW)
         settings.setReminderOn(true)
         settings.setReminderMinutes(7 * 60 + 30)

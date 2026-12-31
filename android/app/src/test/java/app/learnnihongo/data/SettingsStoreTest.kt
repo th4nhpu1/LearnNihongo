@@ -36,7 +36,9 @@ class SettingsStoreTest {
         val first = Job()
         val store = open(file, first)
         assertEquals(Settings(), store.settings.first())
+        assertEquals(true, store.settings.first().soundEffects)
         store.setAlwaysShowFurigana(true)
+        store.setSoundEffects(false)
         store.setReduceMotion(false)
         store.setSetupDone(true)
         store.setMicrophoneRefused(true)
@@ -44,7 +46,16 @@ class SettingsStoreTest {
 
         val second = Job()
         val again = open(file, second)
-        assertEquals(Settings(true, false, true, true), again.settings.first())
+        assertEquals(
+            Settings(
+                alwaysShowFurigana = true,
+                soundEffects = false,
+                reduceMotion = false,
+                setupDone = true,
+                microphoneRefused = true,
+            ),
+            again.settings.first(),
+        )
         again.setReduceMotion(null)
         assertEquals(null, again.settings.first().reduceMotion)
         second.cancelAndJoin()

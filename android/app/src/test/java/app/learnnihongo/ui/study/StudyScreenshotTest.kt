@@ -36,6 +36,8 @@ import app.learnnihongo.ui.listening.ListeningViewModel
 import app.learnnihongo.ui.reading.ReadingActions
 import app.learnnihongo.ui.reading.ReadingScreen
 import app.learnnihongo.ui.reading.ReadingViewModel
+import app.learnnihongo.ui.review.Ask
+import app.learnnihongo.ui.review.CardUi
 import app.learnnihongo.ui.review.ReviewActions
 import app.learnnihongo.ui.review.ReviewBody
 import app.learnnihongo.ui.review.ReviewScreen
@@ -157,39 +159,60 @@ class StudyScreenshotTest {
         shots += shot("review-02-nothing-due", model().state.ready { (it.body as? ReviewBody.NothingDue)?.hasCards == true })
         world.clock.local = world.clock.local.plusDays(1)
         val model = model()
-        fun asking(flipped: Boolean, logSize: Int) =
-            model.state.ready { (it.body as? ReviewBody.Asking)?.card?.let { c -> c.flipped == flipped && c.logSize == logSize } == true }
-        for (i in 0..1) {
-            shots += shot("review-0${3 + i * 2}-front", asking(false, i))
-            model.flip()
-            val back = asking(true, i)
-            shots += shot("review-0${4 + i * 2}-back", back)
-            shots += shot("review-0${4 + i * 2}-back-bottom", back, bottom = true)
-            model.grade(Grade.DE, i)
+        fun ReviewViewModel.asked(logSize: Int) =
+            state.ready { it.card?.let { c -> c.answer == null && c.logSize == logSize } == true }
+        fun ReviewViewModel.answered() = state.ready { it.card?.answer?.saved == true }
+        fun both(name: String, ui: ReviewUi) {
+            shots += shot(name, ui)
+            shots += shot("$name-bottom", ui, bottom = true)
         }
+        // The kanji first: cards due on one day come in the order of their ids.
+        shots += shot("review-03-kanji", model.asked(0))
+        val all = strokes("学")
+        model.draw(all[0])
+        model.draw(all[1])
+        repeat(5) { model.draw(all[2].reversed()) }
+        shots += shot("review-04-kanji-can-skip", model.state.ready { (it.card?.ask as? Ask.Write)?.ui?.practice?.canSkip == true })
+        model.tell(model.asked(0).card!!.serial, false)
+        both("review-05-kanji-forgotten", model.answered())
+        model.next()
+        val word = model.asked(1)
+        shots += shot("review-06-word", word)
+        model.choose(word.card!!.serial, (word.card!!.ask as Ask.Choose).choices.first { it.id != "v-daigakusei" }.id)
+        both("review-07-word-wrong", model.answered())
+        model.next()
+        model.asked(2)
+        all.forEach(model::draw)
+        both("review-08-kanji-written", model.answered())
+        model.next()
+        model.choose(model.asked(3).card!!.serial, "v-daigakusei")
+        both("review-09-word-right", model.answered())
+        model.next()
         val summary = model.state.ready { it.body is ReviewBody.Summary }
-        shots += shot("review-07-summary", summary)
+        shots += shot("review-10-summary", summary)
         // The same summary as after a full session of 50 with more waiting (the view model test reaches it).
-        shots += shot("review-07-summary-more", summary.copy(body = (summary.body as ReviewBody.Summary).copy(stillDue = 12)))
-        world.clock.local = world.clock.local.plusDays(10)
-        val recall = model()
-        var log = 0
-        while (true) {
-            val ui = recall.state.ready { (it.body as? ReviewBody.Asking)?.card?.logSize == log }
-            val card = (ui.body as ReviewBody.Asking).card
-            if (card.recall) {
-                shots += shot("review-08-recall-front", ui)
-                recall.flip()
-                shots += shot("review-09-recall-back", recall.state.ready { (it.body as ReviewBody.Asking).card.flipped })
-                break
+        shots += shot("review-10-summary-more", summary.copy(body = (summary.body as ReviewBody.Summary).copy(stillDue = 12)))
+        // The word goes up the ladder until its recall card starts.
+        world.read {
+            repeat(2) {
+                world.clock.local = world.clock.local.plusDays(10)
+                world.study.startReview()
+                world.study.grade(Grade.DUOC)
+                world.study.grade(Grade.DUOC)
             }
-            recall.flip()
-            recall.grade(Grade.DE, log)
-            log++
-            check(log < 6) { "no recall card" }
         }
+        world.clock.local = world.clock.local.plusDays(1)
+        val recall = model()
+        val question = recall.state.ready { (it.card?.ask as? Ask.Choose)?.recall == true }
+        shots += shot("review-11-recall", question)
+        recall.choose(question.card!!.serial, question.card!!.detailId)
+        both("review-12-recall-right", recall.answered())
+        val told = question.card!!.copy(word = "学", kind = ItemKind.KANJI, meaning = "học", ask = Ask.Tell)
+        shots += shot("review-13-no-strokes", question.copy(body = ReviewBody.Asking(told)))
         return shots
     }
+
+    private val ReviewUi.card: CardUi? get() = (body as? ReviewBody.Asking)?.card
 
     private fun strokes(char: String): List<List<Point>> = bundled.strokes.getValue(char).map { KanjiVgPath.parse(it).points }
 
@@ -222,6 +245,7 @@ class StudyScreenshotTest {
         shots += shot("write-08-finished", done)
         shots += shot("write-09-finished-bottom", done, bottom = true)
         shots += shot("write-10-nothing", null)
+        shots += shot("write-11-practice", model(null).ui())
         return shots
     }
 
