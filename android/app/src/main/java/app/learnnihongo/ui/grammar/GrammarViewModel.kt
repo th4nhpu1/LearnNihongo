@@ -11,6 +11,7 @@ import app.learnnihongo.core.content.rubyWord
 import app.learnnihongo.core.content.spokenText
 import app.learnnihongo.core.lesson.LessonPart
 import app.learnnihongo.data.LastOpened
+import app.learnnihongo.device.Sfx
 import app.learnnihongo.ui.AudioUi
 import app.learnnihongo.ui.ScreenAudio
 import app.learnnihongo.ui.StudyDeps
@@ -116,6 +117,7 @@ class GrammarViewModel(
         val to = (index.value + by).coerceIn(0, points.lastIndex)
         if (to == index.value) return
         audio.stop()
+        deps.sfx.play(Sfx.NEXT)
         viewModelScope.launch { go(to) }
     }
 
@@ -129,6 +131,7 @@ class GrammarViewModel(
     /** "Đã hiểu, làm bài tập" on the last point. */
     fun understood() {
         val content = content ?: return
+        deps.sfx.play(Sfx.NEXT)
         viewModelScope.launch {
             val shape = deps.shape(content, lessonId)
             deps.study.updateLesson(lessonId) { it.markGrammarUnderstood(shape) }

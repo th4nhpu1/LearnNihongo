@@ -18,6 +18,8 @@ import app.learnnihongo.data.LastOpened
 import app.learnnihongo.data.SettingsStore
 import app.learnnihongo.data.StudyRepository
 import app.learnnihongo.device.Availability
+import app.learnnihongo.device.Sfx
+import app.learnnihongo.device.SoundEffects
 import app.learnnihongo.ui.UiState
 import app.learnnihongo.ui.components.WordInfo
 import app.learnnihongo.ui.components.wordInfo
@@ -110,6 +112,7 @@ class ReadingViewModel(
     settings: SettingsStore,
     private val saved: SavedStateHandle,
     private val lessonId: String,
+    private val sfx: SoundEffects = SoundEffects.Silent,
 ) : ViewModel() {
     private val content = MutableStateFlow<Result<Content>?>(null)
 
@@ -169,6 +172,9 @@ class ReadingViewModel(
     fun check() {
         saved[TRANSLATION] = false
         saved[SELECTED] = null
+        record.value.second?.attempt?.takeIf { it.canCheck }?.let { attempt ->
+            sfx.play(if (attempt.questions.all { attempt.isCorrect(it.id) }) Sfx.CORRECT else Sfx.WRONG)
+        }
         change { it.check() }
     }
 

@@ -31,6 +31,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.learnnihongo.ui.theme.LocalReducedMotion
@@ -125,6 +127,18 @@ fun ChoiceRow(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     stateWord: String? = null,
+) = ChoiceRow(AnnotatedString(text), state, onClick, modifier, enabled, stateWord, Type.choice)
+
+/** The same for text with Japanese in it. */
+@Composable
+fun ChoiceRow(
+    text: AnnotatedString,
+    state: ChoiceState,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    stateWord: String? = null,
+    style: TextStyle = Type.choice,
 ) {
     val border = when (state) {
         ChoiceState.IDLE -> Palette.OutlineIdle
@@ -167,7 +181,7 @@ fun ChoiceRow(
                 Icon(icon, size = 18.dp, tint = Palette.White, width = 3.2f)
             }
         }
-        Text(text, Modifier.weight(1f), style = Type.choice)
+        Text(text, Modifier.weight(1f), style = style)
         stateWord?.let { Text(it, style = Type.buttonCompact.copy(fontSize = Type.small.fontSize), color = border) }
     }
 }

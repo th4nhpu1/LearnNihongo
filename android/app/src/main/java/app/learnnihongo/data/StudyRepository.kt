@@ -124,11 +124,12 @@ interface StudyRepository : ProgressRepository {
 
     fun writingResults(character: String): Flow<List<SavedWriting>>
 
+    /** Those finished from memory at least once; a traced character is not practised yet. */
     val writtenCharacters: Flow<Set<String>>
 
     /**
      * Saves a finished character. With a [lessonId] it also marks Viết once every character of
-     * [required] (the lesson's kanji with stroke data) has a result.
+     * [required] (the lesson's kanji with stroke data) has a result from memory.
      */
     suspend fun saveWriting(
         character: String,

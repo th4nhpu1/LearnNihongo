@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
@@ -15,6 +16,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.swipeUp
 import app.learnnihongo.core.content.OrderExercise
 import app.learnnihongo.core.lesson.ExerciseQuestion
@@ -110,7 +112,8 @@ class ScreenshotTest(private val variant: String, private val width: Int, privat
 
     private fun bottom(name: String) {
         repeat(6) {
-            compose.onNode(hasTestTag("content")).performTouchInput { swipeUp() }
+            // Along the edge: a touch in the writing box draws and does not scroll.
+            compose.onNode(hasTestTag("content")).performTouchInput { swipe(Offset(8f, height - 1f), Offset(8f, 0f)) }
             compose.waitForIdle()
         }
         shot(name)

@@ -26,9 +26,13 @@ No text such as "Bản xem thử không thu âm", "Mô phỏng" or "Kết quả 
 - S01: heading "Chuẩn bị". Voice missing: "Chưa có giọng đọc tiếng Nhật. Phần Nghe tạm khóa cho đến khi cài." Recognition missing: "Chưa có gói nhận dạng tiếng Nhật. Vẫn ghi âm và nghe lại được." Actions: "Mở cài đặt", "Vào bài 1", "Ôn kana trước", "Khôi phục từ bản sao lưu".
 - S05: "Đã hiểu, làm bài tập".
 - S06: false friend: "Dễ nhầm: 勉強 nghĩa là học tập, không phải miễn cưỡng."
-- S07 on second miss: "Nét 2 chưa đúng. Kéo thẳng xuống rồi rẽ phải, liền một nét." Buttons: "Gợi ý", "Xem thứ tự nét", "Viết lại chữ". Modes: "Tô theo mẫu", "Viết từ trí nhớ".
+- S07 on second miss: "Nét 2 chưa đúng. Kéo thẳng xuống rồi rẽ phải, liền một nét." Buttons: "Gợi ý", "Xem thứ tự nét", "Viết lại chữ". Modes, only for a single character: "Tô theo mẫu", "Viết từ trí nhớ". The lesson's Viết part is from memory: no modes, and "Xem thứ tự nét" only after the last stroke.
+- S06 kanji: heading "Tô theo mẫu" over the box; after the last stroke "Đã tô xong chữ này."
 - S08: result "Nhận ra 4/5 từ"; missed word labelled "chưa nhận ra". Button "Nói lại". Self rating: "Ổn", "Cần luyện thêm". Note: "Chỉ so từ nhận ra được, không chấm cao độ."
 - S09, S13, S14: "Đúng" / "Chưa đúng"; correct option labelled "Đáp án đúng", the learner's own "Bạn chọn".
+- S09 after checking: button "Nghe câu đúng", "Đang phát" while it plays.
+- S10: "Từ này nghĩa là gì?" / "Từ tiếng Nhật là gì?"; kanji buttons "Gợi ý", "Viết lại chữ", "Không nhớ"; after the answer "Tiếp tục", "Hoàn tác" and when the card returns: "Gặp lại trong phiên này." or "Ôn lại sau 3 ngày."
+- S12 switch: "Âm thanh hiệu ứng".
 - S13: "Xem bản dịch" / "Ẩn bản dịch". S14: "Lời thoại hiện sau khi kiểm tra."
 - S11: "Đoán âm On từ âm Hán Việt. Đây là xu hướng, có ngoại lệ." Buttons: "Thử đoán" / "Hiện âm On"; hidden reading: "Chạm để xem".
 - S12 restore: "Khôi phục sẽ thay toàn bộ tiến độ hiện tại." Buttons: "Xuất bản sao lưu", "Khôi phục".

@@ -63,9 +63,9 @@ data class DetailActions(
     val onPattern: (SoundPattern) -> Unit = {},
 )
 
-/** S06: one word or kanji (UC04). */
+/** S06: one word or kanji (UC04). [tracing] is the box to trace a kanji in, for one that has stroke data. */
 @Composable
-fun DetailScreen(state: DetailState, actions: DetailActions) {
+fun DetailScreen(state: DetailState, actions: DetailActions, tracing: @Composable (char: String) -> Unit = {}) {
     val detail = state.detail
     val skill = if (detail?.kind == ItemKind.KANJI) Skill.KANJI else Skill.VOCAB
     StudyScaffold(
@@ -84,6 +84,7 @@ fun DetailScreen(state: DetailState, actions: DetailActions) {
             return@StudyScaffold
         }
         Hero(detail, skill)
+        if (detail.kind == ItemKind.KANJI) detail.kanji.firstOrNull { it.writable }?.let { tracing(it.char) }
         VoiceNotice(state.audio, actions.onSetup)
         AddButton(state.added, actions.onAdd)
         detail.falseFriend?.let {
@@ -125,7 +126,8 @@ fun DetailScreen(state: DetailState, actions: DetailActions) {
 @Composable
 private fun Footer(state: DetailState, detail: Detail, actions: DetailActions) {
     val audio = state.audio.state(DetailViewModel.WORD)
-    val write = detail.kanji.singleOrNull()?.takeIf { it.writable }
+    // A kanji's own page has the box to trace it in.
+    val write = detail.kanji.singleOrNull()?.takeIf { it.writable && detail.kind != ItemKind.KANJI }
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         AppButton(
             if (audio == AudioState.PLAYING) "Đang phát" else "Nghe",

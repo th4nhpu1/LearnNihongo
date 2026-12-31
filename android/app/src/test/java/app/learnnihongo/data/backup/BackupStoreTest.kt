@@ -24,11 +24,14 @@ import app.learnnihongo.core.strokes.WritingMode
 import app.learnnihongo.core.strokes.WritingResult
 import app.learnnihongo.data.ExamStore
 import app.learnnihongo.data.LastOpened
+import java.security.MessageDigest
 import java.time.Clock
 import java.time.Instant
 import java.time.ZoneOffset
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -110,6 +113,17 @@ class BackupStoreTest {
         val study = RoomProgressRepository(target.db, target.calendar)
         assertEquals(3, study.reviewState.first().cards.size)
         assertEquals(1, study.undoGrade().session!!.log.size + 1)
+    }
+
+    /** Files written before the sound effects existed do not name them. */
+    @Test
+    fun aBackupWithoutTheSoundSettingHasThemOn() {
+        val data = Json.parseToJsonElement(exported().decodeToString()).jsonObject.getValue("data").toString()
+        val old = data.replace(",\"soundEffects\":false", "")
+        assertFalse(old == data)
+        val checksum = MessageDigest.getInstance("SHA-256").digest(old.toByteArray()).joinToString("") { "%02x".format(it) }
+        val text = """{"format":"learnnihongo-backup","version":1,"createdAt":0,"checksum":"$checksum","data":$old}"""
+        assertTrue(document(text.toByteArray()).data.settings.soundEffects)
     }
 
     /** The checks must accept whatever the app itself saves. */

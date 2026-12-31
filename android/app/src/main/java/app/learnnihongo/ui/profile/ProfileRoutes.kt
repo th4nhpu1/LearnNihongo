@@ -132,6 +132,7 @@ private fun ProfileRoute(
                     ).show()
                 },
                 onFurigana = model::setFurigana,
+                onSoundEffects = model::setSoundEffects,
                 onSpeed = model::setSpeed,
                 onCards = model::stepCards,
                 onSetup = { nav.navigate(Routes.setup(ui.lessonId)) },

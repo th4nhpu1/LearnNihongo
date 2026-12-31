@@ -7,6 +7,7 @@ import app.learnnihongo.data.ContentRepository
 import app.learnnihongo.data.Settings
 import app.learnnihongo.data.StudyRepository
 import app.learnnihongo.device.Availability
+import app.learnnihongo.device.SoundEffects
 import app.learnnihongo.device.Speaker
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -18,6 +19,7 @@ class StudyDeps(
     val settings: Flow<Settings>,
     val speaker: Speaker,
     val availability: Availability,
+    val sfx: SoundEffects = SoundEffects.Silent,
 ) {
     suspend fun shape(content: Content, lessonId: String): LessonShape = LessonShape.of(
         hasKanji = content.lesson(lessonId)?.kanji?.isNotEmpty() == true,
@@ -25,4 +27,4 @@ class StudyDeps(
     )
 }
 
-fun AppContainer.studyDeps() = StudyDeps(content, study, settings.settings, speaker, availability)
+fun AppContainer.studyDeps() = StudyDeps(content, study, settings.settings, speaker, availability, sfx)

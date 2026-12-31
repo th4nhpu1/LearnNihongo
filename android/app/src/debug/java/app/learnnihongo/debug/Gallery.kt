@@ -36,14 +36,12 @@ import app.learnnihongo.ui.components.AudioButton
 import app.learnnihongo.ui.components.AudioState
 import app.learnnihongo.ui.components.BlankSlot
 import app.learnnihongo.ui.components.ButtonKind
-import app.learnnihongo.ui.components.CardFold
 import app.learnnihongo.ui.components.Cat
 import app.learnnihongo.ui.components.CatPose
 import app.learnnihongo.ui.components.ChoiceRow
 import app.learnnihongo.ui.components.ChoiceState
 import app.learnnihongo.ui.components.DialogAction
 import app.learnnihongo.ui.components.FooterBar
-import app.learnnihongo.ui.components.HanVietWord
 import app.learnnihongo.ui.components.Icon
 import app.learnnihongo.ui.components.JapaneseSentence
 import app.learnnihongo.ui.components.KarutaCard
@@ -55,6 +53,7 @@ import app.learnnihongo.ui.components.SwitchRow
 import app.learnnihongo.ui.components.TabBar
 import app.learnnihongo.ui.components.TopBar
 import app.learnnihongo.ui.components.WarningNotice
+import app.learnnihongo.ui.components.WordFace
 import app.learnnihongo.ui.components.pips
 import app.learnnihongo.ui.preview.sampleSentence
 import app.learnnihongo.ui.theme.CardSize
@@ -129,16 +128,8 @@ private fun GalleryItems(
             }
         }
     }
-    KarutaCard(Skill.VOCAB, Modifier.fillMaxWidth(), size = CardSize.HERO, padding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
-        HanVietWord(listOf(CharUnit("学", "học"), CharUnit("生", "sinh")), Modifier.padding(16.dp))
-        CardFold("Chạm để lật", Skill.VOCAB.edge)
-    }
     KarutaCard(Skill.KANJI, Modifier.fillMaxWidth(), size = CardSize.MEDIUM) {
-        HanVietWord(
-            listOf(CharUnit("先", "tiên"), CharUnit("生", "sinh")),
-            fontSize = 48.sp,
-            labelStyle = Type.hanViet.copy(fontSize = 13.sp),
-        )
+        WordFace(listOf(CharUnit("先", "tiên"), CharUnit("生", "sinh")), fontSize = 48.sp)
     }
 
     Heading("Nút")

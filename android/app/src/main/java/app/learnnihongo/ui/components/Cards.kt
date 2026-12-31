@@ -6,8 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -20,10 +18,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import app.learnnihongo.core.content.CharUnit
 import app.learnnihongo.ui.theme.CardSize
 import app.learnnihongo.ui.theme.Palette
 import app.learnnihongo.ui.theme.Skill
@@ -100,49 +96,4 @@ fun KarutaCard(
 /** Width to keep free at the top right of a card with a kana circle, beyond the card's own padding. */
 fun kanaSpace(kanaSize: Dp, padH: Dp): Dp = (kanaSize + 8.dp + 4.dp - padH).coerceAtLeast(0.dp)
 
-/** A word on a card: each character with its own Hán Việt under it. */
-@Composable
-fun HanVietWord(
-    chars: List<CharUnit>,
-    modifier: Modifier = Modifier,
-    fontSize: androidx.compose.ui.unit.TextUnit = Type.japaneseHero.fontSize,
-    labelStyle: androidx.compose.ui.text.TextStyle = Type.hanVietHero,
-) {
-    Row(modifier, horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.Top) {
-        chars.forEach { unit ->
-            Column(Modifier.padding(horizontal = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(unit.char, style = Type.japaneseHero.copy(fontSize = fontSize), softWrap = false)
-                unit.hv?.let {
-                    Text(
-                        it.uppercase(VietnameseLocale),
-                        style = labelStyle,
-                        softWrap = false,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(horizontal = 1.dp),
-                    )
-                }
-            }
-        }
-    }
-}
-
 val VietnameseLocale: java.util.Locale = java.util.Locale.forLanguageTag("vi")
-
-/** The mint flap with a curved top edge that covers the bottom of a hidden card. */
-@Composable
-fun CardFold(label: String, edge: Color, modifier: Modifier = Modifier) {
-    val top = androidx.compose.foundation.shape.CornerSize(50)
-    val bottom = androidx.compose.foundation.shape.CornerSize(10.dp)
-    val shape = RoundedCornerShape(topStart = top, topEnd = top, bottomEnd = bottom, bottomStart = bottom)
-    Box(
-        modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(Palette.MintFold)
-            .border(4.dp, edge, shape)
-            .padding(vertical = 28.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(label, style = Type.smallStrong, color = Palette.DeepGreen)
-    }
-}

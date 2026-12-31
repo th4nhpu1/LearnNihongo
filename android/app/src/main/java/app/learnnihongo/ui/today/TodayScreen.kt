@@ -275,7 +275,7 @@ private fun DueStage(onReview: () -> Unit) {
     Canvas(
         Modifier
             .fillMaxSize()
-            .pressable(pressedScale = 1f, role = Role.Button, onClickLabel = "Lật thẻ trên cùng để ôn", onClick = onReview)
+            .pressable(pressedScale = 1f, role = Role.Button, onClickLabel = "Ôn thẻ đến hạn", onClick = onReview)
             .semantics {
                 contentDescription = "Thẻ karuta 学生, HỌC SINH, và chú mèo đang với tay lấy thẻ"
                 role = Role.Button

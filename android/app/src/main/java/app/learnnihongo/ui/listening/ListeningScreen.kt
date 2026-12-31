@@ -117,7 +117,7 @@ fun ListeningRoute(
             initializer {
                 ListeningViewModel(
                     container.content, container.study, container.speaker, container.availability,
-                    container.settings, createSavedStateHandle(), lessonId,
+                    container.settings, createSavedStateHandle(), lessonId, container.sfx,
                 )
             }
         },

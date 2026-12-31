@@ -25,7 +25,7 @@ fun lessonState(
         LessonPart.READING to lesson.reading.title,
         LessonPart.LISTENING to lesson.listening.title,
         LessonPart.SPEAKING to "${lesson.speaking.size} câu",
-        LessonPart.WRITING to "Theo thứ tự nét",
+        LessonPart.WRITING to "Viết từ trí nhớ",
     )
     return LessonState(overview(lesson, saved, unavailable), descriptions)
 }

@@ -115,3 +115,13 @@ class FakeAvailability(vararg parts: LessonPart) : Availability {
 
     override fun refresh() = Unit
 }
+
+/** Records what would have sounded. */
+class FakeSoundEffects : SoundEffects {
+    override var enabled: Boolean = true
+    val played = mutableListOf<Sfx>()
+
+    override fun play(sfx: Sfx) {
+        if (enabled) played += sfx
+    }
+}

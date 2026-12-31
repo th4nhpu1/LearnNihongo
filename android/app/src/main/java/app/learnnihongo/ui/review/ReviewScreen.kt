@@ -3,7 +3,6 @@ package app.learnnihongo.ui.review
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -12,11 +11,11 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -37,32 +36,37 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -73,34 +77,55 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import app.learnnihongo.core.lesson.LessonPart
 import app.learnnihongo.core.srs.Grade
 import app.learnnihongo.core.srs.ItemKind
+import app.learnnihongo.core.strokes.Point
 import app.learnnihongo.data.AppContainer
 import app.learnnihongo.ui.StateScreen
+import app.learnnihongo.ui.components.AnswerPanel
 import app.learnnihongo.ui.components.AppButton
 import app.learnnihongo.ui.components.AppIcon
 import app.learnnihongo.ui.components.ButtonKind
 import app.learnnihongo.ui.components.Cat
 import app.learnnihongo.ui.components.CatPose
-import app.learnnihongo.ui.components.HanVietWord
+import app.learnnihongo.ui.components.ChoiceRow
+import app.learnnihongo.ui.components.ChoiceState
+import app.learnnihongo.ui.components.FooterBar
 import app.learnnihongo.ui.components.Icon
 import app.learnnihongo.ui.components.KanaBadge
+import app.learnnihongo.ui.components.KarutaCard
 import app.learnnihongo.ui.components.PipRow
 import app.learnnihongo.ui.components.RoundIconButton
 import app.learnnihongo.ui.components.TopBar
 import app.learnnihongo.ui.components.cardShadow
 import app.learnnihongo.ui.components.japaneseInline
+import app.learnnihongo.ui.components.japaneseText
 import app.learnnihongo.ui.components.pips
 import app.learnnihongo.ui.components.pressable
 import app.learnnihongo.ui.skill
+import app.learnnihongo.ui.theme.CardSize
 import app.learnnihongo.ui.theme.LocalReducedMotion
 import app.learnnihongo.ui.theme.Motion
 import app.learnnihongo.ui.theme.Palette
+import app.learnnihongo.ui.theme.Shapes
 import app.learnnihongo.ui.theme.Skill
 import app.learnnihongo.ui.theme.Type
+import app.learnnihongo.ui.write.WriteUi
+import app.learnnihongo.ui.write.WritingBox
+import app.learnnihongo.ui.write.writeMessage
+import kotlinx.coroutines.delay
 
 class ReviewActions(
     val onClose: () -> Unit = {},
-    val onFlip: () -> Unit = {},
-    val onGrade: (Grade, Int) -> Unit = { _, _ -> },
+    /** The serial of the card, so that a late tap cannot answer the next one. */
+    val onChoose: (serial: String, choice: String) -> Unit = { _, _ -> },
+    val onTell: (serial: String, remembered: Boolean) -> Unit = { _, _ -> },
+    val onTouch: () -> Unit = {},
+    val onStroke: (List<Point>) -> Unit = {},
+    val onHint: () -> Unit = {},
+    val onSkip: () -> Unit = {},
+    val onRewrite: () -> Unit = {},
+    val onOrder: () -> Unit = {},
+    val onOrderShown: (Int) -> Unit = {},
+    val onNext: () -> Unit = {},
     val onUndo: () -> Unit = {},
     val onAnother: () -> Unit = {},
     val onPlay: () -> Unit = {},
@@ -120,7 +145,10 @@ fun ReviewRoute(
         key = "review/$lessonId",
         factory = viewModelFactory {
             initializer {
-                ReviewViewModel(container.content, container.study, container.speaker, container.calendar, createSavedStateHandle())
+                ReviewViewModel(
+                    container.content, container.study, container.speaker, container.calendar,
+                    createSavedStateHandle(), container.sfx,
+                )
             }
         },
     )
@@ -130,8 +158,16 @@ fun ReviewRoute(
             ui,
             ReviewActions(
                 onClose = onClose,
-                onFlip = model::flip,
-                onGrade = model::grade,
+                onChoose = model::choose,
+                onTell = model::tell,
+                onTouch = model::touch,
+                onStroke = model::draw,
+                onHint = model::hint,
+                onSkip = model::skip,
+                onRewrite = model::rewrite,
+                onOrder = model::showOrder,
+                onOrderShown = model::orderShown,
+                onNext = model::next,
                 onUndo = model::undo,
                 onAnother = model::another,
                 onPlay = model::play,
@@ -147,302 +183,402 @@ fun ReviewRoute(
 
 private val Ground = Skill.VOCAB.tint
 
-/** S10: one card owns the screen: flip, grade, next. */
+/** How long a second tap on "Tiếp tục" is kept off what appears under the finger. */
+private const val SETTLE = 400L
+
+/** S10: one card owns the screen: answer, see the result, go on. */
 @Composable
 fun ReviewScreen(ui: ReviewUi, actions: ReviewActions) {
+    val body = ui.body
+    val view = (body as? ReviewBody.Asking)?.card?.let { "${it.serial}/${it.answer != null}" }.orEmpty()
+    var taps by remember { mutableIntStateOf(0) }
+    var settled by remember { mutableStateOf(true) }
+    LaunchedEffect(view, taps) {
+        if (!settled) {
+            delay(SETTLE)
+            settled = true
+        }
+    }
+    val calm = ReviewActions(
+        onClose = { if (settled) actions.onClose() },
+        onChoose = { serial, choice -> if (settled) actions.onChoose(serial, choice) },
+        onTell = { serial, remembered -> if (settled) actions.onTell(serial, remembered) },
+        onTouch = actions.onTouch,
+        onStroke = actions.onStroke,
+        onHint = { if (settled) actions.onHint() },
+        onSkip = { if (settled) actions.onSkip() },
+        onRewrite = { if (settled) actions.onRewrite() },
+        onOrder = actions.onOrder,
+        onOrderShown = actions.onOrderShown,
+        onNext = {
+            settled = false
+            taps++
+            actions.onNext()
+        },
+        onUndo = actions.onUndo,
+        onAnother = { if (settled) actions.onAnother() },
+        onPlay = actions.onPlay,
+        onDetail = actions.onDetail,
+        onPart = { part, lesson -> if (settled) actions.onPart(part, lesson) },
+    )
     Column(Modifier.fillMaxSize().background(Ground)) {
-        val asking = ui.body !is ReviewBody.NothingDue
+        val asking = body !is ReviewBody.NothingDue
         TopBar(actions.onClose, count = if (asking) "${ui.done}/${ui.total}" else null) {
             if (asking && ui.total > 0) {
                 PipRow(pips(ui.done * 8 / ui.total, 8), "Đã ôn ${ui.done} trên ${ui.total} thẻ")
             }
         }
-        val body = Modifier
+        val rest = Modifier
             .weight(1f)
             .fillMaxWidth()
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
-        when (ui.body) {
-            is ReviewBody.Asking -> Asking(ui, ui.body.card, actions, body)
-            is ReviewBody.Summary -> Summary(ui, ui.body, actions, body)
-            is ReviewBody.NothingDue -> NothingDue(ui.body, actions, body)
+        when (body) {
+            is ReviewBody.Asking -> Asking(ui, body.card, calm, rest)
+            is ReviewBody.Summary -> Summary(ui, body, calm, rest)
+            is ReviewBody.NothingDue -> NothingDue(body, calm, rest)
         }
     }
 }
+
+/** Plain holders: what they keep never has to redraw anything by itself. */
+private class Kept(var card: CardUi)
+
+private class Leaving(var grade: Grade? = null)
 
 @Composable
 private fun Asking(ui: ReviewUi, card: CardUi, actions: ReviewActions, modifier: Modifier) {
     val reduced = LocalReducedMotion.current
-    // Which way the graded card leaves.
-    var leaving by remember { mutableStateOf<Grade?>(null) }
-    Column(modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 8.dp)) {
-        Box(Modifier.weight(1f).fillMaxWidth().padding(top = 12.dp, bottom = 12.dp, start = 4.dp, end = 4.dp)) {
-            val left = ui.total - ui.done
-            if (left > 2) Under(3f)
-            if (left > 1) Under(-2.6f)
-            AnimatedContent(
-                targetState = card,
-                contentKey = { it.serial },
-                transitionSpec = {
-                    if (reduced) {
-                        EnterTransition.None togetherWith ExitTransition.None
-                    } else {
-                        val enter = fadeIn(tween(Motion.DEAL, easing = Motion.Ease), 0.4f) +
-                            scaleIn(tween(Motion.DEAL, easing = Motion.Ease), 0.95f) +
-                            slideInVertically(tween(Motion.DEAL, easing = Motion.Ease)) { it / 30 }
-                        val out = tween<androidx.compose.ui.unit.IntOffset>(Motion.GRADE_LEAVE, easing = Motion.EaseIn)
-                        val exit = fadeOut(tween(Motion.GRADE_LEAVE, easing = Motion.EaseIn)) + when (leaving) {
-                            Grade.QUEN -> slideOutHorizontally(out) { -it }
-                            Grade.KHO -> slideOutVertically(out) { it }
-                            Grade.DUOC -> slideOutVertically(out) { -it }
-                            Grade.DE -> slideOutHorizontally(out) { it }
-                            null -> slideOutVertically(out) { 0 }
-                        }
-                        (enter togetherWith exit).apply { targetContentZIndex = -1f }
-                    }
-                },
-                label = "card",
-                modifier = Modifier.fillMaxSize(),
-            ) { shown -> FlipCard(shown, ui.voice, actions) }
-        }
-        if (card.flipped) {
-            Grades(card) { grade ->
-                leaving = grade
-                actions.onGrade(grade, card.logSize)
+    // Which way the answered card leaves.
+    val leaving = remember { Leaving() }
+    SideEffect { card.answer?.let { leaving.grade = it.grade } }
+    // Keyed by the showing of a card, so that a stroke or an answer changes it in place.
+    AnimatedContent(
+        targetState = card.serial,
+        transitionSpec = {
+            if (reduced) {
+                EnterTransition.None togetherWith ExitTransition.None
+            } else {
+                val enter = fadeIn(tween(Motion.DEAL, easing = Motion.Ease), 0.4f) +
+                    scaleIn(tween(Motion.DEAL, easing = Motion.Ease), 0.95f) +
+                    slideInVertically(tween(Motion.DEAL, easing = Motion.Ease)) { it / 30 }
+                val out = tween<IntOffset>(Motion.GRADE_LEAVE, easing = Motion.EaseIn)
+                val exit = fadeOut(tween(Motion.GRADE_LEAVE, easing = Motion.EaseIn)) +
+                    if (leaving.grade == Grade.QUEN) slideOutHorizontally(out) { -it } else slideOutVertically(out) { -it }
+                (enter togetherWith exit).apply { targetContentZIndex = -1f }
             }
-        } else {
-            Box(Modifier.fillMaxWidth().heightIn(min = 76.dp), Alignment.Center) {
-                AppButton("Lật thẻ", actions.onFlip, Modifier.fillMaxWidth())
+        },
+        label = "card",
+        modifier = modifier,
+    ) { serial ->
+        // The card that leaves keeps its last look.
+        val kept = remember { Kept(card) }
+        if (serial == card.serial) kept.card = card
+        Card(kept.card, ui.total - ui.done, ui.voice, actions)
+    }
+}
+
+@Composable
+private fun Card(card: CardUi, left: Int, voice: Boolean, actions: ReviewActions) {
+    val answer = card.answer
+    val ask = card.ask
+    if (ask is Ask.Write && answer == null) {
+        WriteQuestion(card, ask.ui, actions)
+        return
+    }
+    Column(Modifier.fillMaxSize()) {
+        Column(
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            when (ask) {
+                is Ask.Choose -> {
+                    Question(card, left, ask.recall)
+                    Choices(card, ask, actions)
+                }
+                is Ask.Write -> {
+                    KanjiPrompt(card)
+                    WritingBox(
+                        ask.ui,
+                        size = 200.dp,
+                        description = "Chữ ${card.word}",
+                        onTouch = {},
+                        onStroke = {},
+                        onOrderShown = actions.onOrderShown,
+                    )
+                }
+                Ask.Tell -> {
+                    Question(card, left, recall = false)
+                    if (answer != null && card.kind == ItemKind.KANJI) KanjiPrompt(card)
+                }
             }
+            if (answer != null) Result(card, answer, voice, actions)
         }
-        Box(Modifier.fillMaxWidth().heightIn(min = 52.dp), Alignment.Center) {
-            if (ui.canUndo) {
-                Undo {
-                    leaving = null
-                    actions.onUndo()
+        if (answer != null) {
+            FooterBar(Ground) { AppButton("Tiếp tục", actions.onNext, Modifier.fillMaxWidth()) }
+        } else if (ask == Ask.Tell) {
+            FooterBar(Ground) {
+                Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AppButton(
+                        "Không nhớ",
+                        { actions.onTell(card.serial, false) },
+                        Modifier.weight(1f).fillMaxHeight(),
+                        kind = ButtonKind.SECONDARY,
+                    )
+                    AppButton("Nhớ", { actions.onTell(card.serial, true) }, Modifier.weight(1f).fillMaxHeight())
                 }
             }
         }
     }
 }
 
+/** A card of the pile that waits under the one being asked. */
 @Composable
-private fun Undo(onClick: () -> Unit) {
-    AppButton("Hoàn tác", onClick, kind = ButtonKind.QUIET, icon = AppIcon.UNDO)
-}
-
-@Composable
-private fun Under(angle: Float) {
+private fun BoxScope.Under(angle: Float) {
     Box(
         Modifier
-            .fillMaxSize()
+            .matchParentSize()
             .graphicsLayer {
                 rotationZ = angle
                 translationY = 4.dp.toPx()
             }
-            .clip(RoundedCornerShape(22.dp))
+            .clip(Shapes.medium)
             .background(Palette.White)
-            .border(10.dp, Skill.VOCAB.edge, RoundedCornerShape(22.dp)),
+            .border(8.dp, Skill.VOCAB.edge, Shapes.medium),
     )
 }
 
+/** The word, or its meaning when [recall]. It shows neither the reading nor Hán Việt. */
 @Composable
-private fun FlipCard(card: CardUi, voice: Boolean, actions: ReviewActions) {
-    val reduced = LocalReducedMotion.current
-    val angle = remember { Animatable(if (card.flipped) 180f else 0f) }
-    LaunchedEffect(card.flipped) {
-        val target = if (card.flipped) 180f else 0f
-        if (reduced) angle.snapTo(target) else angle.animateTo(target, tween(Motion.FLIP, easing = Motion.Ease))
-    }
-    val back by remember { androidx.compose.runtime.derivedStateOf { angle.value > 90f } }
-    val kanji = card.kind == ItemKind.KANJI
-    val skill = if (kanji) Skill.KANJI else Skill.VOCAB
-    val shape = RoundedCornerShape(22.dp)
-    Box(
-        Modifier
-            .fillMaxSize()
-            .graphicsLayer {
-                rotationY = if (angle.value > 90f) angle.value - 180f else angle.value
-                cameraDistance = 16f * density
-            }
-            .cardShadow(shape)
-            .clip(shape)
-            .background(Palette.White)
-            .border(10.dp, skill.edge, shape),
-    ) {
-        if (back) Back(card, voice, actions) else Front(card, actions.onFlip)
-        KanaBadge(skill, 48.dp, Modifier.align(Alignment.TopEnd).padding(top = 18.dp, end = 18.dp))
-    }
-}
-
-/** The whole face flips the card. It shows neither the reading nor Hán Việt. */
-@Composable
-private fun Front(card: CardUi, onFlip: () -> Unit) {
-    val word = card.chars.joinToString("") { it.char }
-    val label = when {
-        card.recall -> "Lật thẻ. Nghĩa: ${card.meaning}. Từ tiếng Nhật là gì?"
-        else -> "Lật thẻ $word"
-    }
-    Column(
-        Modifier
-            .fillMaxSize()
-            .pressable(pressedScale = 1f, radius = 22.dp, onClick = onFlip)
-            .testTag("front")
-            .semantics(mergeDescendants = true) { contentDescription = label }
-            .padding(10.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp), Alignment.Center) {
-            if (card.recall) {
-                Column(
-                    Modifier.verticalScroll(rememberScrollState()).padding(top = 56.dp).clearAndSetSemantics {},
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Text(card.meaning, style = Type.headline, textAlign = TextAlign.Center)
-                    Text("Từ tiếng Nhật là gì?", color = Palette.Ink2, textAlign = TextAlign.Center)
-                }
-            } else {
-                val size = with(LocalDensity.current) { fit(maxWidth, maxHeight, word.length, 112.dp).toSp() }
-                Text(
-                    word,
-                    style = Type.japaneseHero.copy(fontSize = size),
-                    softWrap = false,
-                    modifier = Modifier.clearAndSetSemantics {},
-                )
-            }
-        }
-        Fold()
-    }
-}
-
-/** A font size, in dp, that keeps [count] Japanese characters on one line. */
-private fun fit(width: androidx.compose.ui.unit.Dp, height: androidx.compose.ui.unit.Dp, count: Int, max: androidx.compose.ui.unit.Dp) =
-    minOf(max, width / (count.coerceAtLeast(1) * 1.05f), height * 0.6f)
-
-/** The mint flap that covers the bottom of the hidden side. */
-@Composable
-private fun Fold() {
-    Box(Modifier.fillMaxWidth().height(96.dp), Alignment.Center) {
-        Canvas(Modifier.fillMaxSize()) {
-            val rise = 22.dp.toPx()
-            val curve = Path().apply {
-                moveTo(0f, rise)
-                quadraticTo(size.width / 2, -rise, size.width, rise)
-            }
-            val fill = Path().apply {
-                addPath(curve)
-                lineTo(size.width, size.height)
-                lineTo(0f, size.height)
-                close()
-            }
-            drawPath(fill, Palette.MintFold)
-            drawPath(curve, Skill.VOCAB.edge, style = Stroke(3.dp.toPx()))
-        }
-        Icon(AppIcon.REPLAY, size = 34.dp, tint = Palette.DeepGreen, width = 2.4f)
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun Back(card: CardUi, voice: Boolean, actions: ReviewActions) {
-    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-            val width = maxWidth
-            val height = maxHeight
-            Column(
-                Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(top = 52.dp)
-                    .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                card.reading?.let {
-                    Text(it, style = Type.japaneseSentence.copy(fontSize = 24.sp), textAlign = TextAlign.Center)
-                }
-                // Practice shows no Hán Việt, only the characters and the Vietnamese meaning.
-                val size = with(LocalDensity.current) { fit(width, height * 0.45f / 0.6f, card.chars.size, 88.dp).toSp() }
-                HanVietWord(card.chars.map { it.copy(hv = null) }, fontSize = size)
-                if (card.kind == ItemKind.KANJI) {
-                    Readings("Âm On", card.on)
-                    Readings("Âm Kun", card.kun)
-                }
+private fun Question(card: CardUi, left: Int, recall: Boolean) {
+    val skill = if (card.kind == ItemKind.KANJI) Skill.KANJI else Skill.VOCAB
+    Box(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 6.dp)) {
+        if (left > 2) Under(1.6f)
+        if (left > 1) Under(-1.4f)
+        KarutaCard(skill, Modifier.fillMaxWidth(), size = CardSize.MEDIUM, showKana = false) {
+            KanaBadge(skill, 36.dp, Modifier.align(Alignment.End))
+            if (recall) {
                 Text(
                     japaneseInline(card.meaning),
                     style = Type.headline.copy(fontSize = 26.sp),
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(top = 6.dp),
+                    modifier = Modifier.semantics { heading() },
                 )
+            } else {
+                BoxWithConstraints(Modifier.fillMaxWidth(), Alignment.Center) {
+                    // Keeps the word on one line.
+                    val fit = minOf(72.dp, maxWidth / (card.word.length.coerceAtLeast(1) * 1.05f))
+                    Text(
+                        japaneseText(card.word),
+                        style = Type.japaneseHero.copy(fontSize = with(LocalDensity.current) { fit.toSp() }),
+                        softWrap = false,
+                        modifier = Modifier.semantics { heading() },
+                    )
+                }
             }
+            Text(
+                when {
+                    card.ask == Ask.Tell -> "Bạn có nhớ nghĩa và cách đọc không?"
+                    recall -> "Từ tiếng Nhật là gì?"
+                    else -> "Từ này nghĩa là gì?"
+                },
+                color = Palette.Ink2,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 4.dp),
+            )
         }
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
-            verticalArrangement = Arrangement.Center,
-            modifier = Modifier.padding(bottom = 6.dp),
-        ) {
-            if (voice) {
-                RoundIconButton(
-                    AppIcon.SOUND,
-                    "Nghe",
-                    actions.onPlay,
-                    ground = Palette.MintFold,
-                    raised = false,
-                )
-            }
-            Box(
-                Modifier
-                    .pressable { actions.onDetail(card.detailKind, card.detailId) }
-                    .heightIn(min = 48.dp)
-                    .padding(horizontal = 12.dp),
-                Alignment.Center,
-            ) {
-                Text("Xem chi tiết", style = Type.buttonCompact.copy(textDecoration = TextDecoration.Underline))
-            }
+    }
+}
+
+@Composable
+private fun Choices(card: CardUi, ask: Ask.Choose, actions: ReviewActions) {
+    val answer = card.answer
+    Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        ask.choices.forEach { choice ->
+            val right = choice.id == card.detailId
+            val picked = choice.id == answer?.picked
+            ChoiceRow(
+                if (ask.recall) japaneseText(choice.text) else japaneseInline(choice.text),
+                state = when {
+                    answer == null -> ChoiceState.IDLE
+                    right -> ChoiceState.CORRECT
+                    picked -> ChoiceState.WRONG
+                    else -> ChoiceState.IDLE
+                },
+                onClick = { actions.onChoose(card.serial, choice.id) },
+                enabled = answer == null,
+                stateWord = when {
+                    picked -> "Bạn chọn"
+                    answer != null && right -> "Đáp án đúng"
+                    else -> null
+                },
+                style = if (ask.recall) Type.japaneseSentence else Type.choice,
+            )
         }
+    }
+}
+
+private val Meaning = Type.headline.copy(fontSize = 26.sp)
+
+/** What the kanji means and how it is read, never its Hán Việt. */
+@Composable
+private fun KanjiPrompt(card: CardUi) {
+    Column(Modifier.fillMaxWidth()) {
+        Text(japaneseInline(card.meaning), style = Meaning, modifier = Modifier.semantics { heading() })
+        Readings("Âm On", card.on)
+        Readings("Âm Kun", card.kun)
     }
 }
 
 @Composable
 private fun Readings(label: String, readings: List<String>) {
     if (readings.isEmpty()) return
-    Text(japaneseInline("$label: ${readings.joinToString("、")}"), textAlign = TextAlign.Center)
+    Text(japaneseInline("$label: ${readings.joinToString("、")}"), style = Type.body)
 }
 
+/**
+ * The kanji, to be written from memory. Nothing here scrolls or changes size between strokes: the box takes
+ * what the buttons, the message and the meaning leave, and only the meaning scrolls when text is very large.
+ */
 @Composable
-private fun Grades(card: CardUi, onGrade: (Grade) -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .height(IntrinsicSize.Max)
-            .semantics { contentDescription = "Bạn nhớ thẻ này thế nào?" },
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        listOf(
-            Triple(Grade.QUEN, "Quên", Skill.KANJI.edge),
-            Triple(Grade.KHO, "Khó", Skill.LISTENING.edge),
-            Triple(Grade.DUOC, "Được", Skill.VOCAB.edge),
-            Triple(Grade.DE, "Dễ", Skill.GRAMMAR.edge),
-        ).forEach { (grade, label, edge) ->
-            val days = card.intervals.getValue(grade)
-            val next = if (grade == Grade.QUEN) "trong phiên này" else "$days ngày"
+private fun WriteQuestion(card: CardUi, write: WriteUi, actions: ReviewActions) {
+    val practice = write.practice
+    Column(Modifier.fillMaxSize()) {
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
+            val density = LocalDensity.current
+            fun height(style: TextStyle, lines: Int): Dp = with(density) { (style.fontSize * (style.lineHeight.value * lines)).toDp() }
+            val lines = if (density.fontScale > 1.15f) 3 else 2
+            val free = maxHeight - height(Type.small, lines) - 16.dp
+            val prompt = height(Meaning, 1) + height(Type.body, 2)
+            val box = minOf(maxWidth, 340.dp, maxOf(200.dp, free - prompt)).coerceAtMost(free).coerceAtLeast(120.dp)
             Column(
-                Modifier
-                    .weight(1f)
-                    .fillMaxHeight()
-                    .heightIn(min = 76.dp)
-                    .pressable(radius = 18.dp) { onGrade(grade) }
-                    .clip(RoundedCornerShape(18.dp))
-                    .background(Palette.White)
-                    .border(4.dp, edge, RoundedCornerShape(18.dp))
-                    .padding(horizontal = 6.dp, vertical = 8.dp),
+                Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
             ) {
-                Text(label, style = Type.button, maxLines = 1, softWrap = false)
-                Text(next, style = Type.caption, textAlign = TextAlign.Center)
+                Column(
+                    Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.Center,
+                ) { KanjiPrompt(card) }
+                WritingBox(
+                    write,
+                    size = box,
+                    description = "Ô viết. Viết nét ${practice.doneStrokes + 1} trên ${practice.strokes.size}",
+                    onTouch = actions.onTouch,
+                    onStroke = actions.onStroke,
+                    onOrderShown = actions.onOrderShown,
+                )
+                val bad = write.rejected != null
+                val color = if (bad) Palette.Wrong else Palette.Ink
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Icon(if (bad) AppIcon.WARN else AppIcon.PEN, size = 18.dp, tint = color)
+                    Text(
+                        writeMessage(write),
+                        style = Type.small,
+                        color = color,
+                        minLines = lines,
+                        maxLines = lines,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+                    )
+                }
             }
         }
+        FooterBar(Ground) {
+            Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // The skip offer takes the place of the hint, which the box shows by itself by then.
+                if (practice.canSkip) {
+                    Tool("Bỏ qua nét này", Modifier.weight(1f), onClick = actions.onSkip)
+                } else {
+                    Tool("Gợi ý", Modifier.weight(1f), enabled = !practice.isHintShown, onClick = actions.onHint)
+                }
+                Tool("Viết lại chữ", Modifier.weight(1f), onClick = actions.onRewrite)
+                Tool("Không nhớ", Modifier.weight(1f)) { actions.onTell(card.serial, false) }
+            }
+        }
+    }
+}
+
+/** A compact secondary button: three fit side by side, as on S07. */
+@Composable
+private fun Tool(label: String, modifier: Modifier, enabled: Boolean = true, onClick: () -> Unit) {
+    Box(
+        modifier
+            .fillMaxHeight()
+            .heightIn(min = 56.dp)
+            .pressable(enabled = enabled, onClick = onClick)
+            .clip(Shapes.pill)
+            .background(if (enabled) Palette.White else Palette.Disabled)
+            .then(if (enabled) Modifier.border(2.dp, Palette.Ink, Shapes.pill) else Modifier)
+            .padding(horizontal = 6.dp, vertical = 6.dp),
+        Alignment.Center,
+    ) {
+        Text(
+            label,
+            style = Type.buttonCompact.copy(fontSize = 15.sp),
+            color = if (enabled) Palette.Ink else Palette.Ink2,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+/** One line on the answer itself and one on when the card comes back. */
+internal fun resultText(card: CardUi, answer: AnswerUi): String {
+    val written = answer.written
+    val what = when {
+        card.ask is Ask.Write && written == null -> "Chưa nhớ cách viết."
+        written != null -> listOf(
+            "lần sai" to written.mistakes,
+            "gợi ý" to written.hintsUsed,
+            "nét bỏ qua" to written.skippedStrokes,
+        ).filter { it.second > 0 }
+            .joinToString(", ") { (label, count) -> "$count $label" }
+            .let { if (it.isEmpty()) "Viết đúng từ trí nhớ." else "$it." }
+        card.meaning.isEmpty() -> null
+        else -> card.word + card.reading?.let { " ($it)" }.orEmpty() + ": ${card.meaning}."
+    }
+    val next = answer.days?.let { "Ôn lại sau $it ngày." } ?: "Gặp lại trong phiên này."
+    return listOfNotNull(what, next).joinToString("\n")
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Result(card: CardUi, answer: AnswerUi, voice: Boolean, actions: ReviewActions) {
+    val panel = remember { BringIntoViewRequester() }
+    LaunchedEffect(Unit) {
+        // Wait for the panel to be laid out, then make sure it can be seen.
+        withFrameNanos {}
+        panel.bringIntoView()
+    }
+    Column(Modifier.fillMaxWidth().bringIntoViewRequester(panel), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        AnswerPanel(answer.correct, resultText(card, answer))
+        FlowRow(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.Center,
+        ) {
+            if (voice) RoundIconButton(AppIcon.SOUND, "Nghe", actions.onPlay, ground = Palette.MintFold, raised = false)
+            if (card.ask is Ask.Write) Link("Xem thứ tự nét", actions.onOrder)
+            Link("Xem chi tiết", { actions.onDetail(card.detailKind, card.detailId) })
+            Link("Hoàn tác", actions.onUndo, AppIcon.UNDO)
+        }
+    }
+}
+
+/** A quiet button with less air around it, so that several share a line. */
+@Composable
+private fun Link(label: String, onClick: () -> Unit, icon: AppIcon? = null) {
+    Row(
+        Modifier.pressable(onClick = onClick).heightIn(min = 48.dp).padding(horizontal = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        icon?.let { Icon(it, size = 20.dp, tint = Palette.Ink, width = 2.2f) }
+        Text(label, style = Type.buttonCompact.copy(textDecoration = TextDecoration.Underline))
     }
 }
 
@@ -481,7 +617,7 @@ private fun Summary(ui: ReviewUi, body: ReviewBody.Summary, actions: ReviewActio
                     )
                 }
             }
-            if (ui.canUndo) Undo(actions.onUndo)
+            if (ui.canUndo) AppButton("Hoàn tác", actions.onUndo, kind = ButtonKind.QUIET, icon = AppIcon.UNDO)
         }
     }
 }

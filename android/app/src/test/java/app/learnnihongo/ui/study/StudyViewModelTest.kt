@@ -15,16 +15,21 @@ import app.learnnihongo.data.SelfAssessment
 import app.learnnihongo.device.FakeAvailability
 import app.learnnihongo.device.FakeRecognizer
 import app.learnnihongo.device.FakeRecorder
+import app.learnnihongo.device.FakeSoundEffects
 import app.learnnihongo.device.FakeSpeaker
 import app.learnnihongo.device.Listening
 import app.learnnihongo.device.Playback
 import app.learnnihongo.device.RecorderState
 import app.learnnihongo.device.RecognizerStatus
+import app.learnnihongo.device.Sfx
 import app.learnnihongo.device.Speed
 import app.learnnihongo.device.VoiceState
 import app.learnnihongo.ui.listening.ListeningViewModel
 import app.learnnihongo.ui.reading.ReadingViewModel
+import app.learnnihongo.ui.review.Ask
+import app.learnnihongo.ui.review.CardUi
 import app.learnnihongo.ui.review.ReviewBody
+import app.learnnihongo.ui.review.ReviewUi
 import app.learnnihongo.ui.review.ReviewViewModel
 import app.learnnihongo.ui.speak.MicUse
 import app.learnnihongo.ui.speak.SpeakViewModel
@@ -33,7 +38,6 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -55,108 +59,209 @@ class StudyViewModelTest {
 
     // Review
 
-    private fun learn(vararg ids: String) {
-        world.read { ids.forEach { world.study.addToReview(it, ItemKind.WORD) } }
+    private fun learn(vararg ids: String, kind: ItemKind = ItemKind.WORD) {
+        world.read { ids.forEach { world.study.addToReview(it, kind) } }
         world.clock.local = world.clock.local.plusDays(1)
     }
 
-    private fun review(handle: SavedStateHandle = SavedStateHandle()): ReviewViewModel =
-        ReviewViewModel(world.content, world.study, speaker, world.calendar, handle).also { world.observe(it.state) }
+    private val sfx = FakeSoundEffects()
 
-    private fun ReviewViewModel.card() = state.await("a card") { it.body is ReviewBody.Asking }.let { (it.body as ReviewBody.Asking).card }
+    private fun review(handle: SavedStateHandle = SavedStateHandle()): ReviewViewModel =
+        ReviewViewModel(world.content, world.study, speaker, world.calendar, handle, sfx).also { world.observe(it.state) }
+
+    /** What the handle holds after the process died. */
+    private fun SavedStateHandle.restored() = SavedStateHandle(keys().associateWith { get<Any>(it) })
+
+    private val ReviewUi.card: CardUi? get() = (body as? ReviewBody.Asking)?.card
+
+    /** The card that waits for its answer. */
+    private fun ReviewViewModel.asked(logSize: Int? = null): CardUi =
+        state.await("a question") { it.card?.let { c -> c.answer == null && (logSize == null || c.logSize == logSize) } == true }.card!!
+
+    private fun ReviewViewModel.answered(): CardUi = state.await("a saved answer") { it.card?.answer?.saved == true }.card!!
+
+    private fun ReviewViewModel.summary() =
+        state.await("summary") { it.body is ReviewBody.Summary }.body as ReviewBody.Summary
+
+    private val CardUi.choices get() = (ask as Ask.Choose).choices
+    private val CardUi.wrong get() = choices.first { it.id != detailId }.id
+
+    private fun ReviewViewModel.right(card: CardUi = asked()) = choose(card.serial, card.detailId)
 
     private fun log() = world.read { world.study.reviewState.now() }.session!!.log
 
     @Test
-    fun `a second tap on the same card does not grade twice`() {
+    fun `a tapped choice is graded once, and the answer stays until going on`() {
         learn("v-gakusei", "v-sensei")
         val model = review()
-        val first = model.card()
-        assertFalse(first.flipped)
-        model.flip()
-        model.state.await("flipped") { (it.body as ReviewBody.Asking).card.flipped }
-        model.grade(Grade.DUOC, first.logSize)
-        model.grade(Grade.DUOC, first.logSize)
-        model.state.await("next") { it.done == 1 }
+        val first = model.asked()
+        assertEquals("学生", first.word)
+        assertEquals(4, first.choices.size)
+        assertEquals(1, first.choices.count { it.text == first.meaning })
+        model.right(first)
+        model.choose(first.serial, first.wrong)
+        val answered = model.answered()
+        assertEquals(first.serial, answered.serial)
+        assertEquals(first.choices, answered.choices)
+        assertEquals(Grade.DUOC, answered.answer!!.grade)
+        assertEquals(3, answered.answer!!.days)
+        model.choose(first.serial, first.wrong)
         settle()
-        // Also a tap that arrives late, with the old card's log size.
-        model.grade(Grade.QUEN, first.logSize)
+        assertEquals(listOf(Grade.DUOC), log().map { it.grade })
+        model.next()
+        model.next()
+        val second = model.asked()
+        assertNotEquals(first.serial, second.serial)
+        // A tap that arrives late, meant for the card before.
+        model.choose(first.serial, first.wrong)
         settle()
         assertEquals(1, log().size)
-        val second = model.card()
-        assertFalse("the next card starts on its front", second.flipped)
-        assertNotEquals(first.serial, second.serial)
+        assertEquals(listOf(Sfx.CORRECT, Sfx.NEXT), sfx.played)
     }
 
     @Test
-    fun `a forgotten card returns, undo shows its back and the summary counts it`() {
+    fun `a wrong choice returns the card, undo asks it again and the summary counts it`() {
         learn("v-gakusei")
         val model = review()
-        val card = model.card()
-        assertEquals("giáo viên".isNotEmpty(), card.meaning.isNotEmpty())
-        model.flip()
-        model.grade(Grade.QUEN, 0)
-        model.state.await("relearn") { (it.body as? ReviewBody.Asking)?.card?.logSize == 1 }
-        assertEquals(1, model.card().intervals.getValue(Grade.DE))
+        val card = model.asked()
+        model.choose(card.serial, card.wrong)
+        val wrong = model.answered().answer!!
+        assertFalse(wrong.correct)
+        assertEquals(card.wrong, wrong.picked)
+        assertNull("comes back in this session", wrong.days)
+        assertFalse(wrong.last)
         model.undo()
-        val back = model.state.await("undone") { (it.body as? ReviewBody.Asking)?.card?.let { c -> c.logSize == 0 && c.flipped } == true }
-        assertEquals(0, back.done)
-        model.grade(Grade.QUEN, 0)
-        model.state.await { (it.body as? ReviewBody.Asking)?.card?.logSize == 1 }
-        model.flip()
-        model.grade(Grade.DUOC, 1)
-        val summary = model.state.await("summary") { it.body is ReviewBody.Summary }.body as ReviewBody.Summary
+        assertEquals(card, model.asked(0))
+        assertEquals(0, log().size)
+        model.choose(card.serial, card.wrong)
+        model.answered()
+        model.next()
+        model.right(model.asked(1))
+        val right = model.answered().answer!!
+        assertEquals(1, right.days)
+        assertTrue(right.last)
+        model.next()
+        val summary = model.summary()
         assertEquals(1, summary.reviewed)
         assertEquals(1, summary.forgotten)
         assertEquals(0, summary.stillDue)
+        assertEquals(listOf(Sfx.WRONG, Sfx.WRONG, Sfx.NEXT, Sfx.CORRECT, Sfx.FINISH), sfx.played)
+        model.undo()
+        assertEquals("from the summary too", 1, model.asked().logSize)
     }
 
     @Test
-    fun `leaving and coming back resumes on the same card`() {
+    fun `leaving resumes on the next card, and process death keeps the answer on screen`() {
         learn("v-gakusei", "v-sensei")
         val handle = SavedStateHandle()
         val model = review(handle)
-        model.card()
-        model.flip()
-        model.grade(Grade.DUOC, 0)
-        val next = model.state.await { it.done == 1 }.body as ReviewBody.Asking
-        assertEquals(next.card.serial, review().card().serial)
-        model.flip()
-        model.state.await { (it.body as ReviewBody.Asking).card.flipped }
-        assertTrue("process death keeps the flip", review(handle).card().flipped)
+        val first = model.asked()
+        model.choose(first.serial, first.wrong)
+        val answered = model.answered()
+        val restored = review(handle.restored())
+        assertEquals(answered, restored.answered())
+        restored.next()
+        // Closed and opened again: the answered card is behind.
+        assertEquals(restored.asked().serial, review().asked().serial)
+        assertEquals(1, log().size)
     }
 
     @Test
     fun `more than fifty due cards allow another session, and an empty deck says so`() {
         val empty = review().state.await().body as ReviewBody.NothingDue
         assertFalse(empty.hasCards)
+        // Items the content does not have can only be told, not chosen.
         learn(*Array(52) { "x-$it" })
         val model = review()
         repeat(50) { i ->
-            model.state.await { (it.body as? ReviewBody.Asking)?.card?.logSize == i }
-            model.flip()
-            model.state.await { (it.body as? ReviewBody.Asking)?.card?.flipped == true }
-            model.grade(Grade.DUOC, i)
+            val card = model.asked(i)
+            assertEquals(Ask.Tell, card.ask)
+            model.tell(card.serial, true)
+            model.answered()
+            model.next()
         }
-        val summary = model.state.await("summary") { it.body is ReviewBody.Summary }.body as ReviewBody.Summary
-        assertEquals(2, summary.stillDue)
+        assertEquals(2, model.summary().stillDue)
         model.another()
         assertEquals(2, model.state.await { it.body is ReviewBody.Asking }.total)
     }
 
     @Test
-    fun `recall cards show the meaning first`() {
+    fun `recall cards ask for the Japanese`() {
         learn("v-gakusei")
         world.read {
             world.study.startReview()
             world.study.grade(Grade.DE)
         }
-        world.clock.local = world.clock.local.plusDays(10)
+        world.clock.local = world.clock.local.plusDays(1)
         val model = review()
-        val cards = world.read { world.study.reviewState.now() }.cards.keys
-        assertTrue(cards.any { it.direction == Direction.RECALL })
-        val card = model.card()
-        assertNotNull(card.meaning)
+        val card = model.asked()
+        assertEquals(Direction.RECALL, card.key.direction)
+        assertTrue((card.ask as Ask.Choose).recall)
+        assertEquals("学生", card.choices.single { it.id == card.detailId }.text)
+    }
+
+    private fun ReviewViewModel.write() = (state.await("a character") { it.card?.ask is Ask.Write }.card!!.ask as Ask.Write).ui
+
+    @Test
+    fun `a kanji written from memory grades itself and is saved`() {
+        learn("k-人", kind = ItemKind.KANJI)
+        val model = review()
+        val card = model.asked()
+        assertEquals(WritingMode.MEMORY, model.write().practice.mode)
+        strokes("人").forEach(model::draw)
+        val answer = model.answered().answer!!
+        assertEquals(Grade.DUOC, answer.grade)
+        assertTrue(model.write().practice.isComplete)
+        until("saved") { world.read { world.study.writingResults("人").now() }.size == 1 }
+        // Saying so is not enough for a kanji that can be written.
+        model.undo()
+        assertEquals(0, model.asked().let { (it.ask as Ask.Write).ui.practice.doneStrokes })
+        model.tell(card.serial, true)
+        settle()
+        assertEquals(0, log().size)
+        assertEquals(listOf(Sfx.CORRECT), sfx.played)
+    }
+
+    @Test
+    fun `starting the character again keeps the slips, and a skipped stroke is forgotten`() {
+        learn("k-人", kind = ItemKind.KANJI)
+        val model = review()
+        model.asked()
+        val all = strokes("人")
+        model.draw(all[0].reversed())
+        model.hint()
+        model.rewrite()
+        all.forEach(model::draw)
+        val hard = model.answered().answer!!
+        assertEquals(Grade.KHO, hard.grade)
+        assertEquals(1, hard.written!!.mistakes)
+        assertEquals(1, hard.written!!.hintsUsed)
+        model.undo()
+        model.asked()
+        repeat(5) { model.draw(all[0].reversed()) }
+        model.skip()
+        model.draw(all[1])
+        assertEquals(Grade.QUEN, model.answered().answer!!.grade)
+        assertEquals(listOf(Sfx.CORRECT, Sfx.WRONG), sfx.played)
+    }
+
+    @Test
+    fun `a forgotten kanji plays its stroke order and comes back`() {
+        learn("k-人", kind = ItemKind.KANJI)
+        val model = review()
+        val card = model.asked()
+        // Not before the answer.
+        model.showOrder()
+        assertEquals(0, model.write().demo)
+        model.tell(card.serial, false)
+        assertEquals(Grade.QUEN, model.answered().answer!!.grade)
+        val demo = model.write().demo
+        assertNotEquals(0, demo)
+        model.orderShown(demo)
+        model.state.await("order shown") { (it.card?.ask as? Ask.Write)?.ui?.demo == 0 }
+        model.next()
+        assertEquals(1, model.asked().logSize)
+        assertEquals(0, model.write().practice.doneStrokes)
     }
 
     // Writing
@@ -174,7 +279,7 @@ class StudyViewModelTest {
         assertEquals(2, model.ui().practice.strokes.size)
         strokes("人").forEach(model::draw)
         assertTrue(model.ui().practice.isComplete)
-        until("saved") { world.read { world.study.writtenCharacters.now() } == setOf("人") }
+        until("saved") { world.read { world.study.writingResults("人").now() }.isNotEmpty() }
         val saved = world.read { world.study.writingResults("人").now() }.single()
         assertEquals(0, saved.mistakes)
         assertEquals(WritingMode.TRACE, saved.mode)
@@ -211,6 +316,7 @@ class StudyViewModelTest {
         kanji.forEachIndexed { index, char ->
             val ui = model.state.await("kanji $char") { it?.char == char }!!
             assertEquals(index, ui.index)
+            assertEquals(WritingMode.MEMORY, ui.practice.mode)
             strokes(char).forEach(model::draw)
             assertTrue(char, model.ui().practice.isComplete)
             if (index == 0) {

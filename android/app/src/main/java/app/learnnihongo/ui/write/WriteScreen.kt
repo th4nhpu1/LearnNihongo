@@ -84,7 +84,7 @@ fun WriteRoute(container: AppContainer, lessonId: String, char: String?, onClose
         key = "write/$lessonId/$char",
         factory = viewModelFactory {
             initializer {
-                WriteViewModel(container.content, container.study, container.availability, createSavedStateHandle(), lessonId, char)
+                WriteViewModel(container.content, container.study, container.availability, createSavedStateHandle(), lessonId, char, container.sfx)
             }
         },
     )
@@ -110,7 +110,7 @@ fun WriteRoute(container: AppContainer, lessonId: String, char: String?, onClose
 
 private val Ground = Skill.WRITING.tint
 
-/** S07: the writing box is the hero. */
+/** S07: the writing box is the hero. One character can be traced; the lesson's practice is from memory only. */
 @Composable
 fun WriteScreen(ui: WriteUi?, actions: WriteActions) {
     if (ui == null) {
@@ -162,7 +162,7 @@ fun WriteScreen(ui: WriteUi?, actions: WriteActions) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Header(ui, cat = !compact)
-                if (!finished) {
+                if (!finished && ui.single) {
                     SegmentedControl(
                         listOf("Tô theo mẫu", "Viết từ trí nhớ"),
                         if (practice.mode == WritingMode.TRACE) 0 else 1,
@@ -196,7 +196,8 @@ fun WriteScreen(ui: WriteUi?, actions: WriteActions) {
             if (!finished) {
                 Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Tool("Gợi ý", Modifier.weight(4f), !practice.isHintShown && ui.demo == 0, actions.onHint)
-                    Tool("Xem thứ tự nét", Modifier.weight(6f), true, actions.onOrder)
+                    // The order shows the answer, so the practice from memory has it only afterwards.
+                    if (ui.single) Tool("Xem thứ tự nét", Modifier.weight(6f), true, actions.onOrder)
                     Tool("Viết lại chữ", Modifier.weight(5f), true, actions.onRestart)
                 }
             } else {
@@ -294,14 +295,21 @@ fun writeMessage(ui: WriteUi): String {
     }
 }
 
+/** [writeMessage] with its icon, or [done] once the character is finished. */
 @Composable
-private fun Message(ui: WriteUi) {
+internal fun Message(ui: WriteUi, done: String? = null) {
     val bad = ui.rejected != null && ui.demo == 0
     val color = if (bad) Palette.Wrong else Palette.Ink
     Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Icon(if (bad) AppIcon.WARN else if (ui.demo != 0) AppIcon.REPLAY else AppIcon.PEN, size = 22.dp, tint = color)
+        val icon = when {
+            done != null -> AppIcon.CHECK
+            bad -> AppIcon.WARN
+            ui.demo != 0 -> AppIcon.REPLAY
+            else -> AppIcon.PEN
+        }
+        Icon(icon, size = 22.dp, tint = color)
         Text(
-            writeMessage(ui),
+            done ?: writeMessage(ui),
             style = Type.choice,
             color = color,
             modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
@@ -356,7 +364,7 @@ private fun Stat(number: Int, label: String, skill: Skill, modifier: Modifier) {
 
 /** A compact secondary button: three fit side by side. */
 @Composable
-private fun Tool(label: String, modifier: Modifier, enabled: Boolean, onClick: () -> Unit) {
+internal fun Tool(label: String, modifier: Modifier, enabled: Boolean, onClick: () -> Unit) {
     Box(
         modifier
             .fillMaxHeight()
